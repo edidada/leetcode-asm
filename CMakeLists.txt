@@ -61,6 +61,21 @@ set(LEETCODE_PROBLEMS
     0344-reverse-string
     0704-binary-search
     0912-sort-an-array
+    0011-container-with-most-water
+    0027-remove-element
+    0035-search-insert-position
+    0058-length-of-last-word
+    0069-sqrtx
+    0121-best-time-to-buy-and-sell-stock
+    0242-valid-anagram
+    0268-missing-number
+    0383-ransom-note
+    0392-is-subsequence
+    0485-max-consecutive-ones
+    0557-reverse-words-in-a-string-iii
+    0709-to-lower-case
+    0876-middle-of-the-linked-list
+    0977-squares-of-a-sorted-array
 )
 
 foreach(problem IN LISTS LEETCODE_PROBLEMS)

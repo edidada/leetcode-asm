@@ -84,4 +84,49 @@ int search(int *nums, int numsSize, int target);
 /* 912. Sort an Array */
 int *sortArray(int *nums, int numsSize, int *returnSize);
 
+/* 11. Container With Most Water */
+int maxArea(int *height, int heightSize);
+
+/* 27. Remove Element */
+int removeElement(int *nums, int numsSize, int val);
+
+/* 35. Search Insert Position */
+int searchInsert(int *nums, int numsSize, int target);
+
+/* 58. Length of Last Word */
+int lengthOfLastWord(char *s);
+
+/* 69. Sqrt(x) */
+int mySqrt(int x);
+
+/* 121. Best Time to Buy and Sell Stock */
+int maxProfit(int *prices, int pricesSize);
+
+/* 242. Valid Anagram */
+bool isAnagram(char *s, char *t);
+
+/* 268. Missing Number */
+int missingNumber(int *nums, int numsSize);
+
+/* 383. Ransom Note */
+bool canConstruct(char *ransomNote, char *magazine);
+
+/* 392. Is Subsequence */
+bool isSubsequence(char *s, char *t);
+
+/* 485. Max Consecutive Ones */
+int findMaxConsecutiveOnes(int *nums, int numsSize);
+
+/* 557. Reverse Words in a String III */
+char *reverseWords(char *s);
+
+/* 709. To Lower Case */
+char *toLowerCase(char *s);
+
+/* 876. Middle of the Linked List */
+struct ListNode *middleNode(struct ListNode *head);
+
+/* 977. Squares of a Sorted Array */
+int *sortedSquares(int *nums, int numsSize, int *returnSize);
+
 #endif
