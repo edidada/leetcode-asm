@@ -14,10 +14,12 @@ int main(void)
     CHECK_EQ_INT(searchInsert(a2, 1, 1), 0);
     CHECK_EQ_INT(searchInsert(a2, 1, 2), 1);
 
-    int a3[] = {1, 3, 3, 5, 8};
+    int a3[] = {1, 3, 5, 7, 9};
     CHECK_EQ_INT(searchInsert(a3, 5, 3), 1);
-    CHECK_EQ_INT(searchInsert(a3, 5, 4), 3);
-    CHECK_EQ_INT(searchInsert(a3, 5, 9), 5);
+    CHECK_EQ_INT(searchInsert(a3, 5, 4), 2);
+    CHECK_EQ_INT(searchInsert(a3, 5, 9), 4);
+    CHECK_EQ_INT(searchInsert(a3, 5, 0), 0);
+    CHECK_EQ_INT(searchInsert(a3, 5, 10), 5);
 
     puts("35. Search Insert Position: OK");
     return 0;
