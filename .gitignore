@@ -1,0 +1,21 @@
+# CMake / local build outputs
+build/
+build-*/
+cmake-build-*/
+CMakeUserPresets.json
+
+# Object files and binaries
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.so
+*.dylib
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

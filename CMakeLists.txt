@@ -1,0 +1,70 @@
+cmake_minimum_required(VERSION 3.20)
+
+project(leetcode-asm LANGUAGES C ASM_NASM)
+
+if(WIN32)
+    message(FATAL_ERROR
+        "This project targets the System V x86-64 ABI used by Linux. "
+        "Please build inside WSL, a Linux container, or Linux CI.")
+endif()
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_ASM_NASM_OBJECT_FORMAT elf64)
+set(CMAKE_ASM_NASM_FLAGS "${CMAKE_ASM_NASM_FLAGS} -Ox -Wall")
+
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
+enable_testing()
+
+add_library(leetcode_test_util INTERFACE)
+target_include_directories(leetcode_test_util INTERFACE
+    "${CMAKE_CURRENT_SOURCE_DIR}/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+
+function(add_leetcode_test dir)
+    string(REPLACE "-" "_" target "${dir}")
+    add_executable("${target}"
+        "problems/${dir}/test.c"
+        "problems/${dir}/solution.asm")
+    target_link_libraries("${target}" PRIVATE leetcode_test_util)
+    # 只给 C 编译器加警告选项，避免把 -Wextra 传给 NASM。
+    target_compile_options("${target}" PRIVATE
+        "$<$<COMPILE_LANGUAGE:C>:-Wall>"
+        "$<$<COMPILE_LANGUAGE:C>:-Wextra>")
+    add_test(NAME "${target}" COMMAND "${target}")
+endfunction()
+
+set(LEETCODE_PROBLEMS
+    0001-two-sum
+    0007-reverse-integer
+    0009-palindrome-number
+    0013-roman-to-integer
+    0014-longest-common-prefix
+    0020-valid-parentheses
+    0021-merge-two-sorted-lists
+    0026-remove-duplicates-from-sorted-array
+    0053-maximum-subarray
+    0066-plus-one
+    0070-climbing-stairs
+    0088-merge-sorted-array
+    0104-maximum-depth-of-binary-tree
+    0125-valid-palindrome
+    0136-single-number
+    0190-reverse-bits
+    0191-number-of-1-bits
+    0198-house-robber
+    0206-reverse-linked-list
+    0283-move-zeroes
+    0344-reverse-string
+    0704-binary-search
+    0912-sort-an-array
+)
+
+foreach(problem IN LISTS LEETCODE_PROBLEMS)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/problems/${problem}/solution.asm")
+        add_leetcode_test("${problem}")
+    endif()
+endforeach()

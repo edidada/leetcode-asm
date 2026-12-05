@@ -1,0 +1,119 @@
+# leetcode-asm
+
+[![CI](https://github.com/edidada/leetcode-asm/actions/workflows/ci.yml/badge.svg)](https://github.com/edidada/leetcode-asm/actions/workflows/ci.yml)
+
+用 **纯 NASM 汇编（x86-64, System V ABI）** 实现 LeetCode 算法题，并用 C 测试程序验证正确性。每次 push 都由 GitHub Actions 在 Linux x86-64 上编译并运行全部测试。
+
+> LeetCode 在线判题不直接接受汇编语言。本仓库采用「纯 ASM 实现 + C 测试驱动」的方式刷题，既保留汇编实现，也能在本地和 CI 中自动验证。
+
+## 当前进度
+
+截至 **2026-12-05**，已完成 **23 道**题，全部通过本地测试；CI 状态见上方徽章。
+
+| # | 题目 | 汇编实现要点 | 时间 | 空间 |
+|---|------|--------------|------|------|
+| 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | 双重循环枚举下标 | O(n²) | O(1) |
+| 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | 64 位累加 + 溢出检查 | O(log n) | O(1) |
+| 9 | [Palindrome Number](https://leetcode.com/problems/palindrome-number/) | 反转数字后比较 | O(log n) | O(1) |
+| 13 | [Roman to Integer](https://leetcode.com/problems/roman-to-integer/) | 当前值小于后继值则减 | O(n) | O(1) |
+| 14 | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) | 候选前缀逐字符缩小 | O(S) | O(1) |
+| 20 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | 静态数组模拟栈 | O(n) | O(n) |
+| 21 | [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) | 哑结点 + 尾指针 | O(m+n) | O(1) |
+| 26 | [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) | 快慢指针 | O(n) | O(1) |
+| 53 | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) | Kadane + `cmov` | O(n) | O(1) |
+| 66 | [Plus One](https://leetcode.com/problems/plus-one/) | 末位进位处理 | O(n) | O(n) |
+| 70 | [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) | 斐波那契迭代 | O(n) | O(1) |
+| 88 | [Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) | 从后向前归并 | O(m+n) | O(1) |
+| 104 | [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) | 递归求左右子树深度 | O(n) | O(h) |
+| 125 | [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) | 双指针 + 大小写转换 | O(n) | O(1) |
+| 136 | [Single Number](https://leetcode.com/problems/single-number/) | XOR 抵消 | O(n) | O(1) |
+| 190 | [Reverse Bits](https://leetcode.com/problems/reverse-bits/) | 32 次移位拼装 | O(1) | O(1) |
+| 191 | [Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/) | `n &= n - 1` | O(k) | O(1) |
+| 198 | [House Robber](https://leetcode.com/problems/house-robber/) | 两个滚动变量 DP | O(n) | O(1) |
+| 206 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | 三指针迭代 | O(n) | O(1) |
+| 283 | [Move Zeroes](https://leetcode.com/problems/move-zeroes/) | 双指针前移 + 尾部清零 | O(n) | O(1) |
+| 344 | [Reverse String](https://leetcode.com/problems/reverse-string/) | 双指针交换字节 | O(n) | O(1) |
+| 704 | [Binary Search](https://leetcode.com/problems/binary-search/) | 标准二分 | O(log n) | O(1) |
+| 912 | [Sort an Array](https://leetcode.com/problems/sort-an-array/) | 原地堆排序 | O(n log n) | O(1) |
+
+每道题的目录中包含：
+
+- `solution.asm`：纯 NASM 实现，遵循 System V AMD64 ABI；
+- `test.c`：C 测试驱动，覆盖边界与典型用例；
+- `README.md`：思路与复杂度说明。
+
+## 构建与测试
+
+项目面向 **Linux x86-64**（使用 System V ABI）。Windows 原生 MSVC/MinGW 的调用约定不同，请在 WSL、Linux 容器或 Linux CI 中构建。
+
+### CMake（推荐，与 CI 一致）
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+也可以使用预设：
+
+```bash
+cmake --preset linux-release
+cmake --build --preset linux-release
+ctest --preset linux-release
+```
+
+### 纯 nasm + gcc
+
+```bash
+bash scripts/test_local.sh
+```
+
+脚本会逐个编译 `problems/*/solution.asm` 与对应测试，并运行所有用例。
+
+## 目录结构
+
+```text
+leetcode-asm/
+├── CMakeLists.txt
+├── CMakePresets.json
+├── include/
+│   └── leetcode.h              # 所有函数原型与链表/树结构
+├── problems/
+│   ├── 0001-two-sum/
+│   │   ├── README.md
+│   │   ├── solution.asm
+│   │   └── test.c
+│   └── ...
+├── tests/
+│   └── test_util.h             # CHECK 系列断言宏
+├── scripts/
+│   └── test_local.sh           # 不依赖 CMake 的本地构建脚本
+├── docs/
+│   └── design-notes.md         # 项目最初的设计笔记与学习路线
+└── .github/
+    └── workflows/
+        └── ci.yml              # Ubuntu + NASM + CMake + CTest
+```
+
+## CI
+
+`.github/workflows/ci.yml` 在每次 push / pull request 时执行：
+
+1. `ubuntu-latest` 上安装 `nasm`、`cmake`、`build-essential`；
+2. 配置并编译全部题目；
+3. 通过 `ctest --output-on-failure` 运行所有测试。
+
+## 学习路线
+
+最初的设计笔记、适合汇编的题型、优化版本规划（C 参考实现 → 标量 ASM → 循环展开 → SIMD → 跨架构）保留在 [docs/design-notes.md](docs/design-notes.md)。
+
+后续可以继续扩展：
+
+- 更多数组/字符串/位运算/链表/树/图题目；
+- C、ASM、SIMD 多版本性能对比；
+- AVX2 / AVX-512 / AArch64 NEON / RISC-V 向量版本；
+- 基准测试与性能报告。
+
+## License
+
+[MIT](LICENSE)
