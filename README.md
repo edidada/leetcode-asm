@@ -8,7 +8,7 @@
 
 ## 当前进度
 
-截至 **2026-12-05**，已完成 **110 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-05**，已完成 **130 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -122,6 +122,26 @@
 | 680 | [Valid Palindrome II](https://leetcode.com/problems/valid-palindrome-ii/) | 双指针 + 一次跳过 | O(n) | O(1) |
 | 762 | [Prime Number of Set Bits in Binary Representation](https://leetcode.com/problems/prime-number-of-set-bits-in-binary-representation/) | popcount + 质数位掩码 | O(n log n) | O(1) |
 | 844 | [Backspace String Compare](https://leetcode.com/problems/backspace-string-compare/) | 栈处理退格后比较 | O(n+m) | O(n+m) |
+| 561 | [Array Partition](https://leetcode.com/problems/array-partition/) | 计数排序后取偶数下标 | O(n+V) | O(V) |
+| 665 | [Non-decreasing Array](https://leetcode.com/problems/non-decreasing-array/) | 一次贪心修改 | O(n) | O(1) |
+| 671 | [Second Minimum Node In a Binary Tree](https://leetcode.com/problems/second-minimum-node-in-a-binary-tree/) | 遍历找严格大于根的最小值 | O(n) | O(n) |
+| 696 | [Count Binary Substrings](https://leetcode.com/problems/count-binary-substrings/) | 相邻分组长度取 min | O(n) | O(1) |
+| 697 | [Degree of an Array](https://leetcode.com/problems/degree-of-an-array/) | 首次/最后位置 + 频次 | O(n+V) | O(V) |
+| 728 | [Self Dividing Numbers](https://leetcode.com/problems/self-dividing-numbers/) | 逐位整除检查 | O(n log n) | O(1) |
+| 806 | [Number of Lines To Write String](https://leetcode.com/problems/number-of-lines-to-write-string/) | 模拟 100 宽度换行 | O(n) | O(1) |
+| 821 | [Shortest Distance to a Character](https://leetcode.com/problems/shortest-distance-to-a-character/) | 左右两遍扫描 | O(n) | O(n) |
+| 836 | [Rectangle Overlap](https://leetcode.com/problems/rectangle-overlap/) | 两个区间都相交 | O(1) | O(1) |
+| 860 | [Lemonade Change](https://leetcode.com/problems/lemonade-change/) | 贪心找零 | O(n) | O(1) |
+| 905 | [Sort Array By Parity](https://leetcode.com/problems/sort-array-by-parity/) | 双指针交换奇偶 | O(n) | O(1) |
+| 908 | [Smallest Range I](https://leetcode.com/problems/smallest-range-i/) | max(0, max-min-2k) | O(n) | O(1) |
+| 917 | [Reverse Only Letters](https://leetcode.com/problems/reverse-only-letters/) | 双指针只交换字母 | O(n) | O(1) |
+| 922 | [Sort Array By Parity II](https://leetcode.com/problems/sort-array-by-parity-ii/) | 奇偶下标双指针交换 | O(n) | O(1) |
+| 941 | [Valid Mountain Array](https://leetcode.com/problems/valid-mountain-array/) | 先升后降 | O(n) | O(1) |
+| 961 | [N-Repeated Element in Size 2N Array](https://leetcode.com/problems/n-repeated-element-in-size-2n-array/) | 标记数组找重复 | O(n) | O(V) |
+| 965 | [Univalued Binary Tree](https://leetcode.com/problems/univalued-binary-tree/) | 迭代检查所有结点同值 | O(n) | O(n) |
+| 997 | [Find the Town Judge](https://leetcode.com/problems/find-the-town-judge/) | 入度 - 出度 = n-1 | O(n+m) | O(n) |
+| 1009 | [Complement of Base 10 Integer](https://leetcode.com/problems/complement-of-base-10-integer/) | 全 1 掩码异或 | O(1) | O(1) |
+| 1108 | [Defanging an IP Address](https://leetcode.com/problems/defanging-an-ip-address/) | 替换 '.' 为 "[.]" | O(n) | O(n) |
 
 每道题的目录中包含：
 
