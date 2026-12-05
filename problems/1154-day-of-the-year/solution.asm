@@ -8,9 +8,9 @@
 default rel
 
 section .rodata
-align 1
+align 4
 month_prefix:
-    db 0, 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334
+    dd 0, 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334
 
 section .text
 global dayOfYear
@@ -71,7 +71,7 @@ dayOfYear:
     add     edx, esi                ; day
 
     lea     r10, [rel month_prefix]
-    movzx   eax, byte [r10 + rcx]
+    mov     eax, dword [r10 + rcx*4]
     add     eax, edx
 
     cmp     ecx, 2

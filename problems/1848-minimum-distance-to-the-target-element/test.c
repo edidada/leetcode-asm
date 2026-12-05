@@ -11,7 +11,7 @@ int main(void)
     CHECK_EQ_INT(getMinDistance(a1, 5, 5, 3), 1);
 
     int a2[] = {1};
-    CHECK_EQ_INT(getMinDistance(a2, 1, 5, 0), 0);
+    CHECK_EQ_INT(getMinDistance(a2, 1, 1, 0), 0);
 
     int a3[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
     CHECK_EQ_INT(getMinDistance(a3, 10, 1, 0), 0);

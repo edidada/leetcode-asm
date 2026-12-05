@@ -9,14 +9,21 @@ default rel
 section .text
 global minimumMoves
 minimumMoves:
+    xor     esi, esi
+.find_end:
+    cmp     byte [rdi + rsi], 0
+    je      .scan_start
+    inc     esi
+    jmp     .find_end
+
+.scan_start:
     xor     eax, eax                ; 操作次数
-    xor     ecx, ecx
+    xor     ecx, ecx                ; 下标
 
 .loop:
-    mov     dl, byte [rdi + rcx]
-    test    dl, dl
-    jz      .done
-    cmp     dl, 'X'
+    cmp     ecx, esi
+    jge     .done
+    cmp     byte [rdi + rcx], 'X'
     jne     .next
     inc     eax
     add     ecx, 3

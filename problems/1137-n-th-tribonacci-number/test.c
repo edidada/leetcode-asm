@@ -13,7 +13,7 @@ int main(void)
     CHECK_EQ_INT(tribonacci(4), 4);
     CHECK_EQ_INT(tribonacci(5), 7);
     CHECK_EQ_INT(tribonacci(10), 149);
-    CHECK_EQ_INT(tribonacci(20), 35890);
+    CHECK_EQ_INT(tribonacci(20), 66012);
     CHECK_EQ_INT(tribonacci(25), 1389537);
     CHECK_EQ_INT(tribonacci(37), 2082876103);
 

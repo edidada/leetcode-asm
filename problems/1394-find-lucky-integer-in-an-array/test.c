@@ -25,7 +25,7 @@ int main(void)
     CHECK_EQ_INT(findLucky(a6, 7), 7);
 
     int a7[] = {4, 4, 4, 4, 5, 5, 5, 5, 5};
-    CHECK_EQ_INT(findLucky(a7, 9), 4);
+    CHECK_EQ_INT(findLucky(a7, 9), 5);
 
     puts("1394. Find Lucky Integer in an Array: OK");
     return 0;

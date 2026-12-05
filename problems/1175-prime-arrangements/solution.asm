@@ -49,7 +49,7 @@ numPrimeArrangements:
     imul    rax, r9
     xor     edx, edx
     mov     r10d, 1000000007
-    div     r10d
+    div     r10
     mov     r11d, edx
     inc     r9d
     jmp     .fact_p
@@ -65,7 +65,7 @@ numPrimeArrangements:
     imul    rax, r9
     xor     edx, edx
     mov     r10d, 1000000007
-    div     r10d
+    div     r10
     mov     r11d, edx
     inc     r9d
     jmp     .fact_q

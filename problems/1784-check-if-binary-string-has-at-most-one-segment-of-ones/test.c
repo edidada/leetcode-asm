@@ -35,7 +35,7 @@ int main(void)
     CHECK(checkOnesSegment(a9));
 
     char a10[] = "001100";
-    CHECK(!checkOnesSegment(a10));
+    CHECK(checkOnesSegment(a10));
 
     puts("1784. Check if Binary String Has at Most One Segment of Ones: OK");
     return 0;

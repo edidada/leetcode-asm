@@ -28,6 +28,7 @@ countCharacters:
     movzx   eax, byte [r10]
     test    eax, eax
     jz      .words_init
+    sub     eax, 'a'
     inc     byte [rsp + rax]
     inc     r10
     jmp     .build_loop
@@ -55,6 +56,7 @@ countCharacters:
     movzx   eax, byte [r10]
     test    eax, eax
     jz      .verify_init
+    sub     eax, 'a'
     inc     byte [rsp + rax + 32]
     inc     r11d
     inc     r10
