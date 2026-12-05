@@ -8,7 +8,7 @@
 
 ## 当前进度
 
-截至 **2026-12-05**，已完成 **100 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-05**，已完成 **110 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -112,6 +112,16 @@
 | 551 | [Student Attendance Record I](https://leetcode.com/problems/student-attendance-record-i/) | A 计数 + 连续 L 计数 | O(n) | O(1) |
 | 598 | [Range Addition II](https://leetcode.com/problems/range-addition-ii/) | 所有操作交集 | O(k) | O(1) |
 | 617 | [Merge Two Binary Trees](https://leetcode.com/problems/merge-two-binary-trees/) | 递归合并并复用 root1 | O(n) | O(h) |
+| 234 | [Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/) | 复制到数组后双指针 | O(n) | O(n) |
+| 237 | [Delete Node in a Linked List](https://leetcode.com/problems/delete-node-in-a-linked-list/) | 复制后继结点并跳过 | O(1) | O(1) |
+| 404 | [Sum of Left Leaves](https://leetcode.com/problems/sum-of-left-leaves/) | 递归判断左叶子 | O(n) | O(h) |
+| 405 | [Convert a Number to Hexadecimal](https://leetcode.com/problems/convert-a-number-to-hexadecimal/) | 32 位取低 4 位后反转 | O(1) | O(1) |
+| 559 | [Maximum Depth of N-ary Tree](https://leetcode.com/problems/maximum-depth-of-n-ary-tree/) | 递归所有子树取最大 | O(n) | O(h) |
+| 628 | [Maximum Product of Three Numbers](https://leetcode.com/problems/maximum-product-of-three-numbers/) | 最大三个 vs 最大乘两个最小 | O(n) | O(1) |
+| 633 | [Sum of Square Numbers](https://leetcode.com/problems/sum-of-square-numbers/) | 双指针 + 64 位平方和 | O(sqrt(c)) | O(1) |
+| 680 | [Valid Palindrome II](https://leetcode.com/problems/valid-palindrome-ii/) | 双指针 + 一次跳过 | O(n) | O(1) |
+| 762 | [Prime Number of Set Bits in Binary Representation](https://leetcode.com/problems/prime-number-of-set-bits-in-binary-representation/) | popcount + 质数位掩码 | O(n log n) | O(1) |
+| 844 | [Backspace String Compare](https://leetcode.com/problems/backspace-string-compare/) | 栈处理退格后比较 | O(n+m) | O(n+m) |
 
 每道题的目录中包含：
 
