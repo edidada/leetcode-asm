@@ -14,7 +14,7 @@ int main(void)
     CHECK(isSameAfterReversals(11));
     CHECK(isSameAfterReversals(1000000) == false);
     CHECK(isSameAfterReversals(12345));
-    CHECK(isSameAfterReversals(120));
+    CHECK(!isSameAfterReversals(120));
 
     puts("2119. A Number After a Double Reversal: OK");
     return 0;

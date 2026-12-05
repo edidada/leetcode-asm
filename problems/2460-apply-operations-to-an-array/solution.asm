@@ -43,7 +43,16 @@ applyOperations:
     jmp     .compact_loop
 
 .done:
-    mov     dword [rdx], eax
+    mov     ecx, eax
+.zero_tail:
+    cmp     ecx, esi
+    jge     .finish
+    mov     dword [r8 + rcx*4], 0
+    inc     ecx
+    jmp     .zero_tail
+
+.finish:
+    mov     dword [rdx], esi
     mov     rax, r8
     ret
 

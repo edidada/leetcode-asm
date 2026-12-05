@@ -9,12 +9,11 @@ default rel
 section .text
 global findSubarrays
 findSubarrays:
-    lea     r8d, [rsi - 1]          ; 最后一个可用的起始下标 i = n - 2
+    lea     r8d, [rsi - 2]          ; 最后一个可用的起始下标 i = n - 2
     xor     ecx, ecx                ; i
 .outer:
-    lea     eax, [rcx + 1]
-    cmp     eax, r8d
-    jge     .false                  ; 没有第二个子数组可比
+    cmp     ecx, r8d
+    jg      .false                  ; 没有第二个子数组可比
     mov     r9d, dword [rdi + rcx*4]
     add     r9d, dword [rdi + rcx*4 + 4]
 

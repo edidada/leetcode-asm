@@ -18,7 +18,7 @@ int main(void)
         "2921520880F0674",
         "5000000000M7512",
     };
-    CHECK_EQ_INT(countSeniors(d2, 3), 2);
+    CHECK_EQ_INT(countSeniors(d2, 3), 1);
 
     char *d3[] = {"0000000000M6000", "1111111111F6111"};
     CHECK_EQ_INT(countSeniors(d3, 2), 1);

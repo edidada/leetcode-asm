@@ -15,7 +15,7 @@ static void check_case(int *nums, int n, int *expected, int expected_n)
 int main(void)
 {
     int a1[] = {1, 3, 2, 1, 1, 3, 3, 3, 3};
-    int e1[] = {3, 1};
+    int e1[] = {3, 3};
     check_case(a1, 9, e1, 2);
 
     int a2[] = {1, 1};

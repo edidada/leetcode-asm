@@ -8,7 +8,7 @@ int main(void)
 {
     CHECK_EQ_INT(countAsterisks("l|*e*et|c**o|*de|"), 2);
     CHECK_EQ_INT(countAsterisks("iamprogrammer"), 0);
-    CHECK_EQ_INT(countAsterisks("yo|uar|e**|k|l***|o|*e"), 5);
+    CHECK_EQ_INT(countAsterisks("yo|uar|e**|k|l***|o|*e"), 6);
     CHECK_EQ_INT(countAsterisks("|*|"), 0);
     CHECK_EQ_INT(countAsterisks("**|***|**"), 4);
     CHECK_EQ_INT(countAsterisks("*|*|*"), 2);

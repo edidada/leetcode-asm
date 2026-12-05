@@ -10,7 +10,7 @@ int main(void)
     CHECK_STR_EQ(capitalizeTitle(a1), "Capitalize The Title");
 
     char a2[] = "First leTTeR of EACH Word";
-    CHECK_STR_EQ(capitalizeTitle(a2), "First Letter Of Each Word");
+    CHECK_STR_EQ(capitalizeTitle(a2), "First Letter of Each Word");
 
     char a3[] = "i lOve leetcode";
     CHECK_STR_EQ(capitalizeTitle(a3), "i Love Leetcode");

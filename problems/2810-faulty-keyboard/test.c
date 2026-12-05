@@ -7,7 +7,7 @@ char *finalString(char *s);
 int main(void)
 {
     char a1[] = "string";
-    CHECK_STR_EQ(finalString(a1), "string");
+    CHECK_STR_EQ(finalString(a1), "rtsng");
 
     char a2[] = "poiinter";
     CHECK_STR_EQ(finalString(a2), "ponter");

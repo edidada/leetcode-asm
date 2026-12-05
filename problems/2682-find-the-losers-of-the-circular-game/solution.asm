@@ -20,8 +20,7 @@ circularGameLosers:
     lea     r8, [rel circular_seen]
     lea     r9, [rel circular_losers]
     mov     r10d, edi               ; n
-    mov     r11d, esi               ; k
-    mov     rsi, rdx                ; returnSize
+    mov     r11, rdx                ; returnSize
 
     xor     ecx, ecx
 .zero:
@@ -32,24 +31,25 @@ circularGameLosers:
     jmp     .zero
 
 .start:
+    mov     byte [r8], 1            ; 朋友 1 已访问
     xor     edx, edx                ; pos = 0
-    mov     byte [r8], 1            ; 起点 0（朋友 1）已访问
     mov     ecx, 1                  ; step = 1
 
 .loop:
     mov     eax, ecx
-    imul    eax, r11d               ; step * k
+    imul    eax, esi                ; step * k
     add     eax, edx                ; + pos
     xor     edx, edx
     div     r10d                    ; edx = (pos + step*k) % n
+
     cmp     byte [r8 + rdx], 0
-    jne     .collect                ; 球回到已访问的人，游戏结束
+    jne     .collect
     mov     byte [r8 + rdx], 1
     inc     ecx
     jmp     .loop
 
 .collect:
-    xor     eax, eax                ; 失败者数量
+    xor     eax, eax
     mov     ecx, 1
 .collect_loop:
     cmp     ecx, r10d
@@ -63,7 +63,7 @@ circularGameLosers:
     jmp     .collect_loop
 
 .done:
-    mov     dword [rsi], eax
+    mov     dword [r11], eax
     mov     rax, r9
     ret
 
