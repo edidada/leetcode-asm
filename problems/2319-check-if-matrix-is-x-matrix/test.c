@@ -35,8 +35,8 @@ int main(void)
     int *m4[] = {d1};
     check_case(m4, 1, 0);
 
-    int e1[] = {1, 0};
-    int e2[] = {0, 1};
+    int e1[] = {1, 1};
+    int e2[] = {1, 1};
     int *m5[] = {e1, e2};
     check_case(m5, 2, 1);
 
