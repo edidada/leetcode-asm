@@ -8,7 +8,7 @@
 
 ## 当前进度
 
-截至 **2026-12-05**，已完成 **50 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-05**，已完成 **65 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -62,6 +62,21 @@
 | 1929 | [Concatenation of Array](https://leetcode.com/problems/concatenation-of-array/) | 复制两遍到结果数组 | O(n) | O(n) |
 | 2235 | [Add Two Integers](https://leetcode.com/problems/add-two-integers/) | 参数直接相加 | O(1) | O(1) |
 | 2236 | [Root Equals Sum of Children](https://leetcode.com/problems/root-equals-sum-of-children/) | 左右子结点 val 求和比较 | O(1) | O(1) |
+| 169 | [Majority Element](https://leetcode.com/problems/majority-element/) | Boyer-Moore 投票 | O(n) | O(1) |
+| 338 | [Counting Bits](https://leetcode.com/problems/counting-bits/) | DP：bits[i] = bits[i>>1] + (i&1) | O(n) | O(n) |
+| 367 | [Valid Perfect Square](https://leetcode.com/problems/valid-perfect-square/) | 64 位二分平方根 | O(log n) | O(1) |
+| 389 | [Find the Difference](https://leetcode.com/problems/find-the-difference/) | 全部字符异或 | O(n) | O(1) |
+| 448 | [Find All Numbers Disappeared in an Array](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/) | 标记数组 + 收集缺失值 | O(n) | O(n) |
+| 461 | [Hamming Distance](https://leetcode.com/problems/hamming-distance/) | 异或 + popcount | O(k) | O(1) |
+| 476 | [Number Complement](https://leetcode.com/problems/number-complement/) | BSR 构造全 1 掩码 | O(1) | O(1) |
+| 520 | [Detect Capital](https://leetcode.com/problems/detect-capital/) | 大写计数 + 首字母判断 | O(n) | O(1) |
+| 605 | [Can Place Flowers](https://leetcode.com/problems/can-place-flowers/) | 贪心种花 | O(n) | O(1) |
+| 657 | [Robot Return to Origin](https://leetcode.com/problems/robot-return-to-origin/) | 统计二维位移 | O(n) | O(1) |
+| 693 | [Binary Number with Alternating Bits](https://leetcode.com/problems/binary-number-with-alternating-bits/) | n ^ (n>>1) 全 1 判定 | O(1) | O(1) |
+| 700 | [Search in a Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree/) | BST 迭代查找 | O(h) | O(1) |
+| 724 | [Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) | 总和 + 左侧和 | O(n) | O(1) |
+| 747 | [Largest Number At Least Twice of Others](https://leetcode.com/problems/largest-number-at-least-twice-of-others/) | 最大值 + 次大值 | O(n) | O(1) |
+| 771 | [Jewels and Stones](https://leetcode.com/problems/jewels-and-stones/) | 嵌套字符比较 | O(j·s) | O(1) |
 
 每道题的目录中包含：
 
