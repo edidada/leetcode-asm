@@ -351,4 +351,64 @@ int countPrimeSetBits(int left, int right);
 /* 844. Backspace String Compare */
 bool backspaceCompare(char *s, char *t);
 
+/* 561. Array Partition */
+int arrayPairSum(int *nums, int numsSize);
+
+/* 665. Non-decreasing Array */
+bool checkPossibility(int *nums, int numsSize);
+
+/* 671. Second Minimum Node In a Binary Tree */
+int findSecondMinimumValue(struct TreeNode *root);
+
+/* 696. Count Binary Substrings */
+int countBinarySubstrings(char *s);
+
+/* 697. Degree of an Array */
+int findShortestSubArray(int *nums, int numsSize);
+
+/* 728. Self Dividing Numbers */
+int *selfDividingNumbers(int left, int right, int *returnSize);
+
+/* 806. Number of Lines To Write String */
+int *numberOfLines(int *widths, int widthsSize, char *s, int *returnSize);
+
+/* 821. Shortest Distance to a Character */
+int *shortestToChar(char *s, char c, int *returnSize);
+
+/* 836. Rectangle Overlap */
+bool isRectangleOverlap(int *rec1, int rec1Size, int *rec2, int rec2Size);
+
+/* 860. Lemonade Change */
+bool lemonadeChange(int *bills, int billsSize);
+
+/* 905. Sort Array By Parity */
+int *sortArrayByParity(int *nums, int numsSize, int *returnSize);
+
+/* 908. Smallest Range I */
+int smallestRangeI(int *nums, int numsSize, int k);
+
+/* 917. Reverse Only Letters */
+char *reverseOnlyLetters(char *s);
+
+/* 922. Sort Array By Parity II */
+int *sortArrayByParityII(int *nums, int numsSize, int *returnSize);
+
+/* 941. Valid Mountain Array */
+bool validMountainArray(int *arr, int arrSize);
+
+/* 961. N-Repeated Element in Size 2N Array */
+int repeatedNTimes(int *nums, int numsSize);
+
+/* 965. Univalued Binary Tree */
+bool isUnivalTree(struct TreeNode *root);
+
+/* 997. Find the Town Judge */
+int findJudge(int n, int **trust, int trustSize, int *trustColSize);
+
+/* 1009. Complement of Base 10 Integer */
+int bitwiseComplement(int n);
+
+/* 1108. Defanging an IP Address */
+char *defangIPaddr(char *address);
+
 #endif

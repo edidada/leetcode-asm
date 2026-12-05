@@ -148,6 +148,26 @@ set(LEETCODE_PROBLEMS
     0680-valid-palindrome-ii
     0762-prime-number-of-set-bits-in-binary-representation
     0844-backspace-string-compare
+    0561-array-partition
+    0665-non-decreasing-array
+    0671-second-minimum-node-in-a-binary-tree
+    0696-count-binary-substrings
+    0697-degree-of-an-array
+    0728-self-dividing-numbers
+    0806-number-of-lines-to-write-string
+    0821-shortest-distance-to-a-character
+    0836-rectangle-overlap
+    0860-lemonade-change
+    0905-sort-array-by-parity
+    0908-smallest-range-i
+    0917-reverse-only-letters
+    0922-sort-array-by-parity-ii
+    0941-valid-mountain-array
+    0961-n-repeated-element-in-size-2n-array
+    0965-univalued-binary-tree
+    0997-find-the-town-judge
+    1009-complement-of-base-10-integer
+    1108-defanging-an-ip-address
 )
 
 foreach(problem IN LISTS LEETCODE_PROBLEMS)
