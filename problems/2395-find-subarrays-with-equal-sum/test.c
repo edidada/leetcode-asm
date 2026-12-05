@@ -13,7 +13,7 @@ int main(void)
     CHECK(findSubarrays(a2, 5) == false);
 
     int a3[] = {0, 0, 5, 7};
-    CHECK(findSubarrays(a3, 4) == true);
+    CHECK(findSubarrays(a3, 4) == false);
 
     int a4[] = {1, 2, 2, 3};
     CHECK(findSubarrays(a4, 4) == false);

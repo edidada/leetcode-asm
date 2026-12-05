@@ -50,13 +50,14 @@ circularGameLosers:
 
 .collect:
     xor     eax, eax
-    mov     ecx, 1
+    xor     ecx, ecx
 .collect_loop:
     cmp     ecx, r10d
-    jg      .done
+    jge     .done
     cmp     byte [r8 + rcx], 0
     jne     .skip
-    mov     dword [r9 + rax*4], ecx
+    lea     edx, [rcx + 1]
+    mov     dword [r9 + rax*4], edx
     inc     eax
 .skip:
     inc     ecx

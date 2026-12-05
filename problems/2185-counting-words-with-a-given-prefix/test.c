@@ -16,7 +16,7 @@ int main(void)
     CHECK_EQ_INT(prefixCount(w3, 6, "a"), 3);
 
     char *w4[] = {"abc", "ab", "a"};
-    CHECK_EQ_INT(prefixCount(w4, 3, "abc"), 3);
+    CHECK_EQ_INT(prefixCount(w4, 3, "abc"), 1);
 
     char *w5[] = {"x"};
     CHECK_EQ_INT(prefixCount(w5, 1, "xyz"), 0);
