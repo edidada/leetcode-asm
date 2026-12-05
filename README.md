@@ -8,7 +8,7 @@
 
 ## 当前进度
 
-截至 **2026-12-05**，已完成 **38 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-05**，已完成 **50 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -50,6 +50,18 @@
 | 876 | [Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/) | 快慢指针 | O(n) | O(1) |
 | 912 | [Sort an Array](https://leetcode.com/problems/sort-an-array/) | 原地堆排序 | O(n log n) | O(1) |
 | 977 | [Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array/) | 双指针从两端填平方 | O(n) | O(n) |
+| 1342 | [Number of Steps to Reduce a Number to Zero](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/) | 偶数除 2、奇数减 1 | O(log n) | O(1) |
+| 1480 | [Running Sum of 1d Array](https://leetcode.com/problems/running-sum-of-1d-array/) | 原地前缀和 | O(n) | O(1) |
+| 1528 | [Shuffle String](https://leetcode.com/problems/shuffle-string/) | 按 indices 重排字符串 | O(n) | O(n) |
+| 1662 | [Check If Two String Arrays are Equivalent](https://leetcode.com/problems/check-if-two-string-arrays-are-equivalent/) | 拼接后逐字节比较 | O(n+m) | O(n+m) |
+| 1672 | [Richest Customer Wealth](https://leetcode.com/problems/richest-customer-wealth/) | 逐行求和取最大 | O(m·n) | O(1) |
+| 1684 | [Count the Number of Consistent Strings](https://leetcode.com/problems/count-the-number-of-consistent-strings/) | allowed 查找表 | O(total chars) | O(1) |
+| 1816 | [Truncate Sentence](https://leetcode.com/problems/truncate-sentence/) | 定位第 k 个空格并截断 | O(n) | O(1) |
+| 1832 | [Check if the Sentence Is Pangram](https://leetcode.com/problems/check-if-the-sentence-is-pangram/) | 26 字母出现标记 | O(n) | O(1) |
+| 1920 | [Build Array from Permutation](https://leetcode.com/problems/build-array-from-permutation/) | result[i] = nums[nums[i]] | O(n) | O(n) |
+| 1929 | [Concatenation of Array](https://leetcode.com/problems/concatenation-of-array/) | 复制两遍到结果数组 | O(n) | O(n) |
+| 2235 | [Add Two Integers](https://leetcode.com/problems/add-two-integers/) | 参数直接相加 | O(1) | O(1) |
+| 2236 | [Root Equals Sum of Children](https://leetcode.com/problems/root-equals-sum-of-children/) | 左右子结点 val 求和比较 | O(1) | O(1) |
 
 每道题的目录中包含：
 
