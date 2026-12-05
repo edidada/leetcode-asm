@@ -15,6 +15,12 @@ struct TreeNode {
     struct TreeNode *right;
 };
 
+struct NaryNode {
+    int val;
+    int numChildren;
+    struct NaryNode **children;
+};
+
 /* 1. Two Sum */
 int *twoSum(int *nums, int numsSize, int target, int *returnSize);
 
@@ -314,5 +320,35 @@ int maxCount(int m, int n, int **ops, int opsSize, int *opsColSize);
 
 /* 617. Merge Two Binary Trees */
 struct TreeNode *mergeTrees(struct TreeNode *root1, struct TreeNode *root2);
+
+/* 234. Palindrome Linked List */
+bool isPalindromeList(struct ListNode *head);
+
+/* 237. Delete Node in a Linked List */
+void deleteNode(struct ListNode *node);
+
+/* 404. Sum of Left Leaves */
+int sumOfLeftLeaves(struct TreeNode *root);
+
+/* 405. Convert a Number to Hexadecimal */
+char *toHex(int num);
+
+/* 559. Maximum Depth of N-ary Tree */
+int maxDepthNary(struct NaryNode *root);
+
+/* 628. Maximum Product of Three Numbers */
+int maximumProduct(int *nums, int numsSize);
+
+/* 633. Sum of Square Numbers */
+bool judgeSquareSum(int c);
+
+/* 680. Valid Palindrome II */
+bool validPalindrome(char *s);
+
+/* 762. Prime Number of Set Bits in Binary Representation */
+int countPrimeSetBits(int left, int right);
+
+/* 844. Backspace String Compare */
+bool backspaceCompare(char *s, char *t);
 
 #endif

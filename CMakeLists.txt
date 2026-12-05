@@ -138,6 +138,16 @@ set(LEETCODE_PROBLEMS
     0551-student-attendance-record-i
     0598-range-addition-ii
     0617-merge-two-binary-trees
+    0234-palindrome-linked-list
+    0237-delete-node-in-a-linked-list
+    0404-sum-of-left-leaves
+    0405-convert-a-number-to-hexadecimal
+    0559-maximum-depth-of-n-ary-tree
+    0628-maximum-product-of-three-numbers
+    0633-sum-of-square-numbers
+    0680-valid-palindrome-ii
+    0762-prime-number-of-set-bits-in-binary-representation
+    0844-backspace-string-compare
 )
 
 foreach(problem IN LISTS LEETCODE_PROBLEMS)
