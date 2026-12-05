@@ -88,6 +88,21 @@ set(LEETCODE_PROBLEMS
     1929-concatenation-of-array
     2235-add-two-integers
     2236-root-equals-sum-of-children
+    0169-majority-element
+    0338-counting-bits
+    0367-valid-perfect-square
+    0389-find-the-difference
+    0448-find-all-numbers-disappeared-in-an-array
+    0461-hamming-distance
+    0476-number-complement
+    0520-detect-capital
+    0605-can-place-flowers
+    0657-robot-return-to-origin
+    0693-binary-number-with-alternating-bits
+    0700-search-in-a-binary-search-tree
+    0724-find-pivot-index
+    0747-largest-number-at-least-twice-of-others
+    0771-jewels-and-stones
 )
 
 foreach(problem IN LISTS LEETCODE_PROBLEMS)

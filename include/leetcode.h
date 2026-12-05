@@ -165,4 +165,49 @@ int sum(int num1, int num2);
 /* 2236. Root Equals Sum of Children */
 bool checkTree(struct TreeNode *root);
 
+/* 169. Majority Element */
+int majorityElement(int *nums, int numsSize);
+
+/* 338. Counting Bits */
+int *countBits(int n, int *returnSize);
+
+/* 367. Valid Perfect Square */
+bool isPerfectSquare(int num);
+
+/* 389. Find the Difference */
+char findTheDifference(char *s, char *t);
+
+/* 448. Find All Numbers Disappeared in an Array */
+int *findDisappearedNumbers(int *nums, int numsSize, int *returnSize);
+
+/* 461. Hamming Distance */
+int hammingDistance(int x, int y);
+
+/* 476. Number Complement */
+int findComplement(int num);
+
+/* 520. Detect Capital */
+bool detectCapitalUse(char *word);
+
+/* 605. Can Place Flowers */
+bool canPlaceFlowers(int *flowerbed, int flowerbedSize, int n);
+
+/* 657. Robot Return to Origin */
+bool judgeCircle(char *moves);
+
+/* 693. Binary Number with Alternating Bits */
+bool hasAlternatingBits(int n);
+
+/* 700. Search in a Binary Search Tree */
+struct TreeNode *searchBST(struct TreeNode *root, int val);
+
+/* 724. Find Pivot Index */
+int pivotIndex(int *nums, int numsSize);
+
+/* 747. Largest Number At Least Twice of Others */
+int dominantIndex(int *nums, int numsSize);
+
+/* 771. Jewels and Stones */
+int numJewelsInStones(char *jewels, char *stones);
+
 #endif
