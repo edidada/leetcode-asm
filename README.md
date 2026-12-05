@@ -8,7 +8,7 @@
 
 ## 当前进度
 
-截至 **2026-12-05**，已完成 **80 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-05**，已完成 **100 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -92,6 +92,26 @@
 | 746 | [Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/) | 滚动 DP | O(n) | O(1) |
 | 766 | [Toeplitz Matrix](https://leetcode.com/problems/toeplitz-matrix/) | 左上角相邻比较 | O(m·n) | O(1) |
 | 896 | [Monotonic Array](https://leetcode.com/problems/monotonic-array/) | 递增/递减双标志 | O(n) | O(1) |
+| 226 | [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/) | 递归交换左右子树 | O(n) | O(h) |
+| 231 | [Power of Two](https://leetcode.com/problems/power-of-two/) | n & (n-1) 判定 | O(1) | O(1) |
+| 258 | [Add Digits](https://leetcode.com/problems/add-digits/) | 数根公式 | O(1) | O(1) |
+| 263 | [Ugly Number](https://leetcode.com/problems/ugly-number/) | 反复除以 2/3/5 | O(log n) | O(1) |
+| 292 | [Nim Game](https://leetcode.com/problems/nim-game/) | n % 4 != 0 | O(1) | O(1) |
+| 326 | [Power of Three](https://leetcode.com/problems/power-of-three/) | 反复除以 3 | O(log n) | O(1) |
+| 342 | [Power of Four](https://leetcode.com/problems/power-of-four/) | 2 的幂 + 偶数位掩码 | O(1) | O(1) |
+| 345 | [Reverse Vowels of a String](https://leetcode.com/problems/reverse-vowels-of-a-string/) | 双指针交换元音 | O(n) | O(1) |
+| 387 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) | 26 字母计数 | O(n) | O(1) |
+| 409 | [Longest Palindrome](https://leetcode.com/problems/longest-palindrome/) | 偶数对 + 一个中心 | O(n) | O(1) |
+| 415 | [Add Strings](https://leetcode.com/problems/add-strings/) | 逐位相加后反转 | O(n) | O(n) |
+| 434 | [Number of Segments in a String](https://leetcode.com/problems/number-of-segments-in-a-string/) | 空格到非空格计数 | O(n) | O(1) |
+| 463 | [Island Perimeter](https://leetcode.com/problems/island-perimeter/) | 4 边减去重复邻边 | O(m·n) | O(1) |
+| 504 | [Base 7](https://leetcode.com/problems/base-7/) | 除 7 取余后反转 | O(log n) | O(1) |
+| 507 | [Perfect Number](https://leetcode.com/problems/perfect-number/) | 枚举到 sqrt 累加因子 | O(sqrt(n)) | O(1) |
+| 509 | [Fibonacci Number](https://leetcode.com/problems/fibonacci-number/) | 迭代斐波那契 | O(n) | O(1) |
+| 521 | [Longest Uncommon Subsequence I](https://leetcode.com/problems/longest-uncommon-subsequence-i/) | 相等返回 -1，否则较长长度 | O(n) | O(1) |
+| 551 | [Student Attendance Record I](https://leetcode.com/problems/student-attendance-record-i/) | A 计数 + 连续 L 计数 | O(n) | O(1) |
+| 598 | [Range Addition II](https://leetcode.com/problems/range-addition-ii/) | 所有操作交集 | O(k) | O(1) |
+| 617 | [Merge Two Binary Trees](https://leetcode.com/problems/merge-two-binary-trees/) | 递归合并并复用 root1 | O(n) | O(h) |
 
 每道题的目录中包含：
 
