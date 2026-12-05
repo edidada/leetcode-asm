@@ -103,6 +103,21 @@ set(LEETCODE_PROBLEMS
     0724-find-pivot-index
     0747-largest-number-at-least-twice-of-others
     0771-jewels-and-stones
+    0349-intersection-of-two-arrays
+    0350-intersection-of-two-arrays-ii
+    0414-third-maximum-number
+    0441-arranging-coins
+    0492-construct-the-rectangle
+    0496-next-greater-element-i
+    0575-distribute-candies
+    0645-set-mismatch
+    0674-longest-continuous-increasing-subsequence
+    0682-baseball-game
+    0717-1-bit-and-2-bit-characters
+    0744-find-smallest-letter-greater-than-target
+    0746-min-cost-climbing-stairs
+    0766-toeplitz-matrix
+    0896-monotonic-array
 )
 
 foreach(problem IN LISTS LEETCODE_PROBLEMS)

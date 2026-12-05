@@ -210,4 +210,49 @@ int dominantIndex(int *nums, int numsSize);
 /* 771. Jewels and Stones */
 int numJewelsInStones(char *jewels, char *stones);
 
+/* 349. Intersection of Two Arrays */
+int *intersection(int *nums1, int nums1Size, int *nums2, int nums2Size, int *returnSize);
+
+/* 350. Intersection of Two Arrays II */
+int *intersect(int *nums1, int nums1Size, int *nums2, int nums2Size, int *returnSize);
+
+/* 414. Third Maximum Number */
+int thirdMax(int *nums, int numsSize);
+
+/* 441. Arranging Coins */
+int arrangeCoins(int n);
+
+/* 492. Construct the Rectangle */
+int *constructRectangle(int area, int *returnSize);
+
+/* 496. Next Greater Element I */
+int *nextGreaterElement(int *nums1, int nums1Size, int *nums2, int nums2Size, int *returnSize);
+
+/* 575. Distribute Candies */
+int distributeCandies(int *candyType, int candyTypeSize);
+
+/* 645. Set Mismatch */
+int *findErrorNums(int *nums, int numsSize, int *returnSize);
+
+/* 674. Longest Continuous Increasing Subsequence */
+int findLengthOfLCIS(int *nums, int numsSize);
+
+/* 682. Baseball Game */
+int calPoints(char **operations, int operationsSize);
+
+/* 717. 1-bit and 2-bit Characters */
+bool isOneBitCharacter(int *bits, int bitsSize);
+
+/* 744. Find Smallest Letter Greater Than Target */
+char nextGreatestLetter(char *letters, int lettersSize, char target);
+
+/* 746. Min Cost Climbing Stairs */
+int minCostClimbingStairs(int *cost, int costSize);
+
+/* 766. Toeplitz Matrix */
+bool isToeplitzMatrix(int **matrix, int matrixSize, int *matrixColSize);
+
+/* 896. Monotonic Array */
+bool isMonotonic(int *nums, int numsSize);
+
 #endif
