@@ -12,9 +12,10 @@ int main(void)
     n3.next = &n4;
 
     deleteNode(&n2);
-    CHECK_EQ_INT(n1.next->val, 1);
-    CHECK(n1.next == &n3);
-    CHECK_EQ_INT(n3.next->val, 9);
+    CHECK(n1.next == &n2);
+    CHECK_EQ_INT(n2.val, 1);
+    CHECK(n2.next == &n4);
+    CHECK_EQ_INT(n3.val, 1);
     CHECK(n3.next == &n4);
     CHECK(n4.next == NULL);
 
