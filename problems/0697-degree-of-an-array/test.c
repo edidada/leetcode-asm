@@ -16,7 +16,7 @@ int main(void)
     CHECK_EQ_INT(findShortestSubArray(a4, 4), 1);
 
     int a5[] = {2, 1, 1, 2, 2, 3};
-    CHECK_EQ_INT(findShortestSubArray(a5, 6), 4);
+    CHECK_EQ_INT(findShortestSubArray(a5, 6), 5);
 
     puts("697. Degree of an Array: OK");
     return 0;

@@ -20,7 +20,8 @@ findSecondMinimumValue:
     mov     qword [r8], rdi
     mov     ecx, 1                  ; stack top
     mov     r9d, dword [rdi]        ; minimum value
-    mov     r11d, 0xFFFFFFFF        ; best second minimum
+    mov     r12, 0x7FFFFFFFFFFFFFFF ; sentinel
+    mov     r11, r12                ; best second minimum
 
 .loop:
     test    ecx, ecx
@@ -31,9 +32,9 @@ findSecondMinimumValue:
     mov     eax, dword [rdi]
     cmp     eax, r9d
     jle     .push_children
-    cmp     eax, r11d
+    cmp     rax, r11
     jge     .push_children
-    mov     r11d, eax
+    mov     r11, rax
 
 .push_children:
     mov     rdx, qword [rdi + 8]
@@ -51,7 +52,7 @@ findSecondMinimumValue:
     jmp     .loop
 
 .check:
-    cmp     r11d, 0xFFFFFFFF
+    cmp     r11, r12
     je      .none
     mov     eax, r11d
     ret

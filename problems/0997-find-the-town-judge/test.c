@@ -5,10 +5,9 @@ int main(void)
 {
     int t1[] = {1, 3};
     int t2[] = {2, 3};
-    int t3[] = {3, 1};
-    int *trust1[] = {t1, t2, t3};
-    int c1[] = {2, 2, 2};
-    CHECK_EQ_INT(findJudge(3, trust1, 3, c1), 3);
+    int *trust1[] = {t1, t2};
+    int c1[] = {2, 2};
+    CHECK_EQ_INT(findJudge(3, trust1, 2, c1), 3);
 
     int u1[] = {1, 3};
     int u2[] = {2, 3};

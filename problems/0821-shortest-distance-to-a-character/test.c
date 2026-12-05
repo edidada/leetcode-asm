@@ -16,11 +16,11 @@ int main(void)
     check_case(a, 'e', e1, 12);
 
     char b[] = "aaab";
-    int e2[] = {0, 0, 0, 1};
+    int e2[] = {3, 2, 1, 0};
     check_case(b, 'b', e2, 4);
 
     char c[] = "aaba";
-    int e3[] = {1, 0, 0, 1};
+    int e3[] = {2, 1, 0, 1};
     check_case(c, 'b', e3, 4);
 
     char d[] = "a";
