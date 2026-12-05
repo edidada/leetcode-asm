@@ -129,4 +129,40 @@ struct ListNode *middleNode(struct ListNode *head);
 /* 977. Squares of a Sorted Array */
 int *sortedSquares(int *nums, int numsSize, int *returnSize);
 
+/* 1342. Number of Steps to Reduce a Number to Zero */
+int numberOfSteps(int num);
+
+/* 1480. Running Sum of 1d Array */
+int *runningSum(int *nums, int numsSize, int *returnSize);
+
+/* 1528. Shuffle String */
+char *restoreString(char *s, int *indices, int n);
+
+/* 1662. Check If Two String Arrays are Equivalent */
+bool arrayStringsAreEqual(char **word1, int word1Size, char **word2, int word2Size);
+
+/* 1672. Richest Customer Wealth */
+int maximumWealth(int **accounts, int accountsSize, int *accountsColSize);
+
+/* 1684. Count the Number of Consistent Strings */
+int countConsistentStrings(char *allowed, char **words, int wordsSize);
+
+/* 1816. Truncate Sentence */
+char *truncateSentence(char *s, int k);
+
+/* 1832. Check if the Sentence Is Pangram */
+bool checkIfPangram(char *sentence);
+
+/* 1920. Build Array from Permutation */
+int *buildArray(int *nums, int numsSize, int *returnSize);
+
+/* 1929. Concatenation of Array */
+int *getConcatenation(int *nums, int numsSize, int *returnSize);
+
+/* 2235. Add Two Integers */
+int sum(int num1, int num2);
+
+/* 2236. Root Equals Sum of Children */
+bool checkTree(struct TreeNode *root);
+
 #endif

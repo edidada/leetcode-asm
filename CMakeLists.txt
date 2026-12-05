@@ -76,6 +76,18 @@ set(LEETCODE_PROBLEMS
     0709-to-lower-case
     0876-middle-of-the-linked-list
     0977-squares-of-a-sorted-array
+    1342-number-of-steps-to-reduce-a-number-to-zero
+    1480-running-sum-of-1d-array
+    1528-shuffle-string
+    1662-check-if-two-string-arrays-are-equivalent
+    1672-richest-customer-wealth
+    1684-count-the-number-of-consistent-strings
+    1816-truncate-sentence
+    1832-check-if-the-sentence-is-pangram
+    1920-build-array-from-permutation
+    1929-concatenation-of-array
+    2235-add-two-integers
+    2236-root-equals-sum-of-children
 )
 
 foreach(problem IN LISTS LEETCODE_PROBLEMS)

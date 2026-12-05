@@ -8,33 +8,48 @@
 
 ## 当前进度
 
-截至 **2026-12-05**，已完成 **23 道**题，全部通过本地测试；CI 状态见上方徽章。
+截至 **2026-12-05**，已完成 **38 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
 | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | 双重循环枚举下标 | O(n²) | O(1) |
 | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | 64 位累加 + 溢出检查 | O(log n) | O(1) |
 | 9 | [Palindrome Number](https://leetcode.com/problems/palindrome-number/) | 反转数字后比较 | O(log n) | O(1) |
+| 11 | [Container With Most Water](https://leetcode.com/problems/container-with-most-water/) | 双指针收缩较短一侧 | O(n) | O(1) |
 | 13 | [Roman to Integer](https://leetcode.com/problems/roman-to-integer/) | 当前值小于后继值则减 | O(n) | O(1) |
 | 14 | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) | 候选前缀逐字符缩小 | O(S) | O(1) |
 | 20 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | 静态数组模拟栈 | O(n) | O(n) |
 | 21 | [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) | 哑结点 + 尾指针 | O(m+n) | O(1) |
 | 26 | [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) | 快慢指针 | O(n) | O(1) |
+| 27 | [Remove Element](https://leetcode.com/problems/remove-element/) | 快慢指针保留非目标元素 | O(n) | O(1) |
+| 35 | [Search Insert Position](https://leetcode.com/problems/search-insert-position/) | 二分查找返回插入点 | O(log n) | O(1) |
 | 53 | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) | Kadane + `cmov` | O(n) | O(1) |
+| 58 | [Length of Last Word](https://leetcode.com/problems/length-of-last-word/) | 从末尾跳过空格并计数 | O(n) | O(1) |
 | 66 | [Plus One](https://leetcode.com/problems/plus-one/) | 末位进位处理 | O(n) | O(n) |
+| 69 | [Sqrt(x)](https://leetcode.com/problems/sqrtx/) | 64 位二分查找 | O(log x) | O(1) |
 | 70 | [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) | 斐波那契迭代 | O(n) | O(1) |
 | 88 | [Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) | 从后向前归并 | O(m+n) | O(1) |
 | 104 | [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) | 递归求左右子树深度 | O(n) | O(h) |
+| 121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | 最低价 + 最大利润 | O(n) | O(1) |
 | 125 | [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) | 双指针 + 大小写转换 | O(n) | O(1) |
 | 136 | [Single Number](https://leetcode.com/problems/single-number/) | XOR 抵消 | O(n) | O(1) |
 | 190 | [Reverse Bits](https://leetcode.com/problems/reverse-bits/) | 32 次移位拼装 | O(1) | O(1) |
 | 191 | [Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/) | `n &= n - 1` | O(k) | O(1) |
 | 198 | [House Robber](https://leetcode.com/problems/house-robber/) | 两个滚动变量 DP | O(n) | O(1) |
 | 206 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | 三指针迭代 | O(n) | O(1) |
+| 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | 26 字母计数抵消 | O(n) | O(1) |
+| 268 | [Missing Number](https://leetcode.com/problems/missing-number/) | 下标与元素整体异或 | O(n) | O(1) |
 | 283 | [Move Zeroes](https://leetcode.com/problems/move-zeroes/) | 双指针前移 + 尾部清零 | O(n) | O(1) |
 | 344 | [Reverse String](https://leetcode.com/problems/reverse-string/) | 双指针交换字节 | O(n) | O(1) |
+| 383 | [Ransom Note](https://leetcode.com/problems/ransom-note/) | 字母计数消耗 | O(n+m) | O(1) |
+| 392 | [Is Subsequence](https://leetcode.com/problems/is-subsequence/) | 双指针顺序匹配 | O(n) | O(1) |
+| 485 | [Max Consecutive Ones](https://leetcode.com/problems/max-consecutive-ones/) | 扫描连续 1 | O(n) | O(1) |
+| 557 | [Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/) | 原地逐词反转 | O(n) | O(1) |
 | 704 | [Binary Search](https://leetcode.com/problems/binary-search/) | 标准二分 | O(log n) | O(1) |
+| 709 | [To Lower Case](https://leetcode.com/problems/to-lower-case/) | 原地 ASCII 转换 | O(n) | O(1) |
+| 876 | [Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/) | 快慢指针 | O(n) | O(1) |
 | 912 | [Sort an Array](https://leetcode.com/problems/sort-an-array/) | 原地堆排序 | O(n log n) | O(1) |
+| 977 | [Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array/) | 双指针从两端填平方 | O(n) | O(n) |
 
 每道题的目录中包含：
 
