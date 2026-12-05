@@ -8,7 +8,7 @@
 
 ## 当前进度
 
-截至 **2026-12-05**，已完成 **65 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-05**，已完成 **80 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -77,6 +77,21 @@
 | 724 | [Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) | 总和 + 左侧和 | O(n) | O(1) |
 | 747 | [Largest Number At Least Twice of Others](https://leetcode.com/problems/largest-number-at-least-twice-of-others/) | 最大值 + 次大值 | O(n) | O(1) |
 | 771 | [Jewels and Stones](https://leetcode.com/problems/jewels-and-stones/) | 嵌套字符比较 | O(j·s) | O(1) |
+| 349 | [Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/) | 标记数组去重 | O(n+m) | O(1) |
+| 350 | [Intersection of Two Arrays II](https://leetcode.com/problems/intersection-of-two-arrays-ii/) | 计数数组消耗 | O(n+m) | O(1) |
+| 414 | [Third Maximum Number](https://leetcode.com/problems/third-maximum-number/) | 维护前三不同值 | O(n) | O(1) |
+| 441 | [Arranging Coins](https://leetcode.com/problems/arranging-coins/) | 64 位二分 | O(log n) | O(1) |
+| 492 | [Construct the Rectangle](https://leetcode.com/problems/construct-the-rectangle/) | 从 sqrt 向下找因子 | O(sqrt(area)) | O(1) |
+| 496 | [Next Greater Element I](https://leetcode.com/problems/next-greater-element-i/) | 线性查找 + 向右扫描 | O(n·m) | O(n) |
+| 575 | [Distribute Candies](https://leetcode.com/problems/distribute-candies/) | 不同种类计数 | O(n) | O(1) |
+| 645 | [Set Mismatch](https://leetcode.com/problems/set-mismatch/) | 频次统计找重缺 | O(n) | O(n) |
+| 674 | [Longest Continuous Increasing Subsequence](https://leetcode.com/problems/longest-continuous-increasing-subsequence/) | 扫描连续递增 | O(n) | O(1) |
+| 682 | [Baseball Game](https://leetcode.com/problems/baseball-game/) | 数组模拟栈 + 总分 | O(n) | O(n) |
+| 717 | [1-bit and 2-bit Characters](https://leetcode.com/problems/1-bit-and-2-bit-characters/) | 按编码规则跳转 | O(n) | O(1) |
+| 744 | [Find Smallest Letter Greater Than Target](https://leetcode.com/problems/find-smallest-letter-greater-than-target/) | 二分 + 回绕 | O(log n) | O(1) |
+| 746 | [Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/) | 滚动 DP | O(n) | O(1) |
+| 766 | [Toeplitz Matrix](https://leetcode.com/problems/toeplitz-matrix/) | 左上角相邻比较 | O(m·n) | O(1) |
+| 896 | [Monotonic Array](https://leetcode.com/problems/monotonic-array/) | 递增/递减双标志 | O(n) | O(1) |
 
 每道题的目录中包含：
 
