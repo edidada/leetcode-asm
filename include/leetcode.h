@@ -255,4 +255,64 @@ bool isToeplitzMatrix(int **matrix, int matrixSize, int *matrixColSize);
 /* 896. Monotonic Array */
 bool isMonotonic(int *nums, int numsSize);
 
+/* 226. Invert Binary Tree */
+struct TreeNode *invertTree(struct TreeNode *root);
+
+/* 231. Power of Two */
+bool isPowerOfTwo(int n);
+
+/* 258. Add Digits */
+int addDigits(int num);
+
+/* 263. Ugly Number */
+bool isUgly(int n);
+
+/* 292. Nim Game */
+bool canWinNim(int n);
+
+/* 326. Power of Three */
+bool isPowerOfThree(int n);
+
+/* 342. Power of Four */
+bool isPowerOfFour(int n);
+
+/* 345. Reverse Vowels of a String */
+char *reverseVowels(char *s);
+
+/* 387. First Unique Character in a String */
+int firstUniqChar(char *s);
+
+/* 409. Longest Palindrome */
+int longestPalindrome(char *s);
+
+/* 415. Add Strings */
+char *addStrings(char *num1, char *num2);
+
+/* 434. Number of Segments in a String */
+int countSegments(char *s);
+
+/* 463. Island Perimeter */
+int islandPerimeter(int **grid, int gridSize, int *gridColSize);
+
+/* 504. Base 7 */
+char *convertToBase7(int num);
+
+/* 507. Perfect Number */
+bool checkPerfectNumber(int num);
+
+/* 509. Fibonacci Number */
+int fib(int n);
+
+/* 521. Longest Uncommon Subsequence I */
+int findLUSlength(char *a, char *b);
+
+/* 551. Student Attendance Record I */
+bool checkRecord(char *s);
+
+/* 598. Range Addition II */
+int maxCount(int m, int n, int **ops, int opsSize, int *opsColSize);
+
+/* 617. Merge Two Binary Trees */
+struct TreeNode *mergeTrees(struct TreeNode *root1, struct TreeNode *root2);
+
 #endif

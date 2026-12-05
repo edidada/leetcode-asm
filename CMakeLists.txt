@@ -118,6 +118,26 @@ set(LEETCODE_PROBLEMS
     0746-min-cost-climbing-stairs
     0766-toeplitz-matrix
     0896-monotonic-array
+    0226-invert-binary-tree
+    0231-power-of-two
+    0258-add-digits
+    0263-ugly-number
+    0292-nim-game
+    0326-power-of-three
+    0342-power-of-four
+    0345-reverse-vowels-of-a-string
+    0387-first-unique-character-in-a-string
+    0409-longest-palindrome
+    0415-add-strings
+    0434-number-of-segments-in-a-string
+    0463-island-perimeter
+    0504-base-7
+    0507-perfect-number
+    0509-fibonacci-number
+    0521-longest-uncommon-subsequence-i
+    0551-student-attendance-record-i
+    0598-range-addition-ii
+    0617-merge-two-binary-trees
 )
 
 foreach(problem IN LISTS LEETCODE_PROBLEMS)
