@@ -41,7 +41,7 @@ int main(void)
     check_case(m5, 2, 1);
 
     int f1[] = {1, 2};
-    int f2[] = {2, 1};
+    int f2[] = {2, 0};
     int *m6[] = {f1, f2};
     check_case(m6, 2, 0);
 
