@@ -30,6 +30,19 @@ nearestExit:
     mov     r14d, dword [rcx]       ; 入口行
     mov     r15d, dword [rcx + 4]   ; 入口列
 
+    ; 清空 visited[0 .. rows*cols-1]
+    mov     eax, r12d
+    imul    eax, r13d
+    lea     rdi, [rel visited]
+    xor     ecx, ecx
+.zero_visited:
+    cmp     ecx, eax
+    jge     .visited_ready
+    mov     byte [rdi + rcx], 0
+    inc     ecx
+    jmp     .zero_visited
+.visited_ready:
+
     mov     eax, r14d
     imul    eax, r13d
     add     eax, r15d               ; pos = r * cols + c

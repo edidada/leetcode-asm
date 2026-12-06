@@ -45,7 +45,7 @@ desc_sum:
     jne     .no_count
     inc     dword [rel eq_count]
 .no_count:
-    mov     rax, r13
+    add     rax, r13               ; 子树和 = 当前值 + 后代和
 
     pop     r13
     pop     r12
