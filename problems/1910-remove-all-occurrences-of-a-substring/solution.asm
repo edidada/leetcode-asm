@@ -49,12 +49,13 @@ removeOccurrences:
 .scan:
     cmp     byte [r15 + rbx], 0
     je      .not_found
+    lea     rdx, [r15 + rbx]
     xor     ecx, ecx
 .cmp:
     mov     al, byte [r13 + rcx]
     test    al, al
     jz      .found
-    cmp     al, byte [r15 + rbx + rcx]
+    cmp     al, byte [rdx + rcx]
     jne     .next
     inc     ecx
     jmp     .cmp

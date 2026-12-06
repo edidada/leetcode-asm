@@ -26,15 +26,17 @@ checkMove:
     mov     r14d, ecx               ; rMove
     mov     r15d, r8d               ; cMove
     movzx   ebp, r9b                ; color
+    lea     rdi, [cm_dr]            ; 方向行偏移表
+    lea     r11, [cm_dc]            ; 方向列偏移表
 
     xor     r10d, r10d              ; 方向 d
 .dir:
     cmp     r10d, 8
     jge     .no
 
-    movsx   eax, byte [cm_dr + r10]
+    movsx   eax, byte [rdi + r10]
     add     eax, r14d               ; r
-    movsx   ecx, byte [cm_dc + r10]
+    movsx   ecx, byte [r11 + r10]
     add     ecx, r15d               ; c
 
     test    eax, eax
@@ -54,9 +56,9 @@ checkMove:
     je      .next                   ; 相邻格必须是对方棋子
 
 .walk:
-    movsx   esi, byte [cm_dr + r10]
+    movsx   esi, byte [rdi + r10]
     add     eax, esi
-    movsx   esi, byte [cm_dc + r10]
+    movsx   esi, byte [r11 + r10]
     add     ecx, esi
 
     test    eax, eax

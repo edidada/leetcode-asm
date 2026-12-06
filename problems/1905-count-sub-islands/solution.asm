@@ -93,7 +93,8 @@ countSubIslands:
     ; 上
     test    ecx, ecx
     jz      .down
-    lea     esi, [r9 - rbp]
+    mov     esi, r9d
+    sub     esi, ebp
     cmp     byte [r13 + rsi], 0
     jne     .down
     mov     rax, qword [r12 + rcx*8 - 8]

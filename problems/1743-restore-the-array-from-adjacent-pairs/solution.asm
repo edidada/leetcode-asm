@@ -92,7 +92,7 @@ restoreArray:
     lea     r10, [rel rs_result]
     mov     [r10], eax
     mov     ecx, 1
-    mov     r11d, -1                ; prev
+    mov     r11d, 0x80000000        ; prev（不可能出现的哨兵值）
     lea     edi, [rsi + 1]          ; n = pairs + 1
 .trav:
     cmp     ecx, edi

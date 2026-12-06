@@ -12,12 +12,12 @@ default rel
 section .bss
 align 8
 active_keys:
-    resq 10000
+    resq 100005
 align 4
 active_counts:
-    resd 10002
+    resd 100005
 active_ans:
-    resd 10002
+    resd 100005
 
 section .text
 global findingUsersActiveMinutes
@@ -85,6 +85,8 @@ findingUsersActiveMinutes:
     jmp     .next
 
 .close_user:
+    cmp     r10d, r14d
+    jg      .new_user               ; 超过 k 的用户没有对应桶
     lea     rdx, [rel active_counts]
     inc     dword [rdx + r10*4]
 .new_user:
@@ -98,6 +100,8 @@ findingUsersActiveMinutes:
 .scan_done:
     test    r13d, r13d
     jz      .build_ans
+    cmp     r10d, r14d
+    jg      .build_ans
     lea     rdx, [rel active_counts]
     inc     dword [rdx + r10*4]
 

@@ -82,9 +82,11 @@ nearestExit:
 .dir_loop:
     cmp     r15d, 4
     jge     .bfs
-    movsx   eax, byte [dir_r + r15]
+    lea     rsi, [dir_r]
+    movsx   eax, byte [rsi + r15]
     add     eax, r11d               ; nr
-    movsx   edx, byte [dir_c + r15]
+    lea     rsi, [dir_c]
+    movsx   edx, byte [rsi + r15]
     add     edx, ebp                ; nc
 
     test    eax, eax

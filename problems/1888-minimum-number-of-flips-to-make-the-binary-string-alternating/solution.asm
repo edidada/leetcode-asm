@@ -30,12 +30,13 @@ minFlips:
     jz      .zero
 
     ; 复制第二份，便于访问循环窗口
+    lea     r9, [r8 + rcx]
     xor     edx, edx
 .dup:
     cmp     edx, ecx
     jge     .dup_done
     mov     al, byte [r8 + rdx]
-    mov     byte [r8 + rcx + rdx], al
+    mov     byte [r9 + rdx], al
     inc     edx
     jmp     .dup
 .dup_done:
