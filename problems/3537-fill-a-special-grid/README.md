@@ -1,0 +1,19 @@
+# 3537. Fill a Special Grid
+
+[LeetCode](https://leetcode.com/problems/fill-a-special-grid/)
+
+## 思路
+
+递归四象限填充：右上角放最小的一段，其后依次右中、左下、左上，每段长度为 (size/2)^2。
+
+## 复杂度
+
+- 时间：O(4^N)
+- 空间：O(1)
+
+## 文件
+
+- `solution.asm`：NASM x86-64（System V ABI）实现
+- `test.c`：C 测试驱动
+
+> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
