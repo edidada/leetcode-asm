@@ -2,7 +2,7 @@
 ; int maxVowels(char *s, int k)
 ; 滑动窗口维护长度为 k 的子串中元音的数量，取最大值。
 ;
-; System V AMD64 ABI: rdi = s, esi 未使用, edx = k
+; System V AMD64 ABI: rdi = s, esi = k
 ; 元音位掩码：'a','e','i','o','u' 对应 (c - 'a') 的位 0,4,8,14,20。
 
 default rel
@@ -15,7 +15,7 @@ maxVowels:
     xor     r9d, r9d                ; 最大值
     xor     ecx, ecx                ; 下标
 .init:
-    cmp     ecx, edx
+    cmp     ecx, esi
     jge     .init_done
     movzx   r8d, byte [rdi + rcx]
     sub     r8d, 'a'
@@ -30,13 +30,13 @@ maxVowels:
 
 .init_done:
     mov     r9d, eax
-    mov     ecx, edx                ; 从第 k 个字符开始滑动
+    mov     ecx, esi                ; 从第 k 个字符开始滑动
 .slide:
     movzx   r8d, byte [rdi + rcx]
     test    r8b, r8b
     jz      .done
     mov     r11d, ecx
-    sub     r11d, edx               ; i - k，移出窗口
+    sub     r11d, esi               ; i - k，移出窗口
     movzx   r8d, byte [rdi + r11]
     sub     r8d, 'a'
     cmp     r8d, 20
