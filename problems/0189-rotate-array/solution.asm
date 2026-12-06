@@ -40,7 +40,8 @@ rotate:
     ret
 
 rev_range:
-    lea     ecx, [edx - 1]
+    mov     ecx, edx
+    dec     ecx
     mov     eax, esi
 .loop:
     cmp     eax, ecx

@@ -18,7 +18,8 @@ twoSum:
     lea     r8, [rel ts2_result]
     mov     dword [rcx], 2
     xor     eax, eax
-    lea     r9d, [rsi - 1]
+    mov     r9d, esi
+    dec     r9d
 .loop:
     cmp     eax, r9d
     jge     .none
@@ -34,9 +35,11 @@ twoSum:
     inc     eax
     jmp     .loop
 .found:
-    lea     edx, [eax + 1]
+    mov     edx, eax
+    inc     edx
     mov     dword [r8], edx
-    lea     edx, [r9d + 1]
+    mov     edx, r9d
+    inc     edx
     mov     dword [r8 + 4], edx
     mov     rax, r8
     ret

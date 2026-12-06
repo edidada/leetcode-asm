@@ -22,7 +22,8 @@ getRow:
 .loop:
     cmp     ecx, edi
     jge     .done
-    lea     edx, [ecx + 1]
+    mov     edx, ecx
+    inc     edx
     mov     dword [r8 + rdx * 4], 1
     mov     edx, ecx
 .inner:

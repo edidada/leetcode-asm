@@ -18,7 +18,8 @@ global sortedArrayToBST
 sortedArrayToBST:
     mov     qword [rel bst_next], 0
     xor     edx, edx
-    lea     edx, [rsi - 1]
+    mov     edx, esi
+    dec     edx
     jmp     bst_build
 
 bst_build:
@@ -32,7 +33,8 @@ bst_build:
     mov     rbx, rdi
     mov     r12d, esi
     mov     r13d, edx
-    lea     r14d, [r12d + r13d]
+    mov     r14d, r12d
+    add     r14d, r13d
     sar     r14d, 1
     mov     rax, qword [rel bst_next]
     inc     qword [rel bst_next]
@@ -46,11 +48,13 @@ bst_build:
     mov     qword [r15 + 16], 0
     mov     rdi, rbx
     mov     esi, r12d
-    lea     edx, [r14d - 1]
+    mov     edx, r14d
+    dec     edx
     call    bst_build
     mov     qword [r15 + 8], rax
     mov     rdi, rbx
-    lea     esi, [r14d + 1]
+    mov     esi, r14d
+    inc     esi
     mov     edx, r13d
     call    bst_build
     mov     qword [r15 + 16], rax
