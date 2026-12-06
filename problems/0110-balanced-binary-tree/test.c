@@ -34,8 +34,10 @@ int main(void)
     struct TreeNode d1 = {1, NULL, NULL};
     struct TreeNode d2 = {2, NULL, NULL};
     struct TreeNode d3 = {3, NULL, NULL};
+    struct TreeNode d4 = {4, NULL, NULL};
     d1.left = &d2;
-    d2.right = &d3;
+    d1.right = &d3;
+    d2.left = &d4;
     CHECK(isBalanced(&d1));
 
     puts("110. Balanced Binary Tree: OK");

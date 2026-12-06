@@ -30,7 +30,7 @@ int main(void)
     struct TreeNode d3 = {3, NULL, NULL};
     d1.left = &d2;
     d2.right = &d3;
-    CHECK_EQ_INT(minDepth(&d1), 2);
+    CHECK_EQ_INT(minDepth(&d1), 3);
 
     puts("111. Minimum Depth of Binary Tree: OK");
     return 0;

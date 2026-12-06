@@ -17,9 +17,9 @@ section .text
 global sortedArrayToBST
 sortedArrayToBST:
     mov     qword [rel bst_next], 0
-    xor     edx, edx
     mov     edx, esi
     dec     edx
+    xor     esi, esi
     jmp     bst_build
 
 bst_build:
