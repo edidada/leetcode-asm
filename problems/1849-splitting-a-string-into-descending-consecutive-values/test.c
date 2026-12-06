@@ -18,7 +18,7 @@ int main(void)
     char a4[] = "10099";
     CHECK(splitString(a4));
 
-    char a5[] = "1000";
+    char a5[] = "11";
     CHECK(!splitString(a5));
 
     char a6[] = "10";

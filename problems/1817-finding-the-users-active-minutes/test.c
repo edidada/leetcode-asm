@@ -41,7 +41,7 @@ int main(void)
     int u2[] = {2, 3};
     int u3[] = {3, 4};
     int *logs4[] = {u1, u2, u3};
-    int e4[] = {1, 1, 1};
+    int e4[] = {3, 0, 0};
     check_case(logs4, 3, 3, e4, 3);
 
     int v1[] = {0, 1};

@@ -57,7 +57,9 @@ maxValue:
     jge     .after
     cmp     r11d, edx
     jne     .copy_one
-    mov     byte [r9 + r10], sil
+    mov     al, sil
+    add     al, '0'
+    mov     byte [r9 + r10], al
     inc     r10d
 .copy_one:
     mov     al, byte [rdi + r11]
@@ -68,7 +70,9 @@ maxValue:
 .after:
     cmp     r11d, edx
     jne     .terminate
-    mov     byte [r9 + r10], sil
+    mov     al, sil
+    add     al, '0'
+    mov     byte [r9 + r10], al
     inc     r10d
 .terminate:
     mov     byte [r9 + r10], 0

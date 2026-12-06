@@ -13,11 +13,11 @@ eq_count: resd 1
 section .text
 global equalToDescendants
 equalToDescendants:
-    mov     dword [eq_count], 0
+    mov     dword [rel eq_count], 0
     sub     rsp, 8
     call    desc_sum
     add     rsp, 8
-    mov     eax, dword [eq_count]
+    mov     eax, dword [rel eq_count]
     ret
 
 ; long long desc_sum(struct TreeNode *node)
@@ -43,7 +43,7 @@ desc_sum:
     movsxd  rax, dword [rbx]
     cmp     rax, r13
     jne     .no_count
-    inc     dword [eq_count]
+    inc     dword [rel eq_count]
 .no_count:
     mov     rax, r13
 

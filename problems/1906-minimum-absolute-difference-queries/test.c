@@ -20,7 +20,7 @@ int main(void)
     int q1[3][2] = {{0, 4}, {1, 3}, {2, 4}};
     int *queries1[] = {q1[0], q1[1], q1[2]};
     int c1[] = {2, 2, 2};
-    int e1[] = {1, 1, 2};
+    int e1[] = {1, 1, 1};
     check_case(n1, 5, queries1, 3, c1, e1);
 
     int n2[] = {4, 5, 2, 2, 7, 10};

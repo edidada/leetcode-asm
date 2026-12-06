@@ -13,7 +13,7 @@ int main(void)
     CHECK(!checkPowersOfThree(2));
     CHECK(checkPowersOfThree(3));
     CHECK(checkPowersOfThree(9));
-    CHECK(!checkPowersOfThree(10));
+    CHECK(checkPowersOfThree(10));
     CHECK(checkPowersOfThree(0));
 
     puts("1780. Check if Number is a Sum of Powers of Three: OK");

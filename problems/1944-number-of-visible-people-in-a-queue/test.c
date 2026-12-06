@@ -21,7 +21,7 @@ int main(void)
     CHECK_INT_ARRAY(r2, e2, 2);
 
     int a3[] = {1, 2, 3};
-    int e3[] = {2, 1, 0};
+    int e3[] = {1, 1, 0};
     int n3 = -1;
     int *r3 = canSeePersonsCount(a3, 3, &n3);
     CHECK_EQ_INT(n3, 3);

@@ -10,7 +10,7 @@ int main(void)
     CHECK_EQ_INT(minMoves(a1, 4, 4), 1);
 
     int a2[] = {1, 2, 2, 1};
-    CHECK_EQ_INT(minMoves(a2, 4, 2), 1);
+    CHECK_EQ_INT(minMoves(a2, 4, 2), 2);
 
     int a3[] = {1, 2, 1, 2};
     CHECK_EQ_INT(minMoves(a3, 4, 2), 0);

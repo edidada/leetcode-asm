@@ -34,11 +34,11 @@ nearestExit:
     imul    eax, r13d
     add     eax, r15d               ; pos = r * cols + c
 
-    lea     rdi, [qpos]
+    lea     rdi, [rel qpos]
     mov     dword [rdi], eax
-    lea     rdi, [qdist]
+    lea     rdi, [rel qdist]
     mov     dword [rdi], 0
-    lea     rdi, [visited]
+    lea     rdi, [rel visited]
     mov     byte [rdi + rax], 1
 
     xor     r8d, r8d                ; head
@@ -48,9 +48,9 @@ nearestExit:
     cmp     r8d, r9d
     jge     .no_exit
 
-    lea     rdi, [qpos]
+    lea     rdi, [rel qpos]
     mov     eax, dword [rdi + r8*4]
-    lea     rdi, [qdist]
+    lea     rdi, [rel qdist]
     mov     r10d, dword [rdi + r8*4] ; 当前步数
     inc     r8d
 
@@ -82,10 +82,10 @@ nearestExit:
 .dir_loop:
     cmp     r15d, 4
     jge     .bfs
-    lea     rsi, [dir_r]
+    lea     rsi, [rel dir_r]
     movsx   eax, byte [rsi + r15]
     add     eax, r11d               ; nr
-    lea     rsi, [dir_c]
+    lea     rsi, [rel dir_c]
     movsx   edx, byte [rsi + r15]
     add     edx, ebp                ; nc
 
@@ -105,14 +105,14 @@ nearestExit:
     mov     ecx, eax
     imul    ecx, r13d
     add     ecx, edx                ; 邻居编码
-    lea     rdi, [visited]
+    lea     rdi, [rel visited]
     cmp     byte [rdi + rcx], 0
     jne     .next_dir
     mov     byte [rdi + rcx], 1
 
-    lea     rdi, [qpos]
+    lea     rdi, [rel qpos]
     mov     dword [rdi + r9*4], ecx
-    lea     rdi, [qdist]
+    lea     rdi, [rel qdist]
     mov     r14d, r10d
     inc     r14d
     mov     dword [rdi + r9*4], r14d

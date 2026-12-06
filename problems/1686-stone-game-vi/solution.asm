@@ -49,8 +49,8 @@ stoneGameVI:
     push    r15
 
     mov     r12, rdi                ; aliceValues
-    mov     r13, rsi                ; bobValues
-    mov     r14d, edx               ; n
+    mov     r13, rdx                ; bobValues
+    mov     r14d, esi               ; n
     lea     rdi, [rel sg_key]
 
     xor     ecx, ecx

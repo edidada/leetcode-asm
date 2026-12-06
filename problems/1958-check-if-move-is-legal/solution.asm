@@ -26,8 +26,8 @@ checkMove:
     mov     r14d, ecx               ; rMove
     mov     r15d, r8d               ; cMove
     movzx   ebp, r9b                ; color
-    lea     rdi, [cm_dr]            ; 方向行偏移表
-    lea     r11, [cm_dc]            ; 方向列偏移表
+    lea     rdi, [rel cm_dr]        ; 方向行偏移表
+    lea     r11, [rel cm_dc]        ; 方向列偏移表
 
     xor     r10d, r10d              ; 方向 d
 .dir:

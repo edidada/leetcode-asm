@@ -15,8 +15,8 @@ section .text
 global canSeePersonsCount
 canSeePersonsCount:
     mov     dword [rdx], esi        ; *returnSize = n
-    lea     r9, [vis_res]
-    lea     r10, [vis_stk]
+    lea     r9, [rel vis_res]
+    lea     r10, [rel vis_stk]
     xor     r11d, r11d              ; 栈顶（元素个数）
     mov     ecx, esi
     dec     ecx                     ; i = n - 1

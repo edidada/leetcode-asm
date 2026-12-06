@@ -19,7 +19,7 @@ int main(void)
     int *groups2[] = {g20, g21};
     int cols2[] = {3, 2};
     int nums2[] = {7, 7, 1, 2, 3, 4, 7, 7};
-    CHECK(canChoose(groups2, 2, cols2, nums2, 8));
+    CHECK(!canChoose(groups2, 2, cols2, nums2, 8));
 
     int g30[] = {1, 2, 3};
     int g31[] = {3, 4};

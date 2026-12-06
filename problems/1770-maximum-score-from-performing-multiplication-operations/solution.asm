@@ -50,8 +50,7 @@ maximumScore:
     mov     eax, r10d
     sub     eax, r9d
     mov     ecx, r13d
-    dec     ecx
-    sub     ecx, eax                ; 右端下标
+    sub     ecx, eax                ; 右端下标 = n - (i - j)
     mov     rax, qword [r15 + r9*8]
     movsxd  rcx, dword [rbx + rcx*4]
     imul    rcx, r11
