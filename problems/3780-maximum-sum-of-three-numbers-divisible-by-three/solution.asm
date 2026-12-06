@@ -14,6 +14,7 @@ dv_top:
 section .text
 global maxSumDivThree
 maxSumDivThree:
+    push    rbx
     lea     r8, [rel dv_top]
     xor     ecx, ecx
 .zero:
@@ -33,11 +34,12 @@ maxSumDivThree:
     div     r10d
     mov     r9d, eax
     imul    edx, edx, 12
+    lea     rbx, [r8 + rdx]
     xor     r10d, r10d
 .find:
     cmp     r10d, 3
     jge     .next
-    cmp     dword [r8 + rdx + r10 * 4], r9d
+    cmp     dword [rbx + r10 * 4], r9d
     jl      .found
     inc     r10d
     jmp     .find
@@ -46,12 +48,12 @@ maxSumDivThree:
 .shift:
     cmp     r11d, r10d
     jle     .put
-    mov     eax, dword [r8 + rdx + r11 * 4 - 4]
-    mov     dword [r8 + rdx + r11 * 4], eax
+    mov     eax, dword [rbx + r11 * 4 - 4]
+    mov     dword [rbx + r11 * 4], eax
     dec     r11d
     jmp     .shift
 .put:
-    mov     dword [r8 + rdx + r10 * 4], r9d
+    mov     dword [rbx + r10 * 4], r9d
 .next:
     inc     ecx
     jmp     .scan_loop
@@ -115,6 +117,7 @@ maxSumDivThree:
     jle     .done
     mov     eax, edx
 .done:
+    pop     rbx
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits
