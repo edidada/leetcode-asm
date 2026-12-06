@@ -92,7 +92,10 @@ countPyramids:
     imul    eax, r15d
     shl     eax, 2
     lea     rbp, [r14 + rax]        ; dp[i]
-    lea     rdi, [rbp - r15*4]      ; dp[i-1]
+    mov     rdi, rbp
+    mov     eax, r15d
+    shl     eax, 2
+    sub     rdi, rax                ; dp[i-1]
     xor     ecx, ecx
 .down_col:
     cmp     ecx, r15d

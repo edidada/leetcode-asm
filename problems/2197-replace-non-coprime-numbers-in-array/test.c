@@ -15,7 +15,7 @@ static void check(int *nums, int n, int *expected, int expected_size)
 int main(void)
 {
     int a1[] = {6, 10, 15};
-    int e1[] = {45};
+    int e1[] = {30};
     check(a1, 3, e1, 1);
 
     int a2[] = {2, 3, 5};

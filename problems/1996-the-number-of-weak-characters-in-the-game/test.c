@@ -15,7 +15,7 @@ int main(void)
     int a2[] = {2, 2}, b2[] = {3, 3};
     int *p2[] = {a2, b2};
     int s2[] = {2, 2};
-    CHECK_EQ_INT(numberOfWeakCharacters(p2, 2, s2), 0);
+    CHECK_EQ_INT(numberOfWeakCharacters(p2, 2, s2), 1);
 
     int a3[] = {1, 5}, b3[] = {10, 4}, c3[] = {4, 3};
     int *p3[] = {a3, b3, c3};
