@@ -31,7 +31,9 @@ distMoney:
     jne     .done
     cmp     edx, 3
     jne     .done
-    dec     eax                     ; 最后一个孩子会拿到 4 美元，不符合规则
+    test    eax, eax
+    jz      .done                   ; 没有孩子拿到 8 美元时不影响答案
+    dec     eax                     ; 最后一个孩子会拿到 4 美元，让出一个名额
     ret
 
 .all_but_one:

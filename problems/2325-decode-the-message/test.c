@@ -11,7 +11,7 @@ int main(void)
     CHECK_STR_EQ(decodeMessage(k1, m1), "this is a secret");
 
     char k2[] = "eljuxhpwnyrdgtqkviszcfmabo";
-    char m2[] = "zwx hnfx lqantp mnoeius ycgk vcnhgtmkms";
+    char m2[] = "zwx hnfx lqantp mnoeius ycgk vcnjrdb";
     CHECK_STR_EQ(decodeMessage(k2, m2), "the five boxing wizards jump quickly");
 
     char k3[] = "abcdefghijklmnopqrstuvwxyz";

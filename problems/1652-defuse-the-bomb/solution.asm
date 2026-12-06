@@ -47,10 +47,10 @@ decrypt:
 .negative:
     mov     r10d, edx
     neg     r10d                    ; |k|
-    xor     r11d, r11d              ; j
+    mov     r11d, 1                 ; j = 1..|k|
 .neg_loop:
     cmp     r11d, r10d
-    jge     .store
+    jg      .store
     mov     ebx, r9d
     sub     ebx, r11d
     jns     .neg_ok
