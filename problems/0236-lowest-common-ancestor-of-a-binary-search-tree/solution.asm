@@ -11,9 +11,13 @@ section .text
 global lowestCommonAncestor
 lowestCommonAncestor:
 .loop:
+    mov     r8d, dword [rdi]
     mov     eax, dword [rsi]
     mov     ecx, dword [rdx]
-    mov     r8d, dword [rdi]
+    cmp     eax, r8d
+    je      .found
+    cmp     ecx, r8d
+    je      .found
     cmp     eax, r8d
     jge     .chk_high
     cmp     ecx, r8d

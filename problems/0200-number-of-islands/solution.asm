@@ -29,11 +29,11 @@ numIslands:
 .i:
     cmp     ebx, r14d
     jge     .done
-    mov     rax, qword [r13 + rbx * 8]
     xor     ecx, ecx
 .j:
     cmp     ecx, ebp
     jge     .next_i
+    mov     rax, qword [r13 + rbx * 8]
     cmp     byte [rax + rcx], 49
     jne     .j_next
     inc     r15d
