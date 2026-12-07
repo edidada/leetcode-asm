@@ -51,7 +51,7 @@ lex_dfs:
     mov     dword [r10 + rax*4], ebx
     inc     eax
     mov     dword [r12], eax
-    mov     r13d, 1             ; 个位数字
+    mov     r13d, 0             ; 拼在末尾的数字（从 0 开始，包含 k*10）
 .child:
     mov     edi, ebx
     imul    edi, 10
