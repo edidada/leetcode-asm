@@ -39,8 +39,7 @@ occurrencesOfElement:
 .ql:
     cmp     r11d, ecx
     jge     .done
-    mov     rdi, qword [rdx + r11*8]
-    mov     esi, dword [rdi]        ; 第 q 次出现
+    mov     esi, dword [rdx + r11*4] ; 第 q 次出现（queries 为 int 数组）
     cmp     esi, eax
     ja      .miss
     mov     esi, dword [r10 + rsi*4 - 4]

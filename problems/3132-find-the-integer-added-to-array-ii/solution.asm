@@ -95,6 +95,7 @@ sort_ints:
     dec     edx
     jmp     .inner
 .place:
+    movsxd  rdx, edx                ; edx 可能为 -1，需符号扩展
     mov     dword [rdi + rdx*4 + 4], eax
     inc     ecx
     jmp     .outer

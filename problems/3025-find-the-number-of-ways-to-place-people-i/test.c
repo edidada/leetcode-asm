@@ -14,7 +14,7 @@ int main(void)
     int p2[][2] = {{6, 2}, {4, 4}, {2, 6}};
     int *pts2[] = {p2[0], p2[1], p2[2]};
     int c2[] = {2, 2, 2};
-    CHECK_EQ_INT(numberOfPairs(pts2, 3, c2), 0);
+    CHECK_EQ_INT(numberOfPairs(pts2, 3, c2), 2);
 
     int p3[][2] = {{3, 1}, {1, 3}, {1, 1}};
     int *pts3[] = {p3[0], p3[1], p3[2]};

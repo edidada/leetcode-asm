@@ -15,8 +15,8 @@ int main(void)
     int c[] = {1, 2, 3};
     CHECK_EQ_INT(sumDigitDifferences(c, 3), 3);
 
-    int d[] = {1, 10, 100};
-    CHECK_EQ_INT(sumDigitDifferences(d, 3), 6);
+    int d[] = {100, 200, 300};
+    CHECK_EQ_INT(sumDigitDifferences(d, 3), 3);
 
     puts("3153. Sum of Digit Differences of All Pairs: OK");
     return 0;

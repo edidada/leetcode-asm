@@ -10,7 +10,7 @@ default rel
 section .text
 global sumDigitDifferences
 sumDigitDifferences:
-    sub     rsp, 128                ; counts[10][10]
+    sub     rsp, 400                ; counts[10][10]，共 100 个 dword
     xor     eax, eax
 .clr:
     cmp     eax, 100
@@ -72,7 +72,7 @@ sumDigitDifferences:
     inc     ecx
     jmp     .pos
 .done:
-    add     rsp, 128
+    add     rsp, 400
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits

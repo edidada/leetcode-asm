@@ -116,6 +116,12 @@ queryResults:
     inc     ebp
     jmp     .store
 .ifound:
+    cmp     dword [r15 + rax*4], 0
+    jne     .if_inc
+    mov     dword [r15 + rax*4], 1
+    inc     ebp                     ; 该颜色从“未使用”变为使用
+    jmp     .store
+.if_inc:
     inc     dword [r15 + rax*4]
 .store:
     mov     dword [rbx + r8*4], ebp
