@@ -12,7 +12,7 @@ int main(void)
 
     int a2[] = {1, 2, 3, 4, 5};
     int b2[] = {3, 4, 5};
-    CHECK_EQ_INT(minimumAddedInteger(a2, 5, b2, 3), 2);
+    CHECK_EQ_INT(minimumAddedInteger(a2, 5, b2, 3), 0);
 
     int a3[] = {1, 2, 100};
     int b3[] = {100};

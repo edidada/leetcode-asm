@@ -30,7 +30,8 @@ minimumTimeToInitialState:
 .check:
     cmp     r10d, r9d
     jge     .found
-    lea     r11d, [rax + r10d]
+    mov     r11d, eax
+    add     r11d, r10d
     mov     dl, byte [rdi + r11]
     cmp     dl, byte [rdi + r10]
     jne     .next_t
