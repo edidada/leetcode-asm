@@ -2,18 +2,18 @@
 ; int removeDuplicates2(int *nums, int numsSize)
 ; 双指针，同一段数值最多保留两个。
 ;
-; System V AMD64 ABI
+; System V AMD64 ABI: rdi = nums, esi = numsSize
 
 default rel
 
 section .text
 global removeDuplicates2
 removeDuplicates2:
-    cmp     esi, 2
-    jle     .all
+    cmp     esi, 1
+    jle     .short
     mov     r8d, 1
-    mov     ecx, 2
     mov     r9d, 1
+    mov     ecx, 1
 .loop:
     cmp     ecx, esi
     jge     .done
@@ -25,10 +25,11 @@ removeDuplicates2:
     cmp     r9d, 2
     jge     .skip
     inc     r9d
-    jmp     .write
+    mov     dword [rdi + r8 * 4], eax
+    inc     r8d
+    jmp     .skip
 .fresh:
     mov     r9d, 1
-.write:
     mov     dword [rdi + r8 * 4], eax
     inc     r8d
 .skip:
@@ -37,7 +38,7 @@ removeDuplicates2:
 .done:
     mov     eax, r8d
     ret
-.all:
+.short:
     mov     eax, esi
     ret
 

@@ -2,7 +2,7 @@
 ; int *grayCode(int n, int *returnSize)
 ; 逐项计算 i ^ (i >> 1)。
 ;
-; System V AMD64 ABI: esi = n, rdx = returnSize
+; System V AMD64 ABI: edi = n, rsi = returnSize
 
 default rel
 
@@ -14,9 +14,9 @@ gc_res:
 section .text
 global grayCode
 grayCode:
-    mov     rcx, rdx
+    mov     r10, rsi
     mov     r9d, 1
-    mov     r8d, esi
+    mov     r8d, edi
 .shift:
     test    r8d, r8d
     jz      .shift_done
@@ -24,16 +24,16 @@ grayCode:
     dec     r8d
     jmp     .shift
 .shift_done:
-    mov     dword [rcx], r9d
+    mov     dword [r10], r9d
     lea     r8, [rel gc_res]
     xor     edx, edx
 .loop:
     cmp     edx, r9d
     jge     .done
     mov     eax, edx
-    mov     r10d, edx
-    shr     r10d, 1
-    xor     eax, r10d
+    mov     r11d, edx
+    shr     r11d, 1
+    xor     eax, r11d
     mov     dword [r8 + rdx * 4], eax
     inc     edx
     jmp     .loop

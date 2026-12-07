@@ -17,7 +17,7 @@ uniquePathsWithObstacles:
     lea     r8, [rel uo_dp]
     mov     rax, qword [rdi]
     xor     r9d, r9d
-    cmpl    $0, dword [rax]
+    cmp     dword [rax], 0
     jne     .first_zero
     mov     r9d, 1
 .first_zero:
@@ -27,7 +27,7 @@ uniquePathsWithObstacles:
     cmp     r10d, edx
     jge     .rows
     xor     r9d, r9d
-    cmpl    $0, dword [rax + r10 * 4]
+    cmp     dword [rax + r10 * 4], 0
     jne     .row0_store
     mov     r9d, dword [r8 + r10 * 4 - 4]
 .row0_store:
@@ -40,7 +40,7 @@ uniquePathsWithObstacles:
     cmp     ecx, esi
     jge     .done
     mov     r11, qword [rdi + rcx * 8]
-    cmpl    $0, dword [r11]
+    cmp     dword [r11], 0
     je      .j_setup
     mov     dword [r8], 0
 .j_setup:
@@ -48,7 +48,7 @@ uniquePathsWithObstacles:
 .col:
     cmp     r9d, edx
     jge     .next_row
-    cmpl    $0, dword [r11 + r9 * 4]
+    cmp     dword [r11 + r9 * 4], 0
     je      .free
     mov     dword [r8 + r9 * 4], 0
     jmp     .col_next

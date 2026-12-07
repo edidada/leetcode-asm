@@ -2,7 +2,7 @@
 ; int uniquePaths(int m, int n)
 ; 一维滚动 DP。
 ;
-; System V AMD64 ABI: esi = m, edx = n
+; System V AMD64 ABI: edi = m, esi = n
 
 default rel
 
@@ -15,9 +15,10 @@ section .text
 global uniquePaths
 uniquePaths:
     lea     r8, [rel up_dp]
+    mov     r11d, esi
     xor     ecx, ecx
 .init:
-    cmp     ecx, edx
+    cmp     ecx, r11d
     jge     .rows
     mov     dword [r8 + rcx * 4], 1
     inc     ecx
@@ -25,11 +26,11 @@ uniquePaths:
 .rows:
     mov     ecx, 1
 .row:
-    cmp     ecx, esi
+    cmp     ecx, edi
     jge     .done
     mov     r9d, 1
 .col:
-    cmp     r9d, edx
+    cmp     r9d, r11d
     jge     .next_row
     mov     eax, dword [r8 + r9 * 4]
     mov     r10d, r9d
@@ -42,7 +43,7 @@ uniquePaths:
     inc     ecx
     jmp     .row
 .done:
-    mov     eax, edx
+    mov     eax, r11d
     dec     eax
     mov     eax, dword [r8 + rax * 4]
     ret

@@ -16,7 +16,7 @@ setZeroes:
 .row0:
     cmp     ecx, edx
     jge     .col0_setup
-    cmpl    $0, dword [rax + rcx * 4]
+    cmp     dword [rax + rcx * 4], 0
     jne     .row0_next
     mov     r8d, 1
 .row0_next:
@@ -28,7 +28,7 @@ setZeroes:
     cmp     ecx, esi
     jge     .mark
     mov     r10, qword [rdi + rcx * 8]
-    cmpl    $0, dword [r10]
+    cmp     dword [r10], 0
     jne     .col0_next
     mov     r9d, 1
 .col0_next:
@@ -44,7 +44,7 @@ setZeroes:
 .mark_j:
     cmp     r11d, edx
     jge     .mark_i_next
-    cmpl    $0, dword [r10 + r11 * 4]
+    cmp     dword [r10 + r11 * 4], 0
     jne     .mark_j_next
     mov     rax, qword [rdi]
     mov     dword [rax + r11 * 4], 0
@@ -61,7 +61,7 @@ setZeroes:
     cmp     ecx, esi
     jge     .apply_cols
     mov     r10, qword [rdi + rcx * 8]
-    cmpl    $0, dword [r10]
+    cmp     dword [r10], 0
     jne     .ai_next
     xor     r11d, r11d
 .zrow:
@@ -79,7 +79,7 @@ setZeroes:
     cmp     ecx, edx
     jge     .apply_first
     mov     rax, qword [rdi]
-    cmpl    $0, dword [rax + rcx * 4]
+    cmp     dword [rax + rcx * 4], 0
     jne     .ci_next
     xor     r11d, r11d
 .zcol:
