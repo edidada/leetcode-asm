@@ -75,28 +75,40 @@ minimumOperations:
     cmp     r14d, 1
     jle     .level
 
-    lea     rdi, [rel mot_lvl]
-    lea     rsi, [rel mot_tmp]
-    mov     edx, r14d
-    call    .merge_sort
-    ; rax = 有序数组
-
+    ; 计算每个位置的稳定排名（O(m^2)）
+    lea     rsi, [rel mot_lvl]
     lea     rcx, [rel mot_rank]
     xor     edx, edx
-.rank_loop:
+.rank_i:
     cmp     edx, r14d
     jge     .rank_done
-    mov     r8d, dword [rax + rdx*4]
-    mov     dword [rcx + r8*4], edx
+    xor     r8d, r8d
+    xor     r9d, r9d
+.rank_j:
+    cmp     r9d, r14d
+    jge     .rank_store
+    mov     eax, dword [rsi + r9*4]
+    mov     r10d, dword [rsi + rdx*4]
+    cmp     eax, r10d
+    jl      .rank_less
+    jg      .rank_next
+    cmp     r9d, edx
+    jge     .rank_next
+.rank_less:
+    inc     r8d
+.rank_next:
+    inc     r9d
+    jmp     .rank_j
+.rank_store:
+    mov     dword [rcx + rdx*4], r8d
     inc     edx
-    jmp     .rank_loop
+    jmp     .rank_i
 .rank_done:
     lea     rdi, [rel mot_vis]
     mov     ecx, r14d
     xor     eax, eax
     rep     stosb
 
-    lea     rsi, [rel mot_lvl]
     lea     rdi, [rel mot_vis]
     lea     rcx, [rel mot_rank]
     xor     edx, edx                ; i
@@ -112,8 +124,7 @@ minimumOperations:
     cmp     byte [rdi + r9], 0
     jne     .cyc_next
     mov     byte [rdi + r9], 1
-    mov     r10d, dword [rsi + r9*4]
-    mov     r9d, dword [rcx + r10*4]
+    mov     r9d, dword [rcx + r9*4]
     jmp     .cyc_walk
 .cyc_next:
     inc     edx

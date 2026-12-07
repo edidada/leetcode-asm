@@ -20,6 +20,15 @@ section .text
 global countBadPairs
 countBadPairs:
     push    rbx
+    mov     rbx, rdi
+    lea     rdi, [rel cbp_keys]
+    xor     eax, eax
+    mov     ecx, 262144
+    rep stosq
+    lea     rdi, [rel cbp_cnt]
+    mov     ecx, 262144
+    rep stosd
+    mov     rdi, rbx
     lea     r10, [rel cbp_keys]
     lea     r11, [rel cbp_cnt]
     xor     r9d, r9d                ; good pairs count

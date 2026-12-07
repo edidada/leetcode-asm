@@ -16,6 +16,14 @@ section .text
 global shortestSequence
 shortestSequence:
     lea     r8, [rel ss_seen]
+    xor     ecx, ecx
+.clear_start:
+    cmp     ecx, edx
+    jg      .cleared_start
+    mov     byte [r8 + rcx], 0
+    inc     ecx
+    jmp     .clear_start
+.cleared_start:
     xor     r9d, r9d                ; distinct count in current group
     mov     r10d, 1                 ; answer = completed groups + 1
     xor     ecx, ecx                ; index

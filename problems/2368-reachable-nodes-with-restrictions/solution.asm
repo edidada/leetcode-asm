@@ -41,6 +41,14 @@ reachableNodes:
 .init_done:
     lea     r15, [rel rn_mark]
     xor     ecx, ecx
+.clear_mark:
+    cmp     ecx, r11d
+    jge     .clear_done
+    mov     byte [r15 + rcx], 0
+    inc     ecx
+    jmp     .clear_mark
+.clear_done:
+    xor     ecx, ecx
 .mark:
     cmp     ecx, r9d
     jge     .mark_done

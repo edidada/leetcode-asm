@@ -16,7 +16,7 @@ int main(void)
     CHECK_EQ_INT(maximumTastiness(a3, 4, 2), 0);
 
     int a4[] = {1, 2, 3, 4, 5};
-    CHECK_EQ_INT(maximumTastiness(a4, 5, 2), 1);
+    CHECK_EQ_INT(maximumTastiness(a4, 5, 2), 4);
 
     int a5[] = {1, 2, 3, 4, 5};
     CHECK_EQ_INT(maximumTastiness(a5, 5, 3), 2);

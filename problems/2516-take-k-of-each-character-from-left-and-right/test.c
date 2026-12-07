@@ -19,7 +19,7 @@ int main(void)
     CHECK_EQ_INT(takeCharacters(s4, 2), 6);
 
     char s5[] = "aabbcc";
-    CHECK_EQ_INT(takeCharacters(s5, 1), 3);
+    CHECK_EQ_INT(takeCharacters(s5, 1), 4);
 
     char s6[] = "abcba";
     CHECK_EQ_INT(takeCharacters(s6, 1), 3);

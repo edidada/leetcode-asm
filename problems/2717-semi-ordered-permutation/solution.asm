@@ -10,6 +10,8 @@ default rel
 section .text
 global semiOrderedPermutation
 semiOrderedPermutation:
+    cmp     esi, 1
+    jle     .zero
     xor     r8d, r8d                ; pos of 1
     xor     r9d, r9d                ; pos of n
     xor     ecx, ecx
@@ -36,6 +38,10 @@ semiOrderedPermutation:
     jl      .done
     dec     eax
 .done:
+    ret
+
+.zero:
+    xor     eax, eax
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits

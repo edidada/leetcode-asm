@@ -22,6 +22,15 @@ taskSchedulerII:
     push    r12
     push    r13
     mov     r12, rdx                ; space
+    mov     rbx, rdi
+    lea     rdi, [rel tsi_keys]
+    xor     eax, eax
+    mov     ecx, 262144
+    rep stosq
+    lea     rdi, [rel tsi_vals]
+    mov     ecx, 262144
+    rep stosq
+    mov     rdi, rbx
     lea     r10, [rel tsi_keys]
     lea     r11, [rel tsi_vals]
     xor     r8d, r8d                ; current day

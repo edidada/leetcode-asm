@@ -11,9 +11,9 @@ int main(void)
     int f1[] = {8, 5, 4, 3, 5};
     CHECK_EQ_INT(maximumProfit(p1, 5, f1, 5, 10), 6);
 
-    int p2[] = {6, 5, 5};
-    int f2[] = {12, 10, 9};
-    CHECK_EQ_INT(maximumProfit(p2, 3, f2, 3, 8), 6);
+    int p2[] = {2, 2, 5};
+    int f2[] = {3, 4, 10};
+    CHECK_EQ_INT(maximumProfit(p2, 3, f2, 3, 6), 5);
 
     int p3[] = {3, 4, 5};
     int f3[] = {6, 7, 8};

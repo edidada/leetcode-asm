@@ -18,22 +18,26 @@ int main(void)
                   (char *)"cd", (char *)"cd"};
     char *e1[] = {(char *)"abba", (char *)"cd"};
     int n1 = 0;
-    check_words(removeAnagrams(w1, 5, &n1), n1, e1, 2);
+    char **r1 = removeAnagrams(w1, 5, &n1);
+    check_words(r1, n1, e1, 2);
 
     char *w2[] = {(char *)"a", (char *)"b", (char *)"c",
                   (char *)"d", (char *)"e"};
     int n2 = 0;
-    check_words(removeAnagrams(w2, 5, &n2), n2, w2, 5);
+    char **r2 = removeAnagrams(w2, 5, &n2);
+    check_words(r2, n2, w2, 5);
 
     char *w3[] = {(char *)"a", (char *)"b", (char *)"a"};
     int n3 = 0;
-    check_words(removeAnagrams(w3, 3, &n3), n3, w3, 3);
+    char **r3 = removeAnagrams(w3, 3, &n3);
+    check_words(r3, n3, w3, 3);
 
     char *w4[] = {(char *)"ab", (char *)"ba", (char *)"cd",
                   (char *)"dc", (char *)"ef"};
     char *e4[] = {(char *)"ab", (char *)"cd", (char *)"ef"};
     int n4 = 0;
-    check_words(removeAnagrams(w4, 5, &n4), n4, e4, 3);
+    char **r4 = removeAnagrams(w4, 5, &n4);
+    check_words(r4, n4, e4, 3);
 
     puts("2273. Find Resultant Array After Removing Anagrams: OK");
     return 0;

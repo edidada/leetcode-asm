@@ -48,7 +48,7 @@ primeSubOperation:
     inc     ecx
     jmp     .sieve_outer
 .sieve_done:
-    test    r13d, r13d
+    cmp     r13d, 1
     jle     .good
 
     mov     r15d, r13d

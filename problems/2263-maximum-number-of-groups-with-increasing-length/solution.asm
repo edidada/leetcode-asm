@@ -7,10 +7,35 @@
 default rel
 
 section .text
-; 快速排序：rdi = 数组, esi = lo, edx = hi
+; 堆下沉：rdi = 数组, esi = 堆大小, edx = 根下标
+sift_down_max:
+.loop:
+    mov     eax, edx
+    lea     ecx, [rax*2 + 1]        ; left child
+    cmp     ecx, esi
+    jge     .done
+    mov     r8d, dword [rdi + rcx*4]
+    lea     r9d, [rcx + 1]
+    cmp     r9d, esi
+    jge     .child_ready
+    mov     r10d, dword [rdi + r9*4]
+    cmp     r10d, r8d
+    jle     .child_ready
+    mov     r8d, r10d
+    mov     ecx, r9d
+.child_ready:
+    cmp     r8d, dword [rdi + rdx*4]
+    jle     .done
+    mov     r10d, dword [rdi + rdx*4]
+    mov     dword [rdi + rdx*4], r8d
+    mov     dword [rdi + rcx*4], r10d
+    mov     edx, ecx
+    jmp     .loop
+.done:
+    ret
+
+; 堆排序：rdi = 数组, esi = 长度
 sort_int:
-    cmp     esi, edx
-    jge     .ret
     push    rbx
     push    r12
     push    r13
@@ -18,55 +43,44 @@ sort_int:
     push    r15
     mov     r12, rdi
     mov     r13d, esi
-    mov     r14d, edx
 
-    ; 选择中间元素作为 pivot，并交换到末尾
-    mov     eax, r13d
-    add     eax, r14d
-    shr     eax, 1
-    mov     ecx, dword [r12 + rax*4]
-    mov     edx, dword [r12 + r14*4]
-    mov     dword [r12 + rax*4], edx
-    mov     dword [r12 + r14*4], ecx
-    mov     r15d, dword [r12 + r14*4]
-
-    lea     ebx, [r13 - 1]          ; i = lo - 1
-    mov     r10d, r13d              ; j = lo
-.part_loop:
-    cmp     r10d, r14d
-    jge     .part_done
-    mov     eax, dword [r12 + r10*4]
-    cmp     eax, r15d
-    jge     .part_next
-    inc     ebx
-    mov     ecx, dword [r12 + rbx*4]
-    mov     dword [r12 + rbx*4], eax
-    mov     dword [r12 + r10*4], ecx
-.part_next:
-    inc     r10d
-    jmp     .part_loop
-.part_done:
-    inc     ebx
-    mov     eax, dword [r12 + rbx*4]
-    mov     ecx, dword [r12 + r14*4]
-    mov     dword [r12 + rbx*4], ecx
-    mov     dword [r12 + r14*4], eax
-
+    ; 建最大堆
+    mov     r14d, r13d
+    shr     r14d, 1
+    dec     r14d
+.build:
+    cmp     r14d, 0
+    jl      .build_done
     mov     rdi, r12
     mov     esi, r13d
-    lea     edx, [rbx - 1]
-    call    sort_int
-    mov     rdi, r12
-    lea     esi, [rbx + 1]
     mov     edx, r14d
-    call    sort_int
+    call    sift_down_max
+    dec     r14d
+    jmp     .build
+.build_done:
+    mov     r15d, r13d
+    dec     r15d                    ; end
+.sort_loop:
+    cmp     r15d, 0
+    jle     .done
+    mov     eax, dword [r12]
+    mov     ecx, dword [r12 + r15*4]
+    mov     dword [r12], ecx
+    mov     dword [r12 + r15*4], eax
 
+    mov     rdi, r12
+    mov     esi, r15d
+    xor     edx, edx
+    call    sift_down_max
+    dec     r15d
+    jmp     .sort_loop
+
+.done:
     pop     r15
     pop     r14
     pop     r13
     pop     r12
     pop     rbx
-.ret:
     ret
 
 global maxIncreasingGroups
@@ -77,8 +91,8 @@ maxIncreasingGroups:
     mov     r12, rdi
     mov     r13d, esi
 
-    mov     esi, 0
-    lea     edx, [r13 - 1]
+    mov     rdi, r12
+    mov     esi, r13d
     call    sort_int
 
     xor     ebx, ebx                ; groups

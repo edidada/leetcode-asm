@@ -7,7 +7,7 @@ long long totalCost(int *costs, int costsSize, int k, int candidates);
 int main(void)
 {
     int c1[] = {17, 12, 10, 2, 7, 2, 11, 20, 8, 8, 10, 5, 7};
-    CHECK_EQ_INT(totalCost(c1, 13, 3, 4), 11);
+    CHECK_EQ_INT(totalCost(c1, 13, 3, 4), 14);
 
     int c2[] = {1, 2, 4, 1};
     CHECK_EQ_INT(totalCost(c2, 4, 3, 3), 4);

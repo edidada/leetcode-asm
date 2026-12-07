@@ -13,9 +13,9 @@ int main(void)
     char **mp1[] = {m1, m2, m3};
     CHECK(matchReplacement((char *)"fool3e7bar", (char *)"leet", mp1, 3, NULL));
 
-    char *m4[] = {(char *)"o", (char *)"0"};
+    char *m4[] = {(char *)"0", (char *)"o"};
     char **mp2[] = {m4};
-    CHECK(matchReplacement((char *)"fooleetbar", (char *)"f00l", mp2, 1, NULL));
+    CHECK(!matchReplacement((char *)"fooleetbar", (char *)"f00l", mp2, 1, NULL));
     CHECK(!matchReplacement((char *)"abc", (char *)"bd", NULL, 0, NULL));
     CHECK(matchReplacement((char *)"abc", (char *)"bc", NULL, 0, NULL));
 

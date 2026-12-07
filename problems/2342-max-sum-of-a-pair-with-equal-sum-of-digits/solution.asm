@@ -18,6 +18,14 @@ maximumSum:
     push    r12
     mov     r12d, -1                ; best answer, -1 means no pair
     lea     r8, [rel ms_top]
+    mov     rdx, r8
+    xor     eax, eax
+    mov     r10d, 164
+.zero_top:
+    mov     dword [rdx], eax
+    add     rdx, 4
+    dec     r10d
+    jnz     .zero_top
     xor     ecx, ecx                ; index
 .loop:
     cmp     ecx, esi

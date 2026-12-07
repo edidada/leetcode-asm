@@ -37,6 +37,14 @@ destroyTargets:
     lea     r10, [rel dt_min]
     mov     r11d, TABLE_MASK
 
+    lea     rdi, [rel dt_keys]
+    xor     eax, eax
+    mov     ecx, TABLE_SIZE
+    rep stosq
+    lea     rdi, [rel dt_count]
+    mov     ecx, TABLE_SIZE
+    rep stosd
+
     xor     r13d, r13d              ; 下标
 .build:
     cmp     r13d, r14d

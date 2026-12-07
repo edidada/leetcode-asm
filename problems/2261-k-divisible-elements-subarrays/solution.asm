@@ -61,6 +61,7 @@ countDistinct:
     cmp     r8d, r13d
     jge     .next_start
 
+    lea     r11, [rel cd_pref]
     mov     eax, dword [r11 + r8*4 + 4]
     sub     eax, dword [r11 + rbp*4]
     cmp     eax, r14d
@@ -80,20 +81,36 @@ countDistinct:
     mov     rcx, rax
     shl     rcx, 4
     add     rcx, r10
-    mov     esi, dword [rcx + 8]
+    mov     esi, dword [rcx + 12]
     test    esi, esi
     jz      .insert
     cmp     qword [rcx], r9
     jne     .advance
     cmp     esi, edx
-    je      .skip
+    jne     .advance
+
+    ; 哈希和长度都相同时，逐元素确认是否为同一个子数组
+    xor     r11d, r11d
+.compare:
+    cmp     r11d, edx
+    jge     .skip
+    lea     esi, [rbp + r11]
+    mov     esi, dword [r12 + rsi*4]
+    mov     edi, dword [rcx + 8]
+    add     edi, r11d
+    cmp     esi, dword [r12 + rdi*4]
+    jne     .advance
+    inc     r11d
+    jmp     .compare
+
 .advance:
     inc     eax
     and     eax, 131071
     jmp     .probe
 .insert:
     mov     qword [rcx], r9
-    mov     dword [rcx + 8], edx
+    mov     dword [rcx + 8], ebp
+    mov     dword [rcx + 12], edx
     inc     ebx
 
 .skip:
