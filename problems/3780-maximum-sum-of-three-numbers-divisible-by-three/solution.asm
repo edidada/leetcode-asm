@@ -19,20 +19,20 @@ maxSumDivThree:
     xor     ecx, ecx
 .zero:
     cmp     ecx, 9
-    jge     .scan
+    jge     .scan_setup
     mov     dword [r8 + rcx * 4], 0
     inc     ecx
     jmp     .zero
-.scan:
+.scan_setup:
     xor     ecx, ecx
 .scan_loop:
     cmp     ecx, esi
     jge     .combos
-    mov     eax, dword [rdi + rcx * 4]
+    mov     r9d, dword [rdi + rcx * 4]
+    mov     eax, r9d
     xor     edx, edx
     mov     r10d, 3
     div     r10d
-    mov     r9d, eax
     imul    edx, edx, 12
     lea     rbx, [r8 + rdx]
     xor     r10d, r10d

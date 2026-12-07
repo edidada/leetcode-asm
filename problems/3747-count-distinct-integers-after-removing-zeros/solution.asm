@@ -64,7 +64,7 @@ countDistinctIntegers:
     inc     r10
 .ret:
     mov     rax, r10
-    add     rsp, 80
+    add     rsp, 64
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits

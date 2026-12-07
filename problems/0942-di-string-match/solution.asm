@@ -23,7 +23,9 @@ diStringMatch:
     inc     eax
     jmp     .slen
 .got:
-    mov     dword [r9], eax
+    mov     edx, eax
+    inc     edx
+    mov     dword [r9], edx
     mov     r11d, eax
     xor     ecx, ecx
     xor     r10d, r10d

@@ -9,10 +9,10 @@ default rel
 section .text
 global minimumDifference
 minimumDifference:
-    sub     rsp, 8
+    push    rbx
+    mov     rbx, rdx
     call    sort_int
-    add     rsp, 8
-    mov     ecx, edx
+    mov     ecx, ebx
     dec     ecx
     mov     r8d, 0x7fffffff
 .loop:
@@ -20,7 +20,7 @@ minimumDifference:
     jge     .done
     mov     eax, dword [rdi + rcx * 4]
     mov     r9d, ecx
-    sub     r9d, edx
+    sub     r9d, ebx
     inc     r9d
     mov     r10d, dword [rdi + r9 * 4]
     sub     eax, r10d
@@ -32,6 +32,7 @@ minimumDifference:
     jmp     .loop
 .done:
     mov     eax, r8d
+    pop     rbx
     ret
 
 sort_int:

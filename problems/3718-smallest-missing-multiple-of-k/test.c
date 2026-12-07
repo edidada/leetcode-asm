@@ -10,7 +10,7 @@ int main(void)
 
     CHECK_EQ_INT(smallestMissingMultiple(a, 5, 2), 10);
     CHECK_EQ_INT(smallestMissingMultiple(b, 5, 5), 5);
-    CHECK_EQ_INT(smallestMissingMultiple(c, 3, 2), 2);
+    CHECK_EQ_INT(smallestMissingMultiple(c, 3, 2), 8);
 
     puts("3718. Smallest Missing Multiple of K: OK");
     return 0;

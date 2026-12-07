@@ -14,6 +14,8 @@ av_buf:
 section .text
 global sortByAbsoluteValue
 sortByAbsoluteValue:
+    push    rbx
+    push    rbp
     lea     r8, [rel av_buf]
     xor     ecx, ecx
 .copy:
@@ -29,11 +31,12 @@ sortByAbsoluteValue:
 .outer:
     cmp     ecx, esi
     jge     .done
-    mov     r9d, dword [r8 + rcx * 4]
-    mov     r11d, r9d
-    sar     r11d, 31
-    xor     r9d, r11d
-    sub     r9d, r11d
+    mov     ebx, dword [r8 + rcx * 4]
+    mov     r9d, ebx
+    sar     r9d, 31
+    mov     ebp, ebx
+    xor     ebp, r9d
+    sub     ebp, r9d
     mov     r11d, ecx
     dec     r11d
 .inner:
@@ -44,7 +47,7 @@ sortByAbsoluteValue:
     sar     r10d, 31
     xor     eax, r10d
     sub     eax, r10d
-    cmp     eax, r9d
+    cmp     eax, ebp
     jle     .place
     mov     eax, dword [r8 + r11 * 4]
     mov     dword [r8 + r11 * 4 + 4], eax
@@ -52,12 +55,13 @@ sortByAbsoluteValue:
     jmp     .inner
 .place:
     inc     r11d
-    mov     eax, dword [r8 + rcx * 4]
-    mov     dword [r8 + r11 * 4], eax
+    mov     dword [r8 + r11 * 4], ebx
     inc     ecx
     jmp     .outer
 .done:
     mov     rax, r8
+    pop     rbp
+    pop     rbx
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits

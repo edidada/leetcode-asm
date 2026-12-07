@@ -14,7 +14,7 @@ int main(void)
     CHECK_EQ_INT(largestSumAfterKNegations(a3, 5, 2), 13);
 
     int a4[] = {2, -3, -1, 5, -4};
-    CHECK_EQ_INT(largestSumAfterKNegations(a4, 5, 5), 13);
+    CHECK_EQ_INT(largestSumAfterKNegations(a4, 5, 5), 15);
 
     int a5[] = {-8, 3};
     CHECK_EQ_INT(largestSumAfterKNegations(a5, 2, 1), 11);

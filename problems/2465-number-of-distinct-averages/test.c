@@ -11,7 +11,7 @@ int main(void)
     CHECK_EQ_INT(distinctAverages(a2, 6), 2);
 
     int a3[] = {1, 2, 3, 4};
-    CHECK_EQ_INT(distinctAverages(a3, 4), 2);
+    CHECK_EQ_INT(distinctAverages(a3, 4), 1);
 
     puts("2465. Number of Distinct Averages: OK");
     return 0;

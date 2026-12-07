@@ -20,7 +20,7 @@ findDuplicate:
     mov     ecx, dword [rdi + rcx * 4]
     cmp     eax, ecx
     jne     .step
-    xor     r8d, r8d
+    mov     r8d, dword [rdi]
 .entry:
     cmp     r8d, eax
     je      .found

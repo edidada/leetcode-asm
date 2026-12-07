@@ -1,6 +1,6 @@
 ; LeetCode 2644. Maximum Difference by Remapping a Digit
 ; int minMaxDifference(int num)
-; 最大数：把第一个非 9 的数字全改成 9；最小数：把首位数字全改成 0。
+; 最大数：把第一个非 9 的数字（按数值）全部改成 9；最小数：把首位数字（按数值）全部改成 0。
 ;
 ; System V AMD64 ABI
 
@@ -38,24 +38,27 @@ minMaxDifference:
     jmp     .sig_find
 .sig_done:
     mov     r9d, ecx
-.max_find:
+    mov     r11d, dword [r8 + rcx * 4]
+    mov     r10d, -1
+.max_loop:
     cmp     ecx, 9
-    jge     .max_none
-    cmp     dword [r8 + rcx * 4], 9
-    jne     .max_have
+    jge     .mb_setup
+    mov     edx, dword [r8 + rcx * 4]
+    cmp     edx, 9
+    je      .max_next
+    mov     r10d, edx
+    jmp     .mb_setup
+.max_next:
     inc     ecx
-    jmp     .max_find
-.max_none:
-    mov     ecx, -1
-.max_have:
-    mov     r10d, ecx
+    jmp     .max_loop
+.mb_setup:
     xor     eax, eax
     mov     ecx, r9d
 .mb:
     cmp     ecx, 9
     jge     .mb_done
     mov     edx, dword [r8 + rcx * 4]
-    cmp     ecx, r10d
+    cmp     edx, r10d
     jne     .mb_store
     mov     edx, 9
 .mb_store:
@@ -71,7 +74,7 @@ minMaxDifference:
     cmp     ecx, 9
     jge     .mn_done
     mov     edx, dword [r8 + rcx * 4]
-    cmp     ecx, r9d
+    cmp     edx, r11d
     jne     .mn_store
     xor     edx, edx
 .mn_store:
@@ -80,9 +83,8 @@ minMaxDifference:
     inc     ecx
     jmp     .mn
 .mn_done:
-    mov     edx, ebx
-    sub     edx, eax
-    mov     eax, edx
+    sub     eax, ebx
+    neg     eax
     pop     rbx
     ret
 

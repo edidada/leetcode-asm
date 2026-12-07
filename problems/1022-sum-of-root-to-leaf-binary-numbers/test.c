@@ -26,7 +26,7 @@ int main(void)
     t0c.right = &t1b;
     t1.left = &t0a;
     t1.right = &t0b;
-    CHECK_EQ_INT(sumRootToLeaf(&t1), 8);
+    CHECK_EQ_INT(sumRootToLeaf(&t1), 9);
 
     puts("1022. Sum of Root To Leaf Binary Numbers: OK");
     return 0;

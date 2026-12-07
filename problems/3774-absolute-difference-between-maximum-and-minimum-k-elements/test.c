@@ -10,7 +10,7 @@ int main(void)
 
     CHECK_EQ_INT(absDifference(a, 4, 2), 5);
     CHECK_EQ_INT(absDifference(b, 1, 1), 0);
-    CHECK_EQ_INT(absDifference(c, 5, 2), 7);
+    CHECK_EQ_INT(absDifference(c, 5, 2), 6);
 
     puts("3774. Absolute Difference Between Maximum and Minimum K Elements: OK");
     return 0;

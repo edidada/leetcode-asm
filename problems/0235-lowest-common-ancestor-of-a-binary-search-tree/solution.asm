@@ -22,6 +22,8 @@ lowestCommonAncestor:
     jmp     .found
 .p_ge:
     cmp     r9d, eax
+    jle     .found
+    cmp     r8d, eax
     jg      .go_right
     jmp     .found
 .go_left:

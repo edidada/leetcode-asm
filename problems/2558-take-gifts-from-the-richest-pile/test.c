@@ -11,7 +11,7 @@ int main(void)
     CHECK(pickGifts(a2, 4, 4) == 4);
 
     int a3[] = {9, 4, 1};
-    CHECK(pickGifts(a3, 3, 1) == 11);
+    CHECK(pickGifts(a3, 3, 1) == 8);
 
     puts("2558. Take Gifts From the Richest Pile: OK");
     return 0;
