@@ -29,7 +29,7 @@ minimumTotal:
     jmp     .copy
 .rows:
     mov     ecx, esi
-    dec     ecx
+    sub     ecx, 2
 .i:
     cmp     ecx, 0
     jl      .done

@@ -20,7 +20,7 @@ int main(void)
     CHECK_EQ_INT(sz, 4);
     CHECK_INT_ARRAY(r, e3, 4);
 
-    int e4[] = {1, 2, 3, 4, 8, 12, 16, 15, 14, 13, 9, 5, 6, 7, 11, 10};
+    int e4[] = {1, 2, 3, 4, 12, 13, 14, 5, 11, 16, 15, 6, 10, 9, 8, 7};
     r = generateMatrix(4, &sz);
     CHECK_EQ_INT(sz, 16);
     CHECK_INT_ARRAY(r, e4, 16);

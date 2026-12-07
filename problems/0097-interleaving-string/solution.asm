@@ -1,17 +1,15 @@
 ; LeetCode 97. Interleaving String
 ; int isInterleave(char *s1, char *s2, char *s3)
-; 一维滚动布尔 DP。
+; 二维布尔 DP（静态 256x256 表，行跨度 1024 字节）。
 ;
 ; System V AMD64 ABI: rdi = s1, rsi = s2, rdx = s3
 
 default rel
 
 section .bss
-align 4
-il_prev:
-    resd 256
-il_cur:
-    resd 256
+align 16
+il_dp:
+    resd 65536
 
 section .text
 global isInterleave
@@ -21,6 +19,8 @@ isInterleave:
     push    r13
     push    r14
     push    r15
+    push    rbp
+    sub     rsp, 8
     mov     r12, rdi
     mov     r13, rsi
     mov     r14, rdx
@@ -31,11 +31,11 @@ isInterleave:
     inc     r15d
     jmp     .l1
 .l1_done:
-    xor     ebx, ebx
+    xor     ebp, ebp
 .l2:
-    cmp     byte [r13 + rbx], 0
+    cmp     byte [r13 + rbp], 0
     je      .l2_done
-    inc     ebx
+    inc     ebp
     jmp     .l2
 .l2_done:
     xor     ecx, ecx
@@ -46,29 +46,26 @@ isInterleave:
     jmp     .l3
 .l3_done:
     mov     eax, r15d
-    add     eax, ebx
+    add     eax, ebp
     cmp     eax, ecx
     jne     .fail
-    lea     r8, [rel il_prev]
-    lea     r9, [rel il_cur]
+    lea     r8, [rel il_dp]
     mov     dword [r8], 1
-    mov     ecx, 1
+    xor     ecx, ecx
 .row0:
-    cmp     ecx, ebx
+    cmp     ecx, ebp
     jge     .rows
-    mov     eax, dword [r8 + rcx * 4 - 4]
-    mov     edx, ecx
-    dec     edx
-    movzx   r10d, byte [r13 + rdx]
-    cmp     r10b, byte [r14 + rdx]
+    mov     eax, dword [r8 + rcx * 4]
+    movzx   edx, byte [r13 + rcx]
+    cmp     dl, byte [r14 + rcx]
     jne     .row0_zero
     test    eax, eax
     jz      .row0_zero
-    mov     dword [r8 + rcx * 4], 1
-    jmp     .row0_next
+    mov     dword [r8 + rcx * 4 + 4], 1
+    inc     ecx
+    jmp     .row0
 .row0_zero:
-    mov     dword [r8 + rcx * 4], 0
-.row0_next:
+    mov     dword [r8 + rcx * 4 + 4], 0
     inc     ecx
     jmp     .row0
 .rows:
@@ -76,62 +73,69 @@ isInterleave:
 .i:
     cmp     ecx, r15d
     jg      .finish
+    mov     eax, ecx
+    shl     eax, 10
+    lea     rbx, [r8 + rax]
+    mov     eax, dword [rbx - 1024]
     mov     edx, ecx
     dec     edx
-    mov     eax, dword [r8]
-    movzx   r10d, byte [r12 + rdx]
-    cmp     r10b, byte [r14 + rdx]
+    movzx   r9d, byte [r12 + rdx]
+    cmp     r9b, byte [r14 + rdx]
     jne     .i_zero
     test    eax, eax
     jz      .i_zero
-    mov     dword [r9], 1
+    mov     dword [rbx], 1
     jmp     .j_setup
 .i_zero:
-    mov     dword [r9], 0
+    mov     dword [rbx], 0
 .j_setup:
     mov     r11d, 1
 .j:
-    cmp     r11d, ebx
-    jg      .swap
+    cmp     r11d, ebp
+    jg      .next_i
     mov     edx, ecx
     add     edx, r11d
     dec     edx
-    mov     eax, dword [r9 + r11 * 4 - 4]
-    movzx   r10d, byte [r13 + r11 * 4 - 4]
-    cmp     r10b, byte [r14 + rdx]
+    mov     eax, dword [rbx + r11 * 4 - 4]
+    movzx   r9d, byte [r13 + r11 - 1]
+    cmp     r9b, byte [r14 + rdx]
     jne     .try_up
     test    eax, eax
     jnz     .set_one
 .try_up:
-    mov     eax, dword [r8 + r11 * 4]
+    mov     eax, dword [rbx + r11 * 4 - 1024]
     mov     edx, ecx
     dec     edx
     add     edx, r11d
-    movzx   r10d, byte [r12 + rdx]
-    cmp     r10b, byte [r14 + rdx]
+    movzx   r9d, byte [r12 + rdx - 1]
+    cmp     r9b, byte [r14 + rdx]
     jne     .set_zero
     test    eax, eax
     jz      .set_zero
 .set_one:
-    mov     dword [r9 + r11 * 4], 1
+    mov     dword [rbx + r11 * 4], 1
     jmp     .j_next
 .set_zero:
-    mov     dword [r9 + r11 * 4], 0
+    mov     dword [rbx + r11 * 4], 0
 .j_next:
     inc     r11d
     jmp     .j
-.swap:
-    mov     rax, r8
-    mov     r8, r9
-    mov     r9, rax
+.next_i:
     inc     ecx
     jmp     .i
 .finish:
-    mov     eax, dword [r8 + rbx * 4]
+    movsxd  rax, r15d
+    shl     rax, 10
+    movsxd  rdx, ebp
+    shl     rdx, 2
+    add     rax, rdx
+    mov     eax, dword [r8 + rax]
     jmp     .out
 .fail:
     xor     eax, eax
 .out:
+    add     rsp, 8
+    pop     rbp
     pop     r15
     pop     r14
     pop     r13
