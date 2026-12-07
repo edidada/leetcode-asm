@@ -15,7 +15,7 @@ int main(void)
 
     char *m4[] = {(char *)"0", (char *)"o"};
     char **mp2[] = {m4};
-    CHECK(!matchReplacement((char *)"fooleetbar", (char *)"f00l", mp2, 1, NULL));
+    CHECK(matchReplacement((char *)"fooleetbar", (char *)"f00l", mp2, 1, NULL));
     CHECK(!matchReplacement((char *)"abc", (char *)"bd", NULL, 0, NULL));
     CHECK(matchReplacement((char *)"abc", (char *)"bc", NULL, 0, NULL));
 
