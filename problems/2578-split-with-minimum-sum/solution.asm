@@ -1,84 +1,72 @@
 ; LeetCode 2578. Split With Minimum Sum
 ; int splitNum(int num)
-; 把数字位升序排序后交替分配给两个数，得到和最小的拆分。
+; 把数字拆成各位，升序排序后交替分配到两个数中（先放较小的一半），
+; 这样高位分到更小的数字，两个数之和最小。
 ;
-; System V AMD64 ABI
+; System V AMD64 ABI: edi = num, 返回值 eax
 
 default rel
-
-section .bss
-align 4
-ss_digits:
-    resd 16
 
 section .text
 global splitNum
 splitNum:
-    lea     r8, [rel ss_digits]
+    sub     rsp, 32                 ; 数字缓冲区
     mov     eax, edi
+    lea     r8, [rsp]
     xor     ecx, ecx
-.extract:
-    test    eax, eax
-    jz      .sort_setup
-    xor     edx, edx
     mov     r9d, 10
-    div     r9d
-    mov     dword [r8 + rcx * 4], edx
-    inc     ecx
-    jmp     .extract
-.sort_setup:
-    mov     esi, ecx
-    mov     rdi, r8
-    sub     rsp, 8
-    call    sort_int
-    add     rsp, 8
-    xor     eax, eax
+.conv:
     xor     edx, edx
-    xor     ecx, ecx
-.build:
-    cmp     ecx, esi
-    jge     .done
-    mov     r8d, dword [rdi + rcx * 4]
-    mov     r9d, ecx
-    and     r9d, 1
-    jz      .to_a
-    imul    edx, edx, 10
-    add     edx, r8d
-    jmp     .next
-.to_a:
-    imul    eax, eax, 10
-    add     eax, r8d
-.next:
+    div     r9d
+    mov     byte [r8 + rcx], dl
     inc     ecx
-    jmp     .build
-.done:
-    add     eax, edx
-    ret
+    test    eax, eax
+    jnz     .conv
 
-sort_int:
-    mov     ecx, 1
+    ; 插入排序（升序）
+    mov     r10d, 1
 .outer:
-    cmp     ecx, esi
-    jge     .done
-    mov     eax, dword [rdi + rcx * 4]
-    mov     edx, ecx
+    cmp     r10d, ecx
+    jge     .sorted
+    movzx   r11d, byte [r8 + r10]
+    mov     edx, r10d
     dec     edx
 .inner:
     cmp     edx, 0
     jl      .place
-    mov     r8d, dword [rdi + rdx * 4]
-    cmp     r8d, eax
+    movzx   eax, byte [r8 + rdx]
+    cmp     eax, r11d
     jle     .place
-    mov     dword [rdi + rdx * 4 + 4], r8d
+    mov     byte [r8 + rdx + 1], al
     dec     edx
     jmp     .inner
 .place:
-    mov     r9d, edx
-    inc     r9d
-    mov     dword [rdi + r9 * 4], eax
-    inc     ecx
+    movsxd  rax, edx
+    mov     byte [r8 + rax + 1], r11b
+    inc     r10d
     jmp     .outer
+.sorted:
+    xor     eax, eax                ; 第一个数
+    xor     r9d, r9d                ; 第二个数
+    xor     edx, edx
+.acc:
+    cmp     edx, ecx
+    jge     .done
+    movzx   r11d, byte [r8 + rdx]
+    test    edx, 1
+    jnz     .odd
+    imul    eax, eax, 10
+    add     eax, r11d
+    jmp     .next
+.odd:
+    imul    r9d, r9d, 10
+    add     r9d, r11d
+.next:
+    inc     edx
+    jmp     .acc
 .done:
+    add     eax, r9d
+    add     rsp, 32
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits
