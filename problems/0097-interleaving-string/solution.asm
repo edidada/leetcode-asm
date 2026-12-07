@@ -105,9 +105,11 @@ isInterleave:
 .try_up:
     mov     eax, dword [rbx + r11 * 4 - 1024]
     mov     edx, ecx
-    dec     edx
     add     edx, r11d
-    movzx   r9d, byte [r12 + rdx - 1]
+    dec     edx
+    mov     r10d, ecx
+    dec     r10d
+    movzx   r9d, byte [r12 + r10]
     cmp     r9b, byte [r14 + rdx]
     jne     .set_zero
     test    eax, eax
