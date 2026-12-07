@@ -23,7 +23,7 @@ pickGifts:
     cmp     r13d, 0
     jle     .sum_setup
     xor     eax, eax
-    mov     ecx, 0x7fffffff
+    mov     ecx, -2147483648
     xor     r8d, r8d
     xor     r9d, r9d
 .find_max:

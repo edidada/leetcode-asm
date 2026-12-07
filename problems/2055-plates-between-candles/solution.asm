@@ -110,8 +110,10 @@ platesBetweenCandles:
     xor     esi, esi
     cmp     edx, eax
     jge     .store
+    mov     edi, edx
     mov     esi, dword [r8 + rax*4]
-    lea     edx, [rdi + 1]
+    mov     edx, edi
+    inc     edx
     sub     esi, dword [r8 + rdx*4]
 .store:
     mov     dword [r11 + rcx*4], esi

@@ -10,7 +10,7 @@ int main(void)
     CHECK_STR_EQ(minimizeResult("12+34"), "1(2+3)4");
     CHECK_STR_EQ(minimizeResult("999+999"), "(999+999)");
     CHECK_STR_EQ(minimizeResult("1+1"), "(1+1)");
-    CHECK_STR_EQ(minimizeResult("56+7"), "1(6+7)");
+    CHECK_STR_EQ(minimizeResult("56+7"), "(56+7)");
 
     puts("2232. Minimize Result by Adding Parentheses to Expression: OK");
     return 0;

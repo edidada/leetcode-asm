@@ -1,7 +1,7 @@
 ; LeetCode 2070. Most Beautiful Item for Each Query
 ; int *maximumBeauty(int **items, int itemsSize, int *itemsColSize,
 ;                    int *queries, int queriesSize, int *returnSize)
-; 把 (price, beauty) 打包成 64 位 key 排序，预处理价格前缀最大 beauty，
+; 把 (price, beauty) 打包成 64 位 key 后插入排序，预处理价格前缀最大 beauty，
 ; 每个查询二分最后一个 price <= query 的物品。
 ;
 ; System V AMD64 ABI:
@@ -20,72 +20,6 @@ beauty_result:
     resd 100000
 
 section .text
-
-; void q_sift(unsigned long long *a, int start, int end)
-q_sift:
-    mov     eax, esi
-    mov     r8, qword [rdi + rax*8]
-.loop:
-    lea     ecx, [rax*2 + 1]
-    cmp     ecx, edx
-    jge     .place
-    lea     r9d, [rcx + 1]
-    cmp     r9d, edx
-    jge     .no_right
-    mov     r10, qword [rdi + rcx*8]
-    mov     r11, qword [rdi + r9*8]
-    cmp     r11, r10
-    jbe     .no_right
-    mov     ecx, r9d
-.no_right:
-    mov     r10, qword [rdi + rcx*8]
-    cmp     r8, r10
-    jae     .place
-    mov     qword [rdi + rax*8], r10
-    mov     eax, ecx
-    jmp     .loop
-.place:
-    mov     qword [rdi + rax*8], r8
-    ret
-
-; void q_sort(unsigned long long *a, int n)
-q_sort:
-    push    rbx
-    push    r12
-    push    r13
-    mov     rbx, rdi
-    mov     r12d, esi
-    cmp     r12d, 2
-    jl      .done
-    mov     r13d, r12d
-    shr     r13d, 1
-    dec     r13d
-.build:
-    mov     rdi, rbx
-    mov     esi, r13d
-    mov     edx, r12d
-    call    q_sift
-    dec     r13d
-    jns     .build
-    mov     r13d, r12d
-    dec     r13d
-.extract:
-    mov     rax, qword [rbx]
-    mov     rcx, qword [rbx + r13*8]
-    mov     qword [rbx], rcx
-    mov     qword [rbx + r13*8], rax
-    mov     rdi, rbx
-    xor     esi, esi
-    mov     edx, r13d
-    call    q_sift
-    dec     r13d
-    jnz     .extract
-.done:
-    pop     r13
-    pop     r12
-    pop     rbx
-    ret
-
 global maximumBeauty
 maximumBeauty:
     push    rbx
@@ -94,11 +28,11 @@ maximumBeauty:
     push    r14
     push    r15
 
-    mov     rbx, rdi                ; items
-    mov     r12d, esi               ; itemsSize
-    mov     r13, rcx                ; queries
-    mov     r14d, r8d               ; queriesSize
-    mov     r15, r9                 ; returnSize
+    mov     rbx, rdi
+    mov     r12d, esi
+    mov     r13, rcx
+    mov     r14d, r8d
+    mov     r15, r9
 
     lea     r8, [rel beauty_keys]
     xor     ecx, ecx
@@ -106,27 +40,44 @@ maximumBeauty:
     cmp     ecx, r12d
     jge     .sort
     mov     rax, qword [rbx + rcx*8]
-    movsxd  rdx, dword [rax]        ; price
+    movsxd  rdx, dword [rax]
     shl     rdx, 32
-    mov     r9d, dword [rax + 4]    ; beauty
+    mov     r9d, dword [rax + 4]
     or      rdx, r9
     mov     qword [r8 + rcx*8], rdx
     inc     ecx
     jmp     .build_keys
 
 .sort:
-    lea     rdi, [rel beauty_keys]
-    mov     esi, r12d
-    call    q_sort
+    mov     ecx, 1
+.outer:
+    cmp     ecx, r12d
+    jge     .prefix_setup
+    mov     rdx, qword [r8 + rcx*8]
+    mov     r9d, ecx
+    dec     r9d
+.inner:
+    cmp     r9d, 0
+    jl      .place
+    mov     rax, qword [r8 + r9*8]
+    cmp     rax, rdx
+    jle     .place
+    mov     qword [r8 + r9*8 + 8], rax
+    dec     r9d
+    jmp     .inner
+.place:
+    inc     r9d
+    mov     qword [r8 + r9*8], rdx
+    inc     ecx
+    jmp     .outer
 
-    ; 价格升序下的前缀最大 beauty
-    lea     r8, [rel beauty_keys]
+.prefix_setup:
     lea     r9, [rel beauty_best]
     xor     ecx, ecx
     xor     r10d, r10d
 .prefix:
     cmp     ecx, r12d
-    jge     .queries
+    jge     .query_setup
     mov     eax, dword [r8 + rcx*8]
     cmp     eax, r10d
     jle     .prefix_store
@@ -136,26 +87,23 @@ maximumBeauty:
     inc     ecx
     jmp     .prefix
 
-.queries:
-    lea     r8, [rel beauty_keys]
-    lea     r9, [rel beauty_best]
+.query_setup:
     lea     r10, [rel beauty_result]
     xor     ecx, ecx
 .query_loop:
     cmp     ecx, r14d
     jge     .done
     mov     rax, qword [r13 + rcx*8]
-    mov     r11d, dword [rax]       ; query price
-
-    xor     esi, esi                ; lo
-    mov     edi, r12d               ; hi
+    mov     r11d, dword [rax]
+    xor     esi, esi
+    mov     edi, r12d
 .bs:
     cmp     esi, edi
     jge     .bs_done
     lea     eax, [rsi + rdi]
     shr     eax, 1
     mov     rdx, qword [r8 + rax*8]
-    sar     rdx, 32                 ; price
+    sar     rdx, 32
     cmp     edx, r11d
     jle     .go_right
     mov     edi, eax

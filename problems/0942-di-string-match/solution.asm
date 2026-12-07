@@ -26,11 +26,12 @@ diStringMatch:
     mov     edx, eax
     inc     edx
     mov     dword [r9], edx
+    mov     esi, eax
     mov     r11d, eax
     xor     ecx, ecx
     xor     r10d, r10d
 .loop:
-    cmp     ecx, r11d
+    cmp     ecx, esi
     jge     .tail
     mov     al, byte [rdi + rcx]
     cmp     al, 73

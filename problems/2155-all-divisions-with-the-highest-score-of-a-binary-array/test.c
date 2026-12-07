@@ -35,7 +35,7 @@ int main(void)
     int e5[] = {1};
     r = maxScoreIndices(a5, 1, &rs);
     CHECK_EQ_INT(rs, 1);
-    CHECK_INT_ARRAY(r, e5, 2);
+    CHECK_INT_ARRAY(r, e5, 1);
 
     puts("2155. All Divisions With the Highest Score of a Binary Array: OK");
     return 0;

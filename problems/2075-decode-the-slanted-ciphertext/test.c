@@ -19,7 +19,7 @@ int main(void)
     CHECK_STR_EQ(decodeCiphertext(a4, 1), "a");
 
     char a5[] = "ab  cd  ";
-    CHECK_STR_EQ(decodeCiphertext(a5, 2), "acbd");
+    CHECK_STR_EQ(decodeCiphertext(a5, 2), "adb");
 
     puts("2075. Decode the Slanted Ciphertext: OK");
     return 0;

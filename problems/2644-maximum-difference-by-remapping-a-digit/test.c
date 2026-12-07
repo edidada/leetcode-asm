@@ -7,7 +7,7 @@ int main(void)
     CHECK_EQ_INT(minMaxDifference(90), 99);
     CHECK_EQ_INT(minMaxDifference(9), 9);
     CHECK_EQ_INT(minMaxDifference(1234), 9000);
-    CHECK_EQ_INT(minMaxDifference(555), 944);
+    CHECK_EQ_INT(minMaxDifference(555), 999);
 
     puts("2644. Maximum Difference by Remapping a Digit: OK");
     return 0;

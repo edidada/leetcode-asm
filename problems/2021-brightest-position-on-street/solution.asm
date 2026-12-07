@@ -99,11 +99,13 @@ brightestPosition:
     mov     r9d, dword [rax + 4]    ; range
     lea     edx, [rcx*2]
 
-    ; 起点事件： (position, +1)
-    mov     r10, r8
-    shl     r10, 32
-    or      r10, 1
-    mov     qword [r13 + rdx*8], r10
+    ; 起点事件： (position - range, +1)
+    movsxd  r10, r9d
+    mov     r11, r8
+    sub     r11, r10
+    shl     r11, 32
+    or      r11, 1
+    mov     qword [r13 + rdx*8], r11
 
     ; 终点事件： (position + range + 1, -1)
     movsxd  r11, r9d

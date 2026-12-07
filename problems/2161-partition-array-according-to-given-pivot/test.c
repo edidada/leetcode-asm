@@ -14,7 +14,7 @@ int main(void)
     CHECK_INT_ARRAY(r, e1, 7);
 
     int a2[] = {-3, 4, 5, 2, -7};
-    int e2[] = {-3, 2, -7, 5, 4};
+    int e2[] = {-3, 2, -7, 4, 5};
     r = pivotArray(a2, 5, 3, &rs);
     CHECK_EQ_INT(rs, 5);
     CHECK_INT_ARRAY(r, e2, 5);
