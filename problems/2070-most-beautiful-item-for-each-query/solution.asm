@@ -93,8 +93,7 @@ maximumBeauty:
 .query_loop:
     cmp     ecx, r14d
     jge     .done
-    mov     rax, qword [r13 + rcx*8]
-    mov     r11d, dword [rax]
+    mov     r11d, dword [r13 + rcx*4]
     xor     esi, esi
     mov     edi, r12d
 .bs:

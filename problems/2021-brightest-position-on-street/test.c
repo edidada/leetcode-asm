@@ -19,7 +19,7 @@ int main(void)
     int d1[] = {1, 2};
     int *l3[] = {d1};
     int c3[] = {2};
-    CHECK_EQ_INT(brightestPosition(l3, 1, c3), 1);
+    CHECK_EQ_INT(brightestPosition(l3, 1, c3), -1);
 
     int e1[] = {-2, 1}, e2[] = {2, 1};
     int *l4[] = {e1, e2};
