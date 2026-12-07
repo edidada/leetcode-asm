@@ -14,7 +14,7 @@ int main(void)
     CHECK_EQ_INT(largestRectangleArea(c, 1), 1);
 
     int d[] = {5, 4, 3, 2, 1};
-    CHECK_EQ_INT(largestRectangleArea(d, 5), 12);
+    CHECK_EQ_INT(largestRectangleArea(d, 5), 9);
 
     puts("84. Largest Rectangle in Histogram: OK");
     return 0;

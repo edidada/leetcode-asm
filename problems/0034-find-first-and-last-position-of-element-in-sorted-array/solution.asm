@@ -46,6 +46,9 @@ searchRange:
 .lb_done:
     test    r10d, r10d
     js      .out
+    mov     eax, dword [rdi + r10 * 4]
+    cmp     eax, edx
+    jne     .out
     mov     dword [r11], r10d
     xor     r8d, r8d
     mov     r9d, esi
