@@ -6,6 +6,7 @@
     .globl  search
     .type   search, @function
 search:
+    movl    %edx, %r9d            # save target (edx is reused for mid below)
     xorl    %eax, %eax            # lo = 0
     movl    %esi, %ecx            # hi = numsSize
 .Lloop:
@@ -16,7 +17,7 @@ search:
     shrl    $1, %edx
     addl    %eax, %edx            # mid = lo + (hi - lo) / 2
     movl    (%rdi,%rdx,4), %r8d
-    cmpl    %edx, %r8d            # nums[mid] - target
+    cmpl    %r9d, %r8d            # nums[mid] - target
     je      .Lfound
     jl      .Lgo_right            # nums[mid] < target
     movl    %edx, %ecx            # nums[mid] > target: hi = mid
