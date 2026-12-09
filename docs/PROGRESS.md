@@ -4,22 +4,22 @@
 
 ## 总览
 
-- 已完成：**1362 道**
-- 题号范围：1 - 3890
+- 已完成：**1394 道**
+- 题号范围：1 - 4092
 - 最近更新：2026-12-09
-- 最近一次批量新增：19 道（3823 - 3890，按题号升序）
+- 最近一次批量新增：51 道（3823 - 4092，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
-| 2026-12-09 | 19 | 1362 | 本批 3823 - 3890 |
-| 2026-12-09 | 40 | 1343 | 上一批 3652 - 3819 |
-| 2026-12-09 | 100 | 1303 | 上一批 3380 - 3649 |
+| 2026-12-09 | 51 | 1394 | 本轮 3823 - 4092 |
+| 2026-12-09 | 19 | 1362 | 3823 - 3890 |
+| 2026-12-09 | 40 | 1343 | 3652 - 3819 |
+| 2026-12-09 | 100 | 1303 | 3380 - 3649 |
 | 2026-12-08 | 100 | 1203 | |
-| 2026-12-08 | 100 | 1103 | 之后有若干 fix 提交 |
 
-## 本批新增题目（19）
+## 本批新增题目（51）
 
 | 题号 | 题目 | 目录 |
 |---|---|---|| 3823 | Reverse Letters Then Special Characters in a String | `3823-reverse-letters-then-special-characters-in-a-string` |
@@ -41,3 +41,35 @@
 | 3884 | First Matching Character From Both Ends | `3884-first-matching-character-from-both-ends` |
 | 3889 | Mirror Frequency Distance | `3889-mirror-frequency-distance` |
 | 3890 | Integers With Multiple Sum of Two Cubes | `3890-integers-with-multiple-sum-of-two-cubes` |
+| 3894 | Traffic Signal Color | `3894-traffic-signal-color` |
+| 3895 | Count Digit Appearances | `3895-count-digit-appearances` |
+| 3896 | Minimum Operations to Transform Array into Alternating Prime | `3896-minimum-operations-to-transform-array-into-alternating-prime` |
+| 3898 | Find the Degree of Each Vertex | `3898-find-the-degree-of-each-vertex` |
+| 3903 | Smallest Stable Index I | `3903-smallest-stable-index-i` |
+| 3904 | Smallest Stable Index II | `3904-smallest-stable-index-ii` |
+| 3908 | Valid Digit Number | `3908-valid-digit-number` |
+| 3909 | Compare Sums of Bitonic Parts | `3909-compare-sums-of-bitonic-parts` |
+| 3912 | Valid Elements in an Array | `3912-valid-elements-in-an-array` |
+| 3913 | Sort Vowels by Frequency | `3913-sort-vowels-by-frequency` |
+| 3917 | Count Indices With Opposite Parity | `3917-count-indices-with-opposite-parity` |
+| 3918 | Sum of Primes Between Number and Its Reverse | `3918-sum-of-primes-between-number-and-its-reverse` |
+| 3921 | Score Validator | `3921-score-validator` |
+| 3925 | Concatenate Array With Reverse | `3925-concatenate-array-with-reverse` |
+| 3927 | Minimize Array Sum Using Divisible Replacements | `3927-minimize-array-sum-using-divisible-replacements` |
+| 3931 | Check Adjacent Digit Differences | `3931-check-adjacent-digit-differences` |
+| 3932 | Count K-th Roots in a Range | `3932-count-k-th-roots-in-a-range` |
+| 3936 | Minimum Swaps to Move Zeros to End | `3936-minimum-swaps-to-move-zeros-to-end` |
+| 3937 | Minimum Operations to Make Array Modulo Alternating I | `3937-minimum-operations-to-make-array-modulo-alternating-i` |
+| 3940 | Limit Occurrences in Sorted Array | `3940-limit-occurrences-in-sorted-array` |
+| 3941 | Password Strength | `3941-password-strength` |
+| 3945 | Digit Frequency Score | `3945-digit-frequency-score` |
+| 3950 | Exactly One Consecutive Set Bits Pair | `3950-exactly-one-consecutive-set-bits-pair` |
+| 3954 | Sum of Compatible Numbers in Range I | `3954-sum-of-compatible-numbers-in-range-i` |
+| 3959 | Check Good Integer | `3959-check-good-integer` |
+| 3978 | Unique Middle Element | `3978-unique-middle-element` |
+| 3982 | Sum of Integers with Maximum Digit Range | `3982-sum-of-integers-with-maximum-digit-range` |
+| 3986 | Number of Elapsed Seconds Between Two Times | `3986-number-of-elapsed-seconds-between-two-times` |
+| 4000 | Largest Integer With Given Digit Sum | `4000-largest-integer-with-given-digit-sum` |
+| 4030 | Check ASCII Palindromic | `4030-check-ascii-palindromic` |
+| 4088 | Difference Between Peaks and Valleys | `4088-difference-between-peaks-and-valleys` |
+| 4092 | Binary Digit Score | `4092-binary-digit-score` |
