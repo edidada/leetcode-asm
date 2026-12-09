@@ -4,23 +4,39 @@
 
 ## 总览
 
-- 已完成：**1408 道**
-- 题号范围：1 - 4092
+- 已完成：**1417 道**
+- 题号范围：1 - 4097
 - 最近更新：2026-12-09
-- 最近一次批量新增：14 道（补齐 824 - 1282 旧号段空缺）
+- 最近一次批量新增：9 道（免费难题储备中难度 <= 1220 的一档）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-09 | 9 | 1417 | 4070 - 4097 与旧号空缺 |
 | 2026-12-09 | 14 | 1408 | 补齐旧号空缺（824 - 1282） |
-| 2026-12-09 | 51 | 1394 | 本轮 3823 - 4092 |
+| 2026-12-09 | 51 | 1394 | 3823 - 4092 |
 | 2026-12-09 | 19 | 1362 | 3823 - 3890 |
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 | 2026-12-09 | 100 | 1303 | 3380 - 3649 |
-| 2026-12-08 | 100 | 1203 | |
 
-## 本批新增题目（14）
+## 本批新增题目（9）
+
+| 题号 | 题目 | 目录 |
+|---|---|---|
+| 4078 | Three Fibonacci Sum | `4078-three-fibonacci-sum` |
+| 2469 | Convert the Temperature | `2469-convert-the-temperature` |
+| 4070 | Minimum Rotations to Dial a Number I | `4070-minimum-rotations-to-dial-a-number-i` |
+| 4038 | Count Integers Appearing in a Single Block | `4038-count-integers-appearing-in-a-single-block` |
+| 4097 | Minimum Value of Merged Integers | `4097-minimum-value-of-merged-integers` |
+| 4020 | Elevator Requests I | `4020-elevator-requests-i` |
+| 1491 | Average Salary Excluding the Minimum and Maximum Salary | `1491-average-salary-excluding-the-minimum-and-maximum-salary` |
+| 1436 | Destination City | `1436-destination-city` |
+| 4010 | Maximize Pair Strength Using GCD | `4010-maximize-pair-strength-using-gcd` |
+
+
+
+## 上一批新增题目（14）
 
 | 题号 | 题目 | 目录 |
 |---|---|---|
