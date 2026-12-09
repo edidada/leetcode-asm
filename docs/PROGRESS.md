@@ -4,23 +4,40 @@
 
 ## 总览
 
-- 已完成：**1417 道**
+- 已完成：**1427 道**
 - 题号范围：1 - 4097
 - 最近更新：2026-12-09
-- 最近一次批量新增：9 道（免费难题储备中难度 <= 1220 的一档）
+- 最近一次批量新增：10 道（1200 - 4083 区间的免费简单题）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-09 | 10 | 1427 | 免费简单题（1200 - 4083） |
 | 2026-12-09 | 9 | 1417 | 4070 - 4097 与旧号空缺 |
 | 2026-12-09 | 14 | 1408 | 补齐旧号空缺（824 - 1282） |
 | 2026-12-09 | 51 | 1394 | 3823 - 4092 |
 | 2026-12-09 | 19 | 1362 | 3823 - 3890 |
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
-| 2026-12-09 | 100 | 1303 | 3380 - 3649 |
 
-## 本批新增题目（9）
+## 本批新增题目（10）
+
+| 题号 | 题目 | 目录 |
+|---|---|---|
+| 4056 | Number of Intersecting Interval Pairs I | `4056-number-of-intersecting-interval-pairs-i` |
+| 4024 | Nearest Available Drone | `4024-nearest-available-drone` |
+| 4065 | Rearrange Array by Removing Distinct Values | `4065-rearrange-array-by-removing-distinct-values` |
+| 4061 | Minimum Queen Moves to Reach Target | `4061-minimum-queen-moves-to-reach-target` |
+| 4083 | Minimum Deletions to Make Array Sharp | `4083-minimum-deletions-to-make-array-sharp` |
+| 4014 | Minimum Total Price After Applying Discounts | `4014-minimum-total-price-after-applying-discounts` |
+| 2418 | Sort the People | `2418-sort-the-people` |
+| 1200 | Minimum Absolute Difference | `1200-minimum-absolute-difference` |
+| 2215 | Find the Difference of Two Arrays | `2215-find-the-difference-of-two-arrays` |
+| 4043 | Count Rotations With Exactly K Equal Adjacent Pairs | `4043-count-rotations-with-exactly-k-equal-adjacent-pairs` |
+
+
+
+## 上一批新增题目（9）
 
 | 题号 | 题目 | 目录 |
 |---|---|---|
