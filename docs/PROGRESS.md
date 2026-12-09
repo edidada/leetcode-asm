@@ -4,22 +4,43 @@
 
 ## 总览
 
-- 已完成：**1394 道**
+- 已完成：**1408 道**
 - 题号范围：1 - 4092
 - 最近更新：2026-12-09
-- 最近一次批量新增：51 道（3823 - 4092，按题号升序）
+- 最近一次批量新增：14 道（补齐 824 - 1282 旧号段空缺）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-09 | 14 | 1408 | 补齐旧号空缺（824 - 1282） |
 | 2026-12-09 | 51 | 1394 | 本轮 3823 - 4092 |
 | 2026-12-09 | 19 | 1362 | 3823 - 3890 |
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 | 2026-12-09 | 100 | 1303 | 3380 - 3649 |
 | 2026-12-08 | 100 | 1203 | |
 
-## 本批新增题目（51）
+## 本批新增题目（14）
+
+| 题号 | 题目 | 目录 |
+|---|---|---|
+| 830 | Positions of Large Groups | `0830-positions-of-large-groups` |
+| 824 | Goat Latin | `0824-goat-latin` |
+| 852 | Peak Index in a Mountain Array | `0852-peak-index-in-a-mountain-array` |
+| 867 | Transpose Matrix | `0867-transpose-matrix` |
+| 921 | Minimum Add to Make Parentheses Valid | `0921-minimum-add-to-make-parentheses-valid` |
+| 925 | Long Pressed Name | `0925-long-pressed-name` |
+| 929 | Unique Email Addresses | `0929-unique-email-addresses` |
+| 973 | K Closest Points to Origin | `0973-k-closest-points-to-origin` |
+| 985 | Sum of Even Numbers After Queries | `0985-sum-of-even-numbers-after-queries` |
+| 1002 | Find Common Characters | `1002-find-common-characters` |
+| 1037 | Valid Boomerang | `1037-valid-boomerang` |
+| 1184 | Distance Between Bus Stops | `1184-distance-between-bus-stops` |
+| 1196 | How Many Apples Can You Put into the Basket | `1196-how-many-apples-can-you-put-into-the-basket` |
+| 1282 | Group the People Given the Group Size They Belong To | `1282-group-the-people-given-the-group-size-they-belong-to` |
+
+
+## 上一批新增题目（51）
 
 | 题号 | 题目 | 目录 |
 |---|---|---|| 3823 | Reverse Letters Then Special Characters in a String | `3823-reverse-letters-then-special-characters-in-a-string` |
