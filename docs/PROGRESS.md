@@ -4,15 +4,17 @@
 
 ## 总览
 
-- 已完成：**1447 道**
+- 已完成：**1467 道**
 - 题号范围：1 - 4097
 - 最近更新：2026-12-10
-- 最近一次批量新增：10 道（832 - 4052 区间的免费简单题）
+- 最近一次批量新增：10 道（819 - 2545 区间的免费简单题）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-10 | 10 | 1467 | 免费简单题（819 - 2545） |
+| 2026-12-10 | 10 | 1457 | 免费简单题（1078 - 4125） |
 | 2026-12-10 | 10 | 1447 | 免费简单题（832 - 4052） |
 | 2026-12-10 | 10 | 1437 | 免费简单题（989 - 4074） |
 | 2026-12-09 | 10 | 1427 | 免费简单题（1200 - 4083） |
@@ -23,6 +25,38 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（10）
+
+| 题号 | 题目 | 目录 |
+|---|---|---|
+| 2545 | Sort the Students by Their Kth Score | `2545-sort-the-students-by-their-kth-score` |
+| 819 | Most Common Word | `0819-most-common-word` |
+| 953 | Verifying an Alien Dictionary | `0953-verifying-an-alien-dictionary` |
+| 1338 | Reduce Array Size to The Half | `1338-reduce-array-size-to-the-half` |
+| 2022 | Convert 1D Array Into 2D Array | `2022-convert-1d-array-into-2d-array` |
+| 804 | Unique Morse Code Words | `0804-unique-morse-code-words` |
+| 1710 | Maximum Units on a Truck | `1710-maximum-units-on-a-truck` |
+| 2500 | Delete Greatest Value in Each Row | `2500-delete-greatest-value-in-each-row` |
+| 3963 | Create Grid With Exactly One Path | `3963-create-grid-with-exactly-one-path` |
+| 2225 | Find Players With Zero or One Losses | `2225-find-players-with-zero-or-one-losses` |
+
+## 上一批新增题目（10）
+
+| 题号 | 题目 | 目录 |
+|---|---|---|
+| 4120 | Count Dominant Elements | `4120-count-dominant-elements` |
+| 4125 | Find the Mirror Exception | `4125-find-the-mirror-exception` |
+| 2785 | Sort Vowels in a String | `2785-sort-vowels-in-a-string` |
+| 1447 | Simplified Fractions | `1447-simplified-fractions` |
+| 2363 | Merge Similar Items | `2363-merge-similar-items` |
+| 2138 | Divide a String Into Groups of Size k | `2138-divide-a-string-into-groups-of-size-k` |
+| 1078 | Occurrences After Bigram | `1078-occurrences-after-bigram` |
+| 3968 | Maximum Manhattan Distance After All Moves | `3968-maximum-manhattan-distance-after-all-moves` |
+| 2570 | Merge Two 2D Arrays by Summing Values | `2570-merge-two-2d-arrays-by-summing-values` |
+| 1481 | Least Number of Unique Integers after K Removals | `1481-least-number-of-unique-integers-after-k-removals` |
+
+
+
+## 上一批新增题目（10）
 
 | 题号 | 题目 | 目录 |
 |---|---|---|
