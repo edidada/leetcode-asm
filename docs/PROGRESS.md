@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1427 道**
+- 已完成：**1437 道**
 - 题号范围：1 - 4097
-- 最近更新：2026-12-09
-- 最近一次批量新增：10 道（1200 - 4083 区间的免费简单题）
+- 最近更新：2026-12-10
+- 最近一次批量新增：10 道（989 - 4074 区间的免费简单题）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-10 | 10 | 1437 | 免费简单题（989 - 4074） |
 | 2026-12-09 | 10 | 1427 | 免费简单题（1200 - 4083） |
 | 2026-12-09 | 9 | 1417 | 4070 - 4097 与旧号空缺 |
 | 2026-12-09 | 14 | 1408 | 补齐旧号空缺（824 - 1282） |
@@ -21,6 +22,23 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（10）
+
+| 题号 | 题目 | 目录 |
+|---|---|---|
+| 1773 | Count Items Matching a Rule | `1773-count-items-matching-a-rule` |
+| 1441 | Build an Array With Stack Operations | `1441-build-an-array-with-stack-operations` |
+| 4048 | Count Values with Equally Spaced Occurrences I | `4048-count-values-with-equally-spaced-occurrences-i` |
+| 1408 | String Matching in an Array | `1408-string-matching-in-an-array` |
+| 4074 | Maximum Product Pair With Target Sum | `4074-maximum-product-pair-with-target-sum` |
+| 989 | Add to Array-Form of Integer | `0989-add-to-array-form-of-integer` |
+| 3838 | Weighted Word Mapping | `3838-weighted-word-mapping` |
+| 4006 | Count Valid Prefixes | `4006-count-valid-prefixes` |
+| 4034 | Minimum Bishop Moves to Reach Target | `4034-minimum-bishop-moves-to-reach-target` |
+| 3992 | Rearrange String to Avoid Character Pair | `3992-rearrange-string-to-avoid-character-pair` |
+
+
+
+## 上一批新增题目（10）
 
 | 题号 | 题目 | 目录 |
 |---|---|---|
