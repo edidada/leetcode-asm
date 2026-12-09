@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1437 道**
+- 已完成：**1447 道**
 - 题号范围：1 - 4097
 - 最近更新：2026-12-10
-- 最近一次批量新增：10 道（989 - 4074 区间的免费简单题）
+- 最近一次批量新增：10 道（832 - 4052 区间的免费简单题）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-10 | 10 | 1447 | 免费简单题（832 - 4052） |
 | 2026-12-10 | 10 | 1437 | 免费简单题（989 - 4074） |
 | 2026-12-09 | 10 | 1427 | 免费简单题（1200 - 4083） |
 | 2026-12-09 | 9 | 1417 | 4070 - 4097 与旧号空缺 |
@@ -22,6 +23,23 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（10）
+
+| 题号 | 题目 | 目录 |
+|---|---|---|
+| 3875 | Construct Uniform Parity Array I | `3875-construct-uniform-parity-array-i` |
+| 2788 | Split Strings by Separator | `2788-split-strings-by-separator` |
+| 832 | Flipping an Image | `0832-flipping-an-image` |
+| 4052 | Cyclically Shift Rows and Columns | `4052-cyclically-shift-rows-and-columns` |
+| 1833 | Maximum Ice Cream Bars | `1833-maximum-ice-cream-bars` |
+| 2194 | Cells in a Range on an Excel Sheet | `2194-cells-in-a-range-on-an-excel-sheet` |
+| 2177 | Find Three Consecutive Integers That Sum to a Given Number | `2177-find-three-consecutive-integers-that-sum-to-a-given-number` |
+| 884 | Uncommon Words from Two Sentences | `0884-uncommon-words-from-two-sentences` |
+| 3996 | Even Number of Knight Moves | `3996-even-number-of-knight-moves` |
+| 3974 | Maximum Total Sum of K Selected Elements | `3974-maximum-total-sum-of-k-selected-elements` |
+
+
+
+## 上一批新增题目（10）
 
 | 题号 | 题目 | 目录 |
 |---|---|---|
