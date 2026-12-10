@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1491 道**
+- 已完成：**1510 道**
 - 题号范围：1 - 4097
 - 最近更新：2026-12-10
-- 最近一次批量新增：14 道（748 - 769 区间的免费题，按题号升序）
+- 最近一次批量新增：19 道（773 - 807 区间的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-10 | 19 | 1510 | 按题号升序（773 - 807） |
 | 2026-12-10 | 14 | 1491 | 按题号升序（748 - 769） |
 | 2026-12-10 | 10 | 1477 | 免费简单题（999 - 3979） |
 | 2026-12-10 | 10 | 1467 | 免费简单题（819 - 2545） |
@@ -26,7 +27,31 @@
 | 2026-12-09 | 19 | 1362 | 3823 - 3890 |
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
-## 本批新增题目（14）
+## 本批新增题目（19）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 773 | Sliding Puzzle | `0773-sliding-puzzle` |
+| 775 | Global and Local Inversions | `0775-global-and-local-inversions` |
+| 777 | Swap Adjacent in LR String | `0777-swap-adjacent-in-lr-string` |
+| 778 | Swim in Rising Water | `0778-swim-in-rising-water` |
+| 779 | K-th Symbol in Grammar | `0779-k-th-symbol-in-grammar` |
+| 780 | Reaching Points | `0780-reaching-points` |
+| 781 | Rabbits in Forest | `0781-rabbits-in-forest` |
+| 784 | Letter Case Permutation | `0784-letter-case-permutation` |
+| 787 | Cheapest Flights Within K Stops | `0787-cheapest-flights-within-k-stops` |
+| 788 | Rotated Digits | `0788-rotated-digits` |
+| 789 | Escape The Ghosts | `0789-escape-the-ghosts` |
+| 790 | Domino and Tromino Tiling | `0790-domino-and-tromino-tiling` |
+| 791 | Custom Sort String | `0791-custom-sort-string` |
+| 792 | Number of Matching Subsequences | `0792-number-of-matching-subsequences` |
+| 794 | Valid Tic-Tac-Toe State | `0794-valid-tic-tac-toe-state` |
+| 795 | Number of Subarrays with Bounded Maximum | `0795-number-of-subarrays-with-bounded-maximum` |
+| 797 | All Paths From Source to Target | `0797-all-paths-from-source-to-target` |
+| 799 | Champagne Tower | `0799-champagne-tower` |
+| 807 | Max Increase to Keep City Skyline | `0807-max-increase-to-keep-city-skyline` |
+
+## 上一批新增题目（14）
 
 | 题号 | 题目 | 目录 |
 |---|---|---|
