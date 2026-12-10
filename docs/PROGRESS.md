@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1690 道**
+- 已完成：**1719 道**
 - 题号范围：1 - 4125
-- 最近更新：2026-12-10
-- 最近一次批量新增：29 道（1209 - 1276 区间的免费题，按题号升序）
+- 最近更新：2026-12-11
+- 最近一次批量新增：29 道（1277 - 1334 区间的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-11 | 29 | 1719 | 按题号升序（1277 - 1334，跳过 1279/1281/1282/1286/1290/1293 等付费与设计类题目） |
 | 2026-12-10 | 29 | 1690 | 按题号升序（1209 - 1276，跳过 1264/1265/1266 等付费与设计类题目） |
 | 2026-12-10 | 29 | 1661 | 按题号升序（1095 - 1203，跳过 1096/1146/1157/1172/1178 设计类与交互题） |
 | 2026-12-10 | 29 | 1633 | 按题号升序（1029 - 1094，跳过 1037/1038 付费题） |
@@ -35,6 +36,40 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（29）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 1277 | Count Square Submatrices with All Ones | `1277-count-square-submatrices-with-all-ones` |
+| 1278 | Palindrome Partitioning III | `1278-palindrome-partitioning-iii` |
+| 1283 | Find the Smallest Divisor Given a Threshold | `1283-find-the-smallest-divisor-given-a-threshold` |
+| 1284 | Minimum Number of Flips to Convert Binary Matrix to Zero Matrix | `1284-minimum-number-of-flips-to-convert-binary-matrix-to-zero-matrix` |
+| 1288 | Remove Covered Intervals | `1288-remove-covered-intervals` |
+| 1289 | Minimum Falling Path Sum II | `1289-minimum-falling-path-sum-ii` |
+| 1291 | Sequential Digits | `1291-sequential-digits` |
+| 1292 | Maximum Side Length of a Square with Sum Less than or Equal to Threshold | `1292-maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold` |
+| 1296 | Divide Array in Sets of K Consecutive Numbers | `1296-divide-array-in-sets-of-k-consecutive-numbers` |
+| 1298 | Maximum Candies You Can Get from Boxes | `1298-maximum-candies-you-can-get-from-boxes` |
+| 1301 | Number of Paths with Max Score | `1301-number-of-paths-with-max-score` |
+| 1302 | Deepest Leaves Sum | `1302-deepest-leaves-sum` |
+| 1306 | Jump Game III | `1306-jump-game-iii` |
+| 1307 | Verbal Arithmetic Puzzle | `1307-verbal-arithmetic-puzzle` |
+| 1310 | XOR Queries of a Subarray | `1310-xor-queries-of-a-subarray` |
+| 1311 | Get Watched Videos by Your Friends | `1311-watched-videos-by-friends` |
+| 1312 | Minimum Insertion Steps to Make a String Palindrome | `1312-minimum-insertion-steps-to-make-a-string-palindrome` |
+| 1314 | Matrix Block Sum | `1314-matrix-block-sum` |
+| 1315 | Sum of Nodes with Even-Valued Grandparent | `1315-sum-of-nodes-with-even-valued-grandparent` |
+| 1318 | Minimum Flips to Make a OR b Equal to c | `1318-minimum-flips-to-make-a-or-b-equal-to-c` |
+| 1319 | Number of Operations to Make Network Connected | `1319-number-of-operations-to-make-network-connected` |
+| 1320 | Minimum Distance to Type a Word Using Two Fingers | `1320-minimum-distance-to-type-a-word-using-two-fingers` |
+| 1325 | Delete Leaves With a Given Value | `1325-delete-leaves-with-a-given-value` |
+| 1326 | Minimum Number of Taps to Open to Water a Garden | `1326-minimum-number-of-taps-to-open-to-water-a-garden` |
+| 1328 | Break a Palindrome | `1328-break-a-palindrome` |
+| 1329 | Sort the Matrix Diagonally | `1329-sort-the-matrix-diagonally` |
+| 1330 | Reverse Subarray To Maximize Array Value | `1330-reverse-subarray-to-maximize-array-value` |
+| 1333 | Filter Restaurants by Vegan-Friendly, Price and Distance | `1333-filter-restaurants-by-vegan-friendly-price-and-distance` |
+| 1334 | Find the City With the Smallest Number of Neighbors at a Threshold Distance | `1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance` |
+
+## 上一批新增题目（29）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
