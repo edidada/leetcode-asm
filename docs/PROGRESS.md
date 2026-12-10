@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1604 道**
+- 已完成：**1633 道**
 - 题号范围：1 - 4125
 - 最近更新：2026-12-10
-- 最近一次批量新增：29 道（981 - 1027 区间的免费题，按题号升序）
+- 最近一次批量新增：29 道（1029 - 1094 区间的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-10 | 29 | 1633 | 按题号升序（1029 - 1094，跳过 1037/1038 付费题） |
 | 2026-12-10 | 29 | 1604 | 按题号升序（981 - 1027） |
 | 2026-12-10 | 29 | 1575 | 按题号升序（915 - 980） |
 | 2026-12-10 | 29 | 1547 | 按题号升序（840 - 914） |
@@ -32,6 +33,40 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（29）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 1029 | Two City Scheduling | `1029-two-city-scheduling` |
+| 1030 | Matrix Cells in Distance Order | `1030-matrix-cells-in-distance-order` |
+| 1031 | Maximum Sum of Two Non-Overlapping Subarrays | `1031-maximum-sum-of-two-non-overlapping-subarrays` |
+| 1032 | Stream of Characters | `1032-stream-of-characters` |
+| 1033 | Moving Stones Until Consecutive | `1033-moving-stones-until-consecutive` |
+| 1034 | Coloring A Border | `1034-coloring-a-border` |
+| 1035 | Uncrossed Lines | `1035-uncrossed-lines` |
+| 1036 | Escape a Large Maze | `1036-escape-a-large-maze` |
+| 1039 | Minimum Score Triangulation of Polygon | `1039-minimum-score-triangulation-of-polygon` |
+| 1040 | Moving Stones Until Consecutive II | `1040-moving-stones-until-consecutive-ii` |
+| 1041 | Robot Bounded In Circle | `1041-robot-bounded-in-circle` |
+| 1042 | Flower Planting With No Adjacent | `1042-flower-planting-with-no-adjacent` |
+| 1043 | Partition Array for Maximum Sum | `1043-partition-array-for-maximum-sum` |
+| 1048 | Longest String Chain | `1048-longest-string-chain` |
+| 1049 | Last Stone Weight II | `1049-last-stone-weight-ii` |
+| 1052 | Grumpy Bookstore Owner | `1052-grumpy-bookstore-owner` |
+| 1053 | Previous Permutation With One Swap | `1053-previous-permutation-with-one-swap` |
+| 1054 | Distant Barcodes | `1054-distant-barcodes` |
+| 1072 | Flip Columns For Maximum Number of Equal Rows | `1072-flip-columns-for-maximum-number-of-equal-rows` |
+| 1073 | Adding Two Negabinary Numbers | `1073-adding-two-negabinary-numbers` |
+| 1074 | Number of Submatrices That Sum to Target | `1074-number-of-submatrices-that-sum-to-target` |
+| 1079 | Letter Tile Possibilities | `1079-letter-tile-possibilities` |
+| 1080 | Insufficient Nodes in Root to Leaf Paths | `1080-insufficient-nodes-in-root-to-leaf-paths` |
+| 1081 | Smallest Subsequence of Distinct Characters | `1081-smallest-subsequence-of-distinct-characters` |
+| 1090 | Largest Values From Labels | `1090-largest-values-from-labels` |
+| 1091 | Shortest Path in Binary Matrix | `1091-shortest-path-in-binary-matrix` |
+| 1092 | Shortest Common Supersequence | `1092-shortest-common-supersequence` |
+| 1093 | Statistics from a Large Sample | `1093-statistics-from-a-large-sample` |
+| 1094 | Car Pooling | `1094-car-pooling` |
+
+## 上一批新增题目（29）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
