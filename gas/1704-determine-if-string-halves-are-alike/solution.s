@@ -21,6 +21,7 @@ halvesAreAlike:
     shrl    $1, %edx                # half = length / 2
     xorl    %r8d, %r8d              # vowels in first half
     xorl    %r9d, %r9d              # vowels in second half
+    xorl    %ecx, %ecx
 
 .Lha_first:
     cmpl    %edx, %ecx
