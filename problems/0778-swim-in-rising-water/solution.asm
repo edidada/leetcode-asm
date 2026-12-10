@@ -77,7 +77,8 @@ reach:
     mov     ecx, r14d
     rep     stosb
 
-    mov     eax, [rbx]
+    mov     rsi, [rbx]
+    mov     eax, [rsi]
     cmp     eax, [rel g_t]
     jg      .fail
     mov     byte [rel g_vis], 1
