@@ -1,0 +1,18 @@
+# 2144. Minimum Cost of Buying Candies With Discount（GAS 版）
+
+[LeetCode](https://leetcode.com/problems/minimum-cost-of-buying-candies-with-discount/)
+
+## 思路
+
+降序排列后每买两颗最贵的就免费拿一颗，即跳过每组第三个。
+
+## GAS 要点
+
+- 公共逻辑抽成 .L 局部子程序，用 call 复用。
+- 入口遵循 System V AMD64 ABI，`.globl` / `.type` / `.size` 导出符号，末尾用 `.section .note.GNU-stack,"",@progbits` 标记栈不可执行。
+
+## 复杂度
+
+- 时间：O(n log n)
+- 空间：O(1)
+
