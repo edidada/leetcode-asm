@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1575 道**
-- 题号范围：1 - 4097
+- 已完成：**1604 道**
+- 题号范围：1 - 4125
 - 最近更新：2026-12-10
-- 最近一次批量新增：29 道（915 - 980 区间的免费题，按题号升序）
+- 最近一次批量新增：29 道（981 - 1027 区间的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-10 | 29 | 1604 | 按题号升序（981 - 1027） |
 | 2026-12-10 | 29 | 1575 | 按题号升序（915 - 980） |
 | 2026-12-10 | 29 | 1547 | 按题号升序（840 - 914） |
 | 2026-12-10 | 8 | 1518 | 按题号升序（809 - 838） |
@@ -31,6 +32,40 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（29）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 981 | Time Based Key-Value Store | `0981-time-based-key-value-store` |
+| 982 | Triples with Bitwise AND Equal To Zero | `0982-triples-with-bitwise-and-equal-to-zero` |
+| 983 | Minimum Cost For Tickets | `0983-minimum-cost-for-tickets` |
+| 984 | String Without AAA or BBB | `0984-string-without-aaa-or-bbb` |
+| 986 | Interval List Intersections | `0986-interval-list-intersections` |
+| 988 | Smallest String Starting From Leaf | `0988-smallest-string-starting-from-leaf` |
+| 990 | Satisfiability of Equality Equations | `0990-satisfiability-of-equality-equations` |
+| 991 | Broken Calculator | `0991-broken-calculator` |
+| 992 | Subarrays with K Different Integers | `0992-subarrays-with-k-different-integers` |
+| 994 | Rotting Oranges | `0994-rotting-oranges` |
+| 995 | Minimum Number of K Consecutive Bit Flips | `0995-minimum-number-of-k-consecutive-bit-flips` |
+| 996 | Number of Squareful Arrays | `0996-number-of-squareful-arrays` |
+| 1000 | Minimum Cost to Merge Stones | `1000-minimum-cost-to-merge-stones` |
+| 1001 | Grid Illumination | `1001-grid-illumination` |
+| 1004 | Max Consecutive Ones III | `1004-max-consecutive-ones-iii` |
+| 1006 | Clumsy Factorial | `1006-clumsy-factorial` |
+| 1007 | Minimum Domino Rotations For Equal Row | `1007-minimum-domino-rotations-for-equal-row` |
+| 1010 | Pairs of Songs With Total Durations Divisible by 60 | `1010-pairs-of-songs-with-total-durations-divisible-by-60` |
+| 1011 | Capacity To Ship Packages Within D Days | `1011-capacity-to-ship-packages-within-d-days` |
+| 1012 | Numbers With Repeated Digits | `1012-numbers-with-repeated-digits` |
+| 1013 | Partition Array Into Three Parts With Equal Sum | `1013-partition-array-into-three-parts-with-equal-sum` |
+| 1014 | Best Sightseeing Pair | `1014-best-sightseeing-pair` |
+| 1015 | Smallest Integer Divisible by K | `1015-smallest-integer-divisible-by-k` |
+| 1017 | Convert to Base -2 | `1017-convert-to-base-2` |
+| 1020 | Number of Enclaves | `1020-number-of-enclaves` |
+| 1023 | Camelcase Matching | `1023-camelcase-matching` |
+| 1024 | Video Stitching | `1024-video-stitching` |
+| 1026 | Maximum Difference Between Node and Ancestor | `1026-maximum-difference-between-node-and-ancestor` |
+| 1027 | Longest Arithmetic Subsequence | `1027-longest-arithmetic-subsequence` |
+
+## 上一批新增题目（29）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
