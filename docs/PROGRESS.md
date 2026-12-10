@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1467 道**
+- 已完成：**1477 道**
 - 题号范围：1 - 4097
 - 最近更新：2026-12-10
-- 最近一次批量新增：10 道（819 - 2545 区间的免费简单题）
+- 最近一次批量新增：10 道（999 - 3979 区间的免费简单题）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-10 | 10 | 1477 | 免费简单题（999 - 3979） |
 | 2026-12-10 | 10 | 1467 | 免费简单题（819 - 2545） |
 | 2026-12-10 | 10 | 1457 | 免费简单题（1078 - 4125） |
 | 2026-12-10 | 10 | 1447 | 免费简单题（832 - 4052） |
@@ -25,6 +26,21 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（10）
+
+| 题号 | 题目 | 目录 |
+|---|---|---|
+| 1343 | Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold | `1343-number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold` |
+| 999 | Available Captures for Rook | `0999-available-captures-for-rook` |
+| 3857 | Minimum Cost to Split into Ones | `3857-minimum-cost-to-split-into-ones` |
+| 1344 | Angle Between Hands of a Clock | `1344-angle-between-hands-of-a-clock` |
+| 1476 | Subrectangle Queries | `1476-subrectangle-queries` |
+| 3979 | Maximum Valid Pair Sum | `3979-maximum-valid-pair-sum` |
+| 1324 | Print Words Vertically | `1324-print-words-vertically` |
+| 2373 | Largest Local Values in a Matrix | `2373-largest-local-values-in-a-matrix` |
+| 1471 | The k Strongest Values in an Array | `1471-the-k-strongest-values-in-an-array` |
+| 1128 | Number of Equivalent Domino Pairs | `1128-number-of-equivalent-domino-pairs` |
+
+## 上一批新增题目（10）
 
 | 题号 | 题目 | 目录 |
 |---|---|---|
