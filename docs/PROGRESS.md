@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1477 道**
+- 已完成：**1491 道**
 - 题号范围：1 - 4097
 - 最近更新：2026-12-10
-- 最近一次批量新增：10 道（999 - 3979 区间的免费简单题）
+- 最近一次批量新增：14 道（748 - 769 区间的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-10 | 14 | 1491 | 按题号升序（748 - 769） |
 | 2026-12-10 | 10 | 1477 | 免费简单题（999 - 3979） |
 | 2026-12-10 | 10 | 1467 | 免费简单题（819 - 2545） |
 | 2026-12-10 | 10 | 1457 | 免费简单题（1078 - 4125） |
@@ -25,7 +26,26 @@
 | 2026-12-09 | 19 | 1362 | 3823 - 3890 |
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
-## 本批新增题目（10）
+## 本批新增题目（14）
+
+| 题号 | 题目 | 目录 |
+|---|---|---|
+| 748 | Shortest Completing Word | `0748-shortest-completing-word` |
+| 749 | Contain Virus | `0749-contain-virus` |
+| 752 | Open the Lock | `0752-open-the-lock` |
+| 753 | Cracking the Safe | `0753-cracking-the-safe` |
+| 754 | Reach a Number | `0754-reach-a-number` |
+| 756 | Pyramid Transition Matrix | `0756-pyramid-transition-matrix` |
+| 757 | Set Intersection Size At Least Two | `0757-set-intersection-size-at-least-two` |
+| 761 | Special Binary String | `0761-special-binary-string` |
+| 763 | Partition Labels | `0763-partition-labels` |
+| 764 | Largest Plus Sign | `0764-largest-plus-sign` |
+| 765 | Couples Holding Hands | `0765-couples-holding-hands` |
+| 767 | Reorganize String | `0767-reorganize-string` |
+| 768 | Max Chunks To Make Sorted II | `0768-max-chunks-to-make-sorted-ii` |
+| 769 | Max Chunks To Make Sorted | `0769-max-chunks-to-make-sorted` |
+
+## 上一批新增题目（10）
 
 | 题号 | 题目 | 目录 |
 |---|---|---|
