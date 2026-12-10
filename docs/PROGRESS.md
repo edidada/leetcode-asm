@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1748 道**
+- 已完成：**1777 道**
 - 题号范围：1 - 4125
 - 最近更新：2026-12-11
-- 最近一次批量新增：29 道（1335 - 1419 区间的免费题，按题号升序）
+- 最近一次批量新增：29 道（1424 - 1552 区间的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-11 | 29 | 1777 | 按题号升序（1424 - 1552，跳过 1420 数位 DP、1434/1444/1467/1478/1494 等极难题与 1476 设计类题目） |
 | 2026-12-11 | 29 | 1748 | 按题号升序（1335 - 1419，跳过 1335 前的空缺、1348/1352/1357 等设计类题目以及过难的 1397） |
 | 2026-12-11 | 29 | 1719 | 按题号升序（1277 - 1334，跳过 1279/1281/1282/1286/1290/1293 等付费与设计类题目） |
 | 2026-12-10 | 29 | 1690 | 按题号升序（1209 - 1276，跳过 1264/1265/1266 等付费与设计类题目） |
@@ -40,35 +41,35 @@
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
-| 1335 | Minimum Difficulty of a Job Schedule | `1335-minimum-difficulty-of-a-job-schedule` |
-| 1340 | Jump Game V | `1340-jump-game-v` |
-| 1345 | Jump Game IV | `1345-jump-game-iv` |
-| 1349 | Maximum Students Taking Exam | `1349-maximum-students-taking-exam` |
-| 1353 | Maximum Number of Events That Can Be Attended | `1353-maximum-number-of-events-that-can-be-attended` |
-| 1354 | Construct Target Array With Multiple Sums | `1354-construct-target-array-with-multiple-sums` |
-| 1359 | Count All Valid Pickup and Delivery Options | `1359-count-all-valid-pickup-and-delivery-options` |
-| 1362 | Closest Divisors | `1362-closest-divisors` |
-| 1363 | Largest Multiple of Three | `1363-largest-multiple-of-three` |
-| 1366 | Rank Teams by Votes | `1366-rank-teams-by-votes` |
-| 1368 | Minimum Cost to Make at Least One Valid Path in a Grid | `1368-minimum-cost-to-make-at-least-one-valid-path-in-a-grid` |
-| 1375 | Number of Times Binary String Is Prefix-Aligned | `1375-number-of-times-binary-string-is-prefix-aligned` |
-| 1376 | Time Needed to Inform All Employees | `1376-time-needed-to-inform-all-employees` |
-| 1377 | Frog Position After T Seconds | `1377-frog-position-after-t-seconds` |
-| 1383 | Maximum Performance of a Team | `1383-maximum-performance-of-a-team` |
-| 1386 | Maximum Number of Families That Can Be Seated | `1386-maximum-number-of-families-can-be-seated` |
-| 1388 | Pizza With 3n Slices | `1388-pizza-with-3n-slices` |
-| 1390 | Four Divisors | `1390-four-divisors` |
-| 1391 | Check if There is a Valid Path in a Grid | `1391-check-if-there-is-a-valid-path-in-a-grid` |
-| 1392 | Longest Happy Prefix | `1392-longest-happy-prefix` |
-| 1401 | Circle and Rectangle Overlapping | `1401-circle-and-rectangle-overlapping` |
-| 1402 | Reducing Dishes | `1402-reducing-dishes` |
-| 1405 | Longest Happy String | `1405-longest-happy-string` |
-| 1406 | Stone Game III | `1406-stone-game-iii` |
-| 1410 | HTML Entity Parser | `1410-html-entity-parser` |
-| 1411 | Number of Ways to Paint N x 3 Grid | `1411-number-of-ways-to-paint-n-3-grid` |
-| 1414 | Find the Minimum Number of Fibonacci Numbers Whose Sum Is K | `1414-find-the-minimum-number-of-fibonacci-numbers-whose-sum-is-k` |
-| 1416 | Restore The Array | `1416-restore-the-array` |
-| 1419 | Minimum Number of Frogs Croaking | `1419-minimum-number-of-frogs-croaking` |
+| 1424 | Diagonal Traverse II | `1424-diagonal-traverse-ii` |
+| 1425 | Constrained Subsequence Sum | `1425-constrained-subsequence-sum` |
+| 1432 | Max Difference You Can Get From Changing an Integer | `1432-max-difference-you-can-get-from-changing-an-integer` |
+| 1433 | Check If a String Can Break Another String | `1433-check-if-a-string-can-break-another-string` |
+| 1438 | Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit | `1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit` |
+| 1449 | Form Largest Integer With Digits That Add up to Target | `1449-form-largest-integer-with-digits-that-add-up-to-target` |
+| 1458 | Max Dot Product of Two Subsequences | `1458-max-dot-product-of-two-subsequences` |
+| 1462 | Course Schedule IV | `1462-course-schedule-iv` |
+| 1463 | Cherry Pickup II | `1463-cherry-pickup-ii` |
+| 1465 | Maximum Area of a Piece of Cake After Horizontal and Vertical Cuts | `1465-maximum-area-of-a-piece-of-cake-after-horizontal-and-vertical-cuts` |
+| 1466 | Reorder Routes to Make All Paths Lead to the City Zero | `1466-reorder-routes-to-make-all-paths-lead-to-the-city-zero` |
+| 1473 | Paint House III | `1473-paint-house-iii` |
+| 1477 | Find Two Non-overlapping Sub-arrays Each With Target Sum | `1477-find-two-non-overlapping-sub-arrays-each-with-target-sum` |
+| 1482 | Minimum Number of Days to Make m Bouquets | `1482-minimum-number-of-days-to-make-m-bouquets` |
+| 1487 | Making File Names Unique | `1487-making-file-names-unique` |
+| 1488 | Avoid Flood in The City | `1488-avoid-flood-in-the-city` |
+| 1493 | Longest Subarray of 1's After Deleting One Element | `1493-longest-subarray-of-1s-after-deleting-one-element` |
+| 1498 | Number of Subsequences That Satisfy the Given Sum Condition | `1498-number-of-subsequences-that-satisfy-the-given-sum-condition` |
+| 1499 | Max Value of Equation | `1499-max-value-of-equation` |
+| 1504 | Count Submatrices With All Ones | `1504-count-submatrices-with-all-ones` |
+| 1508 | Range Sum of Sorted Subarray Sums | `1508-range-sum-of-sorted-subarray-sums` |
+| 1510 | Stone Game IV | `1510-stone-game-iv` |
+| 1514 | Path with Maximum Probability | `1514-path-with-maximum-probability` |
+| 1525 | Number of Good Ways to Split a String | `1525-number-of-good-ways-to-split-a-string` |
+| 1526 | Minimum Number of Increments on Subarrays to Form a Target Array | `1526-minimum-number-of-increments-on-subarrays-to-form-a-target-array` |
+| 1530 | Number of Good Leaf Nodes Pairs | `1530-number-of-good-leaf-nodes-pairs` |
+| 1536 | Minimum Swaps to Arrange a Binary Grid | `1536-minimum-swaps-to-arrange-a-binary-grid` |
+| 1541 | Minimum Insertions to Balance a Parentheses String | `1541-minimum-insertions-to-balance-a-parentheses-string` |
+| 1552 | Magnetic Force Between Two Balls | `1552-magnetic-force-between-two-balls` |
 
 ## 上一批新增题目（29）
 

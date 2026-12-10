@@ -1,110 +1,105 @@
 ; LeetCode 1471. The k Strongest Values in an Array
-; int *getStrongest(int *arr, int arrSize, int k, int *returnSize)
-; 先排序得到中心 m = arr[(n-1)/2]，再用双指针从两端比较 |a[i]-m| 取更强的元素：
-; 距离相等时取数值较大者（即右端）。
+; int* getStrongest(int* arr, int arrSize, int k, int* returnSize)
 ;
-; System V AMD64 ABI: rdi = arr, esi = n, edx = k, rcx = returnSize
-
-extern qsort
-
-default rel
-%define AMAX 100001
+; 排序后取中位数，双指针从两端按 |x-med| 从大到小取 k 个；差值相同时取较大值。
 
 section .bss
-align 4
-ss_out: resd AMAX
+out71: resd 100005
 
 section .text
+extern qsort
+cmp71:
+    mov     eax, [rdi]
+    mov     edx, [rsi]
+    cmp     eax, edx
+    jl      .lt
+    jg      .gt
+    xor     eax, eax
+    ret
+.lt:
+    mov     eax, -1
+    ret
+.gt:
+    mov     eax, 1
+    ret
+
 global getStrongest
 getStrongest:
-    push    rbx
     push    rbp
+    push    rbx
     push    r12
     push    r13
     push    r14
     push    r15
+    sub     rsp, 32
 
-    mov     r12, rdi                ; arr
-    mov     r13d, esi               ; n
-    mov     r14d, edx               ; k
-    mov     r15, rcx                ; returnSize
+    mov     rbx, rdi
+    mov     r12d, esi
+    mov     r13d, edx
+    mov     [rsp], rcx
 
-    mov     rdi, r12
-    movsxd  rsi, r13d
+    mov     rdi, rbx
+    movsxd  rsi, r12d
     mov     edx, 4
-    lea     rcx, [rel cmp_int_asc]
+    lea     rcx, [rel cmp71]
     call    qsort wrt ..plt
 
-    mov     eax, r13d
+    mov     eax, r12d
     dec     eax
-    shr     eax, 1
-    movsxd  rdx, eax
-    mov     r8d, [r12 + rdx*4]      ; 中心值
+    sar     eax, 1
+    movsxd  rax, eax
+    mov     ebp, [rbx + rax*4]
 
-    xor     r9d, r9d                ; 左指针
-    mov     r10d, r13d
-    dec     r10d                    ; 右指针
-    lea     r11, [rel ss_out]
-    xor     ebx, ebx                ; t
-.t:
-    cmp     ebx, r14d
-    jge     .done
-    movsxd  rax, r10d
-    mov     eax, [r12 + rax*4]
-    sub     eax, r8d
-    mov     ecx, eax
-    neg     ecx
-    cmp     eax, 0
-    cmovl   eax, ecx
-    mov     esi, eax                ; 右端距离
+    lea     r15, [rel out71]
+    xor     r8d, r8d
+    mov     r9d, r12d
+    dec     r9d
+    xor     ecx, ecx
+.pl:
+    cmp     ecx, r13d
+    jge     .pld
+    movsxd  rax, r8d
+    mov     eax, [rbx + rax*4]
+    mov     edx, eax
+    sub     edx, ebp
+    mov     esi, edx
+    sar     esi, 31
+    xor     edx, esi
+    sub     edx, esi
     movsxd  rax, r9d
-    mov     edx, [r12 + rax*4]
-    sub     edx, r8d
-    mov     ecx, edx
-    neg     ecx
-    cmp     edx, 0
-    cmovl   edx, ecx                ; 左端距离
-    cmp     esi, edx
-    jl      .takeleft
-    movsxd  rax, ebx
-    movsxd  rcx, r10d
-    mov     edx, [r12 + rcx*4]
-    mov     [r11 + rax*4], edx
-    dec     r10d
-    jmp     .tnext
-.takeleft:
-    movsxd  rax, ebx
-    movsxd  rcx, r9d
-    mov     edx, [r12 + rcx*4]
-    mov     [r11 + rax*4], edx
-    inc     r9d
-.tnext:
-    inc     ebx
-    jmp     .t
-.done:
-    mov     [r15], r14d
-    lea     rax, [rel ss_out]
+    mov     eax, [rbx + rax*4]
+    mov     edi, eax
+    sub     edi, ebp
+    mov     esi, edi
+    sar     esi, 31
+    xor     edi, esi
+    sub     edi, esi
+    cmp     edx, edi
+    jle     .take_right
+    movsxd  rax, r8d
+    mov     eax, [rbx + rax*4]
+    inc     r8d
+    jmp     .put
+.take_right:
+    movsxd  rax, r9d
+    mov     eax, [rbx + rax*4]
+    dec     r9d
+.put:
+    movsxd  rdx, ecx
+    mov     [r15 + rdx*4], eax
+    inc     ecx
+    jmp     .pl
+.pld:
+    mov     rax, [rsp]
+    mov     [rax], r13d
+    lea     rax, [rel out71]
+    add     rsp, 32
     pop     r15
     pop     r14
     pop     r13
     pop     r12
-    pop     rbp
     pop     rbx
-    ret
-
-cmp_int_asc:
-    mov     eax, [rdi]
-    mov     edx, [rsi]
-    cmp     eax, edx
-    jl      .less
-    jg      .greater
-    xor     eax, eax
-    ret
-.less:
-    mov     eax, -1
-    ret
-.greater:
-    mov     eax, 1
+    pop     rbp
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits
