@@ -30,9 +30,9 @@ numDecodings:
     movl    %ecx, %edx
     decl    %edx
     movzbl  (%rdi,%rdx), %r11d
-    cmpb    $49, %r11d              # 前一位 '1'
+    cmpb    $49, %r11b              # 前一位 '1'
     je      .Ldw_pair
-    cmpb    $50, %r11d              # 前一位 '2'
+    cmpb    $50, %r11b              # 前一位 '2'
     jne     .Ldw_after_pair
     cmpb    $54, %al                # 当前位 <= '6'
     jg      .Ldw_after_pair
