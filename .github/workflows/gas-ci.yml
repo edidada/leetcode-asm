@@ -44,6 +44,7 @@ jobs:
   linux-x86_64-gas:
     name: Build and test GAS solutions (Linux x86-64)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -56,36 +57,81 @@ jobs:
       - name: Assemble, link and run GAS tests
         shell: bash
         run: |
-          set -euo pipefail
+          set -uo pipefail
           mkdir -p build-gas
-          count=0
-          failed=0
+          table="build-gas/results.md"
+          : > "$table"
+          total=0
+          failures=0
+          failed_list=""
+
           for dir in gas/*/; do
             name="$(basename "$dir")"
-            if [[ ! -f "${dir}solution.s" || ! -f "${dir}test.c" ]]; then
+            [[ -f "${dir}solution.s" ]] || continue
+            total=$((total + 1))
+            log="build-gas/${name}.log"
+            : > "$log"
+
+            if [[ ! -f "${dir}test.c" ]]; then
+              echo "missing test.c for ${name}" >> "$log"
+              failures=$((failures + 1))
+              failed_list="${failed_list} ${name}(no-test)"
+              echo "| ${name} | MISSING TEST |" >> "$table"
+              echo "::error title=GAS ${name}::missing test.c"
               continue
             fi
-            count=$((count + 1))
-            echo "=== $name: assemble ==="
-            if ! as --64 -o "build-gas/$name.o" "${dir}solution.s"; then
-              echo "AS FAIL: $name"
-              failed=$((failed + 1))
+
+            if ! as --64 -o "build-gas/${name}.o" "${dir}solution.s" 2>>"$log"; then
+              failures=$((failures + 1))
+              failed_list="${failed_list} ${name}(as)"
+              echo "| ${name} | ASSEMBLE FAIL |" >> "$table"
+              echo "::error title=GAS ${name}::as --64 returned non-zero"
+              echo "----- ${name} (assemble) -----"
+              cat "$log"
               continue
             fi
-            echo "=== $name: link ==="
+
             if ! gcc -std=c11 -O2 -Wall -Wextra -Iinclude -Itests \
-                "${dir}test.c" "build-gas/$name.o" -o "build-gas/$name"; then
-              echo "CC FAIL: $name"
-              failed=$((failed + 1))
+                "${dir}test.c" "build-gas/${name}.o" \
+                -o "build-gas/${name}.bin" 2>>"$log"; then
+              failures=$((failures + 1))
+              failed_list="${failed_list} ${name}(cc)"
+              echo "| ${name} | LINK FAIL |" >> "$table"
+              echo "::error title=GAS ${name}::gcc link returned non-zero"
+              echo "----- ${name} (link) -----"
+              cat "$log"
               continue
             fi
-            echo "=== $name: run ==="
-            if ! "build-gas/$name"; then
-              echo "TEST FAIL: $name"
-              failed=$((failed + 1))
+
+            if ! timeout 20 "build-gas/${name}.bin" >>"$log" 2>&1; then
+              failures=$((failures + 1))
+              failed_list="${failed_list} ${name}(test)"
+              echo "| ${name} | TEST FAIL |" >> "$table"
+              echo "::error title=GAS ${name}::test binary failed or timed out"
+              echo "----- ${name} (run) -----"
+              cat "$log"
+              continue
             fi
+
+            echo "| ${name} | OK |" >> "$table"
+            echo "PASS ${name}"
           done
+
+          {
+            echo "### GAS (AT&T) solutions"
+            echo ""
+            echo "- problems: ${total}"
+            echo "- failures: ${failures}"
+            echo ""
+            echo "| problem | result |"
+            echo "|---|---|"
+            cat "$table"
+          } >> "$GITHUB_STEP_SUMMARY"
+
           echo
-          echo "GAS problems: $count, failures: $failed"
-          test "$count" -gt 0
-          test "$failed" -eq 0
+          echo "GAS problems: ${total}, failures: ${failures}"
+          if [[ ${failures} -ne 0 ]]; then
+            echo "failed:${failed_list}"
+            exit 1
+          fi
+          test "${total}" -gt 0
