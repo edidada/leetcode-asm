@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1547 道**
+- 已完成：**1575 道**
 - 题号范围：1 - 4097
 - 最近更新：2026-12-10
-- 最近一次批量新增：29 道（840 - 914 区间的免费题，按题号升序）
+- 最近一次批量新增：29 道（915 - 980 区间的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-10 | 29 | 1575 | 按题号升序（915 - 980） |
 | 2026-12-10 | 29 | 1547 | 按题号升序（840 - 914） |
 | 2026-12-10 | 8 | 1518 | 按题号升序（809 - 838） |
 | 2026-12-10 | 19 | 1510 | 按题号升序（773 - 807） |
@@ -30,6 +31,40 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（29）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 915 | Partition Array into Disjoint Intervals | `0915-partition-array-into-disjoint-intervals` |
+| 916 | Word Subsets | `0916-word-subsets` |
+| 918 | Maximum Sum Circular Subarray | `0918-maximum-sum-circular-subarray` |
+| 923 | 3Sum With Multiplicity | `0923-3sum-with-multiplicity` |
+| 926 | Flip String to Monotone Increasing | `0926-flip-string-to-monotone-increasing` |
+| 927 | Three Equal Parts | `0927-three-equal-parts` |
+| 930 | Binary Subarrays With Sum | `0930-binary-subarrays-with-sum` |
+| 931 | Minimum Falling Path Sum | `0931-minimum-falling-path-sum` |
+| 932 | Beautiful Array | `0932-beautiful-array` |
+| 933 | Number of Recent Calls | `0933-number-of-recent-calls` |
+| 934 | Shortest Bridge | `0934-shortest-bridge` |
+| 935 | Knight Dialer | `0935-knight-dialer` |
+| 937 | Reorder Data in Log Files | `0937-reorder-data-in-log-files` |
+| 939 | Minimum Area Rectangle | `0939-minimum-area-rectangle` |
+| 944 | Delete Columns to Make Sorted | `0944-delete-columns-to-make-sorted` |
+| 945 | Minimum Increment to Make Array Unique | `0945-minimum-increment-to-make-array-unique` |
+| 946 | Validate Stack Sequences | `0946-validate-stack-sequences` |
+| 948 | Bag of Tokens | `0948-bag-of-tokens` |
+| 949 | Largest Time for Given Digits | `0949-largest-time-for-given-digits` |
+| 950 | Reveal Cards In Increasing Order | `0950-reveal-cards-in-increasing-order` |
+| 953 | Verifying an Alien Dictionary | `0953-verifying-an-alien-dictionary` |
+| 957 | Prison Cells After N Days | `0957-prison-cells-after-n-days` |
+| 962 | Maximum Width Ramp | `0962-maximum-width-ramp` |
+| 967 | Numbers With Same Consecutive Differences | `0967-numbers-with-same-consecutive-differences` |
+| 969 | Pancake Sorting | `0969-pancake-sorting` |
+| 970 | Powerful Integers | `0970-powerful-integers` |
+| 974 | Subarray Sums Divisible by K | `0974-subarray-sums-divisible-by-k` |
+| 978 | Longest Turbulent Subarray | `0978-longest-turbulent-subarray` |
+| 980 | Unique Paths III | `0980-unique-paths-iii` |
+
+## 上一批新增题目（29）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
