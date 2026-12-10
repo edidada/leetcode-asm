@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1633 道**
+- 已完成：**1661 道**
 - 题号范围：1 - 4125
 - 最近更新：2026-12-10
-- 最近一次批量新增：29 道（1029 - 1094 区间的免费题，按题号升序）
+- 最近一次批量新增：29 道（1095 - 1203 区间的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-10 | 29 | 1661 | 按题号升序（1095 - 1203，跳过 1096/1146/1157/1172/1178 设计类与交互题） |
 | 2026-12-10 | 29 | 1633 | 按题号升序（1029 - 1094，跳过 1037/1038 付费题） |
 | 2026-12-10 | 29 | 1604 | 按题号升序（981 - 1027） |
 | 2026-12-10 | 29 | 1575 | 按题号升序（915 - 980） |
@@ -33,6 +34,40 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（29）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 1095 | Find in Mountain Array | `1095-find-in-mountain-array` |
+| 1105 | Filling Bookcase Shelves | `1105-filling-bookcase-shelves` |
+| 1106 | Parsing A Boolean Expression | `1106-parsing-a-boolean-expression` |
+| 1109 | Corporate Flight Bookings | `1109-corporate-flight-bookings` |
+| 1110 | Delete Nodes And Return Forest | `1110-delete-nodes-and-return-forest` |
+| 1111 | Maximum Nesting Depth of Two Valid Parentheses Strings | `1111-maximum-nesting-depth-of-two-valid-parentheses-strings` |
+| 1123 | Lowest Common Ancestor of Deepest Leaves | `1123-lowest-common-ancestor-of-deepest-leaves` |
+| 1124 | Longest Well-Performing Interval | `1124-longest-well-performing-interval` |
+| 1125 | Smallest Sufficient Team | `1125-smallest-sufficient-team` |
+| 1129 | Shortest Path with Alternating Colors | `1129-shortest-path-with-alternating-colors` |
+| 1131 | Maximum of Absolute Value Expression | `1131-maximum-of-absolute-value-expression` |
+| 1138 | Alphabet Board Path | `1138-alphabet-board-path` |
+| 1139 | Largest 1-Bordered Square | `1139-largest-1-bordered-square` |
+| 1140 | Stone Game II | `1140-stone-game-ii` |
+| 1144 | Decrease Elements To Make Array Zigzag | `1144-decrease-elements-to-make-array-zigzag` |
+| 1147 | Longest Chunked Palindrome Decomposition | `1147-longest-chunked-palindrome-decomposition` |
+| 1155 | Number of Dice Rolls With Target Sum | `1155-number-of-dice-rolls-with-target-sum` |
+| 1160 | Find Words That Can Be Formed by Characters | `1160-find-words-that-can-be-formed-by-characters` |
+| 1161 | Maximum Level Sum of a Binary Tree | `1161-maximum-level-sum-of-a-binary-tree` |
+| 1162 | As Far from Land as Possible | `1162-as-far-from-land-as-possible` |
+| 1169 | Invalid Transactions | `1169-invalid-transactions` |
+| 1170 | Compare Strings by Frequency of the Smallest Character | `1170-compare-strings-by-frequency-of-the-smallest-character` |
+| 1186 | Maximum Subarray Sum with One Deletion | `1186-maximum-subarray-sum-with-one-deletion` |
+| 1187 | Make Array Strictly Increasing | `1187-make-array-strictly-increasing` |
+| 1191 | K-Concatenation Maximum Sum | `1191-k-concatenation-maximum-sum` |
+| 1192 | Critical Connections in a Network | `1192-critical-connections-in-a-network` |
+| 1201 | Ugly Number III | `1201-ugly-number-iii` |
+| 1202 | Smallest String With Swaps | `1202-smallest-string-with-swaps` |
+| 1203 | Sort Items by Groups Respecting Dependencies | `1203-sort-items-by-groups-respecting-dependencies` |
+
+## 上一批新增题目（29）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|

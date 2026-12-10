@@ -1,88 +1,95 @@
 ; LeetCode 1160. Find Words That Can Be Formed by Characters
-; int countCharacters(char **words, int wordsSize, char *chars)
-; 统计 chars 中每个字母的个数；对每个单词单独计数，
-; 若单词中每个字母的数量都不超过 chars 中的数量，则累加单词长度。
+; int countCharacters(char** words, int wordsSize, char* chars)
 ;
-; System V AMD64 ABI: rdi = words, esi = wordsSize, rdx = chars
+; 先统计 chars 里每个字母的可用次数，再逐个单词检查是否够用，
+; 够用就把单词长度累加进答案。
 
-default rel
+section .bss
+align 4
+fwc_cnt: resd 26
+fwc_tmp: resd 26
 
 section .text
 global countCharacters
 countCharacters:
-    sub     rsp, 64
-    ; [rsp]     : chars 的 26 个字母计数
-    ; [rsp + 32]: 当前单词的 26 个字母计数
+    push    rbx
+    push    rbp
+    push    r12
+    push    r13
+    push    r14
+    push    r15
+    sub     rsp, 24
 
+    mov     rbx, rdi
+    mov     r12d, esi
+    mov     r13, rdx
+
+    lea     r14, [rel fwc_cnt]
+    mov     ecx, 26
     xor     eax, eax
-.clear_base:
-    cmp     eax, 26
-    jge     .build_base
-    mov     byte [rsp + rax], 0
-    inc     eax
-    jmp     .clear_base
+    mov     rdi, r14
+    rep stosd
 
-.build_base:
-    mov     r10, rdx
-.build_loop:
-    movzx   eax, byte [r10]
-    test    eax, eax
-    jz      .words_init
+    mov     rsi, r13
+.cl:
+    movzx   eax, byte [rsi]
+    test    al, al
+    je      .cd
     sub     eax, 'a'
-    inc     byte [rsp + rax]
-    inc     r10
-    jmp     .build_loop
-
-.words_init:
-    xor     r8d, r8d                ; 结果
-    xor     r9d, r9d                ; 单词下标
-
-.words:
-    cmp     r9d, esi
-    jge     .done
-    mov     r10, qword [rdi + r9*8]
-
+    movsxd  rax, eax
+    inc     dword [r14 + rax*4]
+    inc     rsi
+    jmp     .cl
+.cd:
+    xor     r15d, r15d
+    xor     ebp, ebp
+.wl:
+    cmp     ebp, r12d
+    jge     .wd
+    lea     r8, [rel fwc_tmp]
+    mov     ecx, 26
     xor     eax, eax
-.clear_word:
-    cmp     eax, 26
-    jge     .scan_init
-    mov     byte [rsp + rax + 32], 0
-    inc     eax
-    jmp     .clear_word
-
-.scan_init:
-    xor     r11d, r11d              ; 单词长度
-.scan:
-    movzx   eax, byte [r10]
-    test    eax, eax
-    jz      .verify_init
+    mov     rdi, r8
+    rep stosd
+    movsxd  rax, ebp
+    mov     rsi, [rbx + rax*8]
+    xor     r9d, r9d
+    xor     r10d, r10d
+.ch:
+    movzx   eax, byte [rsi]
+    test    al, al
+    je      .chd
     sub     eax, 'a'
-    inc     byte [rsp + rax + 32]
-    inc     r11d
-    inc     r10
-    jmp     .scan
-
-.verify_init:
+    movsxd  rax, eax
+    inc     dword [r8 + rax*4]
+    inc     r10d
+    inc     rsi
+    jmp     .ch
+.chd:
     xor     ecx, ecx
-.verify:
+.vf:
     cmp     ecx, 26
-    jge     .accept
-    movzx   eax, byte [rsp + rcx + 32]
-    movzx   edx, byte [rsp + rcx]
-    cmp     eax, edx
-    jg      .reject
+    jge     .ok
+    movsxd  rax, ecx
+    mov     edx, [r8 + rax*4]
+    cmp     edx, [r14 + rax*4]
+    jg      .next
     inc     ecx
-    jmp     .verify
-
-.accept:
-    add     r8d, r11d
-.reject:
-    inc     r9d
-    jmp     .words
-
-.done:
-    mov     eax, r8d
-    add     rsp, 64
+    jmp     .vf
+.ok:
+    add     r15d, r10d
+.next:
+    inc     ebp
+    jmp     .wl
+.wd:
+    mov     eax, r15d
+    add     rsp, 24
+    pop     r15
+    pop     r14
+    pop     r13
+    pop     r12
+    pop     rbp
+    pop     rbx
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits
