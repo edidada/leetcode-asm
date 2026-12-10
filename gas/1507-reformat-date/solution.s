@@ -122,7 +122,7 @@ reformatDate:
     ret
     .size   reformatDate, .-reformatDate
 
-    .rodata
+    .section .rodata
 month_names:
     .asciz  "Jan"
     .asciz  "Feb"
