@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1661 道**
+- 已完成：**1690 道**
 - 题号范围：1 - 4125
 - 最近更新：2026-12-10
-- 最近一次批量新增：29 道（1095 - 1203 区间的免费题，按题号升序）
+- 最近一次批量新增：29 道（1209 - 1276 区间的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-10 | 29 | 1690 | 按题号升序（1209 - 1276，跳过 1264/1265/1266 等付费与设计类题目） |
 | 2026-12-10 | 29 | 1661 | 按题号升序（1095 - 1203，跳过 1096/1146/1157/1172/1178 设计类与交互题） |
 | 2026-12-10 | 29 | 1633 | 按题号升序（1029 - 1094，跳过 1037/1038 付费题） |
 | 2026-12-10 | 29 | 1604 | 按题号升序（981 - 1027） |
@@ -34,6 +35,40 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（29）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 1209 | Remove All Adjacent Duplicates in String II | `1209-remove-all-adjacent-duplicates-in-string-ii` |
+| 1210 | Minimum Moves to Reach Target with Rotations | `1210-minimum-moves-to-reach-target-with-rotations` |
+| 1217 | Minimum Cost to Move Chips to The Same Position | `1217-minimum-cost-to-move-chips-to-the-same-position` |
+| 1218 | Longest Arithmetic Subsequence of Given Difference | `1218-longest-arithmetic-subsequence-of-given-difference` |
+| 1219 | Path with Maximum Gold | `1219-path-with-maximum-gold` |
+| 1220 | Count Vowels Permutation | `1220-count-vowels-permutation` |
+| 1222 | Queens That Can Attack the King | `1222-queens-that-can-attack-the-king` |
+| 1223 | Dice Roll Simulation | `1223-dice-roll-simulation` |
+| 1224 | Maximum Equal Frequency | `1224-maximum-equal-frequency` |
+| 1233 | Remove Sub-Folders from the Filesystem | `1233-remove-sub-folders-from-the-filesystem` |
+| 1235 | Maximum Profit in Job Scheduling | `1235-maximum-profit-in-job-scheduling` |
+| 1237 | Find Positive Integer Solution for a Given Equation | `1237-find-positive-integer-solution-for-a-given-equation` |
+| 1238 | Circular Permutation in Binary Representation | `1238-circular-permutation-in-binary-representation` |
+| 1239 | Maximum Length of a Concatenated String with Unique Characters | `1239-maximum-length-of-a-concatenated-string-with-unique-characters` |
+| 1240 | Tiling a Rectangle with the Fewest Squares | `1240-tiling-a-rectangle-with-the-fewest-squares` |
+| 1247 | Minimum Swaps to Make Strings Equal | `1247-minimum-swaps-to-make-strings-equal` |
+| 1248 | Count Number of Nice Subarrays | `1248-count-number-of-nice-subarrays` |
+| 1249 | Minimum Remove to Make Valid Parentheses | `1249-minimum-remove-to-make-valid-parentheses` |
+| 1250 | Check If It Is a Good Array | `1250-check-if-it-is-a-good-array` |
+| 1253 | Reconstruct a 2-Row Binary Matrix | `1253-reconstruct-a-2-row-binary-matrix` |
+| 1254 | Number of Closed Islands | `1254-number-of-closed-islands` |
+| 1255 | Maximum Score Words Formed by Letters | `1255-maximum-score-words-formed-by-letters` |
+| 1260 | Shift 2D Grid | `1260-shift-2d-grid` |
+| 1262 | Greatest Sum Divisible by Three | `1262-greatest-sum-divisible-by-three` |
+| 1263 | Minimum Push Box | `1263-minimum-push-box` |
+| 1267 | Count Servers that Communicate | `1267-count-servers-that-communicate` |
+| 1268 | Search Suggestions System | `1268-search-suggestions-system` |
+| 1269 | Number of Ways to Stay in the Same Place After Some Steps | `1269-number-of-ways-to-stay-in-the-same-place-after-some-steps` |
+| 1276 | Number of Burgers with No Waste of Ingredients | `1276-number-of-burgers-with-no-waste-of-ingredients` |
+
+## 上一批新增题目（29）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
