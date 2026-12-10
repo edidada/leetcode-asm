@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1510 道**
+- 已完成：**1518 道**
 - 题号范围：1 - 4097
 - 最近更新：2026-12-10
-- 最近一次批量新增：19 道（773 - 807 区间的免费题，按题号升序）
+- 最近一次批量新增：8 道（809 - 838 区间的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-10 | 8 | 1518 | 按题号升序（809 - 838） |
 | 2026-12-10 | 19 | 1510 | 按题号升序（773 - 807） |
 | 2026-12-10 | 14 | 1491 | 按题号升序（748 - 769） |
 | 2026-12-10 | 10 | 1477 | 免费简单题（999 - 3979） |
@@ -27,7 +28,20 @@
 | 2026-12-09 | 19 | 1362 | 3823 - 3890 |
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
-## 本批新增题目（19）
+## 本批新增题目（8）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 809 | Expressive Words | `0809-expressive-words` |
+| 810 | Chalkboard XOR Game | `0810-chalkboard-xor-game` |
+| 812 | Largest Triangle Area | `0812-largest-triangle-area` |
+| 822 | Card Flipping Game | `0822-card-flipping-game` |
+| 825 | Friends Of Appropriate Ages | `0825-friends-of-appropriate-ages` |
+| 829 | Consecutive Numbers Sum | `0829-consecutive-numbers-sum` |
+| 831 | Masking Personal Information | `0831-masking-personal-information` |
+| 838 | Push Dominoes | `0838-push-dominoes` |
+
+## 上一批新增题目（19）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
