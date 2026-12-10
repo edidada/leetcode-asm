@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1518 道**
+- 已完成：**1547 道**
 - 题号范围：1 - 4097
 - 最近更新：2026-12-10
-- 最近一次批量新增：8 道（809 - 838 区间的免费题，按题号升序）
+- 最近一次批量新增：29 道（840 - 914 区间的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-10 | 29 | 1547 | 按题号升序（840 - 914） |
 | 2026-12-10 | 8 | 1518 | 按题号升序（809 - 838） |
 | 2026-12-10 | 19 | 1510 | 按题号升序（773 - 807） |
 | 2026-12-10 | 14 | 1491 | 按题号升序（748 - 769） |
@@ -28,7 +29,40 @@
 | 2026-12-09 | 19 | 1362 | 3823 - 3890 |
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
-## 本批新增题目（8）
+## 本批新增题目（29）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 840 | Magic Squares In Grid | `0840-magic-squares-in-grid` |
+| 841 | Keys and Rooms | `0841-keys-and-rooms` |
+| 845 | Longest Mountain in Array | `0845-longest-mountain-in-array` |
+| 846 | Hand of Straights | `0846-hand-of-straights` |
+| 848 | Shifting Letters | `0848-shifting-letters` |
+| 849 | Maximize Distance to Closest Person | `0849-maximize-distance-to-closest-person` |
+| 851 | Loud and Rich | `0851-loud-and-rich` |
+| 856 | Score of Parentheses | `0856-score-of-parentheses` |
+| 858 | Mirror Reflection | `0858-mirror-reflection` |
+| 859 | Buddy Strings | `0859-buddy-strings` |
+| 861 | Score After Flipping Matrix | `0861-score-after-flipping-matrix` |
+| 869 | Reordered Power of 2 | `0869-reordered-power-of-2` |
+| 870 | Advantage Shuffle | `0870-advantage-shuffle` |
+| 873 | Length of Longest Fibonacci Subsequence | `0873-length-of-longest-fibonacci-subsequence` |
+| 874 | Walking Robot Simulation | `0874-walking-robot-simulation` |
+| 875 | Koko Eating Bananas | `0875-koko-eating-bananas` |
+| 877 | Stone Game | `0877-stone-game` |
+| 881 | Boats to Save People | `0881-boats-to-save-people` |
+| 883 | Projection Area of 3D Shapes | `0883-projection-area-of-3d-shapes` |
+| 885 | Spiral Matrix III | `0885-spiral-matrix-iii` |
+| 886 | Possible Bipartition | `0886-possible-bipartition` |
+| 890 | Find and Replace Pattern | `0890-find-and-replace-pattern` |
+| 892 | Surface Area of 3D Shapes | `0892-surface-area-of-3d-shapes` |
+| 893 | Groups of Special-Equivalent Strings | `0893-groups-of-special-equivalent-strings` |
+| 899 | Orderly Queue | `0899-orderly-queue` |
+| 904 | Fruit Into Baskets | `0904-fruit-into-baskets` |
+| 907 | Sum of Subarray Minimums | `0907-sum-of-subarray-minimums` |
+| 910 | Smallest Range II | `0910-smallest-range-ii` |
+| 914 | X of a Kind in a Deck of Cards | `0914-x-of-a-kind-in-a-deck-of-cards` |
+## 上一批新增题目（8）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|

@@ -8,7 +8,7 @@
 
 ## 当前进度
 
-截至 **2026-12-10**，已完成 **1518 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-10**，已完成 **1547 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
 > 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表保留前 130 道的说明，新增 1283 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
 
