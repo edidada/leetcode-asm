@@ -19,7 +19,7 @@ countBadPairs:
     rep stosq
     leaq    cbp_cnt(%rip), %rdi
     movl    $262144, %ecx
-    rep stosd
+    rep stosl
     movq    %rbx, %rdi
     leaq    cbp_keys(%rip), %r10
     leaq    cbp_cnt(%rip), %r11
