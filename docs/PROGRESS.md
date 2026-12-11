@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1777 道**
+- 已完成：**1789 道**
 - 题号范围：1 - 4125
 - 最近更新：2026-12-11
-- 最近一次批量新增：29 道（1424 - 1552 区间的免费题，按题号升序）
+- 最近一次批量新增：12 道（1556 - 1608 区间中此前未覆盖的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-11 | 12 | 1789 | 按题号升序补充（1556 - 1608 区间中尚未实现的 12 道免费题；该区间其余题目此前已完成或为付费/设计类） |
 | 2026-12-11 | 29 | 1777 | 按题号升序（1424 - 1552，跳过 1420 数位 DP、1434/1444/1467/1478/1494 等极难题与 1476 设计类题目） |
 | 2026-12-11 | 29 | 1748 | 按题号升序（1335 - 1419，跳过 1335 前的空缺、1348/1352/1357 等设计类题目以及过难的 1397） |
 | 2026-12-11 | 29 | 1719 | 按题号升序（1277 - 1334，跳过 1279/1281/1282/1286/1290/1293 等付费与设计类题目） |
@@ -37,7 +38,24 @@
 | 2026-12-09 | 19 | 1362 | 3823 - 3890 |
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
-## 本批新增题目（29）
+## 本批新增题目（12）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 1559 | Detect Cycles in 2D Grid | `1559-detect-cycles-in-2d-grid` |
+| 1562 | Find Latest Group of Size M | `1562-find-latest-group-of-size-m` |
+| 1567 | Maximum Length of Subarray With Positive Product | `1567-maximum-length-of-subarray-with-positive-product` |
+| 1574 | Shortest Subarray to be Removed to Make Array Sorted | `1574-shortest-subarray-to-be-removed-to-make-array-sorted` |
+| 1578 | Minimum Time to Make Rope Colorful | `1578-minimum-time-to-make-rope-colorful` |
+| 1583 | Count Unhappy Friends | `1583-count-unhappy-friends` |
+| 1584 | Min Cost to Connect All Points | `1584-min-cost-to-connect-all-points` |
+| 1589 | Maximum Sum Obtained of Any Permutation | `1589-maximum-sum-obtained-of-any-permutation` |
+| 1593 | Split a String Into the Max Number of Unique Substrings | `1593-split-a-string-into-the-max-number-of-unique-substrings` |
+| 1594 | Maximum Non Negative Product in a Matrix | `1594-maximum-non-negative-product-in-a-matrix` |
+| 1604 | Alert Using Same Key-Card Three or More Times in a One Hour Period | `1604-alert-using-same-key-card-three-or-more-times-in-a-one-hour-period` |
+| 1605 | Find Valid Matrix Given Row and Column Sums | `1605-find-valid-matrix-given-row-and-column-sums` |
+
+## 上一批新增题目（29）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
