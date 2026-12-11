@@ -53,7 +53,7 @@ twoEditWords:
 .Ltw_query_loop:
     movl    (%rsp), %eax
     cmpl    %ebp, %eax
-    jge     .Ltw_done
+    jge     .Ltw_finish
     movl    $0, 4(%rsp)             # 字典下标
 .Ltw_dict_loop:
     movl    4(%rsp), %ecx
@@ -79,7 +79,7 @@ twoEditWords:
     incl    (%rsp)
     jmp     .Ltw_query_loop
 
-.Ltw_done:
+.Ltw_finish:
     movq    8(%rsp), %rax
     movl    %r15d, (%rax)
     movq    %r14, %rax
