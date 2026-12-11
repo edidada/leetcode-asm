@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1818 道**
+- 已完成：**1847 道**
 - 题号范围：1 - 4125
 - 最近更新：2026-12-11
-- 最近一次批量新增：29 道（1616 - 2099 区间中的免费题，按题号升序；其中 1616-1654 的 11 道已先行提交）
+- 最近一次批量新增：29 道（2101 - 2447 区间中的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-11 | 29 | 1847 | 按题号升序（2101 - 2447 区间中的免费题，跳过 2132 二维前缀和难题与设计类题目） |
 | 2026-12-11 | 29 | 1818 | 按题号升序（1616 - 2099 区间中的免费题，跳过设计类/交互类；1616-1654 的 11 道先行提交，本批补齐 29 道） |
 | 2026-12-11 | 12 | 1789 | 按题号升序补充（1556 - 1608 区间中尚未实现的 12 道免费题；该区间其余题目此前已完成或为付费/设计类） |
 | 2026-12-11 | 29 | 1777 | 按题号升序（1424 - 1552，跳过 1420 数位 DP、1434/1444/1467/1478/1494 等极难题与 1476 设计类题目） |
@@ -40,6 +41,40 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（29）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 2101 | Detonate the Maximum Bombs | `2101-detonate-the-maximum-bombs` |
+| 2111 | Minimum Operations to Make the Array K-Increasing | `2111-minimum-operations-to-make-the-array-k-increasing` |
+| 2121 | Intervals Between Identical Elements | `2121-intervals-between-identical-elements` |
+| 2136 | Earliest Possible Day of Full Bloom | `2136-earliest-possible-day-of-full-bloom` |
+| 2140 | Solving Questions With Brainpower | `2140-solving-questions-with-brainpower` |
+| 2141 | Maximum Running Time of N Computers | `2141-maximum-running-time-of-n-computers` |
+| 2147 | Number of Ways to Divide a Long Corridor | `2147-number-of-ways-to-divide-a-long-corridor` |
+| 2151 | Maximum Good People Based on Statements | `2151-maximum-good-people-based-on-statements` |
+| 2156 | Find Substring With Given Hash Value | `2156-find-substring-with-given-hash-value` |
+| 2172 | Maximum AND Sum of Array | `2172-maximum-and-sum-of-array` |
+| 2178 | Maximum Split of Positive Even Integers | `2178-maximum-split-of-positive-even-integers` |
+| 2183 | Count Array Pairs Divisible by K | `2183-count-array-pairs-divisible-by-k` |
+| 2187 | Minimum Time to Complete Trips | `2187-minimum-time-to-complete-trips` |
+| 2188 | Minimum Time to Finish the Race | `2188-minimum-time-to-finish-the-race` |
+| 2192 | All Ancestors of a Node in a Directed Acyclic Graph | `2192-all-ancestors-of-a-node-in-a-directed-acyclic-graph` |
+| 2193 | Minimum Number of Moves to Make Palindrome | `2193-minimum-number-of-moves-to-make-palindrome` |
+| 2209 | Minimum White Tiles After Covering With Carpets | `2209-minimum-white-tiles-after-covering-with-carpets` |
+| 2211 | Count Collisions on a Road | `2211-count-collisions-on-a-road` |
+| 2217 | Find Palindrome With Fixed Length | `2217-find-palindrome-with-fixed-length` |
+| 2218 | Maximum Value of K Coins From Piles | `2218-maximum-value-of-k-coins-from-piles` |
+| 2222 | Number of Ways to Select Buildings | `2222-number-of-ways-to-select-buildings` |
+| 2223 | Sum of Scores of Built Strings | `2223-sum-of-scores-of-built-strings` |
+| 2245 | Maximum Trailing Zeros in a Cornered Path | `2245-maximum-trailing-zeros-in-a-cornered-path` |
+| 2246 | Longest Path With Different Adjacent Characters | `2246-longest-path-with-different-adjacent-characters` |
+| 2369 | Check if There is a Valid Partition For The Array | `2369-check-if-there-is-a-valid-partition-for-the-array` |
+| 2383 | Minimum Hours of Training to Win a Competition | `2383-minimum-hours-of-training-to-win-a-competition` |
+| 2401 | Longest Nice Subarray | `2401-longest-nice-subarray` |
+| 2444 | Count Subarrays With Fixed Bounds | `2444-count-subarrays-with-fixed-bounds` |
+| 2447 | Number of Subarrays With GCD Equal to K | `2447-number-of-subarrays-with-gcd-equal-to-k` |
+
+## 上一批新增题目（29）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
