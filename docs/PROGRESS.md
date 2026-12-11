@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1847 道**
+- 已完成：**1876 道**
 - 题号范围：1 - 4125
 - 最近更新：2026-12-11
-- 最近一次批量新增：29 道（2101 - 2447 区间中的免费题，按题号升序）
+- 最近一次批量新增：29 道（2449 - 2856 区间中的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-11 | 29 | 1876 | 按题号升序（2449 - 2856 区间中的免费题，跳过设计类/树类/返回数组类题目） |
 | 2026-12-11 | 29 | 1847 | 按题号升序（2101 - 2447 区间中的免费题，跳过 2132 二维前缀和难题与设计类题目） |
 | 2026-12-11 | 29 | 1818 | 按题号升序（1616 - 2099 区间中的免费题，跳过设计类/交互类；1616-1654 的 11 道先行提交，本批补齐 29 道） |
 | 2026-12-11 | 12 | 1789 | 按题号升序补充（1556 - 1608 区间中尚未实现的 12 道免费题；该区间其余题目此前已完成或为付费/设计类） |
@@ -41,6 +42,40 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（29）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 2449 | Minimum Number of Operations to Make Arrays Similar | `2449-minimum-number-of-operations-to-make-arrays-similar` |
+| 2488 | Count Subarrays With Median K | `2488-count-subarrays-with-median-k` |
+| 2513 | Minimize the Maximum of Two Arrays | `2513-minimize-the-maximum-of-two-arrays` |
+| 2527 | Find Xor-Beauty of Array | `2527-find-xor-beauty-of-array` |
+| 2531 | Make Number of Distinct Characters Equal | `2531-make-number-of-distinct-characters-equal` |
+| 2543 | Check if Point Is Reachable | `2543-check-if-point-is-reachable` |
+| 2551 | Put Marbles in Bags | `2551-put-marbles-in-bags` |
+| 2560 | House Robber IV | `2560-house-robber-iv` |
+| 2567 | Minimum Score by Changing Two Elements | `2567-minimum-score-by-changing-two-elements` |
+| 2568 | Minimum Impossible OR | `2568-minimum-impossible-or` |
+| 2588 | Count the Number of Beautiful Subarrays | `2588-count-the-number-of-beautiful-subarrays` |
+| 2654 | Minimum Number of Operations to Make All Array Elements Equal to 1 | `2654-minimum-number-of-operations-to-make-all-array-elements-equal-to-1` |
+| 2680 | Maximum OR | `2680-maximum-or` |
+| 2681 | Power of Heroes | `2681-power-of-heroes` |
+| 2730 | Find the Longest Semi-Repetitive Substring | `2730-find-the-longest-semi-repetitive-substring` |
+| 2731 | Movement of Robots | `2731-movement-of-robots` |
+| 2735 | Collecting Chocolates | `2735-collecting-chocolates` |
+| 2745 | Construct the Longest New String | `2745-construct-the-longest-new-string` |
+| 2771 | Longest Non-decreasing Subarray From Two Arrays | `2771-longest-non-decreasing-subarray-from-two-arrays` |
+| 2772 | Apply Operations to Make All Array Elements Equal to Zero | `2772-apply-operations-to-make-all-array-elements-equal-to-zero` |
+| 2780 | Minimum Index of a Valid Split | `2780-minimum-index-of-a-valid-split` |
+| 2789 | Largest Element in an Array after Merge Operations | `2789-largest-element-in-an-array-after-merge-operations` |
+| 2826 | Sorting Three Groups | `2826-sorting-three-groups` |
+| 2829 | Determine the Minimum Sum of a k-avoiding Array | `2829-determine-the-minimum-sum-of-a-k-avoiding-array` |
+| 2834 | Find the Minimum Possible Sum of a Beautiful Array | `2834-find-the-minimum-possible-sum-of-a-beautiful-array` |
+| 2840 | Check if Strings Can be Made Equal With Operations II | `2840-check-if-strings-can-be-made-equal-with-operations-ii` |
+| 2849 | Determine if a Cell Is Reachable at a Given Time | `2849-determine-if-a-cell-is-reachable-at-a-given-time` |
+| 2855 | Minimum Right Shifts to Sort the Array | `2855-minimum-right-shifts-to-sort-the-array` |
+| 2856 | Minimum Array Length After Pair Removals | `2856-minimum-array-length-after-pair-removals` |
+
+## 上一批新增题目（29）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
