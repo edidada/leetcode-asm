@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1876 道**
+- 已完成：**1905 道**
 - 题号范围：1 - 4125
-- 最近更新：2026-12-11
-- 最近一次批量新增：29 道（2449 - 2856 区间中的免费题，按题号升序）
+- 最近更新：2026-12-12
+- 最近一次批量新增：29 道（2871 - 3107 区间中的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-12 | 29 | 1905 | 按题号升序（2871 - 3107 区间中的免费题，跳过 pandas/设计类/树图类题目） |
 | 2026-12-11 | 29 | 1876 | 按题号升序（2449 - 2856 区间中的免费题，跳过设计类/树类/返回数组类题目） |
 | 2026-12-11 | 29 | 1847 | 按题号升序（2101 - 2447 区间中的免费题，跳过 2132 二维前缀和难题与设计类题目） |
 | 2026-12-11 | 29 | 1818 | 按题号升序（1616 - 2099 区间中的免费题，跳过设计类/交互类；1616-1654 的 11 道先行提交，本批补齐 29 道） |
@@ -42,6 +43,40 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（29）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 2871 | Split Array Into Maximum Number of Subarrays | `2871-split-array-into-maximum-number-of-subarrays` |
+| 2875 | Minimum Size Subarray in Infinite Array | `2875-minimum-size-subarray-in-infinite-array` |
+| 2895 | Minimum Processing Time | `2895-minimum-processing-time` |
+| 2896 | Apply Operations to Make Two Strings Equal | `2896-apply-operations-to-make-two-strings-equal` |
+| 2897 | Apply Operations on Array to Maximize Sum of Squares | `2897-apply-operations-on-array-to-maximize-sum-of-squares` |
+| 2899 | Last Visited Integers | `2899-last-visited-integers` |
+| 2904 | Shortest and Lexicographically Smallest Beautiful String | `2904-shortest-and-lexicographically-smallest-beautiful-string` |
+| 2909 | Minimum Sum of Mountain Triplets II | `2909-minimum-sum-of-mountain-triplets-ii` |
+| 2910 | Minimum Number of Groups to Create a Valid Assignment | `2910-minimum-number-of-groups-to-create-a-valid-assignment` |
+| 2913 | Subarrays Distinct Element Sum of Squares I | `2913-subarrays-distinct-element-sum-of-squares-i` |
+| 2915 | Length of the Longest Subsequence That Sums to Target | `2915-length-of-the-longest-subsequence-that-sums-to-target` |
+| 2917 | Find the K-or of an Array | `2917-find-the-k-or-of-an-array` |
+| 2918 | Minimum Equal Sum of Two Arrays After Replacing Zeros | `2918-minimum-equal-sum-of-two-arrays-after-replacing-zeros` |
+| 2924 | Find Champion II | `2924-find-champion-ii` |
+| 2929 | Distribute Candies Among Children II | `2929-distribute-candies-among-children-ii` |
+| 2937 | Make Three Strings Equal | `2937-make-three-strings-equal` |
+| 2938 | Separate Black and White Balls | `2938-separate-black-and-white-balls` |
+| 2947 | Count Beautiful Substrings I | `2947-count-beautiful-substrings-i` |
+| 2961 | Double Modular Exponentiation | `2961-double-modular-exponentiation` |
+| 2962 | Count Subarrays Where Max Element Appears at Least K Times | `2962-count-subarrays-where-max-element-appears-at-least-k-times` |
+| 2974 | Minimum Number Game | `2974-minimum-number-game` |
+| 2980 | Check if Bitwise OR Has Trailing Zeros | `2980-check-if-bitwise-or-has-trailing-zeros` |
+| 2981 | Find Longest Special Substring That Occurs Thrice I | `2981-find-longest-special-substring-that-occurs-thrice-i` |
+| 3001 | Minimum Moves to Capture the Queen | `3001-minimum-moves-to-capture-the-queen` |
+| 3047 | Find the Largest Area of Square Inside Two Rectangles | `3047-find-the-largest-area-of-square-inside-two-rectangles` |
+| 3070 | Count Submatrices with Top-Left Element and Sum Less Than k | `3070-count-submatrices-with-top-left-element-and-sum-less-than-k` |
+| 3075 | Maximize Happiness of Selected Children | `3075-maximize-happiness-of-selected-children` |
+| 3096 | Minimum Levels to Gain More Points | `3096-minimum-levels-to-gain-more-points` |
+| 3107 | Minimum Operations to Make Median of Array Equal to K | `3107-minimum-operations-to-make-median-of-array-equal-to-k` |
+
+## 上一批新增题目（29）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
