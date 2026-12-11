@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1789 道**
+- 已完成：**1818 道**
 - 题号范围：1 - 4125
 - 最近更新：2026-12-11
-- 最近一次批量新增：12 道（1556 - 1608 区间中此前未覆盖的免费题，按题号升序）
+- 最近一次批量新增：29 道（1616 - 2099 区间中的免费题，按题号升序；其中 1616-1654 的 11 道已先行提交）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-11 | 29 | 1818 | 按题号升序（1616 - 2099 区间中的免费题，跳过设计类/交互类；1616-1654 的 11 道先行提交，本批补齐 29 道） |
 | 2026-12-11 | 12 | 1789 | 按题号升序补充（1556 - 1608 区间中尚未实现的 12 道免费题；该区间其余题目此前已完成或为付费/设计类） |
 | 2026-12-11 | 29 | 1777 | 按题号升序（1424 - 1552，跳过 1420 数位 DP、1434/1444/1467/1478/1494 等极难题与 1476 设计类题目） |
 | 2026-12-11 | 29 | 1748 | 按题号升序（1335 - 1419，跳过 1335 前的空缺、1348/1352/1357 等设计类题目以及过难的 1397） |
@@ -38,7 +39,41 @@
 | 2026-12-09 | 19 | 1362 | 3823 - 3890 |
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
-## 本批新增题目（12）
+## 本批新增题目（29）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 1616 | Split Two Strings to Make Palindrome | `1616-split-two-strings-to-make-palindrome` |
+| 1619 | Mean of Array After Removing Some Elements | `1619-mean-of-array-after-removing-some-elements` |
+| 1621 | Number of Sets of K Non-Overlapping Line Segments | `1621-number-of-sets-of-k-non-overlapping-line-segments` |
+| 1625 | Lexicographically Smallest String After Applying Operations | `1625-lexicographically-smallest-string-after-applying-operations` |
+| 1626 | Best Team With No Conflicts | `1626-best-team-with-no-conflicts` |
+| 1631 | Path With Minimum Effort | `1631-path-with-minimum-effort` |
+| 1636 | Sort Array by Increasing Frequency | `1636-sort-array-by-increasing-frequency` |
+| 1637 | Widest Vertical Area Between Two Points Containing No Points | `1637-widest-vertical-area-between-two-points-containing-no-points` |
+| 1642 | Furthest Building You Can Reach | `1642-furthest-building-you-can-reach` |
+| 1648 | Sell Diminishing-Valued Colored Balls | `1648-sell-diminishing-valued-colored-balls` |
+| 1654 | Minimum Jumps to Reach Home | `1654-minimum-jumps-to-reach-home` |
+| 1679 | Max Number of K-Sum Pairs | `1679-max-number-of-k-sum-pairs` |
+| 1690 | Stone Game VII | `1690-stone-game-vii` |
+| 1696 | Jump Game VI | `1696-jump-game-vi` |
+| 1701 | Average Waiting Time | `1701-average-waiting-time` |
+| 1705 | Maximum Number of Eaten Apples | `1705-maximum-number-of-eaten-apples` |
+| 1718 | Construct the Lexicographically Largest Valid Sequence | `1718-construct-the-lexicographically-largest-valid-sequence` |
+| 1727 | Largest Submatrix With Rearrangements | `1727-largest-submatrix-with-rearrangements` |
+| 1738 | Find Kth Largest XOR Coordinate Value | `1738-find-kth-largest-xor-coordinate-value` |
+| 1765 | Map of Highest Peak | `1765-map-of-highest-peak` |
+| 1792 | Maximum Average Pass Ratio | `1792-maximum-average-pass-ratio` |
+| 1861 | Rotating the Box | `1861-rotating-the-box` |
+| 1870 | Minimum Speed to Arrive on Time | `1870-minimum-speed-to-arrive-on-time` |
+| 1895 | Largest Magic Square | `1895-largest-magic-square` |
+| 1899 | Merge Triplets to Form Target Triplet | `1899-merge-triplets-to-form-target-triplet` |
+| 1914 | Cyclically Rotating a Grid | `1914-cyclically-rotating-a-grid` |
+| 1915 | Number of Wonderful Substrings | `1915-number-of-wonderful-substrings` |
+| 2037 | Minimum Number of Moves to Seat Everyone | `2037-minimum-number-of-moves-to-seat-everyone` |
+| 2099 | Find Subsequence of Length K With the Largest Sum | `2099-find-subsequence-of-length-k-with-the-largest-sum` |
+
+## 上一批新增题目（12）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
