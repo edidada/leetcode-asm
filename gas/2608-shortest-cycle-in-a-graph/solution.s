@@ -141,7 +141,7 @@ findShortestCycle:
     incl    %ebp
     jmp     .Lsc_adj
 .Lsc_visited:
-    cmpl    %edx, (%r9,%rdx,4)
+    cmpl    %r13d, (%r9,%rdx,4)
     je      .Lsc_adj
     movl    (%r8,%rdx,4), %eax
     addl    (%r8,%r13,4), %eax
