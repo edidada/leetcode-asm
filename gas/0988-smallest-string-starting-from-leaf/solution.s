@@ -6,7 +6,6 @@
     #
     # TreeNode: val(0..3) | left(8) | right(16)
     # 从根往下 DFS，路径字符存在 path 里；到叶子时把路径逆序写入 tmp 与当前最优串比较。
-    extern $malloc
     .bss
     .balign 8
 path:
@@ -26,7 +25,7 @@ smallestFromLeaf:
     call dfs
     movslq blen(%rip), %rdi
     incq %rdi
-    call malloc wrt ..plt
+    call malloc@PLT
     movq %rax, %rbx
     movq %rax, %rdi
     leaq best(%rip), %rsi
@@ -39,7 +38,7 @@ smallestFromLeaf:
     # dfs(rdi=node, esi=depth)
 dfs:
     testq %rdi, %rdi
-    jz .LsmallestFromLeafret0
+    jz .Ldfsret0
     pushq %rbx
     pushq %rbp
     pushq %r12
@@ -56,15 +55,15 @@ dfs:
     movq 16(%rbx), %rbp
     movq %r8, %rax
     orq %rbp, %rax
-    jnz .LsmallestFromLeafinner
+    jnz .Ldfsinner
     movl %r12d, %ecx
     incl %ecx
     leaq path(%rip), %rsi
     leaq tmp(%rip), %rdi
     xorl %edx, %edx
-.LsmallestFromLeafrev:
+.Ldfsrev:
     cmpl %ecx, %edx
-    jge .LsmallestFromLeafrevd
+    jge .Ldfsrevd
     movl %ecx, %eax
     decl %eax
     subl %edx, %eax
@@ -73,39 +72,39 @@ dfs:
     movslq %edx, %rax
     movb %r10b, (%rdi,%rax,1)
     incl %edx
-    jmp .LsmallestFromLeafrev
-.LsmallestFromLeafrevd:
+    jmp .Ldfsrev
+.Ldfsrevd:
     movslq %ecx, %rax
     movb $0, (%rdi,%rax,1)
     movl blen(%rip), %eax
     cmpl $-1, %eax
-    je .LsmallestFromLeaftake
+    je .Ldfstake
     cmpl %eax, %ecx
-    jl .LsmallestFromLeaftake
-    jg .LsmallestFromLeaffin
+    jl .Ldfstake
+    jg .Ldfsfin
     leaq tmp(%rip), %rsi
     leaq best(%rip), %rdi
     xorl %edx, %edx
-.LsmallestFromLeafcmp:
+.Ldfscmp:
     cmpl %ecx, %edx
-    jge .LsmallestFromLeaffin
+    jge .Ldfsfin
     movslq %edx, %rax
     movb (%rsi,%rax,1), %r10b
     movb (%rdi,%rax,1), %r11b
     cmpb %r11b, %r10b
-    jb .LsmallestFromLeaftake
-    ja .LsmallestFromLeaffin
+    jb .Ldfstake
+    ja .Ldfsfin
     incl %edx
-    jmp .LsmallestFromLeafcmp
-.LsmallestFromLeaftake:
+    jmp .Ldfscmp
+.Ldfstake:
     movl %ecx, blen(%rip)
     leaq tmp(%rip), %rsi
     leaq best(%rip), %rdi
     movslq %ecx, %rcx
     incq %rcx
     rep movsb
-    jmp .LsmallestFromLeaffin
-.LsmallestFromLeafinner:
+    jmp .Ldfsfin
+.Ldfsinner:
     movq %r8, %rdi
     movl %r12d, %esi
     incl %esi
@@ -114,13 +113,13 @@ dfs:
     movl %r12d, %esi
     incl %esi
     call dfs
-.LsmallestFromLeaffin:
+.Ldfsfin:
     addq $8, %rsp
     popq %r13
     popq %r12
     popq %rbp
     popq %rbx
-.LsmallestFromLeafret0:
+.Ldfsret0:
     ret
     .section .note.GNU-stack,"",@progbits
 

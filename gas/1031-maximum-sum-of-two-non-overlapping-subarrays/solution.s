@@ -26,9 +26,9 @@ build_pre:
     leaq ms_P(%rip), %r14
     xorl %r8d, %r8d
     movl $-2000000000, %ebx
-.LmaxSumTwoNoOverlapl:
+.Lbuild_prel:
     cmpl %edx, %r8d
-    jl .LmaxSumTwoNoOverlapst
+    jl .Lbuild_prest
     movslq %r8d, %r9
     movl (%r14,%r9,4), %eax
     movl %r8d, %r10d
@@ -37,14 +37,14 @@ build_pre:
     movl (%r14,%r10,4), %r11d
     subl %r11d, %eax
     cmpl %ebx, %eax
-    jle .LmaxSumTwoNoOverlapn1
+    jle .Lbuild_pren1
     movl %eax, %ebx
-.LmaxSumTwoNoOverlapn1:
-.LmaxSumTwoNoOverlapst:
+.Lbuild_pren1:
+.Lbuild_prest:
     movl %ebx, (%rcx,%r8,4)
     incl %r8d
     cmpl %esi, %r8d
-    jle .LmaxSumTwoNoOverlapl
+    jle .Lbuild_prel
     popq %r14
     popq %rbx
     ret
@@ -55,13 +55,13 @@ build_suf:
     leaq ms_P(%rip), %r14
     movl %esi, %r8d
     movl $-2000000000, %ebx
-.LmaxSumTwoNoOverlapl:
+.Lbuild_sufl:
     testl %r8d, %r8d
-    js .LmaxSumTwoNoOverlapd
+    js .Lbuild_sufd
     movl %esi, %eax
     subl %edx, %eax
     cmpl %eax, %r8d
-    jg .LmaxSumTwoNoOverlapst
+    jg .Lbuild_sufst
     movslq %r8d, %r9
     movl (%r14,%r9,4), %eax
     movl %r8d, %r10d
@@ -70,14 +70,14 @@ build_suf:
     movl (%r14,%r10,4), %r11d
     subl %eax, %r11d
     cmpl %ebx, %r11d
-    jle .LmaxSumTwoNoOverlapn1
+    jle .Lbuild_sufn1
     movl %r11d, %ebx
-.LmaxSumTwoNoOverlapn1:
-.LmaxSumTwoNoOverlapst:
+.Lbuild_sufn1:
+.Lbuild_sufst:
     movl %ebx, (%rcx,%r9,4)
     decl %r8d
-    jmp .LmaxSumTwoNoOverlapl
-.LmaxSumTwoNoOverlapd:
+    jmp .Lbuild_sufl
+.Lbuild_sufd:
     popq %r14
     popq %rbx
     ret

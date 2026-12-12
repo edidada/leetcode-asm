@@ -56,56 +56,56 @@ atMost:
     movl %esi, %r12d
     movl %edx, %r13d
     testl %r13d, %r13d
-    jg .LsubarraysWithKDistinctgo
+    jg .LatMostgo
     xorl %eax, %eax
-    jmp .LsubarraysWithKDistinctout
-.LsubarraysWithKDistinctgo:
+    jmp .LatMostout
+.LatMostgo:
     leaq cnt(%rip), %rdi
     xorl %eax, %eax
     movl %r12d, %ecx
     incl %ecx
-    /* UNTRANSLATED rep stosd */
+    rep stosl
     xorl %ebp, %ebp
     xorl %r14d, %r14d
     xorl %r15d, %r15d
     xorl %r8d, %r8d
-.LsubarraysWithKDistinctloop:
+.LatMostloop:
     cmpl %r12d, %r8d
-    jge .LsubarraysWithKDistinctdone
+    jge .LatMostdone
     movslq %r8d, %rax
     movl (%rbx,%rax,4), %edx
     leaq cnt(%rip), %rcx
     movslq %edx, %rdx
     movl (%rcx,%rdx,4), %eax
     testl %eax, %eax
-    jnz .LsubarraysWithKDistinctnz
+    jnz .LatMostnz
     incl %r14d
-.LsubarraysWithKDistinctnz:
+.LatMostnz:
     incl (%rcx,%rdx,4)
-.LsubarraysWithKDistinctsh:
+.LatMostsh:
     cmpl %r13d, %r14d
-    jle .LsubarraysWithKDistinctshd
+    jle .LatMostshd
     movslq %ebp, %rax
     movl (%rbx,%rax,4), %edx
     leaq cnt(%rip), %rcx
     movslq %edx, %rdx
     decl (%rcx,%rdx,4)
     cmpl $0, (%rcx,%rdx,4)
-    jne .LsubarraysWithKDistinctnz2
+    jne .LatMostnz2
     decl %r14d
-.LsubarraysWithKDistinctnz2:
+.LatMostnz2:
     incl %ebp
-    jmp .LsubarraysWithKDistinctsh
-.LsubarraysWithKDistinctshd:
+    jmp .LatMostsh
+.LatMostshd:
     movl %r8d, %eax
     subl %ebp, %eax
     incl %eax
     addl %eax, %r15d
     incl %r8d
-    jmp .LsubarraysWithKDistinctloop
-.LsubarraysWithKDistinctdone:
+    jmp .LatMostloop
+.LatMostdone:
     movl %r15d, %eax
-.LsubarraysWithKDistinctout:
+.LatMostout:
     addq $8, %rsp
     popq %r15
     popq %r14

@@ -7,7 +7,6 @@
     #
     # 用五个开放寻址哈希表分别记录每行、每列、两条对角线上的灯数，以及灯的位置集合。
     # 查询时四个方向任一有灯则亮；随后关闭以该格为中心的 3x3 内的灯。
-    extern $malloc
     .equ HCAP, 262144
     .equ HMASK, 262143
     .equ OFF, 1000000000
@@ -125,7 +124,7 @@ gridIllumination:
 .LgridIlluminationlld:
     movslq %r15d, %rdi
     shlq $2, %rdi
-    call malloc wrt ..plt
+    call malloc@PLT
     movq %rax, (%rsp)
     movl $0, 8(%rsp)
 .LgridIlluminationql:
@@ -253,19 +252,19 @@ hm_get:
     movq $11400714819323198485, %rcx
     imulq %rcx, %rax
     shrq $46, %rax
-.LgridIlluminationl:
+.Lhm_getl:
     movq (%rdi,%rax,8), %rcx
     cmpq $-1, %rcx
-    je .LgridIlluminationz
+    je .Lhm_getz
     cmpq %rdx, %rcx
-    je .LgridIlluminationf
+    je .Lhm_getf
     incq %rax
     andq $262143, %rax
-    jmp .LgridIlluminationl
-.LgridIlluminationf:
+    jmp .Lhm_getl
+.Lhm_getf:
     movl (%rsi,%rax,4), %eax
     ret
-.LgridIlluminationz:
+.Lhm_getz:
     xorl %eax, %eax
     ret
     # hm_add(rdi=keytab, rsi=cnttab, rdx=key)
@@ -274,20 +273,20 @@ hm_add:
     movq $11400714819323198485, %rcx
     imulq %rcx, %rax
     shrq $46, %rax
-.LgridIlluminationl:
+.Lhm_addl:
     movq (%rdi,%rax,8), %rcx
     cmpq $-1, %rcx
-    je .LgridIlluminationn
+    je .Lhm_addn
     cmpq %rdx, %rcx
-    je .LgridIlluminationh
+    je .Lhm_addh
     incq %rax
     andq $262143, %rax
-    jmp .LgridIlluminationl
-.LgridIlluminationn:
+    jmp .Lhm_addl
+.Lhm_addn:
     movq %rdx, (%rdi,%rax,8)
     movl $1, (%rsi,%rax,4)
     ret
-.LgridIlluminationh:
+.Lhm_addh:
     incl (%rsi,%rax,4)
     ret
     # hm_del(rdi=keytab, rsi=cnttab, rdx=key)
@@ -296,18 +295,18 @@ hm_del:
     movq $11400714819323198485, %rcx
     imulq %rcx, %rax
     shrq $46, %rax
-.LgridIlluminationl:
+.Lhm_dell:
     movq (%rdi,%rax,8), %rcx
     cmpq $-1, %rcx
-    je .LgridIlluminationz
+    je .Lhm_delz
     cmpq %rdx, %rcx
-    je .LgridIlluminationd
+    je .Lhm_deld
     incq %rax
     andq $262143, %rax
-    jmp .LgridIlluminationl
-.LgridIlluminationd:
+    jmp .Lhm_dell
+.Lhm_deld:
     decl (%rsi,%rax,4)
-.LgridIlluminationz:
+.Lhm_delz:
     ret
     .section .note.GNU-stack,"",@progbits
 
