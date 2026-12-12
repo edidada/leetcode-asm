@@ -134,25 +134,25 @@ b95:
     mov     rbx, rax                 ; right
     mov     ebp, [rsp + 28]          ; rc
 
-    mov     dword [rsp + 36], 0
+    mov     dword [rsp + 44], 0
 .il:
-    mov     eax, [rsp + 36]
+    mov     eax, [rsp + 44]
     cmp     eax, r15d
     jge     .inext
-    mov     dword [rsp + 40], 0
+    mov     dword [rsp + 48], 0
 .jl:
-    mov     eax, [rsp + 40]
+    mov     eax, [rsp + 48]
     cmp     eax, ebp
     jge     .jnext
     mov     edi, 24
     call    malloc wrt ..plt
     mov     edx, [rsp + 20]
     mov     [rax], edx               ; val = k
-    mov     ecx, [rsp + 36]
+    mov     ecx, [rsp + 44]
     movsxd  rcx, ecx
     mov     rdx, [r14 + rcx*8]
     mov     [rax + 8], rdx           ; left
-    mov     ecx, [rsp + 40]
+    mov     ecx, [rsp + 48]
     movsxd  rcx, ecx
     mov     rdx, [rbx + rcx*8]
     mov     [rax + 16], rdx          ; right
@@ -161,10 +161,10 @@ b95:
     movsxd  rcx, ecx
     mov     [rdx + rcx*8], rax
     inc     dword [rsp + 8]
-    inc     dword [rsp + 40]
+    inc     dword [rsp + 48]
     jmp     .jl
 .jnext:
-    inc     dword [rsp + 36]
+    inc     dword [rsp + 44]
     jmp     .il
 .inext:
     mov     rdi, r14
