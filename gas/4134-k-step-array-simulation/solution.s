@@ -43,25 +43,27 @@ simulateArray:
     cmpl    %r12d, %eax
     jge     .Las_each_done
     movslq  %eax, %rcx
-    movl    (%r8,%rcx,4), %edx      # v = cur[i]
+    movl    (%r8,%rcx,4), %r10d     # v = cur[i]
+    xorl    %r11d, %r11d            # delta
 
     testl   %eax, %eax
     jz      .Las_right
     movl    -4(%r8,%rcx,4), %esi    # cur[i-1]
-    cmpl    %esi, %edx
+    cmpl    %esi, %r10d
     jle     .Las_right
-    incl    %edx                    # 严格大于左邻则 +1
+    incl    %r11d                   # 严格大于左邻则 +1
 .Las_right:
     leal    1(%rax), %esi
     cmpl    %r12d, %esi
     jge     .Las_store
     movslq  %esi, %rsi
     movl    (%r8,%rsi,4), %esi      # cur[i+1]
-    cmpl    %esi, %edx
+    cmpl    %esi, %r10d
     jg      .Las_store
-    decl    %edx                    # 不大于右邻则 -1
+    decl    %r11d                   # 不大于右邻则 -1
 .Las_store:
-    movl    %edx, (%r9,%rcx,4)
+    addl    %r11d, %r10d
+    movl    %r10d, (%r9,%rcx,4)
     incl    %eax
     jmp     .Las_each
 .Las_each_done:

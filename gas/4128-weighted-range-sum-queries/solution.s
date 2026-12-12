@@ -65,6 +65,17 @@ rangeWeightedSum:
     movl    %ecx, %r14d             # queriesSize
     movq    %r9, %r15               # returnSize
 
+    # ---- 清空树状数组：调用间共享 .bss，必须先清零前 n+1 项 ----
+    leaq    fw1(%rip), %rdi
+    xorl    %eax, %eax
+    movl    %r12d, %ecx
+    incl    %ecx
+    rep stosq
+    leaq    fw2(%rip), %rdi
+    movl    %r12d, %ecx
+    incl    %ecx
+    rep stosq
+
     # ---- 建树 ----
     xorl    %ebp, %ebp
 .Las_build:

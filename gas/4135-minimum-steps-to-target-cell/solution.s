@@ -10,6 +10,21 @@
 # GAS (AT&T syntax)
 
     .text
+
+# 尝试把相邻格 %eax 入队（距离 %r15d）
+    .macro TRY_RELAX
+    movslq  %eax, %rcx
+    leaq    dist(%rip), %rdi
+    cmpl    $-1, (%rdi,%rcx,4)
+    jne     9f
+    movl    %r15d, (%rdi,%rcx,4)
+    leaq    queue(%rip), %rdi
+    movslq  %r8d, %rdx
+    movl    %eax, (%rdi,%rdx,4)
+    incl    %r8d
+9:
+    .endm
+
     .globl  minStepsToTarget
     .type   minStepsToTarget, @function
 minStepsToTarget:
@@ -130,16 +145,16 @@ minStepsToTarget:
     jz      .Las_go_down
     movl    %ebp, %eax
     subl    %r13d, %eax
-    jmp     .Las_try
+    TRY_RELAX
 .Las_go_down:
     testl   $4, %r14d
     jz      .Las_go_left
-    leal    -1(%r12), %ecx
-    cmpl    %ecx, %r10d
+    leal    -1(%r12), %eax
+    cmpl    %eax, %r10d
     jge     .Las_go_left
     movl    %ebp, %eax
     addl    %r13d, %eax
-    jmp     .Las_try
+    TRY_RELAX
 .Las_go_left:
     testl   $8, %r14d
     jz      .Las_go_right
@@ -147,25 +162,16 @@ minStepsToTarget:
     jz      .Las_go_right
     movl    %ebp, %eax
     decl    %eax
-    jmp     .Las_try
+    TRY_RELAX
 .Las_go_right:
     testl   $2, %r14d
     jz      .Las_bfs_next
-    leal    -1(%r13), %ecx
-    cmpl    %ecx, %r11d
+    leal    -1(%r13), %eax
+    cmpl    %eax, %r11d
     jge     .Las_bfs_next
     movl    %ebp, %eax
     incl    %eax
-.Las_try:
-    movslq  %eax, %rcx
-    leaq    dist(%rip), %rdi
-    cmpl    $-1, (%rdi,%rcx,4)
-    jne     .Las_bfs_next
-    movl    %r15d, (%rdi,%rcx,4)
-    leaq    queue(%rip), %rdi
-    movslq  %r8d, %rdx
-    movl    %eax, (%rdi,%rdx,4)
-    incl    %r8d
+    TRY_RELAX
 .Las_bfs_next:
     incl    %r9d
     jmp     .Las_bfs
