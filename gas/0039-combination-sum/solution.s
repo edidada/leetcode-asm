@@ -122,7 +122,7 @@ combinationSum:
     xorl    %ecx, %ecx
 .Lcopy:
     cmpl    %r13d, %ecx
-    jge     .Lcp_done
+    jge     .Lcopy_done
     movslq  %ecx, %rax
     movl    (%r12,%rax,4), %edx
     movl    %edx, (%rbx,%rax,4)
@@ -151,4 +151,5 @@ combinationSum:
     .size combinationSum, .-combinationSum
 
     .section .note.GNU-stack,"",@progbits
+
 
