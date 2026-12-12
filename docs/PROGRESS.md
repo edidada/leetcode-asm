@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1948 道**
-- 题号范围：1 - 4125
+- 已完成：**1956 道**
+- 题号范围：1 - 4136
 - 最近更新：2026-12-12
-- 最近一次批量新增：29 道（3715 - 3755 区间中的免费题，按题号升序）
+- 最近一次批量新增：8 道（4126 - 4136 区间中的免费题，按题号升序；NASM 与 GAS 双分支同步）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-12 | 8 | 1956 | 按题号升序（4126 - 4136 区间中的免费题，跳过付费 4129/4138、暂缓 4132/4133/4137；NASM 与 GAS 同步） |
 | 2026-12-12 | 29 | 1934 | 按题号升序（3111 - 3714 区间中的免费题，跳过 SQL/pandas/设计类题目） |
 | 2026-12-11 | 29 | 1876 | 按题号升序（2449 - 2856 区间中的免费题，跳过设计类/树类/返回数组类题目） |
 | 2026-12-11 | 29 | 1847 | 按题号升序（2101 - 2447 区间中的免费题，跳过 2132 二维前缀和难题与设计类题目） |
@@ -42,7 +43,20 @@
 | 2026-12-09 | 19 | 1362 | 3823 - 3890 |
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
-## 本批新增题目（29）
+## 本批新增题目（8）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 4126 | Count Valid K-Distance Strings | `4126-count-valid-k-distance-strings` |
+| 4127 | Maximum Billboard Revenue | `4127-maximum-billboard-revenue` |
+| 4128 | Weighted Range Sum Queries | `4128-weighted-range-sum-queries` |
+| 4130 | Time Needed to Receive Candy | `4130-time-needed-to-receive-candy` |
+| 4131 | Decrypt the Message | `4131-decrypt-the-message` |
+| 4134 | K-Step Array Simulation | `4134-k-step-array-simulation` |
+| 4135 | Minimum Steps to Target Cell | `4135-minimum-steps-to-target-cell` |
+| 4136 | Minimum Operations to Make Array Palindromic | `4136-minimum-operations-to-make-array-palindromic` |
+
+## 上一批新增题目（29）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
@@ -743,3 +757,5 @@
 | 4030 | Check ASCII Palindromic | `4030-check-ascii-palindromic` |
 | 4088 | Difference Between Peaks and Valleys | `4088-difference-between-peaks-and-valleys` |
 | 4092 | Binary Digit Score | `4092-binary-digit-score` |
+
+
