@@ -49,6 +49,6 @@ jobs:
           echo "### GAS CMake build"
           echo ""
           if [ -f build-gas/CTestTestfile.cmake ]; then
-            echo "- registered tests: $(ctest --test-dir build-gas -N 2>/dev/null | grep -c 'Test #')"
+            echo "- registered tests: $(ctest --test-dir build-gas -N 2>/dev/null | grep -c 'Test  *#')"
           fi
           echo "- build dir: build-gas"
