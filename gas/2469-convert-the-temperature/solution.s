@@ -9,11 +9,11 @@
     .data
     .balign 8
 ct_k:
-    .quad 273.15
+    .double 273.15
 ct_a:
-    .quad 1.80
+    .double 1.80
 ct_b:
-    .quad 32.00
+    .double 32.00
     .bss
     .balign 8
 ct_out:
@@ -21,13 +21,13 @@ ct_out:
     .text
     .globl convertTemperature
 convertTemperature:
-    movsl xmm1, [rel ct_k]
-    addsd $xmm0, $xmm1  # kelvin
-    movsl xmm2, [rel ct_a]
-    mulsd $xmm0, $xmm2
-    addsd ct_b(%rip), $xmm2  # fahrenheit
-    movsl [rel ct_out], xmm1
-    movsl [rel ct_out + 8], xmm2
+    movsd ct_k(%rip), %xmm1
+    addsd %xmm0, %xmm1  # kelvin
+    movsd ct_a(%rip), %xmm2
+    mulsd %xmm0, %xmm2
+    addsd ct_b(%rip), %xmm2  # fahrenheit
+    movsd %xmm1, ct_out(%rip)
+    movsd %xmm2, ct_out+8(%rip)
     movl $2, (%rdi)
     leaq ct_out(%rip), %rax
     ret

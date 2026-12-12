@@ -35,7 +35,7 @@ frog_dfs:
     movl %edi, 32(%rsp)
     movl %esi, 36(%rsp)
     movl %edx, 40(%rsp)
-    movsl [rsp+48], xmm0
+    movsd %xmm0, 48(%rsp)
     cmpl gg77(%rip), %edi
     jne .Lfrog_dfsnt
     # 到达 target
@@ -66,12 +66,12 @@ frog_dfs:
     testl %ecx, %ecx
     jz .Lfrog_dfszero
     # p = prob / children
-    cvtsi2sdl %ecx, $xmm1
-    movsl xmm0, [rsp+48]
-    divsd $xmm1, $xmm0
-    movsl [rsp+56], xmm0
-    pxor $xmm1, $xmm1
-    movsl [rsp+24], xmm1
+    cvtsi2sdl %ecx, %xmm1
+    movsd 48(%rsp), %xmm0
+    divsd %xmm1, %xmm0
+    movsd %xmm0, 56(%rsp)
+    pxor %xmm1, %xmm1
+    movsd %xmm1, 24(%rsp)
     leaq h77(%rip), %rsi
     movslq %edi, %rax
     movl (%rsi,%rax,4), %ebx
@@ -86,23 +86,23 @@ frog_dfs:
     movl 32(%rsp), %esi
     movl 40(%rsp), %edx
     incl %edx
-    movsl xmm0, [rsp+56]
+    movsd 56(%rsp), %xmm0
     call frog_dfs
-    movsl xmm1, [rsp+24]
-    addsd $xmm0, $xmm1
-    movsl [rsp+24], xmm1
+    movsd 24(%rsp), %xmm1
+    addsd %xmm0, %xmm1
+    movsd %xmm1, 24(%rsp)
 .Lfrog_dfslpn:
     leaq nx77(%rip), %rsi
     movl (%rsi,%r12,4), %ebx
     jmp .Lfrog_dfslp
 .Lfrog_dfslpd:
-    movsl xmm0, [rsp+24]
+    movsd 24(%rsp), %xmm0
     jmp .Lfrog_dfsret
 .Lfrog_dfsretp:
-    movsl xmm0, [rsp+48]
+    movsd 48(%rsp), %xmm0
     jmp .Lfrog_dfsret
 .Lfrog_dfszero:
-    pxor $xmm0, $xmm0
+    pxor %xmm0, %xmm0
 .Lfrog_dfsret:
     addq $64, %rsp
     popq %r15
@@ -163,7 +163,7 @@ frogPosition:
     jmp .LfrogPositioneb
 .LfrogPositionebd:
     movq $4607182418800017408, %rax
-    movqq %rax, $xmm0
+    movq %rax, %xmm0
     movl $1, %edi
     xorl %esi, %esi
     xorl %edx, %edx

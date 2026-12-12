@@ -51,13 +51,13 @@ trimMean:
     jmp .LtrimMeanl
 .LtrimMeand:
     movl %r8d, %eax
-    cvtsi2sdl %eax, $xmm0
+    cvtsi2sdl %eax, %xmm0
     movl %r12d, %eax
     movl %r13d, %ecx
     addl %ecx, %ecx
     subl %ecx, %eax
-    cvtsi2sdl %eax, $xmm1
-    divsd $xmm1, $xmm0
+    cvtsi2sdl %eax, %xmm1
+    divsd %xmm1, %xmm0
     addq $16, %rsp
     popq %r13
     popq %r12

@@ -72,14 +72,14 @@ minPrice:
     jmp .LminPricedouter
 .LminPricesum:
     # xmm0 = 原价总和
-    xorpd $xmm0, $xmm0
+    xorpd %xmm0, %xmm0
     xorl %ecx, %ecx
 .LminPricesloop:
     cmpl %r13d, %ecx
     jge .LminPricedisc
     movslq %ecx, %rax
-    cvtsi2sdl (%r12,%rax,4), $xmm1
-    addsd $xmm1, $xmm0
+    cvtsi2sdl (%r12,%rax,4), %xmm1
+    addsd %xmm1, %xmm0
     incl %ecx
     jmp .LminPricesloop
 .LminPricedisc:
@@ -93,12 +93,12 @@ minPrice:
     cmpl %r8d, %ecx
     jge .LminPricedone
     movslq %ecx, %rax
-    cvtsi2sdl (%r12,%rax,4), $xmm1  # p
-    cvtsi2sdl (%r14,%rax,4), $xmm2  # d
-    mulsd $xmm2, $xmm1
-    movsl xmm3, [rel p100]
-    divsd $xmm3, $xmm1  # p*d/100
-    subsd $xmm1, $xmm0
+    cvtsi2sdl (%r12,%rax,4), %xmm1  # p
+    cvtsi2sdl (%r14,%rax,4), %xmm2  # d
+    mulsd %xmm2, %xmm1
+    movsd p100(%rip), %xmm3
+    divsd %xmm3, %xmm1  # p*d/100
+    subsd %xmm1, %xmm0
     incl %ecx
     jmp .LminPriceploop
 .LminPricedone:
@@ -111,6 +111,6 @@ minPrice:
     .section .rodata
     .balign 8
 p100:
-    .quad 100.0
+    .double 100.0
     .section .note.GNU-stack,"",@progbits
 

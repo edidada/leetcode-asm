@@ -67,33 +67,33 @@ sampleStats:
     cmpl $256, %ecx
     jl .LsampleStatsl
     movl (%rsp), %eax
-    cvtsi2sdl %eax, $xmm0
-    movsl [rel ss_out + 0], xmm0
+    cvtsi2sdl %eax, %xmm0
+    movsd %xmm0, ss_out+0(%rip)
     movl 8(%rsp), %eax
-    cvtsi2sdl %eax, $xmm0
-    movsl [rel ss_out + 8], xmm0
-    cvtsi2sdq %r14, $xmm0
-    cvtsi2sdq %r13, $xmm1
-    divsd $xmm1, $xmm0
-    movsl [rel ss_out + 16], xmm0
+    cvtsi2sdl %eax, %xmm0
+    movsd %xmm0, ss_out+8(%rip)
+    cvtsi2sdq %r14, %xmm0
+    cvtsi2sdq %r13, %xmm1
+    divsd %xmm1, %xmm0
+    movsd %xmm0, ss_out+16(%rip)
     movq %r13, %rax
     decq %rax
     shrq $1, %rax
     movq %rax, %rdi
     call ss_kth
-    cvtsi2sdl %eax, $xmm2
+    cvtsi2sdl %eax, %xmm2
     movq %r13, %rax
     shrq $1, %rax
     movq %rax, %rdi
     call ss_kth
-    cvtsi2sdl %eax, $xmm3
-    addsd $xmm3, $xmm2
-    movsl xmm4, [rel ss_half]
-    mulsd $xmm4, $xmm2
-    movsl [rel ss_out + 24], xmm2
+    cvtsi2sdl %eax, %xmm3
+    addsd %xmm3, %xmm2
+    movsd ss_half(%rip), %xmm4
+    mulsd %xmm4, %xmm2
+    movsd %xmm2, ss_out+24(%rip)
     movl %ebp, %eax
-    cvtsi2sdl %eax, $xmm0
-    movsl [rel ss_out + 32], xmm0
+    cvtsi2sdl %eax, %xmm0
+    movsd %xmm0, ss_out+32(%rip)
     movq $40, %rdi
     call malloc@PLT
     movq %rax, %rcx

@@ -35,9 +35,9 @@ average:
     subl %r9d, %eax  # 去掉最值后的总和
     movl %esi, %edx
     subl $2, %edx
-    cvtsi2sdl %eax, $xmm0
-    cvtsi2sdl %edx, $xmm1
-    divsd $xmm1, $xmm0
+    cvtsi2sdl %eax, %xmm0
+    cvtsi2sdl %edx, %xmm1
+    divsd %xmm1, %xmm0
     ret
     .section .note.GNU-stack,"",@progbits
 

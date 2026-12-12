@@ -31,8 +31,8 @@ angleClock:
     subl %eax, %ecx
     cmpl %ecx, %eax
     cmovgl %ecx, %eax  # 取较小角
-    cvtsi2sdl %eax, $xmm0
-    mulsd half(%rip), $xmm0
+    cvtsi2sdl %eax, %xmm0
+    mulsd half(%rip), %xmm0
     ret
     .section .note.GNU-stack,"",@progbits
 

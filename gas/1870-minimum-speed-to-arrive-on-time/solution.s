@@ -16,12 +16,12 @@ minSpeedOnTime:
     subq $32, %rsp
     movq %rdi, %rbx
     movl %esi, %r12d
-    movsl [rsp+16], xmm0  # hour
+    movsd %xmm0, 16(%rsp)  # hour
     movl %r12d, %eax
     decl %eax
-    cvtsi2sdl %eax, $xmm1
-    movsl xmm2, [rsp+16]
-    comisd $xmm1, $xmm2
+    cvtsi2sdl %eax, %xmm1
+    movsd 16(%rsp), %xmm2
+    comisd %xmm1, %xmm2
     jbe .LminSpeedOnTimebad  # hour <= n-1 → 不可能
     movl $1, %r14d
     movl $10000000, %r15d
@@ -34,8 +34,8 @@ minSpeedOnTime:
     movl %eax, (%rsp)
     movl %eax, %edi
     call time70
-    movsl xmm2, [rsp+16]
-    comisd $xmm2, $xmm0
+    movsd 16(%rsp), %xmm2
+    comisd %xmm2, %xmm0
     jbe .LminSpeedOnTimeok
     movl (%rsp), %eax
     incl %eax
@@ -64,7 +64,7 @@ time70:
     pushq %r12
     pushq %r13
     movslq %edi, %r13  # speed
-    xorpd $xmm0, $xmm0
+    xorpd %xmm0, %xmm0
     xorl %ecx, %ecx
 .Ltime70t:
     movl %r12d, %eax
@@ -80,8 +80,8 @@ time70:
     jz .Ltime70addq
     incq %rax
 .Ltime70addq:
-    cvtsi2sdq %rax, $xmm1
-    addsd $xmm1, $xmm0
+    cvtsi2sdq %rax, %xmm1
+    addsd %xmm1, %xmm0
     incl %ecx
     jmp .Ltime70t
 .Ltime70last:
@@ -89,10 +89,10 @@ time70:
     decl %eax
     movslq %eax, %rax
     movslq (%rbx,%rax,4), %r8
-    cvtsi2sdq %r8, $xmm1
-    cvtsi2sdq %r13, $xmm2
-    divsd $xmm2, $xmm1
-    addsd $xmm1, $xmm0
+    cvtsi2sdq %r8, %xmm1
+    cvtsi2sdq %r13, %xmm2
+    divsd %xmm2, %xmm1
+    addsd %xmm1, %xmm0
     popq %r13
     popq %r12
     popq %rbx

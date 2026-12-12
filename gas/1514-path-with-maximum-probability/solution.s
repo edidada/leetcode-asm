@@ -65,13 +65,13 @@ maxProbability:
     movl 4(%rsi), %edx  # v
     movq 24(%rsp), %r8
     movslq %ecx, %r9
-    movsl xmm0, [r8 + r9*8]  # p
+    movsd (%r8,%r9,8), %xmm0  # p
     movl %ecx, %r10d
     addl %r10d, %r10d  # 2i
     # u -> v
     movslq %r10d, %r9
     movl %edx, (%r12,%r9,4)
-    movsl [r14 + r9*8], xmm0
+    movsd %xmm0, (%r14,%r9,8)
     movslq %eax, %rax
     movl (%rbx,%rax,4), %r11d
     movl %r11d, (%r13,%r9,4)
@@ -81,7 +81,7 @@ maxProbability:
     movslq %r10d, %r9
     movl (%rsi), %eax
     movl %eax, (%r12,%r9,4)
-    movsl [r14 + r9*8], xmm0
+    movsd %xmm0, (%r14,%r9,8)
     movslq %edx, %rdx
     movl (%rbx,%rdx,4), %r11d
     movl %r11d, (%r13,%r9,4)
@@ -129,13 +129,13 @@ maxProbability:
     movslq %r9d, %rax
     movl (%r12,%rax,4), %r11d  # v
     movslq %r8d, %rdx
-    movsl xmm0, [r15 + rdx*8]  # dist[u]
-    mulsd (%r14,%rax,8), $xmm0  # dist[u] * p
+    movsd (%r15,%rdx,8), %xmm0  # dist[u]
+    mulsd (%r14,%rax,8), %xmm0  # dist[u] * p
     movslq %r11d, %rdx
-    movsl xmm1, [r15 + rdx*8]  # dist[v]
-    ucomisd $xmm1, $xmm0
+    movsd (%r15,%rdx,8), %xmm1  # dist[v]
+    ucomisd %xmm1, %xmm0
     jbe .LmaxProbabilityen
-    movsl [r15 + rdx*8], xmm0
+    movsd %xmm0, (%r15,%rdx,8)
     cmpb $0, (%rdi,%rdx,1)
     jne .LmaxProbabilityen
     movb $1, (%rdi,%rdx,1)
@@ -151,7 +151,7 @@ maxProbability:
 .LmaxProbabilityspd:
     movl 36(%rsp), %eax
     movslq %eax, %rax
-    movsl xmm0, [r15 + rax*8]
+    movsd (%r15,%rax,8), %xmm0
     addq $64, %rsp
     popq %r15
     popq %r14

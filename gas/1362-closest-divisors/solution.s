@@ -29,9 +29,9 @@ closestDivisors:
     movl $2, %ecx
 .LclosestDivisorskk:
     # 找 k 的平方根
-    cvtsi2sdl %r8d, $xmm0
-    sqrtsd $xmm0, $xmm0
-    cvttsd2siq $xmm0, %rbx
+    cvtsi2sdl %r8d, %xmm0
+    sqrtsd %xmm0, %xmm0
+    cvttsd2siq %xmm0, %rbx
 .LclosestDivisorssq1:
     movq %rbx, %rax
     incq %rax

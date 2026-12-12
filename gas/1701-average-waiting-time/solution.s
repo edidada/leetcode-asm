@@ -37,9 +37,9 @@ averageWaitingTime:
     incl %ecx
     jmp .LaverageWaitingTimel
 .LaverageWaitingTimeld:
-    cvtsi2sdq %r14, $xmm0
-    cvtsi2sdl %r12d, $xmm1
-    divsd $xmm1, $xmm0
+    cvtsi2sdq %r14, %xmm0
+    cvtsi2sdl %r12d, %xmm1
+    divsd %xmm1, %xmm0
     popq %r15
     popq %r14
     popq %r13

@@ -43,18 +43,18 @@ separateSquares:
     incl %ecx
     jmp .LseparateSquarestl
 .LseparateSquarestd:
-    cvtsi2sdl %r8d, $xmm0
-    cvtsi2sdl %r9d, $xmm1
-    cvtsi2sdq %r14, $xmm4
+    cvtsi2sdl %r8d, %xmm0
+    cvtsi2sdl %r9d, %xmm1
+    cvtsi2sdq %r14, %xmm4
     movl $2, %eax
-    cvtsi2sdl %eax, $xmm5
-    divsd $xmm5, $xmm4
+    cvtsi2sdl %eax, %xmm5
+    divsd %xmm5, %xmm4
     movl $200, %r15d
 .LseparateSquaresbs:
-    movapd $xmm0, $xmm2
-    addsd $xmm1, $xmm2
-    divsd $xmm5, $xmm2
-    xorpd $xmm3, $xmm3
+    movapd %xmm0, %xmm2
+    addsd %xmm1, %xmm2
+    divsd %xmm5, %xmm2
+    xorpd %xmm3, %xmm3
     xorl %ecx, %ecx
 .LseparateSquaresal:
     cmpl %r13d, %ecx
@@ -63,33 +63,33 @@ separateSquares:
     movq (%r12,%rax,8), %rax
     movl 4(%rax), %edx
     movl 8(%rax), %esi
-    cvtsi2sdl %edx, $xmm6
-    cvtsi2sdl %esi, $xmm7
-    movapd $xmm2, $xmm8
-    subsd $xmm6, $xmm8
-    xorpd $xmm9, $xmm9
-    comisd $xmm9, $xmm8
+    cvtsi2sdl %edx, %xmm6
+    cvtsi2sdl %esi, %xmm7
+    movapd %xmm2, %xmm8
+    subsd %xmm6, %xmm8
+    xorpd %xmm9, %xmm9
+    comisd %xmm9, %xmm8
     jbe .LseparateSquaresskip
-    comisd $xmm7, $xmm8
+    comisd %xmm7, %xmm8
     jbe .LseparateSquareskeep
-    movapd $xmm7, $xmm8
+    movapd %xmm7, %xmm8
 .LseparateSquareskeep:
-    mulsd $xmm7, $xmm8
-    addsd $xmm8, $xmm3
+    mulsd %xmm7, %xmm8
+    addsd %xmm8, %xmm3
 .LseparateSquaresskip:
     incl %ecx
     jmp .LseparateSquaresal
 .LseparateSquaresald:
-    comisd $xmm4, $xmm3
+    comisd %xmm4, %xmm3
     jae .LseparateSquaresgohi
-    movapd $xmm2, $xmm0
+    movapd %xmm2, %xmm0
     jmp .LseparateSquaresnext
 .LseparateSquaresgohi:
-    movapd $xmm2, $xmm1
+    movapd %xmm2, %xmm1
 .LseparateSquaresnext:
     decl %r15d
     jnz .LseparateSquaresbs
-    movapd $xmm1, $xmm0
+    movapd %xmm1, %xmm0
     addq $32, %rsp
     popq %r15
     popq %r14
