@@ -33,6 +33,17 @@ minCut:
     mov     r12, rdi
     lea     r14, [pal132]
 
+    mov     eax, r13d
+    imul    eax, r13d
+    xor     ecx, ecx
+.clr:
+    cmp     ecx, eax
+    jge     .clrd
+    mov     byte [r14 + rcx], 0
+    inc     ecx
+    jmp     .clr
+.clrd:
+
     xor     ebx, ebx
 .pi:
     cmp     ebx, r13d

@@ -24,8 +24,7 @@ solve:
     mov     r12d, esi
     test    r12d, r12d
     jz      .done
-    mov     rax, [rdx]
-    mov     r13d, [rax]
+    mov     r13d, [rdx]
     test    r13d, r13d
     jz      .done
 
