@@ -64,26 +64,26 @@
     movq    .Llc_digits(%rip), %rax
     movslq  %r12d, %rcx
     movzbl  (%rax,%rcx), %ebx
-    subl    $50, %ebx               # '0' → 0..7
+    subl    $50, %ebx               # '0' -> 0..7
     leaq    .Llc_len(%rip), %rdx
     movzbl  (%rdx,%rbx), %r13d
-    xorl    %ecx, %ecx
+    xorl    %r14d, %r14d            # j
 .Llr_j:
-    cmpl    %r13d, %ecx
+    cmpl    %r13d, %r14d
     jge     .Llr_done
     movl    %ebx, %eax
     shll    $2, %eax
-    addl    %ecx, %eax
+    addl    %r14d, %eax
     movslq  %eax, %rax
     leaq    .Llc_map(%rip), %rdx
     movzbl  (%rdx,%rax), %edx
     leaq    .Llc_path(%rip), %rax
-    movslq  %ecx, %rcx
+    movslq  %r12d, %rcx
     movb    %dl, (%rax,%rcx)
     movl    %r12d, %edi
     incl    %edi
     call    .Llc_rec
-    incl    %ecx
+    incl    %r14d
     jmp     .Llr_j
 
 .Llr_done:
