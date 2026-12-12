@@ -422,5 +422,12 @@ int *findSubstring(char *s, char **words, int wordsSize, int *returnSize);
 void solveSudoku(char **board, int boardSize, int *boardColSize);
 int **combinationSum(int *candidates, int candidatesSize, int target, int *returnSize, int **returnColumnSizes);
 
+/* ---- 早期遗留题补齐（第二批：0047 / 0061 / 0077 / 0078 / 0082） ---- */
+int **permuteUnique(int *nums, int numsSize, int *returnSize, int **returnColumnSizes);
+int **combine(int n, int k, int *returnSize, int **returnColumnSizes);
+int **subsets(int *nums, int numsSize, int *returnSize, int **returnColumnSizes);
+struct ListNode *deleteDuplicates(struct ListNode *head);
+struct ListNode *rotateRight(struct ListNode *head, int k);
+
 #endif
 
