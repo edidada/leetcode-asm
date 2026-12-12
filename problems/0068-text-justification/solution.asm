@@ -103,8 +103,9 @@ fullJustify:
     add     eax, ecx
     mov     r8d, edx
     sub     r8d, [rel tj_i]
-    add     eax, r8d
-    cmp     eax, [rel tj_w]
+    mov     r11d, eax
+    add     r11d, r8d
+    cmp     r11d, [rel tj_w]
     jg      .consd
     mov     [rel tj_chars], eax
     inc     edx
@@ -209,3 +210,4 @@ fullJustify:
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits
+
