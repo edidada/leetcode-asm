@@ -34,6 +34,17 @@ minCut:
     movq    %rdi, %r12
     leaq    pal132(%rip), %r14
 
+    movl    %r13d, %eax
+    imull   %r13d, %eax
+    xorl    %ecx, %ecx
+.Lmc_clr:
+    cmpl    %eax, %ecx
+    jge     .Lmc_clrd
+    movb    $0, (%r14,%rcx)
+    incl    %ecx
+    jmp     .Lmc_clr
+.Lmc_clrd:
+
     xorl    %ebx, %ebx
 .Lmc_pi:
     cmpl    %r13d, %ebx

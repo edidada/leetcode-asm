@@ -20,8 +20,7 @@ solve:
     movl    %esi, %r12d
     testl   %r12d, %r12d
     jz      .Lsv_done
-    movq    (%rdx), %rax
-    movl    (%rax), %r13d
+    movl    (%rdx), %r13d
     testl   %r13d, %r13d
     jz      .Lsv_done
 
