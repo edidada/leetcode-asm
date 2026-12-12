@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1976 道**
+- 已完成：**1985 道**
 - 题号范围：1 - 4137
 - 最近更新：2026-12-12
-- 最近一次批量新增：7 道（早期遗留缺口 0004 / 0005 / 0010 / 0022 / 0032 / 0046 / 0048；NASM 与 GAS 双分支同步）
+- 最近一次批量新增：9 道（早期遗留缺口 0015 / 0017 / 0018 / 0023 / 0024 / 0025 / 0030 / 0037 / 0039；NASM 与 GAS 双分支同步）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-12 | 9 | 1985 | 早期遗留缺口 0015 / 0017 / 0018 / 0023 / 0024 / 0025 / 0030 / 0037 / 0039（NASM 与 GAS 同步） |
 | 2026-12-12 | 7 | 1976 | 早期遗留缺口 0004 / 0005 / 0010 / 0022 / 0032 / 0046 / 0048（NASM 与 GAS 同步） |
 | 2026-12-12 | 10 | 1969 | 早期遗留缺口 0003 / 0006 / 0008 / 0012 / 0016 / 0029 / 0031 / 0036 / 0038 / 0045（NASM 与 GAS 同步） |
 | 2026-12-12 | 3 | 1959 | 4132 / 4133 / 4137（4136 之后仅剩的三道免费题，NASM 与 GAS 同步） |
@@ -46,7 +47,21 @@
 | 2026-12-09 | 19 | 1362 | 3823 - 3890 |
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
-## 本批新增题目（7）
+## 本批新增题目（9）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 15 | 3Sum | `0015-3sum` |
+| 17 | Letter Combinations of a Phone Number | `0017-letter-combinations-of-a-phone-number` |
+| 18 | 4Sum | `0018-4sum` |
+| 23 | Merge k Sorted Lists | `0023-merge-k-sorted-lists` |
+| 24 | Swap Nodes in Pairs | `0024-swap-nodes-in-pairs` |
+| 25 | Reverse Nodes in k-Group | `0025-reverse-nodes-in-k-group` |
+| 30 | Substring with Concatenation of All Words | `0030-substring-with-concatenation-of-all-words` |
+| 37 | Sudoku Solver | `0037-sudoku-solver` |
+| 39 | Combination Sum | `0039-combination-sum` |
+
+## 上一批新增题目（7）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
@@ -795,5 +810,6 @@
 | 4030 | Check ASCII Palindromic | `4030-check-ascii-palindromic` |
 | 4088 | Difference Between Peaks and Valleys | `4088-difference-between-peaks-and-valleys` |
 | 4092 | Binary Digit Score | `4092-binary-digit-score` |
+
 
 
