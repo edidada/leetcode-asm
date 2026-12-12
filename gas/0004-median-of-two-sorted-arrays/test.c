@@ -65,6 +65,9 @@ int main(void)
         int m = (int)((seed >> 16) % 8);
         seed = seed * 1103515245u + 12345u;
         int n = (int)((seed >> 16) % 8);
+        if (m + n == 0) {
+            continue; /* 题面保证至少一个数组非空 */
+        }
         int a[8], b[8];
         for (int i = 0; i < m; i++) {
             seed = seed * 1103515245u + 12345u;
