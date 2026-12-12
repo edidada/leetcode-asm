@@ -27,7 +27,7 @@ b6_rec:
     jg      .null
 
     movsxd  rcx, ebp
-    mov     eax, [r13 + rcx*4 - 4]
+    mov     eax, [r13 + rcx*4]
     mov     r8d, r14d
 .find:
     cmp     r8d, r15d

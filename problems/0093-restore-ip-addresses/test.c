@@ -76,7 +76,10 @@ int main(void)
     }
     check_case("111111111111111111111", NULL, 0);
     check_case("123", NULL, 0);
-    check_case("010010", NULL, 2);
+    {
+        const char *e[] = {"0.10.0.10", "0.100.1.0"};
+        check_case("010010", e, 2);
+    }
 
     puts("93. Restore IP Addresses: OK");
     return 0;
