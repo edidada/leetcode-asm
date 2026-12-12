@@ -196,7 +196,6 @@ generateTrees:
     test    edi, edi
     jle     .zero
     mov     esi, edi
-    dec     esi
     mov     edi, 1
     lea     rdx, [rsp + 8]
     call    b95
