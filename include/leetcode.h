@@ -411,4 +411,16 @@ int bitwiseComplement(int n);
 /* 1108. Defanging an IP Address */
 char *defangIPaddr(char *address);
 
+/* ---- 早期遗留题补齐（0015 / 0017 / 0018 / 0023 / 0024 / 0025 / 0030 / 0037 / 0039） ---- */
+int **threeSum(int *nums, int numsSize, int *returnSize, int **returnColumnSizes);
+char **letterCombinations(char *digits, int *returnSize);
+int **fourSum(int *nums, int numsSize, int target, int *returnSize, int **returnColumnSizes);
+struct ListNode *mergeKLists(struct ListNode **lists, int listsSize);
+struct ListNode *swapPairs(struct ListNode *head);
+struct ListNode *reverseKGroup(struct ListNode *head, int k);
+int *findSubstring(char *s, char **words, int wordsSize, int *returnSize);
+void solveSudoku(char **board, int boardSize, int *boardColSize);
+int **combinationSum(int *candidates, int candidatesSize, int target, int *returnSize, int **returnColumnSizes);
+
 #endif
+
