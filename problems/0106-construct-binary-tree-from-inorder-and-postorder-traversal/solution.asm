@@ -24,14 +24,14 @@ b6_rec:
     mov     ebx, r8d
     mov     ebp, r9d
     cmp     r14d, r15d
-    jge     .null
+    jg      .null
 
     movsxd  rcx, ebp
     mov     eax, [r13 + rcx*4 - 4]
     mov     r8d, r14d
 .find:
     cmp     r8d, r15d
-    jge     .null
+    jg      .null
     movsxd  rcx, r8d
     cmp     [r12 + rcx*4], eax
     je      .found
@@ -95,7 +95,9 @@ global buildTreeInPost
 buildTreeInPost:
     mov     r8d, 0
     mov     r9d, ecx
+    dec     r9d
     mov     ecx, esi
+    dec     ecx
     mov     rsi, rdx
     xor     edx, edx
     jmp     b6_rec
