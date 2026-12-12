@@ -14,10 +14,10 @@
     .bss
     .balign 8
 sc_nodes:
-    .zero 104 * 1
+    .zero 4160104 * 1
     .balign 4
 sc_term:
-    .zero 40001 * 4
+    .zero 40002 * 4
 sc_ncnt:
     .zero 1 * 4
 sc_len:
@@ -27,7 +27,7 @@ sc_pos:
 sc_max:
     .zero 1 * 4
 sc_buf:
-    .zero 8191 * 1
+    .zero 8192 * 1
     .text
     .globl streamCheckerCreate
 streamCheckerCreate:
