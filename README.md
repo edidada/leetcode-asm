@@ -8,15 +8,15 @@
 
 ## 当前进度
 
-截至 **2026-12-12**，已完成 **2005 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-12**，已完成 **2018 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
-> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1875 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
+> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1888 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
 
 ### GAS（AT&T 语法）分支进度
 
 `linux_gas` 分支额外维护 `gas/` 目录，用 GNU `as` 的 **AT&T 语法**实现同一批题目，由 `.github/workflows/gas-ci.yml` 在 Linux x86-64 上逐题汇编、链接并运行测试。
 
-截至 **2026-12-12**，`gas/` 已完成 **2005 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
+截至 **2026-12-12**，`gas/` 已完成 **2018 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
 
 | 批次 | 题号范围 | 题数 | CI |
 |------|----------|------|----|
@@ -50,7 +50,9 @@
 | 早期遗留补齐（NASM + GAS 同步·续） | 0004–0048 | 7 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步·六） | 0040/0043/0044/0065/0087 | 5 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步·七） | 0049/0051/0068/0076/0085 | 5 | 通过 |
-| **合计** |  | **2005** |  |
+| 早期遗留补齐（NASM + GAS 同步·八） | 0090/0093/0099/0102/0103/0107/0113/0118 | 8 | 通过 |
+| 早期遗留补齐（NASM + GAS 同步·九） | 0105/0106/0109/0114/0115 | 5 | 通过 |
+| **合计** |  | **2018** |  |
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -187,7 +189,7 @@
 
 ### 早期遗留题补齐（NASM + GAS 同步）
 
-下面 46 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
+下面 59 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -218,6 +220,19 @@
 | 68 | [Text Justification](https://leetcode.com/problems/text-justification/) | 贪心装词 + 空格均分（余数给前几段） | O(总字符数) | O(总字符数) |
 | 76 | [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) | 需求/已有计数 + formed 计数滑窗 | O(n+m) | O(1) |
 | 85 | [Maximal Rectangle](https://leetcode.com/problems/maximal-rectangle/) | 逐行柱高 + 单调栈求最大矩形 | O(m·n) | O(n) |
+| 90 | [Subsets II](https://leetcode.com/problems/subsets-ii/) | 排序副本 + DFS 同层跳跃去重 | O(n·2^n) | O(n·2^n) |
+| 93 | [Restore IP Addresses](https://leetcode.com/problems/restore-ip-addresses/) | 4 段回溯 + 前导零/255/剩余位数剪枝 | O(3^4) | O(1) |
+| 99 | [Recover Binary Search Tree](https://leetcode.com/problems/recover-binary-search-tree/) | 中序取指针数组 + 找首末逆序对交换值 | O(n) | O(n) |
+| 102 | [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) | 双队列逐层 BFS + `malloc` 行数组 | O(n) | O(n) |
+| 103 | [Binary Tree Zigzag Level Order Traversal](https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/) | BFS + 奇偶层就地反转 | O(n) | O(n) |
+| 105 | [Construct Binary Tree from Preorder and Inorder](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) | 前序首元为根 + 中序切分区间递归 | O(n·h) | O(h) |
+| 106 | [Construct Binary Tree from Inorder and Postorder](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/) | 后序末元为根 + 中序切分区间递归 | O(n·h) | O(h) |
+| 107 | [Binary Tree Level Order Traversal II](https://leetcode.com/problems/binary-tree-level-order-traversal-ii/) | 自顶向下 BFS 后整体反转行序 | O(n) | O(n) |
+| 109 | [Convert Sorted List to Binary Search Tree](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/) | 按长度取中点递归 + 顺序走链定位 | O(n·log n) | O(log n) |
+| 113 | [Path Sum II](https://leetcode.com/problems/path-sum-ii/) | DFS 回溯路径栈 + 叶子和判断 | O(n·h) | O(h) |
+| 114 | [Flatten Binary Tree to Linked List](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) | 后序递归返回尾节点原地拼接 | O(n) | O(h) |
+| 115 | [Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/) | 一维 DP 倒序更新 `dp[j] += dp[j-1]` | O(n·m) | O(m) |
+| 118 | [Pascal's Triangle](https://leetcode.com/problems/pascals-triangle/) | 逐行 `malloc`，首尾 1 中间相邻和 | O(n²) | O(n²) |
 
 每道题的目录中包含：
 
