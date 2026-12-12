@@ -1,70 +1,77 @@
 ; LeetCode 3747. Count Distinct Integers After Removing Zeros
-; long long countDistinctIntegers(long long n)
-; 去零后的结果恰好是不含 0 的正整数，因此答案是 ≤ n 且十进制不含 0 的整数个数（按位计数）。
+; long long countDistinct(long long n)
 ;
-; System V AMD64 ABI
-
 default rel
 
+section .bss
+dg7:    resb 32
+
 section .text
-global countDistinctIntegers
-countDistinctIntegers:
-    ; 提取十进制各位（低位在前）到栈上
-    sub     rsp, 64
+global countDistinct
+countDistinct:
+    push    rbx
+    push    r12
+    push    r13
+    lea     rsi, [rel dg7]
     mov     rax, rdi
-    mov     r9, 10
+    mov     r8, 10
     xor     ecx, ecx
-.split:
-    test    rax, rax
-    jz      .split_done
+.dv:
     xor     edx, edx
-    div     r9
-    mov     dword [rsp + rcx * 4], edx
+    div     r8
+    mov     [rsi + rcx], dl
     inc     ecx
-    jmp     .split
-.split_done:
-    mov     r8d, ecx
-    ; 统计 9^1 + ... + 9^(L-1)
-    xor     r10, r10
-    mov     rax, 9
+    test    rax, rax
+    jnz     .dv
+    mov     r12d, ecx
+    xor     r13, r13
+    mov     rax, 1
     mov     ecx, 1
-.short:
-    cmp     ecx, r8d
-    jge     .short_done
-    add     r10, rax
-    imul    rax, 9
+.pw:
+    cmp     ecx, r12d
+    jge     .pwd
+    imul    rax, rax, 9
+    add     r13, rax
     inc     ecx
-    jmp     .short
-.short_done:
+    jmp     .pw
+.pwd:
     xor     ecx, ecx
-.main:
-    cmp     ecx, r8d
-    jge     .final
-    mov     eax, r8d
+.pos:
+    cmp     ecx, r12d
+    jge     .od
+    mov     eax, r12d
     dec     eax
     sub     eax, ecx
-    mov     edi, dword [rsp + rax * 4]
-    test    edi, edi
-    jz      .ret
-    mov     r11, 1
+    movsxd  rdx, eax
+    movzx   ebx, byte [rsi + rdx]
+    mov     edx, ebx
+    dec     edx
+    test    edx, edx
+    jle     .no
+    movsxd  rdx, edx
+    mov     r8, 1
     mov     r9d, eax
-.pow_loop:
+.pw2:
     test    r9d, r9d
-    jz      .pow_done
-    imul    r11, 9
+    jz      .pw2d
+    imul    r8, r8, 9
     dec     r9d
-    jmp     .pow_loop
-.pow_done:
-    dec     edi
-    imul    rdi, r11
-    add     r10, rdi
+    jmp     .pw2
+.pw2d:
+    imul    rdx, r8
+    add     r13, rdx
+.no:
+    test    ebx, ebx
+    jz      .fin
     inc     ecx
-    jmp     .main
-.final:
-    inc     r10
-.ret:
-    mov     rax, r10
-    add     rsp, 64
+    jmp     .pos
+.od:
+    inc     r13
+.fin:
+    mov     rax, r13
+    pop     r13
+    pop     r12
+    pop     rbx
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits

@@ -4,16 +4,11 @@
 
 ## 思路
 
-从 k 开始逐个枚举 k 的倍数，第一个不在数组中的倍数就是答案。
+把 nums 里的数打上标记，然后从 k 开始按 k 的倍数往上找，第一个没被标记的就是答案。nums[i] <= 100，标记数组开到 100001 足够。
 
 ## 复杂度
 
-- 时间：O(n^2/k)
-- 空间：O(1)
+- 时间：O(n + answer/k)
+- 空间：O(max nums)
 
-## 文件
-
-- `solution.asm`：NASM x86-64（System V ABI）实现
-- `test.c`：C 测试驱动
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+> LeetCode does not accept assembly submissions; verified by the C test driver locally and in CI.

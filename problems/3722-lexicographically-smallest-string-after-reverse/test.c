@@ -1,20 +1,23 @@
 #include "test_util.h"
 
-char *lexSmallestString(char *s);
+char *lexSmallest(char *s);
 
 int main(void)
 {
-    static char a[32];
-    static char b[32];
-    static char c[32];
+    char a1[] = "dcab";
+    CHECK_STR_EQ(lexSmallest(a1), "acdb");
 
-    strcpy(a, "dcab");
-    strcpy(b, "abba");
-    strcpy(c, "zxy");
+    char a2[] = "abba";
+    CHECK_STR_EQ(lexSmallest(a2), "aabb");
 
-    CHECK_STR_EQ(lexSmallestString(a), "acdb");
-    CHECK_STR_EQ(lexSmallestString(b), "aabb");
-    CHECK_STR_EQ(lexSmallestString(c), "xzy");
+    char a3[] = "zxy";
+    CHECK_STR_EQ(lexSmallest(a3), "xzy");
+
+    char a4[] = "a";
+    CHECK_STR_EQ(lexSmallest(a4), "a");
+
+    char a5[] = "cba";
+    CHECK_STR_EQ(lexSmallest(a5), "abc");
 
     puts("3722. Lexicographically Smallest String After Reverse: OK");
     return 0;

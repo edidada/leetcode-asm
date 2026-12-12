@@ -4,16 +4,11 @@
 
 ## 思路
 
-删除后字符串会拼合，只要还有两种字符就能继续配对删掉，因此最终只剩数量多的一方多出来的部分：答案是 `|count(a) - count(b)|`。
+任何 “a 的个数等于 b 的个数” 的子串都能整体删掉。只要 a 和 b 都还有剩余，总能找到相邻的一对 ab 或 ba（或更长的平衡段）删掉，所以最后只剩多出来的那种字符，答案是 |cnt(a) - cnt(b)|。
 
 ## 复杂度
 
 - 时间：O(n)
 - 空间：O(1)
 
-## 文件
-
-- `solution.asm`：NASM x86-64（System V ABI）实现
-- `test.c`：C 测试驱动
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+> LeetCode does not accept assembly submissions; verified by the C test driver locally and in CI.

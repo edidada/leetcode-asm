@@ -4,10 +4,10 @@
 
 ## 总览
 
-- 已完成：**1934 道**
+- 已完成：**1948 道**
 - 题号范围：1 - 4125
 - 最近更新：2026-12-12
-- 最近一次批量新增：29 道（3111 - 3714 区间中的免费题，按题号升序）
+- 最近一次批量新增：29 道（3715 - 3755 区间中的免费题，按题号升序）
 
 ## 批次记录
 
@@ -46,6 +46,39 @@
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
+| 3715 | Sum of Perfect Square Ancestors | `3715-sum-of-perfect-square-ancestors` |
+| 3718 | Smallest Missing Multiple of K | `3718-smallest-missing-multiple-of-k` |
+| 3719 | Longest Balanced Subarray I | `3719-longest-balanced-subarray-i` |
+| 3720 | Lexicographically Smallest Permutation Greater Than Target | `3720-lexicographically-smallest-permutation-greater-than-target` |
+| 3722 | Lexicographically Smallest String After Reverse | `3722-lexicographically-smallest-string-after-reverse` |
+| 3723 | Maximize Sum of Squares of Digits | `3723-maximize-sum-of-squares-of-digits` |
+| 3724 | Minimum Operations to Transform Array | `3724-minimum-operations-to-transform-array` |
+| 3725 | Count Ways to Choose Coprime Integers from Rows | `3725-count-ways-to-choose-coprime-integers-from-rows` |
+| 3726 | Remove Zeros in Decimal Representation | `3726-remove-zeros-in-decimal-representation` |
+| 3727 | Maximum Alternating Sum of Squares | `3727-maximum-alternating-sum-of-squares` |
+| 3728 | Stable Subarrays With Equal Boundary and Interior Sum | `3728-stable-subarrays-with-equal-boundary-and-interior-sum` |
+| 3731 | Find Missing Elements | `3731-find-missing-elements` |
+| 3732 | Maximum Product of Three Elements After One Replacement | `3732-maximum-product-of-three-elements-after-one-replacement` |
+| 3733 | Minimum Time to Complete All Deliveries | `3733-minimum-time-to-complete-all-deliveries` |
+| 3734 | Lexicographically Smallest Palindromic Permutation Greater Than Target | `3734-lexicographically-smallest-palindromic-permutation-greater-than-target` |
+| 3736 | Minimum Moves to Equal Array Elements III | `3736-minimum-moves-to-equal-array-elements-iii` |
+| 3737 | Count Subarrays With Majority Element I | `3737-count-subarrays-with-majority-element-i` |
+| 3738 | Longest Non-Decreasing Subarray After Replacing At Most One Element | `3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element` |
+| 3739 | Count Subarrays With Majority Element II | `3739-count-subarrays-with-majority-element-ii` |
+| 3740 | Minimum Distance Between Three Equal Elements I | `3740-minimum-distance-between-three-equal-elements-i` |
+| 3741 | Minimum Distance Between Three Equal Elements II | `3741-minimum-distance-between-three-equal-elements-ii` |
+| 3742 | Maximum Path Score in a Grid | `3742-maximum-path-score-in-a-grid` |
+| 3745 | Maximize Expression of Three Elements | `3745-maximize-expression-of-three-elements` |
+| 3746 | Minimum String Length After Balanced Removals | `3746-minimum-string-length-after-balanced-removals` |
+| 3747 | Count Distinct Integers After Removing Zeros | `3747-count-distinct-integers-after-removing-zeros` |
+| 3751 | Total Waviness of Numbers in Range I | `3751-total-waviness-of-numbers-in-range-i` |
+| 3755 | Find Maximum Balanced XOR Subarray Length | `3755-find-maximum-balanced-xor-subarray-length` |
+
+## 上一批新增题目（29）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 2026-12-12 | 29 | 1948 | 按题号升序（3715 - 3755 区间中的免费题，跳过 SQL/pandas/设计类题目） |
 | 3111 | Minimum Rectangles to Cover Points | `3111-minimum-rectangles-to-cover-points` |
 | 3113 | Find the Number of Subarrays Where Boundary Elements Are Maximum | `3113-find-the-number-of-subarrays-where-boundary-elements-are-maximum` |
 | 3129 | Find All Possible Stable Binary Arrays I | `3129-find-all-possible-stable-binary-arrays-i` |

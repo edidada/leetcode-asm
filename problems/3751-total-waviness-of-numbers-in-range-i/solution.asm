@@ -1,78 +1,75 @@
 ; LeetCode 3751. Total Waviness of Numbers in Range I
 ; int totalWaviness(int num1, int num2)
-; 逐个数字拆位，统计严格大于/小于相邻两位的内部数字个数。
 ;
-; System V AMD64 ABI: edi = num1, esi = num2
-
 default rel
 
 section .bss
-align 4
-wdigits:    resd 12
+wg:     resb 32
 
 section .text
 global totalWaviness
 totalWaviness:
     push    rbx
+    push    rbp
     push    r12
     push    r13
-    push    r14
-    push    r15
-
-    mov     r12d, edi               ; num1
-    mov     r13d, esi               ; num2
-    lea     r14, [rel wdigits]
-    xor     ebx, ebx                ; 总和
-    mov     ecx, r12d
-.outer:
-    cmp     ecx, r13d
-    jg      .done
-    mov     eax, ecx
-    xor     r15d, r15d              ; 位数
-.ext:
-    xor     edx, edx
+    mov     r12d, edi
+    mov     r13d, esi
+    xor     ebx, ebx
+.num:
+    cmp     r12d, r13d
+    jg      .numd
+    lea     rsi, [rel wg]
+    mov     eax, r12d
     mov     r8d, 10
+    xor     ecx, ecx
+.dv:
+    xor     edx, edx
     div     r8d
-    mov     dword [r14 + r15*4], edx
-    inc     r15d
-    test    eax, eax
-    jnz     .ext
-
-    mov     edx, 1
-.digit:
-    mov     eax, r15d
-    sub     eax, 1
-    cmp     edx, eax
-    jge     .next_num
-    mov     eax, dword [r14 + rdx*4]
-    mov     r8d, dword [r14 + rdx*4 - 4]
-    mov     r9d, dword [r14 + rdx*4 + 4]
-    cmp     eax, r8d
-    jle     .valley
-    cmp     eax, r9d
-    jle     .valley
-    inc     ebx
-    jmp     .dnext
-.valley:
-    cmp     eax, r8d
-    jge     .dnext
-    cmp     eax, r9d
-    jge     .dnext
-    inc     ebx
-.dnext:
-    inc     edx
-    jmp     .digit
-
-.next_num:
+    mov     [rsi + rcx], dl
     inc     ecx
-    jmp     .outer
-
-.done:
+    test    eax, eax
+    jnz     .dv
+    cmp     ecx, 3
+    jl      .nn
+    mov     edx, 1
+.dg:
+    mov     eax, ecx
+    dec     eax
+    cmp     edx, eax
+    jge     .nn
+    movsxd  rax, edx
+    movzx   r9d, byte [rsi + rax]
+    mov     eax, edx
+    dec     eax
+    movsxd  rax, eax
+    movzx   r10d, byte [rsi + rax]
+    lea     eax, [edx + 1]
+    movsxd  rax, eax
+    movzx   r11d, byte [rsi + rax]
+    cmp     r9d, r10d
+    jle     .va
+    cmp     r9d, r11d
+    jle     .va
+    inc     ebx
+    jmp     .nn2
+.va:
+    cmp     r9d, r10d
+    jge     .nn2
+    cmp     r9d, r11d
+    jge     .nn2
+    inc     ebx
+.nn2:
+    inc     edx
+    jmp     .dg
+.nn:
+    inc     r12d
+    jmp     .num
+.numd:
     mov     eax, ebx
-    pop     r15
-    pop     r14
     pop     r13
     pop     r12
+    pop     rbp
     pop     rbx
     ret
 

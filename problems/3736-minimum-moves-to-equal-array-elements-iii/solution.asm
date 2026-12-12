@@ -1,33 +1,39 @@
 ; LeetCode 3736. Minimum Moves to Equal Array Elements III
-; int minMoves(int *nums, int numsSize)
-; 只能加 1，因此所有元素最终都要到达最大值，答案 = sum(max - nums[i])。
+; int minMoves(int* nums, int numsSize)
 ;
-; System V AMD64 ABI: rdi = nums, esi = numsSize
-
 default rel
 
 section .text
 global minMoves
 minMoves:
-    movsxd  r8, dword [rdi]         ; max
-    mov     r9, r8                  ; sum
-    xor     ecx, ecx
-    inc     ecx
-.loop:
-    cmp     ecx, esi
-    jge     .done
-    movsxd  rax, dword [rdi + rcx*4]
-    add     r9, rax
-    cmp     rax, r8
-    jle     .next
-    mov     r8, rax
-.next:
-    inc     ecx
-    jmp     .loop
-.done:
-    movsxd  rax, esi
-    imul    rax, r8
-    sub     rax, r9
+    mov     ecx, [rdi]
+    xor     edx, edx
+.mx:
+    cmp     edx, esi
+    jge     .mxd
+    movsxd  rax, edx
+    mov     eax, [rdi + rax*4]
+    cmp     eax, ecx
+    jle     .n
+    mov     ecx, eax
+.n:
+    inc     edx
+    jmp     .mx
+.mxd:
+    xor     r8d, r8d
+    xor     edx, edx
+.sm:
+    cmp     edx, esi
+    jge     .smd
+    movsxd  rax, edx
+    mov     eax, [rdi + rax*4]
+    mov     r9d, ecx
+    sub     r9d, eax
+    add     r8d, r9d
+    inc     edx
+    jmp     .sm
+.smd:
+    mov     eax, r8d
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits

@@ -1,16 +1,12 @@
 ; LeetCode 3741. Minimum Distance Between Three Equal Elements II
-; int minimumDistance(int *nums, int numsSize)
-; 三个下标 i<j<k 的距离恒等于 2*(k-i)，所以对每个值只保留最近出现的两个下标，
-; 遇到第三个时用 (k - i) 更新答案；只需考虑「连续三个」。
+; int minimumDistance(int* nums, int numsSize)
 ;
-; System V AMD64 ABI: rdi = nums, esi = numsSize
-
 default rel
 
 section .bss
 align 4
-last_idx:   resd 100002
-prev_idx:   resd 100002
+l1a:    resd 100005
+l2a:    resd 100005
 
 section .text
 global minimumDistance
@@ -20,51 +16,48 @@ minimumDistance:
     push    r13
     push    r14
     push    r15
-
-    mov     r12, rdi                ; nums
-    mov     r13d, esi               ; n
-    lea     r11, [rel last_idx]
-    lea     rbx, [rel prev_idx]
-    mov     r10, 0x7fffffff         ; best
-    xor     ecx, ecx
-.loop:
-    cmp     ecx, r13d
-    jge     .finish
-    movsxd  rax, dword [r12 + rcx*4]
-    mov     edx, dword [rbx + rax*4]   ; 上上个（存的是 index+1）
-    test    edx, edx
-    jz      .shift
-    mov     r8d, ecx
-    inc     r8d
-    sub     r8d, edx                   ; k - i
-    cmp     r8d, r10d
-    jge     .shift
-    mov     r10d, r8d
-.shift:
-    mov     edx, dword [r11 + rax*4]
-    mov     dword [rbx + rax*4], edx
-    mov     r8d, ecx
-    inc     r8d
-    mov     dword [r11 + rax*4], r8d
-    inc     ecx
-    jmp     .loop
-
-.finish:
-    xor     ecx, ecx
-.clean:
-    cmp     ecx, r13d
-    jge     .answer
-    movsxd  rax, dword [r12 + rcx*4]
-    mov     dword [r11 + rax*4], 0
-    mov     dword [rbx + rax*4], 0
-    inc     ecx
-    jmp     .clean
-
-.answer:
+    mov     r15, rdi
+    lea     rdi, [rel l1a]
+    mov     ecx, 50002
     mov     eax, -1
-    cmp     r10d, 0x7fffffff
-    je      .ret
-    lea     eax, [r10 + r10]        ; 2 * (k - i)
+    rep stosd
+    lea     rdi, [rel l2a]
+    mov     ecx, 50002
+    mov     eax, -1
+    rep stosd
+    lea     r12, [rel l1a]
+    lea     r13, [rel l2a]
+    mov     r14, 0x7fffffffffffffff
+    xor     ebx, ebx
+.l:
+    cmp     ebx, esi
+    jge     .ld
+    movsxd  rax, ebx
+    mov     eax, [r15 + rax*4]
+    movsxd  rax, eax
+    mov     ecx, [r13 + rax*4]
+    cmp     ecx, -1
+    je      .nw
+    mov     edx, ebx
+    sub     edx, ecx
+    add     edx, edx
+    movsxd  rdx, edx
+    cmp     rdx, r14
+    jge     .nw
+    mov     r14, rdx
+.nw:
+    mov     ecx, [r12 + rax*4]
+    mov     [r13 + rax*4], ecx
+    mov     [r12 + rax*4], ebx
+    inc     ebx
+    jmp     .l
+.ld:
+    cmp     r14, 0x7fffffffffffffff
+    jne     .fin
+    mov     eax, -1
+    jmp     .ret
+.fin:
+    mov     eax, r14d
 .ret:
     pop     r15
     pop     r14

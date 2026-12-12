@@ -4,16 +4,11 @@
 
 ## 思路
 
-从低位到高位取出非零数字，用乘数按位拼回，零位被跳过。
+把十进制各位从低位到高位拆到缓冲区，再从高位往低位重新拼成整数，遇到 0 就跳过。
 
 ## 复杂度
 
 - 时间：O(log n)
-- 空间：O(1)
+- 空间：O(log n)
 
-## 文件
-
-- `solution.asm`：NASM x86-64（System V ABI）实现
-- `test.c`：C 测试驱动
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+> LeetCode does not accept assembly submissions; verified by the C test driver locally and in CI.

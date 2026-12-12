@@ -4,16 +4,11 @@
 
 ## 思路
 
-要让 `a + b - c` 最大，应让 `a`、`b` 取数组中最大的两个元素，让 `c` 取数组中最小的元素。一次遍历同时维护最大值、次大值和最小值即可。
+a + b - c 要最大，就取最大的两个数当 a、b，最小的数当 c（下标不同，排序后取首尾即可）。
 
 ## 复杂度
 
-- 时间：O(n)
-- 空间：O(1)
+- 时间：O(n log n)
+- 空间：O(n)
 
-## 文件
-
-- `solution.asm`：NASM x86-64（System V ABI）实现
-- `test.c`：C 测试驱动
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+> LeetCode does not accept assembly submissions; verified by the C test driver locally and in CI.

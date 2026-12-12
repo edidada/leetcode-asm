@@ -4,16 +4,11 @@
 
 ## 思路
 
-`n <= 1000`，枚举所有子数组并统计 `target` 出现次数，满足 `2 * count > 长度` 就计数。
+n <= 1000，枚举左端点，右端点向右扫并同时统计 target 出现次数与长度，只要 2*cnt > len 就累加。
 
 ## 复杂度
 
-- 时间：O(n²)
+- 时间：O(n^2)
 - 空间：O(1)
 
-## 文件
-
-- `solution.asm`：NASM x86-64（System V ABI）实现
-- `test.c`：C 测试驱动
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+> LeetCode does not accept assembly submissions; verified by the C test driver locally and in CI.

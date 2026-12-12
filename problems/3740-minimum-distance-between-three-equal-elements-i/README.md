@@ -4,20 +4,11 @@
 
 ## 思路
 
-暴力枚举所有 `i < j < k`。当三个位置上的值相等时，距离为：
-
-`(j - i) + (k - j) + (k - i) = 2 * (k - i)`
-
-用这个值更新最小值。若没有任何有效三元组，返回 `-1`。
+三个下标 i<j<k 的距离是 2*(k-i)，所以同一个值只可能取连续三次出现。维护每个值最近两次出现的位置，第三次出现时用 2*(当前位置 - 更早那次) 更新答案即可。
 
 ## 复杂度
 
-- 时间：O(n^3)
-- 空间：O(1)
+- 时间：O(n)
+- 空间：O(n)
 
-## 文件
-
-- `solution.asm`：NASM x86-64（System V ABI）实现
-- `test.c`：C 测试驱动
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+> LeetCode does not accept assembly submissions; verified by the C test driver locally and in CI.
