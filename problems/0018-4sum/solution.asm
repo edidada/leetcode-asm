@@ -95,7 +95,9 @@ fourSum:
     sub     eax, 2
     cmp     r9d, eax
     jge     .i_next
-    cmp     r9d, r8d
+    mov     eax, r8d
+    inc     eax
+    cmp     r9d, eax
     je      .j_go
     movsxd  rax, r9d
     mov     edx, [rbx + rax*4]
