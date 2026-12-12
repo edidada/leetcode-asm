@@ -1,13 +1,13 @@
 # LeetCode 152. Maximum Product Subarray
-# int maxProduct(int *nums, int numsSize)
+# int maxProductSub(int *nums, int numsSize)
 # GAS (AT&T syntax) / System V AMD64 ABI
 #
 # 维护以当前位置结尾的最大/最小乘积；遇到负数先交换两者再更新。
 
     .text
-    .globl  maxProduct
-    .type   maxProduct, @function
-maxProduct:
+    .globl  maxProductSub
+    .type   maxProductSub, @function
+maxProductSub:
     movl    (%rdi), %eax
     movl    %eax, %r8d
     movl    %eax, %r9d
@@ -42,6 +42,6 @@ maxProduct:
     jmp     .Lmp_l
 .Lmp_d:
     ret
-    .size   maxProduct, .-maxProduct
+    .size   maxProductSub, .-maxProductSub
 
     .section .note.GNU-stack,"",@progbits
