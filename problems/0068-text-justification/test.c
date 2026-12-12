@@ -19,7 +19,7 @@ int main(void)
 {
     {
         char *w[] = {"This", "is", "an", "example", "of", "text", "justification"};
-        const char *e[] = {"This    is    an", "example  of text", "justification  "};
+        const char *e[] = {"This    is    an", "example  of text", "justification   "};
         check_case(w, 7, 16, e, 3);
     }
     {
@@ -40,3 +40,4 @@ int main(void)
     puts("68. Text Justification: OK");
     return 0;
 }
+
