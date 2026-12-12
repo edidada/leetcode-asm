@@ -8,15 +8,15 @@
 
 ## 当前进度
 
-截至 **2026-12-12**，已完成 **1976 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-12**，已完成 **1985 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
-> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1846 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
+> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1855 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
 
 ### GAS（AT&T 语法）分支进度
 
 `linux_gas` 分支额外维护 `gas/` 目录，用 GNU `as` 的 **AT&T 语法**实现同一批题目，由 `.github/workflows/gas-ci.yml` 在 Linux x86-64 上逐题汇编、链接并运行测试。
 
-截至 **2026-12-12**，`gas/` 已完成 **1976 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
+截至 **2026-12-12**，`gas/` 已完成 **1985 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
 
 | 批次 | 题号范围 | 题数 | CI |
 |------|----------|------|----|
@@ -48,7 +48,8 @@
 | 新题批（NASM + GAS 同步） | 4132–4137 | 3 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步） | 0003–0045 | 10 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步·续） | 0004–0048 | 7 | 通过 |
-| **合计** |  | **1976** |  |
+| 早期遗留补齐（NASM + GAS 同步·三） | 0015–0039 | 9 | 通过 |
+| **合计** |  | **1985** |  |
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -185,7 +186,7 @@
 
 ### 早期遗留题补齐（NASM + GAS 同步）
 
-下面 17 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
+下面 26 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -206,7 +207,15 @@
 | 45 | [Jump Game II](https://leetcode.com/problems/jump-game-ii/) | 分层贪心（`curEnd`/`farthest`） | O(n) | O(1) |
 | 46 | [Permutations](https://leetcode.com/problems/permutations/) | 交换法回溯 + `malloc` 出排列 | O(n!·n) | O(n) |
 | 48 | [Rotate Image](https://leetcode.com/problems/rotate-image/) | 先转置再逐行反转，原地 | O(n²) | O(1) |
-
+| 15 | [3Sum](https://leetcode.com/problems/3sum/) | 排序后固定 i + 双指针，三处去重 | O(n²) | O(1) |
+| 17 | [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) | 回溯 + 4 字节对齐字母表 | O(4^n·n) | O(n) |
+| 18 | [4Sum](https://leetcode.com/problems/4sum/) | 双层循环 + 双指针，64 位求和 | O(n³) | O(1) |
+| 23 | [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/) | 分治两两归并，节点原地复用 | O(N log k) | O(1) |
+| 24 | [Swap Nodes in Pairs](https://leetcode.com/problems/swap-nodes-in-pairs/) | 哑结点逐对改指针 | O(n) | O(1) |
+| 25 | [Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/) | 先探 k 个再整段反转 | O(n) | O(1) |
+| 30 | [Substring with Concatenation of All Words](https://leetcode.com/problems/substring-with-concatenation-of-all-words/) | 逐起点滑窗 + used[] 标记 | O(n·w·L) | O(w) |
+| 37 | [Sudoku Solver](https://leetcode.com/problems/sudoku-solver/) | 空格坐标回溯 + 行列宫扫描 | O(9^m) | O(m) |
+| 39 | [Combination Sum](https://leetcode.com/problems/combination-sum/) | DFS 可重复选 + 静态结果缓冲 | O(答案数·深度) | O(深度) |
 每道题的目录中包含：
 
 - `solution.asm`：纯 NASM 实现，遵循 System V AMD64 ABI；
