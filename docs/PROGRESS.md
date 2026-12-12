@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**1959 道**
+- 已完成：**1969 道**
 - 题号范围：1 - 4137
 - 最近更新：2026-12-12
-- 最近一次批量新增：3 道（4132 / 4133 / 4137，补齐 4136 之后的最后三道免费题；NASM 与 GAS 双分支同步）
+- 最近一次批量新增：10 道（早期遗留缺口 0003 / 0006 / 0008 / 0012 / 0016 / 0029 / 0031 / 0036 / 0038 / 0045；NASM 与 GAS 双分支同步）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-12 | 10 | 1969 | 早期遗留缺口 0003 / 0006 / 0008 / 0012 / 0016 / 0029 / 0031 / 0036 / 0038 / 0045（NASM 与 GAS 同步） |
 | 2026-12-12 | 3 | 1959 | 4132 / 4133 / 4137（4136 之后仅剩的三道免费题，NASM 与 GAS 同步） |
 | 2026-12-12 | 8 | 1956 | 按题号升序（4126 - 4136 区间中的免费题，跳过付费 4129/4138、暂缓 4132/4133/4137；NASM 与 GAS 同步） |
 | 2026-12-12 | 29 | 1934 | 按题号升序（3111 - 3714 区间中的免费题，跳过 SQL/pandas/设计类题目） |
@@ -44,7 +45,22 @@
 | 2026-12-09 | 19 | 1362 | 3823 - 3890 |
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
-## 本批新增题目（3）
+## 本批新增题目（10）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 3 | Longest Substring Without Repeating Characters | `0003-longest-substring-without-repeating-characters` |
+| 6 | Zigzag Conversion | `0006-zigzag-conversion` |
+| 8 | String to Integer (atoi) | `0008-string-to-integer-atoi` |
+| 12 | Integer to Roman | `0012-integer-to-roman` |
+| 16 | 3Sum Closest | `0016-3sum-closest` |
+| 29 | Divide Two Integers | `0029-divide-two-integers` |
+| 31 | Next Permutation | `0031-next-permutation` |
+| 36 | Valid Sudoku | `0036-valid-sudoku` |
+| 38 | Count and Say | `0038-count-and-say` |
+| 45 | Jump Game II | `0045-jump-game-ii` |
+
+## 上一批新增题目（3）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
@@ -52,7 +68,7 @@
 | 4133 | Longest Mirror Subsequence | `4133-longest-mirror-subsequence` |
 | 4137 | Sort Array Using Prefix Reversals II | `4137-sort-array-using-prefix-reversals-ii` |
 
-## 上一批新增题目（8）
+## 更早一批新增题目（8）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
@@ -522,7 +538,7 @@
 | 907 | Sum of Subarray Minimums | `0907-sum-of-subarray-minimums` |
 | 910 | Smallest Range II | `0910-smallest-range-ii` |
 | 914 | X of a Kind in a Deck of Cards | `0914-x-of-a-kind-in-a-deck-of-cards` |
-## 上一批新增题目（8）
+## 更早一批新增题目（8）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
