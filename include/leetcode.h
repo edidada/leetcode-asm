@@ -21,6 +21,13 @@ struct NaryNode {
     struct NaryNode **children;
 };
 
+struct Node {
+    int val;
+    struct Node *left;
+    struct Node *right;
+    struct Node *next;
+};
+
 /* 1. Two Sum */
 int *twoSum(int *nums, int numsSize, int target, int *returnSize);
 
@@ -447,6 +454,10 @@ struct TreeNode *buildTreeInPost(int *inorder, int inorderSize, int *postorder, 
 struct TreeNode *sortedListToBST(struct ListNode *head);
 void flatten(struct TreeNode *root);
 int numDistinct(char *s, char *t);
+
+/* ---- 早期遗留题补齐（第六批：0116 / 0117） ---- */
+struct Node *connect(struct Node *root);
+struct Node *connectII(struct Node *root);
 
 #endif
 
