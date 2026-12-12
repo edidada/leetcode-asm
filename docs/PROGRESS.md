@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**2021 道**
+- 已完成：**2035 道**
 - 题号范围：1 - 4137
 - 最近更新：2026-12-12
-- 最近一次批量新增：1 道（早期遗留缺口 0095；NASM 与 GAS 双分支同步）
+- 最近一次批量新增：14 道（0124 / 0128 / 0129 / 0130 / 0132 / 0134 / 0135 / 0142 / 0143 / 0147 / 0151 / 0152 / 0153 / 0154；NASM 与 GAS 双分支同步）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-12 | 14 | 2035 | 早期遗留缺口 0124 / 0128 / 0129 / 0130 / 0132 / 0134 / 0135 / 0142 / 0143 / 0147 / 0151 / 0152 / 0153 / 0154（NASM 与 GAS 同步） |
 | 2026-12-12 | 1 | 2021 | 早期遗留缺口 0095（NASM 与 GAS 同步） |
 | 2026-12-12 | 2 | 2020 | 早期遗留缺口 0116 / 0117（NASM 与 GAS 同步） |
 | 2026-12-12 | 5 | 2018 | 早期遗留缺口 0105 / 0106 / 0109 / 0114 / 0115（NASM 与 GAS 同步） |
@@ -55,11 +56,26 @@
 | 2026-12-09 | 19 | 1362 | 3823 - 3890 |
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
-## 本批新增题目（1）
+## 本批新增题目（14）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
-| 95 | Unique Binary Search Trees II | `0095-unique-binary-search-trees-ii` |
+| 124 | Binary Tree Maximum Path Sum | `0124-binary-tree-maximum-path-sum` |
+| 128 | Longest Consecutive Sequence | `0128-longest-consecutive-sequence` |
+| 129 | Sum Root to Leaf Numbers | `0129-sum-root-to-leaf-numbers` |
+| 130 | Surrounded Regions | `0130-surrounded-regions` |
+| 132 | Palindrome Partitioning II | `0132-palindrome-partitioning-ii` |
+| 134 | Gas Station | `0134-gas-station` |
+| 135 | Candy | `0135-candy` |
+| 142 | Linked List Cycle II | `0142-linked-list-cycle-ii` |
+| 143 | Reorder List | `0143-reorder-list` |
+| 147 | Insertion Sort List | `0147-insertion-sort-list` |
+| 151 | Reverse Words in a String | `0151-reverse-words-in-a-string` |
+| 152 | Maximum Product Subarray | `0152-maximum-product-subarray` |
+| 153 | Find Minimum in Rotated Sorted Array | `0153-find-minimum-in-rotated-sorted-array` |
+| 154 | Find Minimum in Rotated Sorted Array II | `0154-find-minimum-in-rotated-sorted-array-ii` |
+
+## 上一批新增题目（1）
 
 ## 上一批新增题目（2）
 
