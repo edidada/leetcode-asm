@@ -30,6 +30,8 @@ lc_rec:
     push    rbx
     push    r12
     push    r13
+    push    r14
+    sub     rsp, 8
 
     mov     r12d, edi               ; depth
     cmp     r12d, [rel lc_n]
@@ -64,26 +66,28 @@ lc_rec:
     sub     ebx, 50                 ; '0' → 2..9 → 0..7
     lea     rdx, [rel lc_len]
     movzx   r13d, byte [rdx + rbx]
-    xor     ecx, ecx                ; j
+    xor     r14d, r14d              ; j
 .j_loop:
-    cmp     ecx, r13d
+    cmp     r14d, r13d
     jge     .done
     mov     eax, ebx
     shl     eax, 2
-    add     eax, ecx
+    add     eax, r14d
     movsxd  rax, eax
     lea     rdx, [rel lc_map]
     movzx   edx, byte [rdx + rax]
     lea     rax, [rel lc_path]
-    movsxd  rcx, ecx
+    movsxd  rcx, r14d
     mov     byte [rax + rcx], dl
     mov     edi, r12d
     inc     edi
     call    lc_rec
-    inc     ecx
+    inc     r14d
     jmp     .j_loop
 
 .done:
+    add     rsp, 8
+    pop     r14
     pop     r13
     pop     r12
     pop     rbx
@@ -99,7 +103,6 @@ letterCombinations:
     mov     [rel lc_digits], rdi
     mov     dword [rel lc_cnt], 0
 
-    xor     r13d, r13d              ; saved below, use rbx
     mov     rbx, rdi
     xor     ecx, ecx
 .len:
@@ -125,4 +128,5 @@ letterCombinations:
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits
+
 
