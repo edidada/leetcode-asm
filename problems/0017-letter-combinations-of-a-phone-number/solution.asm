@@ -77,7 +77,7 @@ lc_rec:
     lea     rdx, [rel lc_map]
     movzx   edx, byte [rdx + rax]
     lea     rax, [rel lc_path]
-    movsxd  rcx, r14d
+    movsxd  rcx, r12d
     mov     byte [rax + rcx], dl
     mov     edi, r12d
     inc     edi
@@ -128,5 +128,6 @@ letterCombinations:
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits
+
 
 
