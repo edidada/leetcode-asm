@@ -21,8 +21,8 @@ uniqueXorTriplets:
     # 清空静态标记数组
     xorl %ecx, %ecx
 .LuniqueXorTripletsclear:
-    movb $0, (%r8,%rcx)
-    movb $0, (%r9,%rcx)
+    movb $0, (%r8,%rcx,1)
+    movb $0, (%r9,%rcx,1)
     incl %ecx
     cmpl $2048, %ecx
     jl .LuniqueXorTripletsclear
@@ -40,7 +40,7 @@ uniqueXorTriplets:
     movslq %edx, %r10
     movl (%rdi,%r10,4), %r11d
     xorl %r11d, %eax
-    movb $1, (%r8,%rax)
+    movb $1, (%r8,%rax,1)
     incl %edx
     jmp .LuniqueXorTripletspj
 .LuniqueXorTripletspnext:
@@ -52,7 +52,7 @@ uniqueXorTriplets:
 .LuniqueXorTripletsti:
     cmpl $2048, %ecx
     jge .LuniqueXorTripletstd
-    cmpb $0, (%r8,%rcx)
+    cmpb $0, (%r8,%rcx,1)
     je .LuniqueXorTripletstnext
     xorl %edx, %edx  # k
 .LuniqueXorTripletstj:
@@ -62,7 +62,7 @@ uniqueXorTriplets:
     movslq %edx, %r10
     movl (%rdi,%r10,4), %r11d
     xorl %r11d, %eax
-    movb $1, (%r9,%rax)
+    movb $1, (%r9,%rax,1)
     incl %edx
     jmp .LuniqueXorTripletstj
 .LuniqueXorTripletstnext:
@@ -75,7 +75,7 @@ uniqueXorTriplets:
 .LuniqueXorTripletscnt:
     cmpl $2048, %ecx
     jge .LuniqueXorTripletsdone
-    movzbl (%r9,%rcx), %edx
+    movzbl (%r9,%rcx,1), %edx
     addl %edx, %eax
     incl %ecx
     jmp .LuniqueXorTripletscnt

@@ -74,13 +74,13 @@ minSwaps:
     movl (%rsp), %r8d
     cmpl %r13d, %r9d
     jge .LminSwapssg_pass
-    leal (%r9d,%r8d), %r10d  # mid
+    leal (%r9d,%r8d,1), %r10d  # mid
     cmpl %r13d, %r10d
     jle .LminSwapssg_mid
     movl %r13d, %r10d
 .LminSwapssg_mid:
     movl %r10d, 8(%rsp)
-    leal (%r10d,%r8d), %r11d  # right
+    leal (%r10d,%r8d,1), %r11d  # right
     cmpl %r13d, %r11d
     jle .LminSwapssg_right
     movl %r13d, %r11d
@@ -158,7 +158,7 @@ minSwaps:
 .LminSwapsvis_clr:
     cmpl %r13d, %ecx
     jge .LminSwapscyc_init
-    movb $0, (%r8,%rcx)
+    movb $0, (%r8,%rcx,1)
     incl %ecx
     jmp .LminSwapsvis_clr
 .LminSwapscyc_init:
@@ -167,14 +167,14 @@ minSwaps:
 .LminSwapscyc_outer:
     cmpl %r13d, %ecx
     jge .LminSwapsdone
-    cmpb $0, (%r8,%rcx)
+    cmpb $0, (%r8,%rcx,1)
     jne .LminSwapscyc_next
     movl %ecx, %esi
     xorl %edx, %edx  # 循环长度
 .LminSwapscyc_walk:
-    cmpb $0, (%r8,%rsi)
+    cmpb $0, (%r8,%rsi,1)
     jne .LminSwapscyc_end
-    movb $1, (%r8,%rsi)
+    movb $1, (%r8,%rsi,1)
     movslq %esi, %rax
     movl (%rbx,%rax,4), %esi
     incl %edx

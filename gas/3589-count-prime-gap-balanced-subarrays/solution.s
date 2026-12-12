@@ -30,7 +30,7 @@ primeSubarray:
     leaq pq_sieve(%rip), %r11
     xorl %ecx, %ecx
 .LprimeSubarrayset_one:
-    movb $1, (%r11,%rcx)
+    movb $1, (%r11,%rcx,1)
     incl %ecx
     cmpl $50005, %ecx
     jl .LprimeSubarrayset_one
@@ -40,14 +40,14 @@ primeSubarray:
 .LprimeSubarraysieve_outer:
     cmpl $224, %ecx
     jge .LprimeSubarraysieve_done
-    cmpb $0, (%r11,%rcx)
+    cmpb $0, (%r11,%rcx,1)
     je .LprimeSubarraysieve_next
     movl %ecx, %eax
     imull %ecx, %eax
 .LprimeSubarraymark:
     cmpl $50000, %eax
     jg .LprimeSubarraysieve_next
-    movb $0, (%r11,%rax)
+    movb $0, (%r11,%rax,1)
     addl %ecx, %eax
     jmp .LprimeSubarraymark
 .LprimeSubarraysieve_next:
@@ -69,7 +69,7 @@ primeSubarray:
     cmpl %r13d, %r15d
     jge .LprimeSubarraydone
     movl (%r12,%r15,4), %eax
-    cmpb $0, (%r11,%rax)
+    cmpb $0, (%r11,%rax,1)
     je .LprimeSubarraynot_prime
     # 最大单调队列（按质数值递减）
     movl (%rsp), %r8d

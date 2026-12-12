@@ -50,7 +50,7 @@ isPossible:
     movq (%r8,%r14,8), %r15
     movl %r14d, %edx
 .LisPossiblesu:
-    leal (%rdx,%rdx), %esi
+    leal (%rdx,%rdx,1), %esi
     incl %esi
     cmpl %r12d, %esi
     jge .LisPossiblesud
@@ -95,7 +95,7 @@ isPossible:
     movq %r15, (%r8)
     xorl %edx, %edx
 .LisPossiblesd:
-    leal (%rdx,%rdx), %esi
+    leal (%rdx,%rdx,1), %esi
     incl %esi
     cmpl %r12d, %esi
     jge .LisPossiblesdd

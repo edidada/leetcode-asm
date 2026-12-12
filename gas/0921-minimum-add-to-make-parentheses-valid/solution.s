@@ -13,7 +13,7 @@ minAddToMakeValid:
     xorl %r9d, %r9d  # 当前深度
     xorl %ecx, %ecx
 .LminAddToMakeValidloop:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testl %eax, %eax
     jz .LminAddToMakeValiddone
     cmpl $40, %eax  # '('

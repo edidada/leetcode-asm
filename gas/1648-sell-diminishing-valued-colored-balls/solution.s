@@ -84,7 +84,7 @@ maxProfit:
     movl (%rbx,%rdx,4), %edx  # h
     movl %edx, %esi
     subl %r8d, %esi  # d = h-k
-    leal (%rdx,%r8), %edi
+    leal (%rdx,%r8,1), %edi
     incl %edi  # h+k+1
     # 先把偶数因子除以 2
     testl $1, %esi

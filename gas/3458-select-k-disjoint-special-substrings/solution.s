@@ -18,7 +18,7 @@ maxSubstringLength:
     movl %esi, %r13d
     xorl %eax, %eax
 .LmaxSubstringLengthsl:
-    cmpb $0, (%r12,%rax)
+    cmpb $0, (%r12,%rax,1)
     je .LmaxSubstringLengthsd
     incq %rax
     jmp .LmaxSubstringLengthsl
@@ -37,7 +37,7 @@ maxSubstringLength:
 .LmaxSubstringLengthsc:
     cmpq %r14, %rcx
     jge .LmaxSubstringLengthscd
-    movzbl (%r12,%rcx), %eax
+    movzbl (%r12,%rcx,1), %eax
     subl $97, %eax
     cdqe 
     cmpl $0, (%rsp,%rax,4)
@@ -64,7 +64,7 @@ maxSubstringLength:
 .LmaxSubstringLengthl1:
     cmpl %ebp, %r8d
     jg .LmaxSubstringLengthl1d
-    movzbl (%r12,%r8), %eax
+    movzbl (%r12,%r8,1), %eax
     subl $97, %eax
     cdqe 
     movl 104(%rsp,%rax,4), %edx
@@ -82,7 +82,7 @@ maxSubstringLength:
 .LmaxSubstringLengthvl:
     cmpl %ebp, %r8d
     jg .LmaxSubstringLengthvd
-    movzbl (%r12,%r8), %eax
+    movzbl (%r12,%r8,1), %eax
     subl $97, %eax
     cdqe 
     cmpl %ecx, (%rsp,%rax,4)

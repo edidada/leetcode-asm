@@ -90,18 +90,18 @@ maxTrailingZeros:
     incl %esi
     jmp .LmaxTrailingZerosq5
 .LmaxTrailingZerosq5d:
-    leaq (%r11,%rcx), %rax
+    leaq (%r11,%rcx,1), %rax
     movslq %eax, %rax
     movl (%r8,%rax,4), %edx
     addl %edi, %edx
-    leaq 1(%r11,%rcx), %rax
+    leaq 1(%r11,%rcx,1), %rax
     movslq %eax, %rax
     movl %edx, (%r8,%rax,4)
-    leaq (%r11,%rcx), %rax
+    leaq (%r11,%rcx,1), %rax
     movslq %eax, %rax
     movl (%r9,%rax,4), %edx
     addl %esi, %edx
-    leaq 1(%r11,%rcx), %rax
+    leaq 1(%r11,%rcx,1), %rax
     movslq %eax, %rax
     movl %edx, (%r9,%rax,4)
     incl %ecx
@@ -209,7 +209,7 @@ maxTrailingZeros:
     subl (%r8,%r10,4), %edx
     movl %edx, d5v(%rip)
     # left（不含本格）= R2[rbase + j]；right = R2[rbase + n] - R2[rbase + j + 1]
-    leaq (%rbp,%r15), %r9  # ridx = rbase + j
+    leaq (%rbp,%r15,1), %r9  # ridx = rbase + j
     leaq R2(%rip), %r8
     movl (%r8,%r9,4), %eax
     movl %eax, l2(%rip)
@@ -218,7 +218,7 @@ maxTrailingZeros:
     movl %eax, l5(%rip)
     movl %r13d, %eax
     movslq %eax, %rax
-    leaq (%rbp,%rax), %rdi  # rbase + n
+    leaq (%rbp,%rax,1), %rdi  # rbase + n
     leaq R2(%rip), %r8
     movl (%r8,%rdi,4), %edx
     leaq 1(%r9), %rsi

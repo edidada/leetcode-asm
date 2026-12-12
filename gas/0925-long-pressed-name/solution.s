@@ -12,16 +12,16 @@ isLongPressedName:
     xorl %ecx, %ecx  # name 指针
     xorl %edx, %edx  # typed 指针
 .LisLongPressedNameloop:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testl %eax, %eax
     jz .LisLongPressedNamenameend
-    movzbl (%rsi,%rdx), %r8d
+    movzbl (%rsi,%rdx,1), %r8d
     cmpl %r8d, %eax
     jne .LisLongPressedNameno
     # 统计 name 中该字符个数
     movl %ecx, %r9d
 .LisLongPressedNamenrun:
-    movzbl (%rdi,%r9), %eax
+    movzbl (%rdi,%r9,1), %eax
     cmpl %r8d, %eax
     jne .LisLongPressedNamenrunend
     incl %r9d
@@ -29,7 +29,7 @@ isLongPressedName:
 .LisLongPressedNamenrunend:
     movl %edx, %r10d
 .LisLongPressedNametrun:
-    movzbl (%rsi,%r10), %eax
+    movzbl (%rsi,%r10,1), %eax
     cmpl %r8d, %eax
     jne .LisLongPressedNametrunend
     incl %r10d
@@ -45,7 +45,7 @@ isLongPressedName:
     movl %r10d, %edx
     jmp .LisLongPressedNameloop
 .LisLongPressedNamenameend:
-    cmpb $0, (%rsi,%rdx)
+    cmpb $0, (%rsi,%rdx,1)
     jne .LisLongPressedNameno
     movl $1, %eax
     ret

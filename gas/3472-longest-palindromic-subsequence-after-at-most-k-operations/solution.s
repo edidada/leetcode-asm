@@ -25,7 +25,7 @@ longestPalindromicSubsequence:
     movl %esi, %r14d  # k
     xorl %r13d, %r13d
 .LlongestPalindromicSubsequencestrlen:
-    cmpb $0, (%r12,%r13)
+    cmpb $0, (%r12,%r13,1)
     je .LlongestPalindromicSubsequencelen_done
     incl %r13d
     jmp .LlongestPalindromicSubsequencestrlen
@@ -58,7 +58,7 @@ longestPalindromicSubsequence:
     addl %ecx, %eax
     imull %ebp, %eax
     shlq $2, %rax
-    leaq (%r15,%rax), %rdi
+    leaq (%r15,%rax,1), %rdi
     xorl %edx, %edx
 .LlongestPalindromicSubsequenceinit_c:
     cmpl %r14d, %edx
@@ -88,10 +88,10 @@ longestPalindromicSubsequence:
     # d = cyclic distance between s[i] and s[j]
     movl 28(%rsp), %ecx
     movslq %ecx, %rcx
-    movzbl (%r12,%rcx), %eax
+    movzbl (%r12,%rcx,1), %eax
     movl 32(%rsp), %edx
     movslq %edx, %rdx
-    movzbl (%r12,%rdx), %edx
+    movzbl (%r12,%rdx,1), %edx
     subl %edx, %eax
     movl %eax, %ecx
     sarl $31, %ecx
@@ -110,14 +110,14 @@ longestPalindromicSubsequence:
     addl 32(%rsp), %eax
     imull %ebp, %eax
     shlq $2, %rax
-    leaq (%r15,%rax), %rbx
+    leaq (%r15,%rax,1), %rbx
     xorl %r11d, %r11d  # c
 .LlongestPalindromicSubsequencec_loop:
     cmpl %r14d, %r11d
     jg .LlongestPalindromicSubsequencenext_i
-    leaq (%rbx,%r8), %rsi
+    leaq (%rbx,%r8,1), %rsi
     movl (%rsi,%r11,4), %eax  # dp[i+1][j][c]
-    leaq (%rbx,%r9), %rsi
+    leaq (%rbx,%r9,1), %rsi
     movl (%rsi,%r11,4), %edx  # dp[i][j-1][c]
     cmpl %eax, %edx
     cmovgl %edx, %eax
@@ -130,7 +130,7 @@ longestPalindromicSubsequence:
     movl %r11d, %ecx
     subl 36(%rsp), %ecx
     movslq %ecx, %rcx
-    leaq (%rbx,%r10), %rsi
+    leaq (%rbx,%r10,1), %rsi
     movl (%rsi,%rcx,4), %edx
 .LlongestPalindromicSubsequencediag_zero:
     addl $2, %edx
@@ -152,7 +152,7 @@ longestPalindromicSubsequence:
     imull %ebp, %eax
     addl %r14d, %eax
     shlq $2, %rax
-    movl (%r15,%rax), %eax
+    movl (%r15,%rax,1), %eax
     addq $64, %rsp
     popq %r15
     popq %r14

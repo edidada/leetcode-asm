@@ -35,7 +35,7 @@ countSubstrings:
     xorq %r15, %r15
     xorl %eax, %eax
 .LcountSubstringssl:
-    cmpb $0, (%r12,%rax)
+    cmpb $0, (%r12,%rax,1)
     je .LcountSubstringssd
     incq %rax
     jmp .LcountSubstringssl
@@ -44,7 +44,7 @@ countSubstrings:
 .LcountSubstringslp:
     cmpq %r13, %r15
     jge .LcountSubstringsld
-    movzbl (%r12,%r15), %eax
+    movzbl (%r12,%r15,1), %eax
     subl $48, %eax
     movl %eax, (%rsp)
     movl $1, %r8d
@@ -57,7 +57,7 @@ countSubstrings:
 .LcountSubstringsct:
     cmpl $9, %ecx
     jge .LcountSubstringsctd
-    leal (%r9d,%ecx), %eax
+    leal (%r9d,%ecx,1), %eax
     cdqe 
     movq $0, (%rbp,%rax,8)
     incl %ecx
@@ -67,7 +67,7 @@ countSubstrings:
 .LcountSubstringsrl:
     cmpl %r8d, %ecx
     jge .LcountSubstringsrd
-    leal (%r9d,%ecx), %eax
+    leal (%r9d,%ecx,1), %eax
     cdqe 
     movq (%rbx,%rax,8), %r10
     testq %r10, %r10
@@ -104,7 +104,7 @@ countSubstrings:
 .LcountSubstringscq:
     cmpl $9, %ecx
     jge .LcountSubstringscqd
-    leal (%r9d,%ecx), %eax
+    leal (%r9d,%ecx,1), %eax
     cdqe 
     movq (%rbp,%rax,8), %rdx
     movq %rdx, (%rbx,%rax,8)

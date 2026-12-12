@@ -19,7 +19,7 @@ stringHash:
     # 计算长度
     xorl %ecx, %ecx
 .LstringHashlen:
-    movb (%rdi,%rcx), %al
+    movb (%rdi,%rcx,1), %al
     testb %al, %al
     jz .LstringHashlen_done
     incl %ecx
@@ -39,7 +39,7 @@ stringHash:
 .LstringHashinner:
     cmpl %esi, %ecx
     jge .LstringHashemit
-    movzbl (%rdi,%r11), %eax
+    movzbl (%rdi,%r11,1), %eax
     subl $97, %eax
     addl %eax, %edx
     incq %r11
@@ -51,11 +51,11 @@ stringHash:
     movl $26, %ecx
     divl %ecx
     addl $97, %edx
-    movb %dl, (%r8,%r10)
+    movb %dl, (%r8,%r10,1)
     incl %r10d
     jmp .LstringHashblock
 .LstringHashdone:
-    movb $0, (%r8,%r10)
+    movb $0, (%r8,%r10,1)
     movq %r8, %rax
     ret
     .section .note.GNU-stack,"",@progbits

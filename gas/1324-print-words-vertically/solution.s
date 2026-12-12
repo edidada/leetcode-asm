@@ -96,7 +96,7 @@ printVertically:
     jge .LprintVerticallypad
     movq (%r14,%rax,8), %rsi
     movslq %ebx, %rdx
-    movzbl (%rsi,%rdx), %eax
+    movzbl (%rsi,%rdx,1), %eax
     jmp .LprintVerticallystore
 .LprintVerticallypad:
     movl $32, %eax

@@ -35,14 +35,14 @@ stoneGameIII:
 .LstoneGameIIIk:
     cmpl $3, %edx
     jg .LstoneGameIIIkd
-    leal (%rcx,%rdx), %eax
+    leal (%rcx,%rdx,1), %eax
     cmpl %r12d, %eax
     jg .LstoneGameIIIkd
-    leal (%rcx,%rdx), %eax
+    leal (%rcx,%rdx,1), %eax
     decl %eax
     movslq %eax, %rax
     addl (%rbx,%rax,4), %r15d
-    leal (%rcx,%rdx), %eax
+    leal (%rcx,%rdx,1), %eax
     movslq %eax, %rax
     movl (%r13,%rax,4), %eax
     movl %r15d, %esi
@@ -80,10 +80,13 @@ stoneGameIII:
     ret
     .section .rodata
 sAlice:
-    .byte 'Alice', 0
+    .ascii "Alice"
+    .byte 0
 sBob:
-    .byte 'Bob', 0
+    .ascii "Bob"
+    .byte 0
 sTie:
-    .byte 'Tie', 0
+    .ascii "Tie"
+    .byte 0
     .section .note.GNU-stack,"",@progbits
 

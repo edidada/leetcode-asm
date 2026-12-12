@@ -21,7 +21,7 @@ minValidStrings:
     movq %rdx, %r14
     xorl %eax, %eax
 .LminValidStringssl:
-    cmpb $0, (%r14,%rax)
+    cmpb $0, (%r14,%rax,1)
     je .LminValidStringssd
     incq %rax
     jmp .LminValidStringssl
@@ -54,13 +54,13 @@ minValidStrings:
     xorl %ecx, %ecx
 .LminValidStringsml:
     movslq %ecx, %rdx
-    movzbl (%rax,%rdx), %edx
+    movzbl (%rax,%rdx,1), %edx
     testl %edx, %edx
     jz .LminValidStringsmd
-    leaq (%r8,%rcx), %r11
+    leaq (%r8,%rcx,1), %r11
     cmpq %r15, %r11
     jge .LminValidStringsmd
-    cmpb (%r14,%r11), %dl
+    cmpb (%r14,%r11,1), %dl
     jne .LminValidStringsmd
     incl %ecx
     jmp .LminValidStringsml
@@ -78,7 +78,7 @@ minValidStrings:
 .LminValidStringsul:
     cmpl %r9d, %r11d
     jg .LminValidStringsin
-    leaq (%r8,%r11), %rdx
+    leaq (%r8,%r11,1), %rdx
     movl (%rbx,%rdx,4), %ecx
     cmpl %ecx, %eax
     jge .LminValidStringsun

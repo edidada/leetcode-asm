@@ -27,7 +27,7 @@ totalWaviness:
 .LtotalWavinessdv:
     xorl %edx, %edx
     divl %r8d
-    movb %dl, (%rsi,%rcx)
+    movb %dl, (%rsi,%rcx,1)
     incl %ecx
     testl %eax, %eax
     jnz .LtotalWavinessdv
@@ -40,14 +40,14 @@ totalWaviness:
     cmpl %eax, %edx
     jge .LtotalWavinessnn
     movslq %edx, %rax
-    movzbl (%rsi,%rax), %r9d
+    movzbl (%rsi,%rax,1), %r9d
     movl %edx, %eax
     decl %eax
     movslq %eax, %rax
-    movzbl (%rsi,%rax), %r10d
+    movzbl (%rsi,%rax,1), %r10d
     leal 1(%edx), %eax
     movslq %eax, %rax
-    movzbl (%rsi,%rax), %r11d
+    movzbl (%rsi,%rax,1), %r11d
     cmpl %r10d, %r9d
     jle .LtotalWavinessva
     cmpl %r11d, %r9d

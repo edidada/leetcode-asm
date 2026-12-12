@@ -83,24 +83,34 @@ countOddLetters:
     ret
     .section .rodata
 w_zero:
-    .byte "zero", 0
+    .ascii "zero"
+    .byte 0
 w_one:
-    .byte "one", 0
+    .ascii "one"
+    .byte 0
 w_two:
-    .byte "two", 0
+    .ascii "two"
+    .byte 0
 w_three:
-    .byte "three", 0
+    .ascii "three"
+    .byte 0
 w_four:
-    .byte "four", 0
+    .ascii "four"
+    .byte 0
 w_five:
-    .byte "five", 0
+    .ascii "five"
+    .byte 0
 w_six:
-    .byte "six", 0
+    .ascii "six"
+    .byte 0
 w_seven:
-    .byte "seven", 0
+    .ascii "seven"
+    .byte 0
 w_eight:
-    .byte "eight", 0
+    .ascii "eight"
+    .byte 0
 w_nine:
-    .byte "nine", 0
+    .ascii "nine"
+    .byte 0
     .section .note.GNU-stack,"",@progbits
 

@@ -17,12 +17,12 @@ resultingString:
     xorl %ecx, %ecx
     xorl %edx, %edx
 .LresultingStringloop:
-    movzbl (%rdi,%rdx), %eax
+    movzbl (%rdi,%rdx,1), %eax
     testb %al, %al
     jz .LresultingStringdone
     testl %ecx, %ecx
     jz .LresultingStringpush
-    movzbl -1(%r8,%rcx), %r9d
+    movzbl -1(%r8,%rcx,1), %r9d
     movl %eax, %r10d
     subl %r9d, %r10d
     cmpl $1, %r10d
@@ -34,7 +34,7 @@ resultingString:
     cmpl $-25, %r10d
     je .LresultingStringpop
 .LresultingStringpush:
-    movb %al, (%r8,%rcx)
+    movb %al, (%r8,%rcx,1)
     incl %ecx
     incl %edx
     jmp .LresultingStringloop
@@ -43,7 +43,7 @@ resultingString:
     incl %edx
     jmp .LresultingStringloop
 .LresultingStringdone:
-    movb $0, (%r8,%rcx)
+    movb $0, (%r8,%rcx,1)
     movq %r8, %rax
     ret
     .section .note.GNU-stack,"",@progbits

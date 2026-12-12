@@ -14,10 +14,10 @@ minimumSwap:
     xorl %r9d, %r9d  # yx
     xorl %ecx, %ecx
 .LminimumSwapl:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testb %al, %al
     je .LminimumSwapd
-    movzbl (%rsi,%rcx), %edx
+    movzbl (%rsi,%rcx,1), %edx
     cmpb %dl, %al
     je .LminimumSwapn
     cmpb $120, %al  # 'x'

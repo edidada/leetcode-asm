@@ -12,7 +12,7 @@ trimTrailingVowels:
     movq %rdi, %rax  # 返回原指针
     xorl %ecx, %ecx
 .LtrimTrailingVowelslen:
-    cmpb $0, (%rdi,%rcx)
+    cmpb $0, (%rdi,%rcx,1)
     je .LtrimTrailingVowelstrim
     incl %ecx
     jmp .LtrimTrailingVowelslen
@@ -20,7 +20,7 @@ trimTrailingVowels:
     testl %ecx, %ecx
     jz .LtrimTrailingVowelsfin
     movslq %ecx, %rdx
-    movzbl -1(%rdi,%rdx), %esi
+    movzbl -1(%rdi,%rdx,1), %esi
     cmpl $97, %esi
     je .LtrimTrailingVowelscut
     cmpl $101, %esi
@@ -35,7 +35,7 @@ trimTrailingVowels:
 .LtrimTrailingVowelscut:
     decl %ecx
     movslq %ecx, %rdx
-    movb $0, (%rdi,%rdx)
+    movb $0, (%rdi,%rdx,1)
     jmp .LtrimTrailingVowelstrim
 .LtrimTrailingVowelsfin:
     ret

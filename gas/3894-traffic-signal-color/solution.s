@@ -8,13 +8,17 @@
     # System V AMD64 ABI: edi = timer
     .section .rodata
 ts_green:
-    .byte "Green", 0
+    .ascii "Green"
+    .byte 0
 ts_orange:
-    .byte "Orange", 0
+    .ascii "Orange"
+    .byte 0
 ts_red:
-    .byte "Red", 0
+    .ascii "Red"
+    .byte 0
 ts_invalid:
-    .byte "Invalid", 0
+    .ascii "Invalid"
+    .byte 0
     .text
     .globl trafficSignal
 trafficSignal:

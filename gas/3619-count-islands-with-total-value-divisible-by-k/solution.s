@@ -41,7 +41,7 @@ countIslands:
 .LcountIslandscell_loop:
     cmpl (%rsp), %r9d
     jge .LcountIslandsdone
-    cmpb $0, (%rbx,%r9)
+    cmpb $0, (%rbx,%r9,1)
     jne .LcountIslandscell_next
     # 取 (i, j)
     movl %r9d, %eax
@@ -53,7 +53,7 @@ countIslands:
     cmpl $0, (%rax,%rdi,4)
     jle .LcountIslandscell_next
     # 开始一个岛屿
-    movb $1, (%rbx,%r9)
+    movb $1, (%rbx,%r9,1)
     movl %r9d, (%rbp)
     movl $1, %r10d  # 栈顶
     xorq %r11, %r11  # 权值和
@@ -76,12 +76,12 @@ countIslands:
     leal -1(%rcx), %r8d
     imull %r13d, %r8d
     addl %edi, %r8d
-    cmpb $0, (%rbx,%r8)
+    cmpb $0, (%rbx,%r8,1)
     jne .LcountIslandsno_up
     movq -8(%r14,%rcx,8), %rax
     cmpl $0, (%rax,%rdi,4)
     jle .LcountIslandsno_up
-    movb $1, (%rbx,%r8)
+    movb $1, (%rbx,%r8,1)
     movl %r8d, (%rbp,%r10,4)
     incl %r10d
 .LcountIslandsno_up:
@@ -91,12 +91,12 @@ countIslands:
     jge .LcountIslandsno_down
     imull %r13d, %r8d
     addl %edi, %r8d
-    cmpb $0, (%rbx,%r8)
+    cmpb $0, (%rbx,%r8,1)
     jne .LcountIslandsno_down
     movq 8(%r14,%rcx,8), %rax
     cmpl $0, (%rax,%rdi,4)
     jle .LcountIslandsno_down
-    movb $1, (%rbx,%r8)
+    movb $1, (%rbx,%r8,1)
     movl %r8d, (%rbp,%r10,4)
     incl %r10d
 .LcountIslandsno_down:
@@ -107,12 +107,12 @@ countIslands:
     movl %ecx, %eax
     imull %r13d, %eax
     addl %r8d, %eax
-    cmpb $0, (%rbx,%rax)
+    cmpb $0, (%rbx,%rax,1)
     jne .LcountIslandsno_left
     movq (%r14,%rcx,8), %rdx
     cmpl $0, -4(%rdx,%rdi,4)
     jle .LcountIslandsno_left
-    movb $1, (%rbx,%rax)
+    movb $1, (%rbx,%rax,1)
     movl %eax, (%rbp,%r10,4)
     incl %r10d
 .LcountIslandsno_left:
@@ -123,12 +123,12 @@ countIslands:
     movl %ecx, %eax
     imull %r13d, %eax
     addl %r8d, %eax
-    cmpb $0, (%rbx,%rax)
+    cmpb $0, (%rbx,%rax,1)
     jne .LcountIslandsno_right
     movq (%r14,%rcx,8), %rdx
     cmpl $0, 4(%rdx,%rdi,4)
     jle .LcountIslandsno_right
-    movb $1, (%rbx,%rax)
+    movb $1, (%rbx,%rax,1)
     movl %eax, (%rbp,%r10,4)
     incl %r10d
 .LcountIslandsno_right:

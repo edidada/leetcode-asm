@@ -12,7 +12,7 @@
     .globl minSensors
 minSensors:
     movl %esi, %r8d  # m
-    leal 1(%rdx,%rdx), %ecx  # cover = 2k + 1
+    leal 1(%rdx,%rdx,1), %ecx  # cover = 2k + 1
     movl %edi, %eax
     addl %ecx, %eax
     decl %eax

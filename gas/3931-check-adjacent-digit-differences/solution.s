@@ -12,7 +12,7 @@ isAdjacentDiffAtMostTwo:
     movzbl (%rdi), %r8d
     xorl %ecx, %ecx
 .LisAdjacentDiffAtMostTwoloop:
-    movzbl 1(%rdi,%rcx), %eax
+    movzbl 1(%rdi,%rcx,1), %eax
     testl %eax, %eax
     jz .LisAdjacentDiffAtMostTwoyes
     subl %r8d, %eax
@@ -24,7 +24,7 @@ isAdjacentDiffAtMostTwo:
 .LisAdjacentDiffAtMostTwoabs:
     cmpl $2, %eax
     jg .LisAdjacentDiffAtMostTwono
-    movzbl 1(%rdi,%rcx), %r8d
+    movzbl 1(%rdi,%rcx,1), %r8d
     incl %ecx
     jmp .LisAdjacentDiffAtMostTwoloop
 .LisAdjacentDiffAtMostTwoyes:

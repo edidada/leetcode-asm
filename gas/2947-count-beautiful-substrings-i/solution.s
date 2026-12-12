@@ -11,7 +11,7 @@ beautifulSubstrings:
     xorl %r10d, %r10d
 .LbeautifulSubstringslen:
     movslq %r10d, %r11
-    cmpb $0, (%rdi,%r11)
+    cmpb $0, (%rdi,%r11,1)
     je .LbeautifulSubstringslend
     incl %r10d
     jmp .LbeautifulSubstringslen
@@ -27,7 +27,7 @@ beautifulSubstrings:
     cmpl %r10d, %r11d
     jge .LbeautifulSubstringsild
     movslq %r11d, %rcx
-    movzbl (%rdi,%rcx), %ecx
+    movzbl (%rdi,%rcx,1), %ecx
     cmpb $97, %cl
     je .LbeautifulSubstringsvow
     cmpb $101, %cl

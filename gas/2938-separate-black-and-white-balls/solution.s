@@ -10,7 +10,7 @@ minimumSteps:
     xorl %ecx, %ecx
 .LminimumStepslen:
     movslq %ecx, %r8
-    cmpb $0, (%rdi,%r8)
+    cmpb $0, (%rdi,%r8,1)
     je .LminimumStepslend
     incl %ecx
     jmp .LminimumStepslen
@@ -22,7 +22,7 @@ minimumSteps:
     testl %ecx, %ecx
     js .LminimumStepsld
     movslq %ecx, %r8
-    cmpb $48, (%rdi,%r8)
+    cmpb $48, (%rdi,%r8,1)
     jne .LminimumStepsone
     incl %r9d
     jmp .LminimumStepsnx

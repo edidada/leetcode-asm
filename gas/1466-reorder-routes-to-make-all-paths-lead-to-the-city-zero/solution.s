@@ -85,7 +85,7 @@ minReorder:
     testl %ecx, %ecx
     js .LminReorderzvd
     movslq %ecx, %rdx
-    movb $0, (%rdi,%rdx)
+    movb $0, (%rdi,%rdx,1)
     decl %ecx
     jmp .LminReorderzv
 .LminReorderzvd:
@@ -109,9 +109,9 @@ minReorder:
     movslq %r9d, %rax
     movl (%r12,%rax,4), %r10d  # v
     movslq %r10d, %rdx
-    cmpb $0, (%rdi,%rdx)
+    cmpb $0, (%rdi,%rdx,1)
     jne .LminReorderen
-    movb $1, (%rdi,%rdx)
+    movb $1, (%rdi,%rdx,1)
     movl (%r14,%rax,4), %eax
     addl %eax, 32(%rsp)
     movl 24(%rsp), %eax

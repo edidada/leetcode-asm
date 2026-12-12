@@ -22,7 +22,7 @@ numOfSubsequences:
     # 求长度
     xorl %ecx, %ecx
 .LnumOfSubsequenceslen:
-    cmpb $0, (%rdi,%rcx)
+    cmpb $0, (%rdi,%rcx,1)
     je .LnumOfSubsequenceslen_done
     incl %ecx
     jmp .LnumOfSubsequenceslen
@@ -36,7 +36,7 @@ numOfSubsequences:
 .LnumOfSubsequencesbase:
     cmpl %ebp, %ecx
     jge .LnumOfSubsequencesbase_done
-    movb (%rdi,%rcx), %al
+    movb (%rdi,%rcx,1), %al
     cmpb $76, %al
     je .LnumOfSubsequencesb_l
     cmpb $67, %al
@@ -65,7 +65,7 @@ numOfSubsequences:
 .LnumOfSubsequencesct:
     cmpl %ebp, %ecx
     jge .LnumOfSubsequencesct_done
-    movb (%rdi,%rcx), %al
+    movb (%rdi,%rcx,1), %al
     cmpb $67, %al
     je .LnumOfSubsequencesct_c
     cmpb $84, %al
@@ -97,7 +97,7 @@ numOfSubsequences:
 .LnumOfSubsequencespos_keep:
     cmpl %ebp, %ecx
     jge .LnumOfSubsequencespos_next
-    movb (%rdi,%rcx), %al
+    movb (%rdi,%rcx,1), %al
     cmpb $76, %al
     jne .LnumOfSubsequencespos_t
     incq %r8

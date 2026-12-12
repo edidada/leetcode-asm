@@ -25,10 +25,10 @@ isAlienSorted:
     # 建排名表
     xorl %ecx, %ecx
 .LisAlienSortedfill:
-    movzbl (%rdx,%rcx), %eax
+    movzbl (%rdx,%rcx,1), %eax
     testb %al, %al
     jz .LisAlienSortedfilld
-    movb %cl, (%r13,%rax)
+    movb %cl, (%r13,%rax,1)
     incl %ecx
     jmp .LisAlienSortedfill
 .LisAlienSortedfilld:
@@ -44,8 +44,8 @@ isAlienSorted:
     movq (%rbx,%rax,8), %rsi  # b
     xorl %ecx, %ecx
 .LisAlienSortedch:
-    movzbl (%rdi,%rcx), %eax
-    movzbl (%rsi,%rcx), %r8d
+    movzbl (%rdi,%rcx,1), %eax
+    movzbl (%rsi,%rcx,1), %r8d
     testb %al, %al
     jz .LisAlienSortedaend
     testb %r8b, %r8b
@@ -53,9 +53,9 @@ isAlienSorted:
     cmpb %r8b, %al
     je .LisAlienSortedsame
     movslq %eax, %rax
-    movzbl (%r13,%rax), %r9d
+    movzbl (%r13,%rax,1), %r9d
     movslq %r8d, %rax
-    movzbl (%r13,%rax), %r10d
+    movzbl (%r13,%rax,1), %r10d
     cmpl %r10d, %r9d
     jl .LisAlienSortednextpair
     jmp .LisAlienSortedbad

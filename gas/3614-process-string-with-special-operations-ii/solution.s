@@ -19,7 +19,7 @@ processStr:
     # 求字符串长度
     xorl %ecx, %ecx
 .LprocessStrlen_loop:
-    cmpb $0, (%rdi,%rcx)
+    cmpb $0, (%rdi,%rcx,1)
     je .LprocessStrlen_done
     incl %ecx
     jmp .LprocessStrlen_loop
@@ -30,7 +30,7 @@ processStr:
 .LprocessStrforward:
     cmpl %r9d, %ecx
     jge .LprocessStrforward_done
-    movb (%rdi,%rcx), %al
+    movb (%rdi,%rcx,1), %al
     cmpb $35, %al  # '#'
     je .LprocessStrf_dup
     cmpb $42, %al  # '*'
@@ -60,7 +60,7 @@ processStr:
 .LprocessStrrev_loop:
     testl %ecx, %ecx
     js .LprocessStrout
-    movb (%rdi,%rcx), %al
+    movb (%rdi,%rcx,1), %al
     cmpb $35, %al
     je .LprocessStrr_dup
     cmpb $42, %al

@@ -57,7 +57,7 @@ minIncrease:
     movq (%r12,%rcx,8), %rax
     movl (%rax), %edx  # u
     movl 4(%rax), %eax  # v
-    leal (%rcx,%rcx), %r10d
+    leal (%rcx,%rcx,1), %r10d
     leal 1(%r10), %r11d
     movl %eax, (%r8,%r10,4)
     movl (%rbx,%rdx,4), %esi

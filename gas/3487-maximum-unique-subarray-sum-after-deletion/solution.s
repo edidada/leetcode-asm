@@ -18,7 +18,7 @@ maxSum:
 .LmaxSumclear_seen:
     cmpl $201, %ecx
     jge .LmaxSumclear_done
-    movb $0, (%r8,%rcx)
+    movb $0, (%r8,%rcx,1)
     incl %ecx
     jmp .LmaxSumclear_seen
 .LmaxSumclear_done:
@@ -38,9 +38,9 @@ maxSum:
     jle .LmaxSumnext
     cmpl $100, %r10d
     jg .LmaxSumnext
-    cmpb $0, (%r8,%r10)
+    cmpb $0, (%r8,%r10,1)
     jne .LmaxSumnext
-    movb $1, (%r8,%r10)
+    movb $1, (%r8,%r10,1)
     addl %r10d, %edx
 .LmaxSumnext:
     incl %ecx

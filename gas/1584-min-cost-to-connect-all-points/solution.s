@@ -32,7 +32,7 @@ minCostConnectPoints:
     jge .LminCostConnectPointszd
     movslq %ecx, %rax
     movl $1073741823, (%r13,%rax,4)
-    movb $0, (%r14,%rax)
+    movb $0, (%r14,%rax,1)
     incl %ecx
     jmp .LminCostConnectPointsz
 .LminCostConnectPointszd:
@@ -48,7 +48,7 @@ minCostConnectPoints:
     cmpl %r12d, %edx
     jge .LminCostConnectPointsfd
     movslq %edx, %rax
-    cmpb $0, (%r14,%rax)
+    cmpb $0, (%r14,%rax,1)
     jne .LminCostConnectPointsfn
     movl (%r13,%rax,4), %eax
     cmpl %r9d, %eax
@@ -62,7 +62,7 @@ minCostConnectPoints:
     cmpl $-1, %ecx
     je .LminCostConnectPointsdone
     movslq %ecx, %rax
-    movb $1, (%r14,%rax)
+    movb $1, (%r14,%rax,1)
     addl %r9d, %r15d
     incl %r8d
     cmpl %r12d, %r8d
@@ -78,7 +78,7 @@ minCostConnectPoints:
     cmpl %r12d, %edx
     jge .LminCostConnectPointsloop
     movslq %edx, %rax
-    cmpb $0, (%r14,%rax)
+    cmpb $0, (%r14,%rax,1)
     jne .LminCostConnectPointsun
     movq (%rbx,%rax,8), %r9
     movl (%r9), %eax

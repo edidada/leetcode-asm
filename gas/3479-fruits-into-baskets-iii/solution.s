@@ -50,7 +50,7 @@ numOfUnplacedFruits:
     cmpl %r15d, %ecx
     jge .LnumOfUnplacedFruitsleaves_done
     movl (%r14,%rcx,4), %eax
-    leal (%rbx,%rcx), %edx
+    leal (%rbx,%rcx,1), %edx
     movl %eax, (%rdi,%rdx,4)
     incl %ecx
     jmp .LnumOfUnplacedFruitsleaves
@@ -60,7 +60,7 @@ numOfUnplacedFruits:
 .LnumOfUnplacedFruitsbuild:
     cmpl $0, %ecx
     jle .LnumOfUnplacedFruitsbuilt
-    leal (%rcx,2), %edx
+    leal (,%rcx,2), %edx
     movl (%rdi,%rdx,4), %eax
     leal 1(%rdx), %esi
     cmpl %eax, (%rdi,%rsi,4)
@@ -84,7 +84,7 @@ numOfUnplacedFruits:
 .LnumOfUnplacedFruitsdescend:
     cmpl %ebx, %ecx
     jge .LnumOfUnplacedFruitsleaf
-    leal (%rcx,2), %eax
+    leal (,%rcx,2), %eax
     cmpl %edx, (%rdi,%rax,4)
     jl .LnumOfUnplacedFruitsgo_right
     movl %eax, %ecx
@@ -99,7 +99,7 @@ numOfUnplacedFruits:
 .LnumOfUnplacedFruitsupdate:
     cmpl $0, %ecx
     jle .LnumOfUnplacedFruitsupdated
-    leal (%rcx,2), %eax
+    leal (,%rcx,2), %eax
     movl (%rdi,%rax,4), %esi
     leal 1(%rax), %r11d
     cmpl %esi, (%rdi,%r11,4)

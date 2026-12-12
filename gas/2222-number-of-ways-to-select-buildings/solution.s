@@ -13,7 +13,7 @@ numberOfWays:
     xorl %r9d, %r9d  # 总 0
     xorl %r10d, %r10d  # 总 1
 .LnumberOfWaysscan:
-    movzbl (%rdi,%r8), %eax
+    movzbl (%rdi,%r8,1), %eax
     testl %eax, %eax
     jz .LnumberOfWaysscand
     cmpl $48, %eax
@@ -34,7 +34,7 @@ numberOfWays:
     cmpl %r8d, %esi
     jge .LnumberOfWaysdone
     movslq %esi, %rbx
-    movzbl (%rdi,%rbx), %ebx
+    movzbl (%rdi,%rbx,1), %ebx
     cmpl $48, %ebx
     jne .LnumberOfWaysis1
     # 中间为 0 → 101

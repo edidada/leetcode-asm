@@ -40,7 +40,7 @@ countCells:
     # pattern 长度
     xorl %ecx, %ecx
 .LcountCellsplen:
-    cmpb $0, (%r14,%rcx)
+    cmpb $0, (%r14,%rcx,1)
     je .LcountCellsplen_done
     incl %ecx
     jmp .LcountCellsplen
@@ -56,8 +56,8 @@ countCells:
 .LcountCellsclr:
     cmpq (%rsp), %rcx
     jg .LcountCellsclr_done
-    movb $0, (%r8,%rcx)
-    movb $0, (%r9,%rcx)
+    movb $0, (%r8,%rcx,1)
+    movb $0, (%r9,%rcx,1)
     movl $0, (%r10,%rcx,4)
     incl %ecx
     jmp .LcountCellsclr
@@ -69,8 +69,8 @@ countCells:
 .LcountCellslps_loop:
     cmpl %r8d, %ecx
     jge .LcountCellslps_done
-    movb (%r14,%rcx), %dl
-    cmpb (%r14,%rax), %dl
+    movb (%r14,%rcx,1), %dl
+    cmpb (%r14,%rax,1), %dl
     je .LcountCellslps_match
     testl %eax, %eax
     jz .LcountCellslps_zero
@@ -101,9 +101,9 @@ countCells:
     cmpl %r15d, %r9d
     jge .LcountCellsh_next_row
     movslq %r9d, %rax
-    movb (%r10,%rax), %dl
+    movb (%r10,%rax,1), %dl
 .LcountCellsh_kmp:
-    cmpb (%r14,%rbp), %dl
+    cmpb (%r14,%rbp,1), %dl
     je .LcountCellsh_match
     testl %ebp, %ebp
     jz .LcountCellsh_nomatch
@@ -115,13 +115,13 @@ countCells:
     incl %ebp
     cmpl 8(%rsp), %ebp
     jl .LcountCellsh_nomatch
-    leaq (%rdi,%r9), %rsi  # 匹配结束位置
+    leaq (%rdi,%r9,1), %rsi  # 匹配结束位置
     movslq %ebp, %rcx
     subq %rcx, %rsi
     incq %rsi  # 起始位置
     leaq co_diff(%rip), %rax
     addl $1, (%rax,%rsi,4)
-    leaq (%rdi,%r9), %rsi
+    leaq (%rdi,%r9,1), %rsi
     incq %rsi
     addl $-1, (%rax,%rsi,4)
     movl %ebp, %eax
@@ -145,7 +145,7 @@ countCells:
     addl (%r9,%rcx,4), %edx
     testl %edx, %edx
     jle .LcountCellsh_pref_next
-    movb $1, (%r8,%rcx)
+    movb $1, (%r8,%rcx,1)
 .LcountCellsh_pref_next:
     incl %ecx
     jmp .LcountCellsh_pref
@@ -173,12 +173,12 @@ countCells:
     movslq %r9d, %rax
     movq (%r12,%rax,8), %r10
     movslq %r8d, %rax
-    movb (%r10,%rax), %dl
+    movb (%r10,%rax,1), %dl
     movslq %r8d, %r11
     imulq %r13, %r11
     addq %r9, %r11  # 列优先位置 j
 .LcountCellsv_kmp:
-    cmpb (%r14,%rbp), %dl
+    cmpb (%r14,%rbp,1), %dl
     je .LcountCellsv_match
     testl %ebp, %ebp
     jz .LcountCellsv_nomatch
@@ -224,7 +224,7 @@ countCells:
     divq %r13  # rax = c, rdx = r
     imulq %r15, %rdx  # r * width
     addq %rdx, %rax  # + c
-    movb $1, (%r8,%rax)
+    movb $1, (%r8,%rax,1)
 .LcountCellsvp_next:
     incl %ecx
     jmp .LcountCellsvp
@@ -236,9 +236,9 @@ countCells:
 .LcountCellscnt:
     cmpq (%rsp), %rcx
     jge .LcountCellsdone
-    cmpb $0, (%r8,%rcx)
+    cmpb $0, (%r8,%rcx,1)
     je .LcountCellscnt_next
-    cmpb $0, (%r9,%rcx)
+    cmpb $0, (%r9,%rcx,1)
     je .LcountCellscnt_next
     incl %eax
 .LcountCellscnt_next:

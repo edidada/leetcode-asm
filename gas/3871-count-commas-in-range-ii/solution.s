@@ -16,7 +16,7 @@ countCommas:
     jg .LcountCommasdone
     movq %rdi, %r9
     subq %r8, %r9
-    leaq 1(%rax,%r9), %rax
+    leaq 1(%rax,%r9,1), %rax
     imulq $1000, %r8, %r8
     movq $1000000000000000000, %r10
     cmpq %r10, %r8

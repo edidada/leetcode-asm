@@ -200,12 +200,12 @@ makeArrayIncreasing:
     jmp .LmakeArrayIncreasingfb
 .LmakeArrayIncreasingfnd:
     movslq %edx, %r10
-    movb $1, (%r15,%r10)
+    movb $1, (%r15,%r10,1)
     incl %edx
     jmp .LmakeArrayIncreasingfv
 .LmakeArrayIncreasingfnf:
     movslq %edx, %r10
-    movb $0, (%r15,%r10)
+    movb $0, (%r15,%r10,1)
     incl %edx
     jmp .LmakeArrayIncreasingfv
 .LmakeArrayIncreasingfvd:
@@ -222,7 +222,7 @@ makeArrayIncreasing:
     cmpl %eax, (%r13,%r10,4)
     je .LmakeArrayIncreasinginitn
     movl $1000000000, %ecx
-    cmpb $0, (%r8,%r10)
+    cmpb $0, (%r8,%r10,1)
     je .LmakeArrayIncreasinginitn
     movl $1, %ecx
 .LmakeArrayIncreasinginitn:
@@ -269,7 +269,7 @@ makeArrayIncreasing:
     movl %ecx, %eax
     jmp .LmakeArrayIncreasingnst
 .LmakeArrayIncreasingnrepl:
-    cmpb $0, (%r8,%r10)
+    cmpb $0, (%r8,%r10,1)
     je .LmakeArrayIncreasingnst
     movl %ecx, %eax
     incl %eax

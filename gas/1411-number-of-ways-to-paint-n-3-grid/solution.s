@@ -21,9 +21,9 @@ numOfWays:
     cmpl %edi, %r13d
     jge .LnumOfWaysfin
     movq %rax, %r12  # a_old
-    leaq (%rbx,%rbx), %r10  # 2b
+    leaq (%rbx,%rbx,1), %r10  # 2b
     # nb = 2a + 2b
-    leaq (%r12,%r12), %r11
+    leaq (%r12,%r12,1), %r11
     addq %r10, %r11
     movq %r11, %rax
     xorl %edx, %edx

@@ -71,7 +71,7 @@ beautifulSplits:
 .LbeautifulSplitsrow_done:
     # 条件 1：nums[0..i] == nums[s..s+i]，需要 2i+2 <= n
     movl $0, %r10d  # flag
-    leal 2(%rbx,%rbx), %eax
+    leal 2(%rbx,%rbx,1), %eax
     cmpl %r12d, %eax
     jg .LbeautifulSplitsc1_done
     movl $1, %r10d
@@ -80,7 +80,7 @@ beautifulSplits:
     cmpl %ebx, %r9d
     jg .LbeautifulSplitsc1_done
     movl (%rdi,%r9,4), %eax
-    leal (%r8,%r9), %edx
+    leal (%r8,%r9,1), %edx
     cmpl (%rdi,%rdx,4), %eax
     jne .LbeautifulSplitsc1_fail
     incl %r9d
@@ -97,7 +97,7 @@ beautifulSplits:
     jg .LbeautifulSplitsi_next
     testl %r10d, %r10d
     jz .LbeautifulSplitschk2
-    leal 1(%rbx,%rbx), %eax
+    leal 1(%rbx,%rbx,1), %eax
     cmpl %eax, %ebp
     jge .LbeautifulSplitshit
 .LbeautifulSplitschk2:

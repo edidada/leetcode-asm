@@ -47,8 +47,8 @@ longestCommonPrefix:
     movq (%rbx,%rax,8), %rdi
     xorl %edx, %edx
 .LlongestCommonPrefixchar_loop:
-    movb (%rsi,%rdx), %al
-    movb (%rdi,%rdx), %r8b
+    movb (%rsi,%rdx,1), %al
+    movb (%rdi,%rdx,1), %r8b
     cmpb %r8b, %al
     jne .LlongestCommonPrefixchar_done
     testb %al, %al
@@ -130,8 +130,8 @@ longestCommonPrefix:
     movq (%rbx,%rdx,8), %rdi
     xorl %edx, %edx
 .LlongestCommonPrefixcross_loop:
-    movb (%rsi,%rdx), %r10b
-    movb (%rdi,%rdx), %r11b
+    movb (%rsi,%rdx,1), %r10b
+    movb (%rdi,%rdx,1), %r11b
     cmpb %r11b, %r10b
     jne .LlongestCommonPrefixcross_done
     testb %r10b, %r10b

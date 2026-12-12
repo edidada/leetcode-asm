@@ -13,10 +13,10 @@ possibleStringCount:
     movl $1, %eax  # 至少一种可能
     xorl %ecx, %ecx
 .LpossibleStringCountloop:
-    movb (%rdi,%rcx), %dl
+    movb (%rdi,%rcx,1), %dl
     testb %dl, %dl
     je .LpossibleStringCountdone
-    movb 1(%rdi,%rcx), %r8b
+    movb 1(%rdi,%rcx,1), %r8b
     cmpb %r8b, %dl
     jne .LpossibleStringCountnext
     incl %eax  # 多一个可删字符的位置

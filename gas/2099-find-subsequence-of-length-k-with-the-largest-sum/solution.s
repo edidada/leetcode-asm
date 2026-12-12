@@ -75,7 +75,7 @@ maxSubsequence:
     cmpl %r12d, %ecx
     jge .LmaxSubsequenceclrd
     movslq %ecx, %rax
-    movb $0, (%r9,%rax)
+    movb $0, (%r9,%rax,1)
     incl %ecx
     jmp .LmaxSubsequenceclr
 .LmaxSubsequenceclrd:
@@ -86,7 +86,7 @@ maxSubsequence:
     movslq %ecx, %rax
     movl (%r8,%rax,4), %eax
     cdqe 
-    movb $1, (%r9,%rax)
+    movb $1, (%r9,%rax,1)
     incl %ecx
     jmp .LmaxSubsequencemark
 .LmaxSubsequencemarkd:
@@ -97,7 +97,7 @@ maxSubsequence:
     cmpl %r12d, %ecx
     jge .LmaxSubsequenceemitd
     movslq %ecx, %rax
-    cmpb $0, (%r9,%rax)
+    cmpb $0, (%r9,%rax,1)
     je .LmaxSubsequenceen
     movl (%rbx,%rax,4), %edx
     movslq %r11d, %r11

@@ -19,7 +19,7 @@ minimumSumSubarray:
 .LminimumSumSubarrayinner:
     cmpl %ecx, %r11d
     jg .LminimumSumSubarraynext_start
-    leal -1(%r8,%r11), %eax
+    leal -1(%r8,%r11,1), %eax
     cmpl %esi, %eax
     jge .LminimumSumSubarraynext_start  # 超出数组范围
     addl (%rdi,%rax,4), %r9d

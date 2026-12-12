@@ -52,7 +52,7 @@ assignEdgeWeights:
     movq (%r13,%rcx,8), %rax
     movl (%rax), %edx  # u
     movl 4(%rax), %eax  # v
-    leal (%rcx,%rcx), %r8d  # 2e
+    leal (%rcx,%rcx,1), %r8d  # 2e
     leal 1(%r8), %r9d  # 2e + 1
     movl %eax, (%rbx,%r8,4)
     movl (%r15,%rdx,4), %r10d

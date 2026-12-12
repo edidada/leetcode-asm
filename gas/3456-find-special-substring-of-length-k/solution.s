@@ -12,12 +12,12 @@ hasSpecialSubstring:
     movl %esi, %r8d  # k
     xorl %ecx, %ecx  # 当前扫描位置
 .LhasSpecialSubstringrun_start:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testl %eax, %eax
     je .LhasSpecialSubstringfalse
     movl %ecx, %r9d  # 段起点
 .LhasSpecialSubstringcount:
-    movzbl (%rdi,%rcx), %edx
+    movzbl (%rdi,%rcx,1), %edx
     cmpl %eax, %edx
     jne .LhasSpecialSubstringrun_end
     incl %ecx

@@ -52,10 +52,10 @@ lastStoneWeightII:
     movl %ecx, %eax
     subl %r9d, %eax
     movslq %eax, %rax
-    cmpb $0, (%r10,%rax)
+    cmpb $0, (%r10,%rax,1)
     je .LlastStoneWeightIItn
     movslq %ecx, %rax
-    movb $1, (%r10,%rax)
+    movb $1, (%r10,%rax,1)
 .LlastStoneWeightIItn:
     decl %ecx
     jmp .LlastStoneWeightIIt
@@ -68,7 +68,7 @@ lastStoneWeightII:
     testl %ecx, %ecx
     js .LlastStoneWeightIIfd
     movslq %ecx, %rax
-    cmpb $0, (%r10,%rax)
+    cmpb $0, (%r10,%rax,1)
     jne .LlastStoneWeightIIfd
     decl %ecx
     jmp .LlastStoneWeightIIf

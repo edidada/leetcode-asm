@@ -8,7 +8,8 @@
     # System V AMD64 ABI: rdi = words, esi = n, rdx = weights, ecx = weightsSize
     .section .rodata
 ww_z:
-    .byte "z", 0
+    .ascii "z"
+    .byte 0
     .bss
     .balign 8
 ww_buf:
@@ -36,7 +37,7 @@ mapWordWeights:
     xorl %r8d, %r8d  # 权重和
     xorl %ecx, %ecx
 .LmapWordWeightsletter:
-    movzbl (%rsi,%rcx), %eax
+    movzbl (%rsi,%rcx,1), %eax
     testl %eax, %eax
     jz .LmapWordWeightsmap
     subl $97, %eax
@@ -52,12 +53,12 @@ mapWordWeights:
     subl %edx, %eax  # 逆序字母偏移
     addl $97, %eax
     movslq %r15d, %rdx
-    movb %al, (%rbx,%rdx)
+    movb %al, (%rbx,%rdx,1)
     incl %r15d
     jmp .LmapWordWeightsword
 .LmapWordWeightsdone:
     movslq %r13d, %rax
-    movb $0, (%rbx,%rax)
+    movb $0, (%rbx,%rax,1)
     movq %rbx, %rax
     popq %r15
     popq %r14

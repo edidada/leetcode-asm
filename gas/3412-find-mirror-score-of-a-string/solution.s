@@ -26,7 +26,7 @@ calculateScore:
     movq %rdi, %r15  # s
     xorl %eax, %eax
 .LcalculateScoreslen:
-    cmpb $0, (%r15,%rax)
+    cmpb $0, (%r15,%rax,1)
     je .LcalculateScoreslen_done
     incl %eax
     jmp .LcalculateScoreslen
@@ -55,7 +55,7 @@ calculateScore:
 .LcalculateScoreloop:
     cmpl %r12d, %ebx
     jge .LcalculateScoredone
-    movzbl (%r15,%rbx), %eax
+    movzbl (%r15,%rbx,1), %eax
     movl %eax, %r10d
     subl $97, %r10d  # 当前字母下标
     movl $122, %r11d

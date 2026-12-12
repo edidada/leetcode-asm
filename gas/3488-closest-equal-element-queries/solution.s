@@ -53,12 +53,12 @@ solveQueries:
     movl 32(%rsp), %r9d  # width
     cmpl %r13d, %r10d
     jge .LsolveQueriespass_done
-    leal (%r10d,%r9d), %r11d  # mid
+    leal (%r10d,%r9d,1), %r11d  # mid
     cmpl %r13d, %r11d
     jle .LsolveQueriesmid_ok
     movl %r13d, %r11d
 .LsolveQueriesmid_ok:
-    leal (%r11d,%r9d), %edx  # right
+    leal (%r11d,%r9d,1), %edx  # right
     cmpl %r13d, %edx
     jle .LsolveQueriesright_ok
     movl %r13d, %edx
@@ -146,7 +146,7 @@ solveQueries:
 .LsolveQuerieslo_loop:
     cmpl %edi, %esi
     jge .LsolveQuerieslo_done
-    leal (%rsi,%rdi), %ecx
+    leal (%rsi,%rdi,1), %ecx
     sarl $1, %ecx
     movslq %ecx, %rcx
     movl (%rbx,%rcx,4), %edx
@@ -166,7 +166,7 @@ solveQueries:
 .LsolveQuerieshi_loop:
     cmpl %edi, %esi
     jge .LsolveQuerieshi_done
-    leal (%rsi,%rdi), %ecx
+    leal (%rsi,%rdi,1), %ecx
     sarl $1, %ecx
     movslq %ecx, %rcx
     movl (%rbx,%rcx,4), %edx
@@ -187,7 +187,7 @@ solveQueries:
 .LsolveQueriespos_loop:
     cmpl %edi, %esi
     jge .LsolveQueriespos_done
-    leal (%rsi,%rdi), %ecx
+    leal (%rsi,%rdi,1), %ecx
     sarl $1, %ecx
     movslq %ecx, %rcx
     movl (%rbx,%rcx,4), %edx

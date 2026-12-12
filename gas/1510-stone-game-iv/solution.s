@@ -29,23 +29,23 @@ winnerSquareGame:
     movl %ecx, %edx
     subl %eax, %edx
     movslq %edx, %rdx
-    cmpb $0, (%rbx,%rdx)
+    cmpb $0, (%rbx,%rdx,1)
     je .LwinnerSquareGamewin
     incl %r8d
     jmp .LwinnerSquareGamej
 .LwinnerSquareGamewin:
     movslq %ecx, %rax
-    movb $1, (%rbx,%rax)
+    movb $1, (%rbx,%rax,1)
     jmp .LwinnerSquareGamenx
 .LwinnerSquareGamejfail:
     movslq %ecx, %rax
-    movb $0, (%rbx,%rax)
+    movb $0, (%rbx,%rax,1)
 .LwinnerSquareGamenx:
     incl %ecx
     jmp .LwinnerSquareGamei
 .LwinnerSquareGameid:
     movslq %r12d, %rax
-    movzbl (%rbx,%rax), %eax
+    movzbl (%rbx,%rax,1), %eax
     popq %r12
     popq %rbx
     ret

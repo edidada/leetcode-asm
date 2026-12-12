@@ -25,7 +25,7 @@ palindromePartition:
     movl %esi, %r12d  # k
     xorl %r13d, %r13d
 .LpalindromePartitionlen:
-    cmpb $0, (%rbx,%r13)
+    cmpb $0, (%rbx,%r13,1)
     je .LpalindromePartitiongo
     incl %r13d
     jmp .LpalindromePartitionlen
@@ -56,8 +56,8 @@ palindromePartition:
     cmpl %r13d, %eax
     jge .LpalindromePartitioncn
     movl %eax, %r9d  # j
-    movzbl (%rbx,%rcx), %eax
-    movzbl (%rbx,%r9), %edx
+    movzbl (%rbx,%rcx,1), %eax
+    movzbl (%rbx,%r9,1), %edx
     xorl %r15d, %r15d
     cmpl %edx, %eax
     je .LpalindromePartitionsame

@@ -12,7 +12,7 @@ longestSemiRepetitiveSubstring:
     movq %rdi, %rbx
     xorl %ecx, %ecx
 .LlongestSemiRepetitiveSubstringlen:
-    cmpb $0, (%rbx,%rcx)
+    cmpb $0, (%rbx,%rcx,1)
     je .LlongestSemiRepetitiveSubstringlend
     incl %ecx
     jmp .LlongestSemiRepetitiveSubstringlen
@@ -29,8 +29,8 @@ longestSemiRepetitiveSubstring:
     jle .LlongestSemiRepetitiveSubstringadd
     movl %r10d, %edx
     decl %edx
-    movzbl (%rbx,%rdx), %esi
-    movzbl (%rbx,%r10), %edi
+    movzbl (%rbx,%rdx,1), %esi
+    movzbl (%rbx,%r10,1), %edi
     cmpl %edi, %esi
     jne .LlongestSemiRepetitiveSubstringadd
     incl %r11d
@@ -39,8 +39,8 @@ longestSemiRepetitiveSubstring:
     jle .LlongestSemiRepetitiveSubstringadd
     movl %r9d, %edx
     incl %edx
-    movzbl (%rbx,%r9), %esi
-    movzbl (%rbx,%rdx), %edi
+    movzbl (%rbx,%r9,1), %esi
+    movzbl (%rbx,%rdx,1), %edi
     cmpl %edi, %esi
     jne .LlongestSemiRepetitiveSubstringwl
     decl %r11d

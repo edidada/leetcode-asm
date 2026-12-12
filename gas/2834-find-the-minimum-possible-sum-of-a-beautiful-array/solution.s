@@ -26,7 +26,7 @@ minimumPossibleSum:
     sarl $1, %eax  # base
     movl %edi, %ecx
     subl %r8d, %ecx  # m
-    leal (%r10d,%r10d), %r9d
+    leal (%r10d,%r10d,1), %r9d
     addl %ecx, %r9d
     decl %r9d
     imull %r9d, %ecx

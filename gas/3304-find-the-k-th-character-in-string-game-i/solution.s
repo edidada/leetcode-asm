@@ -22,11 +22,11 @@ kthCharacter:
 .LkthCharactercopy:
     cmpl %ecx, %edx
     jge .LkthCharactercopied
-    movb (%r9,%rdx), %al
+    movb (%r9,%rdx,1), %al
     incb %al
     movl %edx, %r8d
     addl %ecx, %r8d
-    movb %al, (%r9,%r8)
+    movb %al, (%r9,%r8,1)
     incl %edx
     jmp .LkthCharactercopy
 .LkthCharactercopied:
@@ -34,7 +34,7 @@ kthCharacter:
     jmp .LkthCharactergrow
 .LkthCharacterdone:
     leal -1(%rdi), %eax
-    movzbl (%r9,%rax), %eax
+    movzbl (%r9,%rax,1), %eax
     ret
     .section .note.GNU-stack,"",@progbits
 

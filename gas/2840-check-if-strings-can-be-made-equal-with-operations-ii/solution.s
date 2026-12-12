@@ -24,7 +24,7 @@ checkStrings:
 .LcheckStringszd:
     xorl %ecx, %ecx
 .LcheckStringss1:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testl %eax, %eax
     jz .LcheckStringss1d
     subl $97, %eax  # 0..25
@@ -40,7 +40,7 @@ checkStrings:
 .LcheckStringss1d:
     xorl %ecx, %ecx
 .LcheckStringss2:
-    movzbl (%rbx,%rcx), %eax
+    movzbl (%rbx,%rcx,1), %eax
     testl %eax, %eax
     jz .LcheckStringss2d
     subl $97, %eax

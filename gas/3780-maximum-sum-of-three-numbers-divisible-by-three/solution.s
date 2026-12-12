@@ -33,7 +33,7 @@ maxSumDivThree:
     movl $3, %r10d
     divl %r10d
     imull $12, %edx, %edx
-    leaq (%r8,%rdx), %rbx
+    leaq (%r8,%rdx,1), %rbx
     xorl %r10d, %r10d
 .LmaxSumDivThreefind:
     cmpl $3, %r10d

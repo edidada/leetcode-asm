@@ -40,10 +40,10 @@ lenOfVDiagonal:
     cmpl $4, %ebx
     jge .LlenOfVDiagonalstraight_done
     leaq vd_dr(%rip), %rax
-    movsbl (%rax,%rbx), %rax
+    movsbq (%rax,%rbx,1), %rax
     movq %rax, (%rsp)  # dr
     leaq vd_dc(%rip), %rax
-    movsbl (%rax,%rbx), %rax
+    movsbq (%rax,%rbx,1), %rax
     movq %rax, 8(%rsp)  # dc
     movq (%rsp), %rax
     imulq %r14, %rax
@@ -138,10 +138,10 @@ lenOfVDiagonal:
     cmpl $4, %ebx
     jge .LlenOfVDiagonalturn_done
     leaq vd_dr(%rip), %rax
-    movsbl (%rax,%rbx), %rax
+    movsbq (%rax,%rbx,1), %rax
     movq %rax, (%rsp)
     leaq vd_dc(%rip), %rax
-    movsbl (%rax,%rbx), %rax
+    movsbq (%rax,%rbx,1), %rax
     movq %rax, 8(%rsp)
     movq (%rsp), %rax
     imulq %r14, %rax

@@ -120,7 +120,7 @@ cyclicShift:
     movslq %ecx, %rax
     imulq $200, %rax, %rax
     shlq $2, %rax
-    leaq (%r10,%rax), %rdx
+    leaq (%r10,%rax,1), %rdx
     movq %rdx, (%r8,%rcx,8)
     movl %r12d, (%r9,%rcx,4)
     incl %ecx

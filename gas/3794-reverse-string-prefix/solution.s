@@ -16,7 +16,7 @@ reversePrefix:
     leaq rp_out(%rip), %r8
     xorl %ecx, %ecx
 .LreversePrefixcopy_len:
-    cmpb $0, (%rdi,%rcx)
+    cmpb $0, (%rdi,%rcx,1)
     je .LreversePrefixcopy_len_done
     incl %ecx
     jmp .LreversePrefixcopy_len
@@ -29,19 +29,19 @@ reversePrefix:
     movl %esi, %eax
     decl %eax
     subl %ecx, %eax
-    movb (%rdi,%rax), %dl
-    movb %dl, (%r8,%rcx)
+    movb (%rdi,%rax,1), %dl
+    movb %dl, (%r8,%rcx,1)
     incl %ecx
     jmp .LreversePrefixprefix
 .LreversePrefixsuffix:
     cmpl %r9d, %ecx
     jge .LreversePrefixdone
-    movb (%rdi,%rcx), %dl
-    movb %dl, (%r8,%rcx)
+    movb (%rdi,%rcx,1), %dl
+    movb %dl, (%r8,%rcx,1)
     incl %ecx
     jmp .LreversePrefixsuffix
 .LreversePrefixdone:
-    movb $0, (%r8,%r9)
+    movb $0, (%r8,%r9,1)
     movq %r8, %rax
     ret
     .section .note.GNU-stack,"",@progbits

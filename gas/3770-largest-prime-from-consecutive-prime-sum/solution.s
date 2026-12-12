@@ -25,7 +25,7 @@ largestPrime:
 .LlargestPrimeclear:
     cmpl %r12d, %eax
     jg .LlargestPrimeclear_done
-    movb $1, (%r13,%rax)
+    movb $1, (%r13,%rax,1)
     incl %eax
     jmp .LlargestPrimeclear
 .LlargestPrimeclear_done:
@@ -40,12 +40,12 @@ largestPrime:
     cmpl %r12d, %eax
     jg .LlargestPrimesum_prep
     movslq %eax, %rdx
-    cmpb $0, (%r13,%rdx)
+    cmpb $0, (%r13,%rdx,1)
     je .LlargestPrimemark_next
 .LlargestPrimestep:
     cmpl %r12d, %edx
     jg .LlargestPrimemark_next
-    movb $0, (%r13,%rdx)
+    movb $0, (%r13,%rdx,1)
     addl %ecx, %edx
     jmp .LlargestPrimestep
 .LlargestPrimemark_next:
@@ -59,13 +59,13 @@ largestPrime:
     cmpl %r12d, %ecx
     jg .LlargestPrimefin
     movslq %ecx, %rdx
-    cmpb $0, (%r13,%rdx)
+    cmpb $0, (%r13,%rdx,1)
     je .LlargestPrimecnext
     addl %ecx, %r14d
     cmpl %r12d, %r14d
     jg .LlargestPrimefin
     movslq %r14d, %rdx
-    cmpb $0, (%r13,%rdx)
+    cmpb $0, (%r13,%rdx,1)
     je .LlargestPrimecnext
     movl %r14d, %r15d
 .LlargestPrimecnext:

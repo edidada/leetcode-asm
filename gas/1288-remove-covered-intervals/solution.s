@@ -30,9 +30,9 @@ removeCoveredIntervals:
     shll $3, %edx
     movslq %edx, %rdx
     movl (%rax), %r8d
-    movl %r8d, (%r13,%rdx)
+    movl %r8d, (%r13,%rdx,1)
     movl 4(%rax), %r9d
-    movl %r9d, 4(%r13,%rdx)
+    movl %r9d, 4(%r13,%rdx,1)
     incl %ecx
     jmp .LremoveCoveredIntervalscp
 .LremoveCoveredIntervalssrt:
@@ -43,8 +43,8 @@ removeCoveredIntervals:
     movl %ebx, %eax
     shll $3, %eax
     movslq %eax, %rax
-    movl (%r13,%rax), %r8d
-    movl 4(%r13,%rax), %r9d
+    movl (%r13,%rax,1), %r8d
+    movl 4(%r13,%rax,1), %r9d
     movl %ebx, %ecx
 .LremoveCoveredIntervalspk:
     testl %ecx, %ecx
@@ -53,22 +53,22 @@ removeCoveredIntervals:
     decl %edx
     shll $3, %edx
     movslq %edx, %rdx
-    movl (%r13,%rdx), %r10d
-    movl 4(%r13,%rdx), %r11d
+    movl (%r13,%rdx,1), %r10d
+    movl 4(%r13,%rdx,1), %r11d
     cmpl %r8d, %r10d
     jg .LremoveCoveredIntervalsshift
     jl .LremoveCoveredIntervalspl
     cmpl %r9d, %r11d
     jge .LremoveCoveredIntervalspl
 .LremoveCoveredIntervalsshift:
-    movl %r10d, (%r13,%rax)
-    movl %r11d, 4(%r13,%rax)
+    movl %r10d, (%r13,%rax,1)
+    movl %r11d, 4(%r13,%rax,1)
     movl %edx, %eax
     decl %ecx
     jmp .LremoveCoveredIntervalspk
 .LremoveCoveredIntervalspl:
-    movl %r8d, (%r13,%rax)
-    movl %r9d, 4(%r13,%rax)
+    movl %r8d, (%r13,%rax,1)
+    movl %r9d, 4(%r13,%rax,1)
     incl %ebx
     jmp .LremoveCoveredIntervalsoi
 .LremoveCoveredIntervalsscan:
@@ -81,7 +81,7 @@ removeCoveredIntervals:
     movl %ecx, %eax
     shll $3, %eax
     movslq %eax, %rax
-    movl 4(%r13,%rax), %r9d
+    movl 4(%r13,%rax,1), %r9d
     cmpl %r14d, %r9d
     jle .LremoveCoveredIntervalssn
     incl %r15d

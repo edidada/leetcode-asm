@@ -19,9 +19,9 @@ hasMatch:
     movq %rsi, %r13  # p
     xorl %ecx, %ecx
 .LhasMatchfind:
-    cmpb $0, (%r13,%rcx)
+    cmpb $0, (%r13,%rcx,1)
     je .LhasMatchno_star
-    cmpb $42, (%r13,%rcx)
+    cmpb $42, (%r13,%rcx,1)
     je .LhasMatchfound
     incl %ecx
     jmp .LhasMatchfind
@@ -30,8 +30,8 @@ hasMatch:
     leal 1(%rcx), %r8d  # suf 在 p 中的起点
     xorl %r9d, %r9d
 .LhasMatchslen:
-    leal (%r8,%r9), %eax
-    cmpb $0, (%r13,%rax)
+    leal (%r8,%r9,1), %eax
+    cmpb $0, (%r13,%rax,1)
     je .LhasMatchslen_done
     incl %r9d
     jmp .LhasMatchslen
@@ -39,7 +39,7 @@ hasMatch:
     movl %r9d, %r15d  # |suf|
     xorl %r10d, %r10d
 .LhasMatchlen_s:
-    cmpb $0, (%rdi,%r10)
+    cmpb $0, (%rdi,%r10,1)
     je .LhasMatchlen_s_done
     incl %r10d
     jmp .LhasMatchlen_s
@@ -59,15 +59,15 @@ hasMatch:
 .LhasMatchpre:
     cmpl %r14d, %r9d
     jge .LhasMatchpre_ok
-    leal (%rbx,%r9), %eax
-    movb (%rdi,%rax), %al
-    movb (%r13,%r9), %dl
+    leal (%rbx,%r9,1), %eax
+    movb (%rdi,%rax,1), %al
+    movb (%r13,%r9,1), %dl
     cmpb %dl, %al
     jne .LhasMatchnext_i
     incl %r9d
     jmp .LhasMatchpre
 .LhasMatchpre_ok:
-    leal (%rbx,%r14), %ebp  # j 从 i + |pre| 开始
+    leal (%rbx,%r14,1), %ebp  # j 从 i + |pre| 开始
 .LhasMatchsuf_try:
     movl %r12d, %eax
     subl %r15d, %eax
@@ -77,10 +77,10 @@ hasMatch:
 .LhasMatchsuf_cmp:
     cmpl %r15d, %r9d
     jge .LhasMatchtrue
-    leal (%rbp,%r9), %eax
-    movb (%rdi,%rax), %al
-    leal (%r8,%r9), %ecx
-    movb (%r13,%rcx), %dl
+    leal (%rbp,%r9,1), %eax
+    movb (%rdi,%rax,1), %al
+    leal (%r8,%r9,1), %ecx
+    movb (%r13,%rcx,1), %dl
     cmpb %dl, %al
     jne .LhasMatchnext_j
     incl %r9d
@@ -100,8 +100,8 @@ hasMatch:
 .LhasMatchno_star:
     xorl %ecx, %ecx
 .LhasMatcheq:
-    movb (%rdi,%rcx), %al
-    movb (%r13,%rcx), %dl
+    movb (%rdi,%rcx,1), %al
+    movb (%r13,%rcx,1), %dl
     cmpb %dl, %al
     jne .LhasMatchne
     testb %al, %al

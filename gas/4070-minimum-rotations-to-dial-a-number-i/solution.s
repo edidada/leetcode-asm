@@ -13,7 +13,7 @@ minRotations:
     xorl %r9d, %r9d  # 当前指针数字
     xorl %ecx, %ecx
 .LminRotationsloop:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testl %eax, %eax
     jz .LminRotationsdone
     subl $48, %eax

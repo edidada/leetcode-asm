@@ -94,12 +94,12 @@ pathQueries:
     movl 24(%rsp), %r10d
     cmpl %r14d, %r11d
     jge .LpathQuerieses_pass
-    leal (%r11d,%r10d), %esi
+    leal (%r11d,%r10d,1), %esi
     cmpl %r14d, %esi
     jle .LpathQuerieses_mid
     movl %r14d, %esi
 .LpathQuerieses_mid:
-    leal (%esi,%r10d), %edi
+    leal (%esi,%r10d,1), %edi
     cmpl %r14d, %edi
     jle .LpathQuerieses_right
     movl %r14d, %edi
@@ -211,12 +211,12 @@ pathQueries:
     movl 24(%rsp), %r10d
     cmpl %ebx, %r11d
     jge .LpathQueriesqs_pass
-    leal (%r11d,%r10d), %esi
+    leal (%r11d,%r10d,1), %esi
     cmpl %ebx, %esi
     jle .LpathQueriesqs_mid
     movl %ebx, %esi
 .LpathQueriesqs_mid:
-    leal (%esi,%r10d), %edi
+    leal (%esi,%r10d,1), %edi
     cmpl %ebx, %edi
     jle .LpathQueriesqs_right
     movl %ebx, %edi
@@ -317,7 +317,7 @@ pathQueries:
 .LpathQueriesans_clr:
     cmpl %ebx, %ecx
     jge .LpathQueriesproc
-    movb $0, (%r8,%rcx)
+    movb $0, (%r8,%rcx,1)
     incl %ecx
     jmp .LpathQueriesans_clr
 .LpathQueriesproc:
@@ -437,7 +437,7 @@ pathQueries:
     leaq pq_ans(%rip), %r9
     movl 72(%rsp), %ecx
     movslq %ecx, %rcx
-    movb $1, (%r9,%rcx)
+    movb $1, (%r9,%rcx,1)
 .LpathQueriesanswer_next:
     incl %ebp
     jmp .LpathQueriesqp

@@ -12,7 +12,7 @@ maxOperations:
     xorl %edx, %edx  # 操作总数
     xorl %ecx, %ecx  # 下标
 .LmaxOperationsloop:
-    movzbl (%rdi,%rcx), %r8d
+    movzbl (%rdi,%rcx,1), %r8d
     testb %r8b, %r8b
     jz .LmaxOperationsdone
     cmpb $49, %r8b
@@ -20,7 +20,7 @@ maxOperations:
     incl %eax
     jmp .LmaxOperationsnext
 .LmaxOperationszero:
-    movzbl 1(%rdi,%rcx), %r9d
+    movzbl 1(%rdi,%rcx,1), %r9d
     testb %r9b, %r9b
     jz .LmaxOperationsadd_run
     cmpb $49, %r9b

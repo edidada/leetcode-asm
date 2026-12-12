@@ -76,7 +76,7 @@ countGoodIntegers:
     xorl %edx, %edx
     movl $10, %r8d
     divq %r8
-    movb %dl, (%rdi,%rcx)
+    movb %dl, (%rdi,%rcx,1)
     incl %ecx
     testq %rax, %rax
     jnz .LcountGoodIntegersextract
@@ -91,8 +91,8 @@ countGoodIntegers:
     movl %r9d, %edx
     subl %ecx, %edx
     decl %edx
-    movb (%rsi,%rdx), %al
-    movb %al, (%rdi,%rcx)
+    movb (%rsi,%rdx,1), %al
+    movb %al, (%rdi,%rcx,1)
     incl %ecx
     jmp .LcountGoodIntegersmir1
 .LcountGoodIntegersmir2:
@@ -103,8 +103,8 @@ countGoodIntegers:
     movl %r14d, %edx
     subl %ecx, %edx
     decl %edx
-    movb (%rdi,%rdx), %al
-    movb %al, (%rdi,%rcx)
+    movb (%rdi,%rdx,1), %al
+    movb %al, (%rdi,%rcx,1)
     incl %ecx
     jmp .LcountGoodIntegersmir2l
 .LcountGoodIntegersvalue:
@@ -114,7 +114,7 @@ countGoodIntegers:
     cmpl %r14d, %ecx
     jge .LcountGoodIntegersmod
     imulq $10, %rax, %rax
-    movzbl (%rdi,%rcx), %edx
+    movzbl (%rdi,%rcx,1), %edx
     addq %rdx, %rax
     incl %ecx
     jmp .LcountGoodIntegersfold
@@ -137,7 +137,7 @@ countGoodIntegers:
 .LcountGoodIntegerscnt:
     cmpl %r14d, %ecx
     jge .LcountGoodIntegerssig
-    movzbl (%rsi,%rcx), %edx
+    movzbl (%rsi,%rcx,1), %edx
     incl (%rdi,%rdx,4)
     incl %ecx
     jmp .LcountGoodIntegerscnt

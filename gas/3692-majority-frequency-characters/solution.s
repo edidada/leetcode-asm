@@ -37,7 +37,7 @@ majorityFrequencyGroup:
 .LmajorityFrequencyGroupcount:
     xorl %ecx, %ecx
 .LmajorityFrequencyGroupcnt:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testb %al, %al
     jz .LmajorityFrequencyGroupgroup
     subl $97, %eax
@@ -87,13 +87,13 @@ majorityFrequencyGroup:
     jne .LmajorityFrequencyGroupemit_next
     movl %ecx, %eax
     addl $97, %eax
-    movb %al, (%r11,%rdx)
+    movb %al, (%r11,%rdx,1)
     incl %edx
 .LmajorityFrequencyGroupemit_next:
     incl %ecx
     jmp .LmajorityFrequencyGroupemit
 .LmajorityFrequencyGroupdone:
-    movb $0, (%r11,%rdx)
+    movb $0, (%r11,%rdx,1)
     movq %r11, %rax
     ret
     .section .note.GNU-stack,"",@progbits

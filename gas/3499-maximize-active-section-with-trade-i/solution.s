@@ -15,28 +15,28 @@ maxActiveSectionsAfterTrade:
     movl $-1, %r9d  # 前一个 0 段长度（-1 表示不存在）
     xorl %ecx, %ecx  # i
 .LmaxActiveSectionsAfterTradeouter:
-    cmpb $0, (%rdi,%rcx)
+    cmpb $0, (%rdi,%rcx,1)
     je .LmaxActiveSectionsAfterTradedone
     movl %ecx, %edx  # j = i
 .LmaxActiveSectionsAfterTraderun:
-    cmpb $0, (%rdi,%rdx)
+    cmpb $0, (%rdi,%rdx,1)
     je .LmaxActiveSectionsAfterTraderun_end
-    movb (%rdi,%rdx), %r10b
-    cmpb (%rdi,%rcx), %r10b
+    movb (%rdi,%rdx,1), %r10b
+    cmpb (%rdi,%rcx,1), %r10b
     jne .LmaxActiveSectionsAfterTraderun_end
     incl %edx
     jmp .LmaxActiveSectionsAfterTraderun
 .LmaxActiveSectionsAfterTraderun_end:
     movl %edx, %r11d
     subl %ecx, %r11d  # 本段长度
-    cmpb $49, (%rdi,%rcx)
+    cmpb $49, (%rdi,%rcx,1)
     jne .LmaxActiveSectionsAfterTradezero_run
     addl %r11d, %eax
     jmp .LmaxActiveSectionsAfterTradenext
 .LmaxActiveSectionsAfterTradezero_run:
     cmpl $0, %r9d
     jl .LmaxActiveSectionsAfterTradeset_prev
-    leal (%r9d,%r11d), %r10d
+    leal (%r9d,%r11d,1), %r10d
     cmpl %r8d, %r10d
     jle .LmaxActiveSectionsAfterTradeset_prev
     movl %r10d, %r8d

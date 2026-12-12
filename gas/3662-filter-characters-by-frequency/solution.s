@@ -26,7 +26,7 @@ filterCharacters:
 .LfilterCharacterscount:
     xorl %ecx, %ecx
 .LfilterCharacterscount_loop:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testb %al, %al
     jz .LfilterCharactersbuild
     subl $97, %eax
@@ -38,20 +38,20 @@ filterCharacters:
     xorl %ecx, %ecx
     xorl %edx, %edx
 .LfilterCharactersbuild_loop:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testb %al, %al
     jz .LfilterCharactersdone
     movl %eax, %r10d
     subl $97, %r10d
     cmpl %esi, (%r8,%r10,4)
     jge .LfilterCharactersbuild_next
-    movb %al, (%r9,%rdx)
+    movb %al, (%r9,%rdx,1)
     incl %edx
 .LfilterCharactersbuild_next:
     incl %ecx
     jmp .LfilterCharactersbuild_loop
 .LfilterCharactersdone:
-    movb $0, (%r9,%rdx)
+    movb $0, (%r9,%rdx,1)
     movq %r9, %rax
     ret
     .section .note.GNU-stack,"",@progbits

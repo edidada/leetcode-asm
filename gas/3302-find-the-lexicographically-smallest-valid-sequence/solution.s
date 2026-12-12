@@ -27,7 +27,7 @@ validSequence:
     movq %rdx, 16(%rsp)
     xorl %eax, %eax
 .LvalidSequences1:
-    cmpb $0, (%rdi,%rax)
+    cmpb $0, (%rdi,%rax,1)
     je .LvalidSequences1d
     incq %rax
     jmp .LvalidSequences1
@@ -36,7 +36,7 @@ validSequence:
     xorl %eax, %eax
     movq 8(%rsp), %rsi
 .LvalidSequences2:
-    cmpb $0, (%rsi,%rax)
+    cmpb $0, (%rsi,%rax,1)
     je .LvalidSequences2d
     incq %rax
     jmp .LvalidSequences2
@@ -57,10 +57,10 @@ validSequence:
     decq %r9
     testq %r8, %r8
     jle .LvalidSequenceg1s
-    movb (%rdi,%r9), %al
+    movb (%rdi,%r9,1), %al
     movq %r8, %r10
     decq %r10
-    cmpb (%rsi,%r10), %al
+    cmpb (%rsi,%r10,1), %al
     jne .LvalidSequenceg1s
     decq %r8
 .LvalidSequenceg1s:
@@ -106,8 +106,8 @@ validSequence:
     movq 8(%rsp), %rdx
     testl %r14d, %r14d
     jnz .LvalidSequenceused
-    movb (%rdi,%r11), %al
-    cmpb (%rdx,%r8), %al
+    movb (%rdi,%r11,1), %al
+    cmpb (%rdx,%r8,1), %al
     jne .LvalidSequencew1
     leaq 1(%r11), %rax
     cmpl %r10d, (%rbp,%rax,4)
@@ -122,8 +122,8 @@ validSequence:
     movl $1, %r14d
     jmp .LvalidSequencef2d
 .LvalidSequenceused:
-    movb (%rdi,%r11), %al
-    cmpb (%rdx,%r8), %al
+    movb (%rdi,%r11,1), %al
+    cmpb (%rdx,%r8,1), %al
     jne .LvalidSequencew2
     leaq 1(%r11), %rax
     cmpl %r10d, (%rbx,%rax,4)

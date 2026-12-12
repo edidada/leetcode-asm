@@ -19,7 +19,7 @@ minLength:
     movl %esi, %r13d  # numOps
     xorl %eax, %eax
 .LminLengthslen:
-    cmpb $0, (%rdi,%rax)
+    cmpb $0, (%rdi,%rax,1)
     je .LminLengthslen_done
     incl %eax
     jmp .LminLengthslen
@@ -35,13 +35,13 @@ minLength:
 .LminLengthscan:
     cmpl %r12d, %r9d
     jge .LminLengthscan_done
-    movb (%rdi,%r9), %al
+    movb (%rdi,%r9,1), %al
     movl %r9d, %r10d
 .LminLengthrun:
     incl %r10d
     cmpl %r12d, %r10d
     jge .LminLengthrun_end
-    cmpb (%rdi,%r10), %al
+    cmpb (%rdi,%r10,1), %al
     je .LminLengthrun
 .LminLengthrun_end:
     movl %r10d, %eax

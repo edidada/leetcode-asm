@@ -21,7 +21,7 @@ minDeletionSize:
     movq (%rbx), %rdi
     xorl %ecx, %ecx
 .LminDeletionSizelen:
-    cmpb $0, (%rdi,%rcx)
+    cmpb $0, (%rdi,%rcx,1)
     je .LminDeletionSizelend
     incl %ecx
     jmp .LminDeletionSizelen
@@ -43,8 +43,8 @@ minDeletionSize:
     movslq %eax, %rax
     movq (%rbx,%rax,8), %rdi
     movslq %r15d, %rcx
-    movb (%rsi,%rcx), %al
-    cmpb (%rdi,%rcx), %al
+    movb (%rsi,%rcx,1), %al
+    cmpb (%rdi,%rcx,1), %al
     jae .LminDeletionSizeok
     incl %r14d
     jmp .LminDeletionSizenextcol

@@ -23,7 +23,7 @@ countRotations:
     movl %esi, %r13d  # k
     xorl %ecx, %ecx
 .LcountRotationslen:
-    cmpb $0, (%r12,%rcx)
+    cmpb $0, (%r12,%rcx,1)
     je .LcountRotationseqinit
     incl %ecx
     jmp .LcountRotationslen
@@ -43,15 +43,15 @@ countRotations:
     xorl %eax, %eax  # 回绕到 0
 .LcountRotationsnextok:
     movslq %ecx, %r9
-    movzbl (%r12,%r9), %ebx
+    movzbl (%r12,%r9,1), %ebx
     movslq %eax, %r10
-    cmpb (%r12,%r10), %bl
+    cmpb (%r12,%r10,1), %bl
     jne .LcountRotationsnoeq
-    movb $1, (%r15,%r9)
+    movb $1, (%r15,%r9,1)
     incl %r8d
     jmp .LcountRotationsmarknext
 .LcountRotationsnoeq:
-    movb $0, (%r15,%r9)
+    movb $0, (%r15,%r9,1)
 .LcountRotationsmarknext:
     incl %ecx
     jmp .LcountRotationsmark
@@ -71,7 +71,7 @@ countRotations:
     xorl %edx, %edx
     divl %r14d
     movslq %edx, %r10
-    movzbl (%r15,%r10), %r11d
+    movzbl (%r15,%r10,1), %r11d
     movl %r8d, %eax
     subl %r11d, %eax
     cmpl %r13d, %eax

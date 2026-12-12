@@ -18,7 +18,7 @@ largestEvenNumber:
     xorl %ecx, %ecx
     movl $-1, %r9d
 .LlargestEvenNumberscan:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testb %al, %al
     jz .LlargestEvenNumberscan_done
     cmpb $50, %al
@@ -34,12 +34,12 @@ largestEvenNumber:
 .LlargestEvenNumbercopy:
     cmpl %r9d, %ecx
     jg .LlargestEvenNumberterm
-    movb (%rdi,%rcx), %al
-    movb %al, (%r8,%rcx)
+    movb (%rdi,%rcx,1), %al
+    movb %al, (%r8,%rcx,1)
     incl %ecx
     jmp .LlargestEvenNumbercopy
 .LlargestEvenNumberterm:
-    movb $0, (%r8,%rcx)
+    movb $0, (%r8,%rcx,1)
 .LlargestEvenNumberdone:
     movq %r8, %rax
     ret

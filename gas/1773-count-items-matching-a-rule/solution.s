@@ -8,9 +8,11 @@
     # System V AMD64 ABI: rdi = items, esi = n, rdx = colSize, rcx = ruleKey, r8 = ruleValue
     .section .rodata
 k_type:
-    .byte "type", 0
+    .ascii "type"
+    .byte 0
 k_color:
-    .byte "color", 0
+    .ascii "color"
+    .byte 0
     .text
     .globl countMatches
 countMatches:
@@ -28,8 +30,8 @@ countMatches:
     xorl %ecx, %ecx
     leaq k_type(%rip), %rbx
 .LcountMatchescmp_type:
-    movzbl (%rsi,%rcx), %eax
-    movzbl (%rbx,%rcx), %edx
+    movzbl (%rsi,%rcx,1), %eax
+    movzbl (%rbx,%rcx,1), %edx
     cmpl %edx, %eax
     jne .LcountMatchestry_color
     testl %eax, %eax
@@ -43,8 +45,8 @@ countMatches:
     leaq k_color(%rip), %rbx
     xorl %ecx, %ecx
 .LcountMatchescmp_color:
-    movzbl (%rsi,%rcx), %eax
-    movzbl (%rbx,%rcx), %edx
+    movzbl (%rsi,%rcx,1), %eax
+    movzbl (%rbx,%rcx,1), %edx
     cmpl %edx, %eax
     jne .LcountMatchesscaninit
     testl %eax, %eax
@@ -65,8 +67,8 @@ countMatches:
     movq (%rbx,%rax,8), %rsi  # 目标列字符串
     xorl %edx, %edx
 .LcountMatchescmpv:
-    movzbl (%rsi,%rdx), %eax
-    movzbl (%r15,%rdx), %r9d
+    movzbl (%rsi,%rdx,1), %eax
+    movzbl (%r15,%rdx,1), %r9d
     cmpl %r9d, %eax
     jne .LcountMatchesnextitem
     testl %eax, %eax

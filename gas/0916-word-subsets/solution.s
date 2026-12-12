@@ -59,7 +59,7 @@ wordSubsets:
     movq (%r13,%rax,8), %rsi
     xorl %ecx, %ecx
 .LwordSubsetscw:
-    movzbl (%rsi,%rcx), %eax
+    movzbl (%rsi,%rcx,1), %eax
     testl %eax, %eax
     jz .LwordSubsetscwd
     subl $97, %eax
@@ -104,7 +104,7 @@ wordSubsets:
     movq (%rbx,%rax,8), %rsi
     xorl %ecx, %ecx
 .LwordSubsetscw2:
-    movzbl (%rsi,%rcx), %eax
+    movzbl (%rsi,%rcx,1), %eax
     testl %eax, %eax
     jz .LwordSubsetscw2d
     subl $97, %eax

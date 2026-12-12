@@ -21,7 +21,7 @@ minRemoveToMakeValid:
     movq %rdi, %rbx
     xorl %r12d, %r12d  # 长度
 .LminRemoveToMakeValidl1:
-    movzbl (%rbx,%r12), %eax
+    movzbl (%rbx,%r12,1), %eax
     testb %al, %al
     je .LminRemoveToMakeValidl1d
     incl %r12d
@@ -37,7 +37,7 @@ minRemoveToMakeValid:
 .LminRemoveToMakeValidl2:
     cmpl %r12d, %ecx
     jge .LminRemoveToMakeValidl2d
-    movzbl (%rbx,%rcx), %eax
+    movzbl (%rbx,%rcx,1), %eax
     cmpb $40, %al
     jne .LminRemoveToMakeValidr
     movslq %r8d, %rdx
@@ -54,7 +54,7 @@ minRemoveToMakeValid:
 .LminRemoveToMakeValidmarkdel:
     leaq mr_del(%rip), %rdi
     movslq %ecx, %rdx
-    movb $1, (%rdi,%rdx)
+    movb $1, (%rdi,%rdx,1)
 .LminRemoveToMakeValidn:
     incl %ecx
     jmp .LminRemoveToMakeValidl2
@@ -67,7 +67,7 @@ minRemoveToMakeValid:
     movl (%r13,%rdx,4), %eax
     leaq mr_del(%rip), %rdi
     cdqe 
-    movb $1, (%rdi,%rax)
+    movb $1, (%rdi,%rax,1)
     incl %ecx
     jmp .LminRemoveToMakeValidl3
 .LminRemoveToMakeValidl3d:
@@ -78,18 +78,18 @@ minRemoveToMakeValid:
     jge .LminRemoveToMakeValidl4d
     leaq mr_del(%rip), %rdi
     movslq %ecx, %rdx
-    cmpb $0, (%rdi,%rdx)
+    cmpb $0, (%rdi,%rdx,1)
     jne .LminRemoveToMakeValidl4n
-    movzbl (%rbx,%rdx), %eax
+    movzbl (%rbx,%rdx,1), %eax
     movslq %r9d, %r10
-    movb %al, (%rbx,%r10)
+    movb %al, (%rbx,%r10,1)
     incl %r9d
 .LminRemoveToMakeValidl4n:
     incl %ecx
     jmp .LminRemoveToMakeValidl4
 .LminRemoveToMakeValidl4d:
     movslq %r9d, %r10
-    movb $0, (%rbx,%r10)
+    movb $0, (%rbx,%r10,1)
     movq %rbx, %rax
     popq %r13
     popq %r12

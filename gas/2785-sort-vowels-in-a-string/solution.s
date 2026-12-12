@@ -28,11 +28,11 @@ sortVowels:
     xorl %ecx, %ecx  # 下标
     # 拷贝字符串并收集元音
 .LsortVowelscollect:
-    movzbl (%r12,%rcx), %eax
+    movzbl (%r12,%rcx,1), %eax
     testl %eax, %eax
     jz .LsortVowelscollected
     movslq %ecx, %rdx
-    movb %al, (%rbx,%rdx)
+    movb %al, (%rbx,%rdx,1)
     # 是否元音
     cmpl $97, %eax
     je .LsortVowelsvowel
@@ -57,42 +57,42 @@ sortVowels:
     jmp .LsortVowelsnextchar
 .LsortVowelsvowel:
     movslq %r13d, %rdx
-    movb %al, (%rbp,%rdx)
+    movb %al, (%rbp,%rdx,1)
     incl %r13d
 .LsortVowelsnextchar:
     incl %ecx
     jmp .LsortVowelscollect
 .LsortVowelscollected:
     movslq %ecx, %rax
-    movb $0, (%rbx,%rax)
+    movb $0, (%rbx,%rax,1)
     # 插入排序元音
     movl $1, %r14d
 .LsortVowelssortout:
     cmpl %r13d, %r14d
     jge .LsortVowelsrewrite
     movslq %r14d, %rax
-    movzbl (%rbp,%rax), %r15d  # 待插入值
+    movzbl (%rbp,%rax,1), %r15d  # 待插入值
     movl %r14d, %ecx  # 位置
 .LsortVowelsshift:
     testl %ecx, %ecx
     jle .LsortVowelsplace
     movslq %ecx, %rax
-    movzbl -1(%rbp,%rax), %edx
+    movzbl -1(%rbp,%rax,1), %edx
     cmpl %r15d, %edx
     jle .LsortVowelsplace
-    movb %dl, (%rbp,%rax)
+    movb %dl, (%rbp,%rax,1)
     decl %ecx
     jmp .LsortVowelsshift
 .LsortVowelsplace:
     movslq %ecx, %rax
-    movb %r15b, (%rbp,%rax)
+    movb %r15b, (%rbp,%rax,1)
     incl %r14d
     jmp .LsortVowelssortout
 .LsortVowelsrewrite:
     xorl %r14d, %r14d  # 元音写回下标
     xorl %ecx, %ecx
 .LsortVowelsrew:
-    movzbl (%rbx,%rcx), %eax
+    movzbl (%rbx,%rcx,1), %eax
     testl %eax, %eax
     jz .LsortVowelsdone
     # 原字符是否元音
@@ -119,9 +119,9 @@ sortVowels:
     jmp .LsortVowelsskip
 .LsortVowelsput:
     movslq %r14d, %rax
-    movzbl (%rbp,%rax), %edx
+    movzbl (%rbp,%rax,1), %edx
     movslq %ecx, %rax
-    movb %dl, (%rbx,%rax)
+    movb %dl, (%rbx,%rax,1)
     incl %r14d
 .LsortVowelsskip:
     incl %ecx

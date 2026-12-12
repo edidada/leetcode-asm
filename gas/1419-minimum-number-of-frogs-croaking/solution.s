@@ -24,7 +24,7 @@ minNumberOfFrogs:
     xorl %ecx, %ecx
 .LminNumberOfFrogsl:
     movslq %ecx, %rax
-    movzbl (%rbx,%rax), %eax
+    movzbl (%rbx,%rax,1), %eax
     testl %eax, %eax
     jz .LminNumberOfFrogsfin
     cmpl $99, %eax

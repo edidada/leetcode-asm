@@ -64,7 +64,7 @@ largestPalindrome:
     movb $56, (%rdi)
     movl %r12d, %eax
     decl %eax
-    movb $56, (%rdi,%rax)
+    movb $56, (%rdi,%rax,1)
     jmp .LlargestPalindromedone
 .LlargestPalindromek4:
     cmpl $1, %r12d
@@ -76,10 +76,10 @@ largestPalindrome:
     movb $56, 1(%rdi)
     movl %r12d, %eax
     decl %eax
-    movb $56, (%rdi,%rax)
+    movb $56, (%rdi,%rax,1)
     movl %r12d, %eax
     subl $2, %eax
-    movb $56, (%rdi,%rax)
+    movb $56, (%rdi,%rax,1)
     jmp .LlargestPalindromedone
 .LlargestPalindromek5:
     cmpl $1, %r12d
@@ -90,7 +90,7 @@ largestPalindrome:
     movb $53, (%rdi)
     movl %r12d, %eax
     decl %eax
-    movb $53, (%rdi,%rax)
+    movb $53, (%rdi,%rax,1)
     jmp .LlargestPalindromedone
 .LlargestPalindromek6:
     cmpl $1, %r12d
@@ -112,10 +112,10 @@ largestPalindrome:
     shrl $1, %eax
     decl %eax  # l
     movb $56, (%rdi)
-    movb $56, 1(%rdi,%rax)
+    movb $56, 1(%rdi,%rax,1)
     movl %r12d, %ecx
     decl %ecx
-    movb $56, (%rdi,%rcx)
+    movb $56, (%rdi,%rcx,1)
     jmp .LlargestPalindromedone
 .LlargestPalindromek6_even:
     # 偶数长度：8 + 9^l + 77 + 9^l + 8，l = n/2 - 2
@@ -123,11 +123,11 @@ largestPalindrome:
     shrl $1, %eax
     subl $2, %eax  # l
     movb $56, (%rdi)
-    movb $55, 1(%rdi,%rax)
-    movb $55, 2(%rdi,%rax)
+    movb $55, 1(%rdi,%rax,1)
+    movb $55, 2(%rdi,%rax,1)
     movl %r12d, %ecx
     decl %ecx
-    movb $56, (%rdi,%rcx)
+    movb $56, (%rdi,%rcx,1)
     jmp .LlargestPalindromedone
 .LlargestPalindromek8:
     cmpl $1, %r12d
@@ -146,13 +146,13 @@ largestPalindrome:
     movb $56, 2(%rdi)
     movl %r12d, %eax
     decl %eax
-    movb $56, (%rdi,%rax)
+    movb $56, (%rdi,%rax,1)
     movl %r12d, %eax
     subl $2, %eax
-    movb $56, (%rdi,%rax)
+    movb $56, (%rdi,%rax,1)
     movl %r12d, %eax
     subl $3, %eax
-    movb $56, (%rdi,%rax)
+    movb $56, (%rdi,%rax,1)
     jmp .LlargestPalindromedone
 .LlargestPalindromek7:
     # p = 10^n mod 7
@@ -197,11 +197,11 @@ largestPalindrome:
     xorl %edx, %edx
     movl $6, %ecx
     divl %ecx
-    movzbl (%rsi,%rdx), %r8d  # 10^i mod 7
+    movzbl (%rsi,%rdx,1), %r8d  # 10^i mod 7
     movl %r11d, %eax
     xorl %edx, %edx
     divl %ecx
-    movzbl (%rsi,%rdx), %eax  # 10^j mod 7
+    movzbl (%rsi,%rdx,1), %eax  # 10^j mod 7
     movl %r8d, %ecx
     cmpl %r11d, %r10d
     je .LlargestPalindromec_ok
@@ -226,8 +226,8 @@ largestPalindrome:
 .LlargestPalindromefound:
     movl $57, %eax
     subl %r8d, %eax  # '9' - d
-    movb %al, (%rdi,%r10)
-    movb %al, (%rdi,%r11)
+    movb %al, (%rdi,%r10,1)
+    movb %al, (%rdi,%r11,1)
     jmp .LlargestPalindromedone
 .LlargestPalindromeempty:
     movb $0, (%rdi)

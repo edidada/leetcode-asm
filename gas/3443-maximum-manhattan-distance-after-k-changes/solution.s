@@ -24,7 +24,7 @@ maxDistance:
     xorl %r12d, %r12d  # best
     xorl %ecx, %ecx  # length of current prefix
 .LmaxDistancechar_loop:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testb %al, %al
     jz .LmaxDistancedone_chars
     cmpb $78, %al

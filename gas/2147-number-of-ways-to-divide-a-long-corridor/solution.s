@@ -19,7 +19,7 @@ numberOfWays:
     xorl %ecx, %ecx  # 位置
     leaq seat47(%rip), %rbx
 .LnumberOfWaysscan:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testl %eax, %eax
     jz .LnumberOfWaysscand
     cmpl $83, %eax

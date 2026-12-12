@@ -25,7 +25,7 @@ findValidPair:
     jl .LfindValidPairzero
     xorl %ecx, %ecx
 .LfindValidPaircount:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testl %eax, %eax
     je .LfindValidPairscan
     subl $48, %eax
@@ -35,10 +35,10 @@ findValidPair:
 .LfindValidPairscan:
     xorl %ecx, %ecx
 .LfindValidPairpair:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testl %eax, %eax
     je .LfindValidPairnone
-    movzbl 1(%rdi,%rcx), %edx
+    movzbl 1(%rdi,%rcx,1), %edx
     testl %edx, %edx
     je .LfindValidPairnone
     cmpl %edx, %eax

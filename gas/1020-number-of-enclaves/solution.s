@@ -121,10 +121,10 @@ numEnclaves:
     jge .LnumEnclavesbl
     movslq %ecx, %rax
     leaq drv(%rip), %rdi
-    movsbl (%rdi,%rax), %edx
+    movsbl (%rdi,%rax,1), %edx
     addl %r8d, %edx
     leaq dcv(%rip), %rdi
-    movsbl (%rdi,%rax), %esi
+    movsbl (%rdi,%rax,1), %esi
     addl %r9d, %esi
     testl %edx, %edx
     js .LnumEnclavesdn2

@@ -69,7 +69,7 @@ maximumAmount:
     leaq (%rbp,%rbp,2), %r10
     shlq $2, %r10
     leaq (%r10,%rcx,4), %r10
-    movl (%r14,%r10), %r11d
+    movl (%r14,%r10,1), %r11d
     cmpl %r9d, %r11d
     jle .LmaximumAmountno_up
     movl %r11d, %r9d
@@ -80,7 +80,7 @@ maximumAmount:
     leaq -3(%r10), %r10
     shlq $2, %r10
     leaq (%r10,%rcx,4), %r10
-    movl (%r14,%r10), %r11d
+    movl (%r14,%r10,1), %r11d
     cmpl %r9d, %r11d
     jle .LmaximumAmountno_left
     movl %r11d, %r9d
@@ -98,7 +98,7 @@ maximumAmount:
     shlq $2, %r10
     leaq -1(%rcx), %r11
     leaq (%r10,%r11,4), %r10
-    movl (%r14,%r10), %r11d
+    movl (%r14,%r10,1), %r11d
     cmpl %r9d, %r11d
     jle .LmaximumAmountn_no_up
     movl %r11d, %r9d
@@ -110,7 +110,7 @@ maximumAmount:
     shlq $2, %r10
     leaq -1(%rcx), %r11
     leaq (%r10,%r11,4), %r10
-    movl (%r14,%r10), %r11d
+    movl (%r14,%r10,1), %r11d
     cmpl %r9d, %r11d
     jle .LmaximumAmountn_no_left
     movl %r11d, %r9d
@@ -127,9 +127,9 @@ maximumAmount:
     leaq (%rbp,%rbp,2), %r10
     shlq $2, %r10
     movq (%rsp), %rax
-    movq %rax, (%r14,%r10)
+    movq %rax, (%r14,%r10,1)
     movl 8(%rsp), %eax
-    movl %eax, 8(%r14,%r10)
+    movl %eax, 8(%r14,%r10,1)
     incl %ebp
     jmp .LmaximumAmountcol_loop
 .LmaximumAmountnext_row:
@@ -139,13 +139,13 @@ maximumAmount:
     leaq (%r13,%r13,2), %r10
     leaq -3(%r10), %r10
     shlq $2, %r10
-    movl (%r14,%r10), %eax
-    movl 4(%r14,%r10), %ecx
+    movl (%r14,%r10,1), %eax
+    movl 4(%r14,%r10,1), %ecx
     cmpl %eax, %ecx
     jle .LmaximumAmounta1
     movl %ecx, %eax
 .LmaximumAmounta1:
-    movl 8(%r14,%r10), %ecx
+    movl 8(%r14,%r10,1), %ecx
     cmpl %eax, %ecx
     jle .LmaximumAmountout
     movl %ecx, %eax

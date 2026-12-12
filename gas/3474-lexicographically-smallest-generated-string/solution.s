@@ -29,14 +29,14 @@ generateString:
     movq %rsi, %r13  # str2
     xorl %r15d, %r15d
 .LgenerateStringlen1:
-    cmpb $0, (%r12,%r15)
+    cmpb $0, (%r12,%r15,1)
     je .LgenerateStringlen1_done
     incl %r15d
     jmp .LgenerateStringlen1
 .LgenerateStringlen1_done:
     xorl %eax, %eax
 .LgenerateStringlen2:
-    cmpb $0, (%r13,%rax)
+    cmpb $0, (%r13,%rax,1)
     je .LgenerateStringlen2_done
     incl %eax
     jmp .LgenerateStringlen2
@@ -52,7 +52,7 @@ generateString:
 .LgenerateStringclear_word:
     cmpl %r14d, %ecx
     jg .LgenerateStringword_cleared
-    movb $0, (%r9,%rcx)
+    movb $0, (%r9,%rcx,1)
     incl %ecx
     jmp .LgenerateStringclear_word
 .LgenerateStringword_cleared:
@@ -60,7 +60,7 @@ generateString:
 .LgenerateStringclear_mod:
     cmpl %r14d, %ecx
     jge .LgenerateStringmod_cleared
-    movb $1, (%r10,%rcx)
+    movb $1, (%r10,%rcx,1)
     incl %ecx
     jmp .LgenerateStringclear_mod
 .LgenerateStringmod_cleared:
@@ -69,7 +69,7 @@ generateString:
 .LgenerateStringt_loop:
     cmpl %r15d, %ebx
     jge .LgenerateStringt_done
-    cmpb $84, (%r12,%rbx)
+    cmpb $84, (%r12,%rbx,1)
     jne .LgenerateStringt_next
     xorl %ebp, %ebp  # j
 .LgenerateStringtj_loop:
@@ -77,15 +77,15 @@ generateString:
     jge .LgenerateStringt_next
     movslq %ebx, %r8
     addq %rbp, %r8  # pos = i + j
-    movzbl (%r13,%rbp), %eax
-    movzbl (%r9,%r8), %edx
+    movzbl (%r13,%rbp,1), %eax
+    movzbl (%r9,%r8,1), %edx
     testl %edx, %edx
     jz .LgenerateStringt_store
     cmpl %eax, %edx
     jne .LgenerateStringfail
 .LgenerateStringt_store:
-    movb %al, (%r9,%r8)
-    movb $0, (%r10,%r8)
+    movb %al, (%r9,%r8,1)
+    movb $0, (%r10,%r8,1)
     incl %ebp
     jmp .LgenerateStringtj_loop
 .LgenerateStringt_next:
@@ -97,9 +97,9 @@ generateString:
 .LgenerateStringfill_loop:
     cmpl %r14d, %ecx
     jge .LgenerateStringfill_done
-    cmpb $0, (%r9,%rcx)
+    cmpb $0, (%r9,%rcx,1)
     jne .LgenerateStringfill_next
-    movb $97, (%r9,%rcx)
+    movb $97, (%r9,%rcx,1)
 .LgenerateStringfill_next:
     incl %ecx
     jmp .LgenerateStringfill_loop
@@ -109,7 +109,7 @@ generateString:
 .LgenerateStringf_loop:
     cmpl %r15d, %ebx
     jge .LgenerateStringsuccess
-    cmpb $70, (%r12,%rbx)
+    cmpb $70, (%r12,%rbx,1)
     jne .LgenerateStringf_next
     movl $1, %ebp  # matched
     xorl %ecx, %ecx
@@ -118,8 +118,8 @@ generateString:
     jge .LgenerateStringmatch_done
     movslq %ebx, %r8
     addq %rcx, %r8
-    movzbl (%r9,%r8), %eax
-    cmpb (%r13,%rcx), %al
+    movzbl (%r9,%r8,1), %eax
+    cmpb (%r13,%rcx,1), %al
     je .LgenerateStringfj_next
     xorl %ebp, %ebp
 .LgenerateStringfj_next:
@@ -130,23 +130,23 @@ generateString:
     jz .LgenerateStringf_next
     # change the rightmost modifiable character in this window
     movl gs_m(%rip), %eax
-    leal -1(%rbx,%rax), %ecx
+    leal -1(%rbx,%rax,1), %ecx
 .LgenerateStringscan_mod:
     cmpl %ebx, %ecx
     jl .LgenerateStringfail
-    cmpb $0, (%r10,%rcx)
+    cmpb $0, (%r10,%rcx,1)
     jne .LgenerateStringfix
     decl %ecx
     jmp .LgenerateStringscan_mod
 .LgenerateStringfix:
-    movb $98, (%r9,%rcx)
-    movb $0, (%r10,%rcx)
+    movb $98, (%r9,%rcx,1)
+    movb $0, (%r10,%rcx,1)
 .LgenerateStringf_next:
     incl %ebx
     jmp .LgenerateStringf_loop
 .LgenerateStringsuccess:
     movslq %r14d, %rcx
-    movb $0, (%r9,%rcx)
+    movb $0, (%r9,%rcx,1)
     movq %r9, %rax
     jmp .LgenerateStringout
 .LgenerateStringfail:

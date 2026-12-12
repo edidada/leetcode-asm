@@ -27,8 +27,8 @@ reportSpam:
     movq (%rdx,%r11,8), %rbp
     xorl %ebx, %ebx
 .LreportSpamcmp:
-    movb (%r10,%rbx), %al
-    cmpb (%rbp,%rbx), %al
+    movb (%r10,%rbx,1), %al
+    cmpb (%rbp,%rbx,1), %al
     jne .LreportSpamdiff
     testb %al, %al
     jz .LreportSpammatch

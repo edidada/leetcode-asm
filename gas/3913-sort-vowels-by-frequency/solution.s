@@ -9,7 +9,7 @@
     # System V AMD64 ABI: rdi = s
     .section .rodata
 sv_vowels:
-    .byte "aeiou"
+    .ascii "aeiou"
     .bss
     .balign 8
 sv_cnt:
@@ -40,7 +40,7 @@ sortVowels:
 .LsortVowelsscan:
     xorl %ecx, %ecx
 .LsortVowelswalk:
-    movzbl (%r12,%rcx), %eax
+    movzbl (%r12,%rcx,1), %eax
     testl %eax, %eax
     jz .LsortVowelsbuild
     cmpl $97, %eax
@@ -116,13 +116,13 @@ sortVowels:
     movl (%r13,%rax,4), %edx
     movl $0, (%r13,%rax,4)
     leaq sv_vowels(%rip), %rsi
-    movzbl (%rsi,%r9), %eax
+    movzbl (%rsi,%r9,1), %eax
     xorl %ecx, %ecx
 .LsortVowelsapp:
     cmpl %edx, %ecx
     jge .LsortVowelsnextk
     movslq %r15d, %rsi
-    movb %al, (%rbx,%rsi)
+    movb %al, (%rbx,%rsi,1)
     incl %r15d
     incl %ecx
     jmp .LsortVowelsapp
@@ -133,7 +133,7 @@ sortVowels:
     xorl %ecx, %ecx
     xorl %r8d, %r8d  # 序列游标
 .LsortVowelsrwalk:
-    movzbl (%r12,%rcx), %eax
+    movzbl (%r12,%rcx,1), %eax
     testl %eax, %eax
     jz .LsortVowelsdone
     cmpl $97, %eax
@@ -148,8 +148,8 @@ sortVowels:
     jne .LsortVowelsrcont
 .LsortVowelsput:
     movslq %r8d, %rdx
-    movzbl (%rbx,%rdx), %eax
-    movb %al, (%r12,%rcx)
+    movzbl (%rbx,%rdx,1), %eax
+    movb %al, (%r12,%rcx,1)
     incl %r8d
 .LsortVowelsrcont:
     incl %ecx

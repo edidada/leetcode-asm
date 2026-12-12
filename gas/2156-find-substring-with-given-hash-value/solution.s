@@ -35,7 +35,7 @@ subStrHash:
     movl %r8d, %r15d  # hashValue
     xorl %eax, %eax
 .LsubStrHashsl:
-    cmpb $0, (%rbx,%rax)
+    cmpb $0, (%rbx,%rax,1)
     je .LsubStrHashsld
     incl %eax
     jmp .LsubStrHashsl
@@ -71,7 +71,7 @@ subStrHash:
     movl st56(%rip), %edx
     addl %ecx, %edx
     movslq %edx, %rdx
-    movzbl (%rbx,%rdx), %eax
+    movzbl (%rbx,%rdx,1), %eax
     subl $97, %eax
     incl %eax  # val
     movslq %eax, %rax
@@ -117,7 +117,7 @@ subStrHash:
     movq %rdx, %r8  # a
     # 加上 val(i-1)
     movslq st56(%rip), %rax
-    movzbl (%rbx,%rax), %r9d
+    movzbl (%rbx,%rax,1), %r9d
     subl $97, %r9d
     incl %r9d
     movslq %r9d, %r9
@@ -131,7 +131,7 @@ subStrHash:
     movl st56(%rip), %eax
     addl %r14d, %eax
     movslq %eax, %rax
-    movzbl (%rbx,%rax), %r9d
+    movzbl (%rbx,%rax,1), %r9d
     subl $97, %r9d
     incl %r9d
     movslq %r9d, %r9
@@ -161,14 +161,14 @@ subStrHash:
     movl %eax, %edx
     addl %ecx, %edx
     movslq %edx, %rdx
-    movzbl (%rbx,%rdx), %r8d
+    movzbl (%rbx,%rdx,1), %r8d
     movslq %ecx, %r10
-    movb %r8b, (%r9,%r10)
+    movb %r8b, (%r9,%r10,1)
     incl %ecx
     jmp .LsubStrHashcp
 .LsubStrHashcpd:
     movslq %ecx, %r10
-    movb $0, (%r9,%r10)
+    movb $0, (%r9,%r10,1)
     movq %r9, %rax
     jmp .LsubStrHashret
 .LsubStrHashempty:

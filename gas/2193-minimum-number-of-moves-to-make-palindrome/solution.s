@@ -21,8 +21,8 @@ minMovesToMakePalindrome:
     leaq buf93(%rip), %rbx
     xorl %ecx, %ecx
 .LminMovesToMakePalindromecp:
-    movzbl (%rdi,%rcx), %eax
-    movb %al, (%rbx,%rcx)
+    movzbl (%rdi,%rcx,1), %eax
+    movb %al, (%rbx,%rcx,1)
     testl %eax, %eax
     jz .LminMovesToMakePalindromecpd
     incl %ecx
@@ -40,9 +40,9 @@ minMovesToMakePalindrome:
     decl %r15d
     subl %r14d, %r15d  # j = n-1-i
     movslq %r14d, %rax
-    movzbl (%rbx,%rax), %r8d
+    movzbl (%rbx,%rax,1), %r8d
     movslq %r15d, %rax
-    movzbl (%rbx,%rax), %r9d
+    movzbl (%rbx,%rax,1), %r9d
     cmpl %r9d, %r8d
     je .LminMovesToMakePalindromenexti
     # 从右往左找同字符
@@ -52,7 +52,7 @@ minMovesToMakePalindrome:
     cmpl %r14d, %ecx
     jle .LminMovesToMakePalindromelone
     movslq %ecx, %rax
-    movzbl (%rbx,%rax), %r9d
+    movzbl (%rbx,%rax,1), %r9d
     cmpl %r8d, %r9d
     je .LminMovesToMakePalindromebubble
     decl %ecx
@@ -60,10 +60,10 @@ minMovesToMakePalindrome:
 .LminMovesToMakePalindromelone:
     # s[i] 是落单的中间字符：与右邻交换
     movslq %r14d, %rax
-    movzbl (%rbx,%rax), %r9d
-    movzbl 1(%rbx,%rax), %r10d
-    movb %r10b, (%rbx,%rax)
-    movb %r9b, 1(%rbx,%rax)
+    movzbl (%rbx,%rax,1), %r9d
+    movzbl 1(%rbx,%rax,1), %r10d
+    movb %r10b, (%rbx,%rax,1)
+    movb %r9b, 1(%rbx,%rax,1)
     incl %r13d
     jmp .LminMovesToMakePalindromeouter
 .LminMovesToMakePalindromebubble:
@@ -72,10 +72,10 @@ minMovesToMakePalindrome:
     cmpl %r15d, %ebp
     jge .LminMovesToMakePalindromebubd
     movslq %ebp, %rax
-    movzbl (%rbx,%rax), %r9d
-    movzbl 1(%rbx,%rax), %r10d
-    movb %r10b, (%rbx,%rax)
-    movb %r9b, 1(%rbx,%rax)
+    movzbl (%rbx,%rax,1), %r9d
+    movzbl 1(%rbx,%rax,1), %r10d
+    movb %r10b, (%rbx,%rax,1)
+    movb %r9b, 1(%rbx,%rax,1)
     incl %ebp
     jmp .LminMovesToMakePalindromebub
 .LminMovesToMakePalindromebubd:

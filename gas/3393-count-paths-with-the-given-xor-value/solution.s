@@ -72,7 +72,7 @@ countPathsWithXorValue:
     movq %rbp, %r9
     shlq $6, %r9
     leaq (%r9,%rdx,4), %r9
-    movl (%r15,%r9), %esi
+    movl (%r15,%r9,1), %esi
     addl %esi, %eax
 .LcountPathsWithXorValueno_up:
     testl %ebp, %ebp
@@ -80,7 +80,7 @@ countPathsWithXorValue:
     movq %rbp, %r9
     shlq $6, %r9
     leaq (%r9,%rdx,4), %r9
-    movl -64(%r15,%r9), %esi
+    movl -64(%r15,%r9,1), %esi
     addl %esi, %eax
 .LcountPathsWithXorValueno_left:
     cmpl $1000000007, %eax
@@ -97,21 +97,21 @@ countPathsWithXorValue:
     movq %rbp, %rcx
     shlq $6, %rcx
     movq (%r9), %rax
-    movq %rax, (%r15,%rcx)
+    movq %rax, (%r15,%rcx,1)
     movq 8(%r9), %rax
-    movq %rax, 8(%r15,%rcx)
+    movq %rax, 8(%r15,%rcx,1)
     movq 16(%r9), %rax
-    movq %rax, 16(%r15,%rcx)
+    movq %rax, 16(%r15,%rcx,1)
     movq 24(%r9), %rax
-    movq %rax, 24(%r15,%rcx)
+    movq %rax, 24(%r15,%rcx,1)
     movq 32(%r9), %rax
-    movq %rax, 32(%r15,%rcx)
+    movq %rax, 32(%r15,%rcx,1)
     movq 40(%r9), %rax
-    movq %rax, 40(%r15,%rcx)
+    movq %rax, 40(%r15,%rcx,1)
     movq 48(%r9), %rax
-    movq %rax, 48(%r15,%rcx)
+    movq %rax, 48(%r15,%rcx,1)
     movq 56(%r9), %rax
-    movq %rax, 56(%r15,%rcx)
+    movq %rax, 56(%r15,%rcx,1)
     incl %ebp
     jmp .LcountPathsWithXorValuecol
 .LcountPathsWithXorValuenext_row:
@@ -124,7 +124,7 @@ countPathsWithXorValue:
     movl %r14d, %ecx
     shll $2, %ecx
     addq %rcx, %rax
-    movl (%r15,%rax), %eax
+    movl (%r15,%rax,1), %eax
     jmp .LcountPathsWithXorValueout
 .LcountPathsWithXorValuezero:
     xorl %eax, %eax

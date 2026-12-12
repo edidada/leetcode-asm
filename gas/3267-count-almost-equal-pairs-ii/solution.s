@@ -46,7 +46,7 @@ countPairs:
     movl $10, %r13d
     leaq (%r8,%r8,4), %r9
     addq %r9, %r9  # i * 10
-    leaq (%r10,%r9), %r14  # raw 目标
+    leaq (%r10,%r9,1), %r14  # raw 目标
     movq $0, (%r14)
     movw $0, 8(%r14)
     movl (%rdi,%r8,4), %eax
@@ -54,17 +54,17 @@ countPairs:
 .LcountPairspre_digits:
     xorl %edx, %edx
     divl %r13d
-    movb %dl, (%r14,%r12)
+    movb %dl, (%r14,%r12,1)
     incl %r12d
     testl %eax, %eax
     jnz .LcountPairspre_digits
-    leaq (%r11,%r9), %r15  # srt 目标
+    leaq (%r11,%r9,1), %r15  # srt 目标
     xorl %ecx, %ecx
 .LcountPairscopy:
     cmpl $10, %ecx
     jge .LcountPairssort
-    movb (%r14,%rcx), %al
-    movb %al, (%r15,%rcx)
+    movb (%r14,%rcx,1), %al
+    movb %al, (%r15,%rcx,1)
     incl %ecx
     jmp .LcountPairscopy
 .LcountPairssort:
@@ -72,19 +72,19 @@ countPairs:
 .LcountPairsso:
     cmpl $10, %ecx
     jge .LcountPairspre_next
-    movb (%r15,%rcx), %al
+    movb (%r15,%rcx,1), %al
     movl %ecx, %edx
 .LcountPairssi:
     testl %edx, %edx
     jz .LcountPairssp
-    movb -1(%r15,%rdx), %r13b
+    movb -1(%r15,%rdx,1), %r13b
     cmpb %al, %r13b
     jle .LcountPairssp
-    movb %r13b, (%r15,%rdx)
+    movb %r13b, (%r15,%rdx,1)
     decl %edx
     jmp .LcountPairssi
 .LcountPairssp:
-    movb %al, (%r15,%rdx)
+    movb %al, (%r15,%rdx,1)
     incl %ecx
     jmp .LcountPairsso
 .LcountPairspre_next:
@@ -114,8 +114,8 @@ countPairs:
 .LcountPairss_cmp:
     cmpl $10, %r15d
     jge .LcountPairssame
-    movb (%r9,%r15), %al
-    movb (%rdi,%r15), %dl
+    movb (%r9,%r15,1), %al
+    movb (%rdi,%r15,1), %dl
     cmpb %dl, %al
     jne .LcountPairsnext_j
     incl %r15d
@@ -133,8 +133,8 @@ countPairs:
 .LcountPairsm_cmp:
     cmpl $10, %r15d
     jge .LcountPairsm_done
-    movb (%r9,%r15), %al
-    movb (%rdi,%r15), %dl
+    movb (%r9,%r15,1), %al
+    movb (%rdi,%r15,1), %dl
     cmpb %dl, %al
     je .LcountPairsm_next
     incl %ecx
@@ -145,11 +145,11 @@ countPairs:
 .LcountPairsm_second:
     cmpl $2, %ecx
     jne .LcountPairsnext_j
-    movb (%r9,%rbp), %al
-    cmpb (%rdi,%r15), %al
+    movb (%r9,%rbp,1), %al
+    cmpb (%rdi,%r15,1), %al
     jne .LcountPairsnext_j
-    movb (%rdi,%rbp), %al
-    cmpb (%r9,%r15), %al
+    movb (%rdi,%rbp,1), %al
+    cmpb (%r9,%r15,1), %al
     jne .LcountPairsnext_j
 .LcountPairsm_next:
     incl %r15d

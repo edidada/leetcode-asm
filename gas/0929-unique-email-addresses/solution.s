@@ -42,7 +42,7 @@ numUniqueEmailAddresses:
     xorl %edx, %edx  # 临时长度
     xorl %r10d, %r10d
 .LnumUniqueEmailAddresseslocal:
-    movzbl (%rsi,%r10), %eax
+    movzbl (%rsi,%r10,1), %eax
     testl %eax, %eax
     jz .LnumUniqueEmailAddressescheck
     cmpl $64, %eax  # '@'
@@ -52,24 +52,24 @@ numUniqueEmailAddresses:
     cmpl $43, %eax  # '+'
     je .LnumUniqueEmailAddressesplus
     movslq %edx, %r11
-    movb %al, (%rdi,%r11)
+    movb %al, (%rdi,%r11,1)
     incl %edx
 .LnumUniqueEmailAddresseslskip:
     incl %r10d
     jmp .LnumUniqueEmailAddresseslocal
 .LnumUniqueEmailAddressesplus:
 .LnumUniqueEmailAddressesskip:
-    movzbl (%rsi,%r10), %eax
+    movzbl (%rsi,%r10,1), %eax
     cmpl $64, %eax
     je .LnumUniqueEmailAddressesdomain
     incl %r10d
     jmp .LnumUniqueEmailAddressesskip
 .LnumUniqueEmailAddressesdomain:
-    movzbl (%rsi,%r10), %eax
+    movzbl (%rsi,%r10,1), %eax
     testl %eax, %eax
     jz .LnumUniqueEmailAddressescheck
     movslq %edx, %r11
-    movb %al, (%rdi,%r11)
+    movb %al, (%rdi,%r11,1)
     incl %edx
     incl %r10d
     jmp .LnumUniqueEmailAddressesdomain
@@ -88,8 +88,8 @@ numUniqueEmailAddresses:
     cmpl %edx, %esi
     jge .LnumUniqueEmailAddressesdup
     leaq ue_tmp(%rip), %rdi
-    movzbl (%rdi,%rsi), %ebp
-    movzbl (%r10,%rsi), %eax
+    movzbl (%rdi,%rsi,1), %ebp
+    movzbl (%r10,%rsi,1), %eax
     cmpl %eax, %ebp
     jne .LnumUniqueEmailAddressescmpnext
     incl %esi
@@ -108,10 +108,10 @@ numUniqueEmailAddresses:
     cmpl %edx, %esi
     jge .LnumUniqueEmailAddressesstored
     leaq ue_tmp(%rip), %rdi
-    movzbl (%rdi,%rsi), %eax
+    movzbl (%rdi,%rsi,1), %eax
     movslq %r9d, %r10
     addq %r14, %r10
-    movb %al, (%r10,%rsi)
+    movb %al, (%r10,%rsi,1)
     incl %esi
     jmp .LnumUniqueEmailAddressesst
 .LnumUniqueEmailAddressesstored:

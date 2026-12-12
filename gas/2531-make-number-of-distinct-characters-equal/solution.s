@@ -29,7 +29,7 @@ isItPossible:
     # 统计 word1
     xorl %ecx, %ecx
 .LisItPossibles1:
-    movzbl (%rbx,%rcx), %eax
+    movzbl (%rbx,%rcx,1), %eax
     testl %eax, %eax
     jz .LisItPossibles1d
     subl $97, %eax
@@ -42,7 +42,7 @@ isItPossible:
     leaq c2(%rip), %r8
     xorl %ecx, %ecx
 .LisItPossibles2:
-    movzbl (%r12,%rcx), %eax
+    movzbl (%r12,%rcx,1), %eax
     testl %eax, %eax
     jz .LisItPossibles2d
     subl $97, %eax

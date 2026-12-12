@@ -18,13 +18,13 @@ passwordStrength:
 .LpasswordStrengthclear:
     cmpl $66, %ecx
     jge .LpasswordStrengthscan
-    movb $0, (%r8,%rcx)
+    movb $0, (%r8,%rcx,1)
     incl %ecx
     jmp .LpasswordStrengthclear
 .LpasswordStrengthscan:
     xorl %ecx, %ecx
 .LpasswordStrengthwalk:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testl %eax, %eax
     jz .LpasswordStrengthsum
     cmpl $97, %eax
@@ -72,7 +72,7 @@ passwordStrength:
     movl $65, %eax
 .LpasswordStrengthmark:
     movslq %eax, %rdx
-    movb $1, (%r8,%rdx)
+    movb $1, (%r8,%rdx,1)
 .LpasswordStrengthcont:
     incl %ecx
     jmp .LpasswordStrengthwalk
@@ -83,7 +83,7 @@ passwordStrength:
     cmpl $26, %ecx
     jge .LpasswordStrengthupper2
     movslq %ecx, %rdx
-    cmpb $0, (%r8,%rdx)
+    cmpb $0, (%r8,%rdx,1)
     je .LpasswordStrengthlnext
     incl %eax
 .LpasswordStrengthlnext:
@@ -96,7 +96,7 @@ passwordStrength:
     jge .LpasswordStrengthdigits2
     leal 26(%rcx), %edx
     movslq %edx, %rdx
-    cmpb $0, (%r8,%rdx)
+    cmpb $0, (%r8,%rdx,1)
     je .LpasswordStrengthunext
     addl $2, %eax
 .LpasswordStrengthunext:
@@ -109,7 +109,7 @@ passwordStrength:
     jge .LpasswordStrengthspec2
     leal 52(%rcx), %edx
     movslq %edx, %rdx
-    cmpb $0, (%r8,%rdx)
+    cmpb $0, (%r8,%rdx,1)
     je .LpasswordStrengthdnext
     addl $3, %eax
 .LpasswordStrengthdnext:
@@ -122,7 +122,7 @@ passwordStrength:
     jge .LpasswordStrengthdone
     leal 62(%rcx), %edx
     movslq %edx, %rdx
-    cmpb $0, (%r8,%rdx)
+    cmpb $0, (%r8,%rdx,1)
     je .LpasswordStrengthsnext
     addl $5, %eax
 .LpasswordStrengthsnext:

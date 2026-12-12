@@ -20,7 +20,7 @@ countDistinct:
 .LcountDistinctdv:
     xorl %edx, %edx
     divq %r8
-    movb %dl, (%rsi,%rcx)
+    movb %dl, (%rsi,%rcx,1)
     incl %ecx
     testq %rax, %rax
     jnz .LcountDistinctdv
@@ -44,7 +44,7 @@ countDistinct:
     decl %eax
     subl %ecx, %eax
     movslq %eax, %rdx
-    movzbl (%rsi,%rdx), %ebx
+    movzbl (%rsi,%rdx,1), %ebx
     movl %ebx, %edx
     decl %edx
     testl %edx, %edx

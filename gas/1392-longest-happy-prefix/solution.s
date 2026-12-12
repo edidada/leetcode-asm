@@ -23,7 +23,7 @@ longestPrefix:
     movq %rdi, %rbx
     xorl %r12d, %r12d
 .LlongestPrefixsl:
-    cmpb $0, (%rbx,%r12)
+    cmpb $0, (%rbx,%r12,1)
     je .LlongestPrefixsld
     incl %r12d
     jmp .LlongestPrefixsl
@@ -41,9 +41,9 @@ longestPrefix:
     testl %edx, %edx
     jz .LlongestPrefixwx
     movslq %ecx, %rax
-    movzbl (%rbx,%rax), %eax
+    movzbl (%rbx,%rax,1), %eax
     movslq %edx, %r8
-    movzbl (%rbx,%r8), %r8d
+    movzbl (%rbx,%r8,1), %r8d
     cmpl %r8d, %eax
     je .LlongestPrefixwx
     movslq %edx, %rax
@@ -52,9 +52,9 @@ longestPrefix:
     jmp .LlongestPrefixwl
 .LlongestPrefixwx:
     movslq %ecx, %rax
-    movzbl (%rbx,%rax), %eax
+    movzbl (%rbx,%rax,1), %eax
     movslq %edx, %r8
-    movzbl (%rbx,%r8), %r8d
+    movzbl (%rbx,%r8,1), %r8d
     cmpl %r8d, %eax
     jne .LlongestPrefixnoi
     incl %edx
@@ -81,13 +81,13 @@ longestPrefix:
     cmpl %ecx, %edx
     jge .LlongestPrefixcpd
     movslq %edx, %rax
-    movb (%rbx,%rax), %r8b
-    movb %r8b, (%rsi,%rax)
+    movb (%rbx,%rax,1), %r8b
+    movb %r8b, (%rsi,%rax,1)
     incl %edx
     jmp .LlongestPrefixcp
 .LlongestPrefixcpd:
     movslq %ecx, %rax
-    movb $0, (%rsi,%rax)
+    movb $0, (%rsi,%rax,1)
     movq %rsi, %rax
     addq $40, %rsp
     popq %r15

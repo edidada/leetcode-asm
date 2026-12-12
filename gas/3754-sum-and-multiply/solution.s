@@ -18,7 +18,7 @@ sumAndMultiply:
 .LsumAndMultiplydv:
     xorl %edx, %edx
     divl %r8d
-    movb %dl, (%rsi,%rcx)
+    movb %dl, (%rsi,%rcx,1)
     incl %ecx
     testl %eax, %eax
     jnz .LsumAndMultiplydv
@@ -28,7 +28,7 @@ sumAndMultiply:
 .LsumAndMultiplycp:
     testl %ecx, %ecx
     js .LsumAndMultiplyd
-    movzbl (%rsi,%rcx), %edx
+    movzbl (%rsi,%rcx,1), %edx
     decl %ecx
     testl %edx, %edx
     jz .LsumAndMultiplycp

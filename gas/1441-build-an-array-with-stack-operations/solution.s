@@ -8,9 +8,11 @@
     # System V AMD64 ABI: rdi = target, esi = targetSize, edx = n, rcx = returnSize
     .section .rodata
 op_push:
-    .byte "Push", 0
+    .ascii "Push"
+    .byte 0
 op_pop:
-    .byte "Pop", 0
+    .ascii "Pop"
+    .byte 0
     .bss
     .balign 8
 ba_out:

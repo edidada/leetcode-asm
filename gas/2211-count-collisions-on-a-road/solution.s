@@ -15,7 +15,7 @@ countCollisions:
     movl $-1, %r9d
     xorl %ecx, %ecx
 .LcountCollisionsscan:
-    movzbl (%rdi,%rcx), %edx
+    movzbl (%rdi,%rcx,1), %edx
     testl %edx, %edx
     jz .LcountCollisionsscand
     cmpl $82, %edx
@@ -42,7 +42,7 @@ countCollisions:
 .LcountCollisionscnt:
     cmpl %r9d, %ecx
     jg .LcountCollisionsdone
-    movzbl (%rdi,%rcx), %edx
+    movzbl (%rdi,%rcx,1), %edx
     cmpl $83, %edx
     je .LcountCollisionsnx
     incl %eax

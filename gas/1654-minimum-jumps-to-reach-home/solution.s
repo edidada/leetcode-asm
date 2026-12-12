@@ -39,8 +39,8 @@ minimumJumps:
     cmpl $30005, %ecx
     jge .LminimumJumpsz1d
     movslq %ecx, %rax
-    movb $0, (%r8,%rax)
-    movb $0, (%r9,%rax)
+    movb $0, (%r8,%rax,1)
+    movb $0, (%r9,%rax,1)
     incl %ecx
     jmp .LminimumJumpsz1
 .LminimumJumpsz1d:
@@ -79,7 +79,7 @@ minimumJumps:
     cmpl %ebp, %eax
     jg .LminimumJumpsmkn
     cdqe 
-    movb $1, (%r8,%rax)
+    movb $1, (%r8,%rax,1)
 .LminimumJumpsmkn:
     incl %ecx
     jmp .LminimumJumpsmk
@@ -121,7 +121,7 @@ minimumJumps:
     cmpl %ebp, %ecx
     jg .LminimumJumpsback
     movslq %ecx, %rax
-    cmpb $1, (%r8,%rax)
+    cmpb $1, (%r8,%rax,1)
     je .LminimumJumpsback
     cmpb $1, (%r9,%rax,2)
     je .LminimumJumpsback
@@ -141,7 +141,7 @@ minimumJumps:
     subl %r14d, %eax
     js .LminimumJumpsnext
     movslq %eax, %rax
-    cmpb $1, (%r8,%rax)
+    cmpb $1, (%r8,%rax,1)
     je .LminimumJumpsnext
     cmpb $1, 1(%r9,%rax,2)
     je .LminimumJumpsnext

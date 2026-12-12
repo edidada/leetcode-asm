@@ -13,7 +13,7 @@ maximumLength:
     xorl %r10d, %r10d
 .LmaximumLengthlen:
     movslq %r10d, %r11
-    cmpb $0, (%rdi,%r11)
+    cmpb $0, (%rdi,%r11,1)
     je .LmaximumLengthlend
     incl %r10d
     jmp .LmaximumLengthlen
@@ -29,7 +29,7 @@ maximumLength:
     cmpl %r11d, %r8d
     jg .LmaximumLengthnextL
     movslq %r8d, %rax
-    movzbl (%rdi,%rax), %ecx
+    movzbl (%rdi,%rax,1), %ecx
     movl $1, %edx
 .LmaximumLengthc1:
     cmpl %r9d, %edx
@@ -37,7 +37,7 @@ maximumLength:
     movl %r8d, %eax
     addl %edx, %eax
     cdqe 
-    cmpb (%rdi,%rax), %cl
+    cmpb (%rdi,%rax,1), %cl
     jne .LmaximumLengthiadv
     incl %edx
     jmp .LmaximumLengthc1
@@ -54,11 +54,11 @@ maximumLength:
     movl %ebx, %eax
     addl %edx, %eax
     cdqe 
-    movzbl (%rdi,%rax), %r13d
+    movzbl (%rdi,%rax,1), %r13d
     movl %r8d, %eax
     addl %edx, %eax
     cdqe 
-    movzbl (%rdi,%rax), %eax
+    movzbl (%rdi,%rax,1), %eax
     cmpl %r13d, %eax
     jne .LmaximumLengthcbnext
     incl %edx

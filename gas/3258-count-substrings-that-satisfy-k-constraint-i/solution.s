@@ -13,14 +13,14 @@ countKConstraintSubstrings:
     xorl %eax, %eax  # answer
     xorl %ecx, %ecx  # start index i
 .LcountKConstraintSubstringsouter:
-    movzbl (%rdi,%rcx), %edx
+    movzbl (%rdi,%rcx,1), %edx
     testl %edx, %edx
     je .LcountKConstraintSubstringsdone
     xorl %r8d, %r8d  # zeros in s[i..j]
     xorl %r9d, %r9d  # ones in s[i..j]
     movl %ecx, %r10d  # end index j
 .LcountKConstraintSubstringsinner:
-    movzbl (%rdi,%r10), %edx
+    movzbl (%rdi,%r10,1), %edx
     testl %edx, %edx
     je .LcountKConstraintSubstringsnext_i
     cmpl $48, %edx

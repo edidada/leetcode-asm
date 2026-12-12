@@ -17,7 +17,7 @@ processStr:
     xorl %r9d, %r9d  # current length
     xorl %ecx, %ecx  # input index
 .LprocessStrloop:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testb %al, %al
     jz .LprocessStrdone
     cmpb $42, %al
@@ -26,7 +26,7 @@ processStr:
     je .LprocessStrhash
     cmpb $37, %al
     je .LprocessStrpercent
-    movb %al, (%r8,%r9)  # ordinary letter
+    movb %al, (%r8,%r9,1)  # ordinary letter
     incl %r9d
     jmp .LprocessStrnext
 .LprocessStrstar:
@@ -39,10 +39,10 @@ processStr:
 .LprocessStrhash_copy:
     cmpl %r9d, %edx
     jge .LprocessStrhash_done
-    movb (%r8,%rdx), %al
+    movb (%r8,%rdx,1), %al
     movl %r9d, %r10d
     addl %edx, %r10d
-    movb %al, (%r8,%r10)
+    movb %al, (%r8,%r10,1)
     incl %edx
     jmp .LprocessStrhash_copy
 .LprocessStrhash_done:
@@ -55,10 +55,10 @@ processStr:
 .LprocessStrreverse_loop:
     cmpl %r10d, %edx
     jge .LprocessStrnext
-    movb (%r8,%rdx), %al
-    movb (%r8,%r10), %r11b
-    movb %r11b, (%r8,%rdx)
-    movb %al, (%r8,%r10)
+    movb (%r8,%rdx,1), %al
+    movb (%r8,%r10,1), %r11b
+    movb %r11b, (%r8,%rdx,1)
+    movb %al, (%r8,%r10,1)
     incl %edx
     decl %r10d
     jmp .LprocessStrreverse_loop
@@ -66,7 +66,7 @@ processStr:
     incl %ecx
     jmp .LprocessStrloop
 .LprocessStrdone:
-    movb $0, (%r8,%r9)
+    movb $0, (%r8,%r9,1)
     leaq process_str_buffer(%rip), %rax
     ret
     .section .note.GNU-stack,"",@progbits

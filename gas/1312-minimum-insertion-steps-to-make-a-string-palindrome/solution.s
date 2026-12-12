@@ -20,7 +20,7 @@ minInsertions:
     movq %rdi, %rbx
     xorl %r12d, %r12d
 .LminInsertionscnt:
-    cmpb $0, (%rbx,%r12)
+    cmpb $0, (%rbx,%r12,1)
     je .LminInsertionsgo
     incl %r12d
     jmp .LminInsertionscnt
@@ -52,8 +52,8 @@ minInsertions:
     cmpl %r12d, %eax
     jge .LminInsertionslenx
     movl %eax, %r8d  # j
-    movzbl (%rbx,%r15), %r9d
-    movzbl (%rbx,%r8), %r10d
+    movzbl (%rbx,%r15,1), %r9d
+    movzbl (%rbx,%r8,1), %r10d
     cmpl %r10d, %r9d
     jne .LminInsertionsdiff
     # dp[i][j] = dp[i+1][j-1] + 2

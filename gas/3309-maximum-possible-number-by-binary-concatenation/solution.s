@@ -34,7 +34,7 @@ maxGoodNumber:
 .LmaxGoodNumberinner:
     cmpl $3, %r8d
     jge .LmaxGoodNumbernext_perm
-    movzbl (%rdx,%r8), %eax
+    movzbl (%rdx,%r8,1), %eax
     movl (%r13,%rax,4), %ebx
     movl %ebx, %eax
     xorl %ecx, %ecx  # 二进制位数

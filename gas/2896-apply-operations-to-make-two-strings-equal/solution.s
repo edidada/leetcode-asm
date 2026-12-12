@@ -8,7 +8,7 @@
     .balign 4
 pos9b:
     .zero 100005 * 4
-    alignb $8
+    .balign 8
 dp9b:
     .zero 100005 * 8
     .text
@@ -24,7 +24,7 @@ minOperations:
     movslq %edx, %r13  # x
     xorl %r14d, %r14d
 .LminOperationslen:
-    cmpb $0, (%rbx,%r14)
+    cmpb $0, (%rbx,%r14,1)
     je .LminOperationslend
     incl %r14d
     jmp .LminOperationslen
@@ -35,8 +35,8 @@ minOperations:
 .LminOperationsl:
     cmpq %r14, %rcx
     jge .LminOperationsld
-    movb (%rbx,%rcx), %al
-    movb (%r12,%rcx), %dl
+    movb (%rbx,%rcx,1), %al
+    movb (%r12,%rcx,1), %dl
     cmpb $49, %al
     jne .LminOperationsn1
     incl %r8d

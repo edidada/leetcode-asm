@@ -61,7 +61,7 @@ minMoves:
     cmpl $26, %ecx
     jge .LminMovesci_done
     movl $-1, (%r8,%rcx,4)
-    movb $0, (%r9,%rcx)
+    movb $0, (%r9,%rcx,1)
     incl %ecx
     jmp .LminMovesci
 .LminMovesci_done:
@@ -79,13 +79,13 @@ minMoves:
     cmpl %r14d, %r9d
     jge .LminMovesbnext
     movslq %r9d, %rax
-    movzbl (%r10,%rax), %edx
+    movzbl (%r10,%rax,1), %edx
     cmpl $65, %edx
     jb .LminMovesbskip
     cmpl $90, %edx
     ja .LminMovesbskip
     subl $65, %edx
-    leal (%r11d,%r9d), %eax  # flat index
+    leal (%r11d,%r9d,1), %eax  # flat index
     movslq %eax, %rax
     leaq mt_next(%rip), %rcx
     leaq mt_phead(%rip), %rdi
@@ -134,16 +134,16 @@ minMoves:
     movslq %r8d, %rax
     movq (%r12,%rax,8), %rsi
     movslq %r9d, %rax
-    movzbl (%rsi,%rax), %edx
+    movzbl (%rsi,%rax,1), %edx
     cmpl $65, %edx
     jb .LminMovesnoportal
     cmpl $90, %edx
     ja .LminMovesnoportal
     subl $65, %edx
     leaq mt_used(%rip), %rax
-    cmpb $0, (%rax,%rdx)
+    cmpb $0, (%rax,%rdx,1)
     jne .LminMovesnoportal
-    movb $1, (%rax,%rdx)
+    movb $1, (%rax,%rdx,1)
     leaq mt_phead(%rip), %rcx
     movl (%rcx,%rdx,4), %eax  # p = 链表头
     leaq mt_next(%rip), %rdi
@@ -169,10 +169,10 @@ minMoves:
     cmpl $4, %edx
     jge .LminMovesbfs
     leaq mt_dr(%rip), %rax
-    movsbl (%rax,%rdx), %ecx
+    movsbl (%rax,%rdx,1), %ecx
     addl %r8d, %ecx  # ni
     leaq mt_dc(%rip), %rax
-    movsbl (%rax,%rdx), %esi
+    movsbl (%rax,%rdx,1), %esi
     addl %r9d, %esi  # nj
     cmpl $0, %ecx
     jl .LminMovesnbnext
@@ -189,7 +189,7 @@ minMoves:
     movslq %ecx, %rax
     movq (%r12,%rax,8), %rax
     movslq %esi, %rcx
-    cmpb $35, (%rax,%rcx)
+    cmpb $35, (%rax,%rcx,1)
     je .LminMovesnbnext
     movslq %edi, %rcx
     leal 1(%r11d), %eax

@@ -41,7 +41,7 @@ countPairs:
 .LcountPairsex_a:
     xorl %edx, %edx
     divl %r9d
-    movb %dl, -64(%rbp,%rcx)
+    movb %dl, -64(%rbp,%rcx,1)
     incl %ecx
     testl %eax, %eax
     jnz .LcountPairsex_a
@@ -51,7 +51,7 @@ countPairs:
 .LcountPairsex_b:
     xorl %edx, %edx
     divl %r9d
-    movb %dl, -48(%rbp,%rcx)
+    movb %dl, -48(%rbp,%rcx,1)
     incl %ecx
     testl %eax, %eax
     jnz .LcountPairsex_b
@@ -62,8 +62,8 @@ countPairs:
 .LcountPairscmp:
     cmpl $10, %r13d
     jge .LcountPairscmp_done
-    movb -64(%rbp,%r13), %al
-    movb -48(%rbp,%r13), %dl
+    movb -64(%rbp,%r13,1), %al
+    movb -48(%rbp,%r13,1), %dl
     cmpb %dl, %al
     je .LcountPairscmp_next
     incl %r14d
@@ -74,11 +74,11 @@ countPairs:
 .LcountPairssecond:
     cmpl $2, %r14d
     jne .LcountPairsnext_j  # 3 位以上不同，一次交换不可能
-    movb -64(%rbp,%r15), %al
-    cmpb -48(%rbp,%r13), %al
+    movb -64(%rbp,%r15,1), %al
+    cmpb -48(%rbp,%r13,1), %al
     jne .LcountPairsnext_j
-    movb -48(%rbp,%r15), %al
-    cmpb -64(%rbp,%r13), %al
+    movb -48(%rbp,%r15,1), %al
+    cmpb -64(%rbp,%r13,1), %al
     jne .LcountPairsnext_j
 .LcountPairscmp_next:
     incl %r13d

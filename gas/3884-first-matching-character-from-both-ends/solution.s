@@ -11,7 +11,7 @@
 firstMatchingIndex:
     xorl %ecx, %ecx
 .LfirstMatchingIndexlen:
-    cmpb $0, (%rdi,%rcx)
+    cmpb $0, (%rdi,%rcx,1)
     je .LfirstMatchingIndexscan
     incl %ecx
     jmp .LfirstMatchingIndexlen
@@ -22,9 +22,9 @@ firstMatchingIndex:
 .LfirstMatchingIndexeach:
     cmpl %r8d, %ecx
     jg .LfirstMatchingIndexnone
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     movslq %r8d, %rdx
-    movzbl (%rdi,%rdx), %edx
+    movzbl (%rdi,%rdx,1), %edx
     cmpl %edx, %eax
     je .LfirstMatchingIndexout
     incl %ecx

@@ -10,12 +10,12 @@ findMinimumOperations:
     xorl %r8d, %r8d
 .LfindMinimumOperationscp:
     movslq %r8d, %r8
-    movb (%rdi,%r8), %al
+    movb (%rdi,%r8,1), %al
     testb %al, %al
     jz .LfindMinimumOperationscpd
-    cmpb (%rsi,%r8), %al
+    cmpb (%rsi,%r8,1), %al
     jne .LfindMinimumOperationscpd
-    cmpb (%rdx,%r8), %al
+    cmpb (%rdx,%r8,1), %al
     jne .LfindMinimumOperationscpd
     incl %r8d
     jmp .LfindMinimumOperationscp
@@ -29,7 +29,7 @@ findMinimumOperations:
     xorl %ecx, %ecx
 .LfindMinimumOperationsl1:
     movslq %ecx, %r9
-    cmpb $0, (%rdi,%r9)
+    cmpb $0, (%rdi,%r9,1)
     je .LfindMinimumOperationsl1d
     incl %ecx
     jmp .LfindMinimumOperationsl1
@@ -38,7 +38,7 @@ findMinimumOperations:
     xorl %ecx, %ecx
 .LfindMinimumOperationsl2:
     movslq %ecx, %r9
-    cmpb $0, (%rsi,%r9)
+    cmpb $0, (%rsi,%r9,1)
     je .LfindMinimumOperationsl2d
     incl %ecx
     jmp .LfindMinimumOperationsl2
@@ -47,7 +47,7 @@ findMinimumOperations:
     xorl %ecx, %ecx
 .LfindMinimumOperationsl3:
     movslq %ecx, %r9
-    cmpb $0, (%rdx,%r9)
+    cmpb $0, (%rdx,%r9,1)
     je .LfindMinimumOperationsl3d
     incl %ecx
     jmp .LfindMinimumOperationsl3

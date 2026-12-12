@@ -22,7 +22,7 @@ maxDifference:
     jl .LmaxDifferencezero
     xorl %ecx, %ecx
 .LmaxDifferencecount:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testl %eax, %eax
     je .LmaxDifferencescan
     subl $97, %eax

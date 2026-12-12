@@ -16,7 +16,7 @@ countMonobit:
     cmpq %r8, %r9
     jg .LcountMonobitdone
     incl %eax
-    leaq 1(%r9,%r9), %r9  # 2 * r9 + 1
+    leaq 1(%r9,%r9,1), %r9  # 2 * r9 + 1
     jmp .LcountMonobitloop
 .LcountMonobitdone:
     ret

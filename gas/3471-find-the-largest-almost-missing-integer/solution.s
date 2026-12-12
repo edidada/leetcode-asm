@@ -23,7 +23,7 @@ largestInteger:
     cmpl $64, %eax
     jge .LlargestIntegerzero_done
     movl $0, (%r8,%rax,4)
-    movb $0, (%r9,%rax)
+    movb $0, (%r9,%rax,1)
     incl %eax
     jmp .LlargestIntegerzero_count
 .LlargestIntegerzero_done:
@@ -41,19 +41,19 @@ largestInteger:
 .LlargestIntegerclear_seen:
     cmpl $63, %eax
     jg .LlargestIntegerseen_cleared
-    movb $0, (%r9,%rax)
+    movb $0, (%r9,%rax,1)
     incl %eax
     jmp .LlargestIntegerclear_seen
 .LlargestIntegerseen_cleared:
-    leal (%rcx,%rdx), %r11d  # window end (exclusive)
+    leal (%rcx,%rdx,1), %r11d  # window end (exclusive)
     movl %ecx, %eax
 .LlargestIntegerinner:
     cmpl %r11d, %eax
     jge .LlargestIntegerwindow_done
     movslq (%rdi,%rax,4), %rsi
-    cmpb $0, (%r9,%rsi)
+    cmpb $0, (%r9,%rsi,1)
     jne .LlargestIntegerinner_next
-    movb $1, (%r9,%rsi)
+    movb $1, (%r9,%rsi,1)
     incl (%r8,%rsi,4)
 .LlargestIntegerinner_next:
     incl %eax

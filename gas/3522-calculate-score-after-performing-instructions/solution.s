@@ -19,7 +19,7 @@ calculateScore:
 .LcalculateScoreclear:
     cmpl %esi, %ecx
     jge .LcalculateScoreloop_setup
-    movb $0, (%r8,%rcx)
+    movb $0, (%r8,%rcx,1)
     incl %ecx
     jmp .LcalculateScoreclear
 .LcalculateScoreloop_setup:
@@ -30,9 +30,9 @@ calculateScore:
     jge .LcalculateScoredone
     cmpl $0, %ecx
     jl .LcalculateScoredone
-    cmpb $0, (%r8,%rcx)
+    cmpb $0, (%r8,%rcx,1)
     jne .LcalculateScoredone
-    movb $1, (%r8,%rcx)
+    movb $1, (%r8,%rcx,1)
     movq (%rdi,%rcx,8), %r9
     cmpl $6579297, (%r9)
     jne .LcalculateScorejump

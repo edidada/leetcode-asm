@@ -20,7 +20,7 @@ numOfUnplacedFruits:
 .LnumOfUnplacedFruitszero_used:
     cmpl %ecx, %eax
     jge .LnumOfUnplacedFruitszero_done
-    movb $0, (%r11,%rax)
+    movb $0, (%r11,%rax,1)
     incl %eax
     jmp .LnumOfUnplacedFruitszero_used
 .LnumOfUnplacedFruitszero_done:
@@ -34,11 +34,11 @@ numOfUnplacedFruits:
 .LnumOfUnplacedFruitsinner:
     cmpl %ecx, %r9d
     jge .LnumOfUnplacedFruitsunplaced
-    cmpb $0, (%r11,%r9)
+    cmpb $0, (%r11,%r9,1)
     jne .LnumOfUnplacedFruitsnext_j
     cmpl %eax, (%rdx,%r9,4)
     jl .LnumOfUnplacedFruitsnext_j
-    movb $1, (%r11,%r9)  # basket j used
+    movb $1, (%r11,%r9,1)  # basket j used
     jmp .LnumOfUnplacedFruitsnext_fruit
 .LnumOfUnplacedFruitsnext_j:
     incl %r9d

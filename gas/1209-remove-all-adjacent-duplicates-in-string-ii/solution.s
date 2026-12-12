@@ -26,20 +26,20 @@ removeDuplicates:
     xorl %r8d, %r8d  # top
     xorl %ecx, %ecx  # i
 .LremoveDuplicatesloop:
-    movzbl (%rbx,%rcx), %eax
+    movzbl (%rbx,%rcx,1), %eax
     testb %al, %al
     je .LremoveDuplicatesdone
     testl %r8d, %r8d
     jz .LremoveDuplicatespush
     leal -1(%r8d), %edx
     movslq %edx, %rdx
-    cmpb %al, (%r12,%rdx)
+    cmpb %al, (%r12,%rdx,1)
     jne .LremoveDuplicatespush
     incl (%r13,%rdx,4)
     jmp .LremoveDuplicateschk
 .LremoveDuplicatespush:
     movslq %r8d, %rdx
-    movb %al, (%r12,%rdx)
+    movb %al, (%r12,%rdx,1)
     movl $1, (%r13,%rdx,4)
     incl %r8d
     movslq %r8d, %rdx
@@ -59,13 +59,13 @@ removeDuplicates:
     cmpl %r8d, %ecx
     jge .LremoveDuplicatesoutd
     movslq %ecx, %rdx
-    movzbl (%r12,%rdx), %eax
+    movzbl (%r12,%rdx,1), %eax
     movl (%r13,%rdx,4), %r10d
 .LremoveDuplicateso2:
     testl %r10d, %r10d
     jz .LremoveDuplicateso2d
     movslq %r9d, %r11
-    movb %al, (%rbx,%r11)
+    movb %al, (%rbx,%r11,1)
     incl %r9d
     decl %r10d
     jmp .LremoveDuplicateso2
@@ -74,7 +74,7 @@ removeDuplicates:
     jmp .LremoveDuplicatesout
 .LremoveDuplicatesoutd:
     movslq %r9d, %r11
-    movb $0, (%rbx,%r11)
+    movb $0, (%rbx,%r11,1)
     movq %rbx, %rax
     popq %r13
     popq %r12

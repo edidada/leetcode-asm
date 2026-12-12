@@ -24,7 +24,7 @@ mostPoints:
     movq (%rbx,%rcx,8), %rax  # questions[i]
     movslq (%rax), %r10  # points
     movslq 4(%rax), %r11  # brainpower
-    leaq (%rcx,%r11), %rdx
+    leaq (%rcx,%r11,1), %rdx
     incq %rdx
     xorl %eax, %eax
     cmpq %r8, %rdx

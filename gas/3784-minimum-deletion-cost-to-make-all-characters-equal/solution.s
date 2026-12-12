@@ -37,7 +37,7 @@ minCost:
     jge .LminCostbest_prep
     movslq (%r13,%rcx,4), %rax
     addq %rax, %r8
-    movzbl (%r12,%rcx), %edx
+    movzbl (%r12,%rcx,1), %edx
     subl $97, %edx
     movslq %edx, %rdx
     addq %rax, (%r15,%rdx,8)

@@ -30,7 +30,7 @@ maxRemovals:
     # 计算 source 长度 -> ebx
     xorl %ebx, %ebx
 .LmaxRemovalsslen:
-    cmpb $0, (%r12,%rbx)
+    cmpb $0, (%r12,%rbx,1)
     je .LmaxRemovalsslen_done
     incl %ebx
     jmp .LmaxRemovalsslen
@@ -38,7 +38,7 @@ maxRemovals:
     # 计算 pattern 长度 -> ebp
     xorl %ebp, %ebp
 .LmaxRemovalsplen:
-    cmpb $0, (%r13,%rbp)
+    cmpb $0, (%r13,%rbp,1)
     je .LmaxRemovalsplen_done
     incl %ebp
     jmp .LmaxRemovalsplen
@@ -55,7 +55,7 @@ maxRemovals:
     cmpl %r15d, %ecx
     jge .LmaxRemovalsinit_dp
     movslq (%r14,%rcx,4), %rax
-    movb $1, (%r8,%rax)
+    movb $1, (%r8,%rax,1)
     incl %ecx
     jmp .LmaxRemovalsmark
     # dp[0] = 0，其余为负无穷
@@ -74,8 +74,8 @@ maxRemovals:
 .LmaxRemovalsrowloop:
     cmpl %ebx, %r10d
     jg .LmaxRemovalsfinish
-    movzbl -1(%r12,%r10), %eax  # 当前字符
-    movzbl -1(%r8,%r10), %r11d  # 是否可删除
+    movzbl -1(%r12,%r10,1), %eax  # 当前字符
+    movzbl -1(%r8,%r10,1), %r11d  # 是否可删除
     movl %r10d, %edx
     cmpl %ebp, %edx
     jle .LmaxRemovalsjmax_ok
@@ -88,7 +88,7 @@ maxRemovals:
     addl %r11d, %esi  # 跳过（若可删除则删除）
     testl %edx, %edx
     jz .LmaxRemovalsstore
-    movzbl -1(%r13,%rdx), %ecx
+    movzbl -1(%r13,%rdx,1), %ecx
     cmpl %eax, %ecx
     jne .LmaxRemovalsstore
     movl -4(%r9,%rdx,4), %ecx

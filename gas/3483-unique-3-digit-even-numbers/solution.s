@@ -20,7 +20,7 @@ totalNumbers:
 .LtotalNumberszero_seen:
     cmpl $1000, %eax
     jge .LtotalNumberszero_done
-    movb $0, (%rdx,%rax)
+    movb $0, (%rdx,%rax,1)
     incl %eax
     jmp .LtotalNumberszero_seen
 .LtotalNumberszero_done:
@@ -54,9 +54,9 @@ totalNumbers:
     imull $10, %esi, %esi
     addl %esi, %eax
     addl %ecx, %eax
-    cmpb $0, (%rdx,%rax)
+    cmpb $0, (%rdx,%rax,1)
     jne .LtotalNumbersnext_k
-    movb $1, (%rdx,%rax)
+    movb $1, (%rdx,%rax,1)
     incl %r11d
 .LtotalNumbersnext_k:
     incl %r10d

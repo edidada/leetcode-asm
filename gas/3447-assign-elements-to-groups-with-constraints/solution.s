@@ -51,7 +51,7 @@ assignElements:
     cmpl %ebx, %ecx
     jg .LassignElementsinit_done
     movl $-1, (%r8,%rcx,4)
-    movb $0, (%r9,%rcx)
+    movb $0, (%r9,%rcx,1)
     incl %ecx
     jmp .LassignElementsinit
 .LassignElementsinit_done:
@@ -64,9 +64,9 @@ assignElements:
     jle .LassignElementsnext_elem
     cmpl %ebx, %eax
     jg .LassignElementsnext_elem
-    cmpb $0, (%r9,%rax)
+    cmpb $0, (%r9,%rax,1)
     jne .LassignElementsnext_elem
-    movb $1, (%r9,%rax)
+    movb $1, (%r9,%rax,1)
     movl %eax, %edx  # m = v
 .LassignElementsmultiple_loop:
     cmpl %ebx, %edx

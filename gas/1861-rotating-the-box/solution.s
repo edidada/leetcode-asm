@@ -52,7 +52,7 @@ rotateTheBox:
     cmpl %r9d, %ecx
     jge .LrotateTheBoxinid
     movslq %ecx, %rdx
-    movb $46, (%r8,%rdx)
+    movb $46, (%r8,%rdx,1)
     incl %ecx
     jmp .LrotateTheBoxini
 .LrotateTheBoxinid:
@@ -67,7 +67,7 @@ rotateTheBox:
     cmpl %r12d, %edx
     jge .LrotateTheBoxccd
     movslq %edx, %rax
-    movb $46, (%r9,%rax)
+    movb $46, (%r9,%rax,1)
     incl %edx
     jmp .LrotateTheBoxcc
 .LrotateTheBoxccd:
@@ -82,18 +82,18 @@ rotateTheBox:
     movslq %edx, %rax
     movq (%rbx,%rax,8), %r11  # 行指针
     movslq %ecx, %rax
-    movzbl (%r11,%rax), %r8d  # box[r][c]
+    movzbl (%r11,%rax,1), %r8d  # box[r][c]
     cmpl $35, %r8d
     jne .LrotateTheBoxnotstone
     movslq %r10d, %rax
-    movb $35, (%r9,%rax)
+    movb $35, (%r9,%rax,1)
     decl %r10d
     jmp .LrotateTheBoxnextr
 .LrotateTheBoxnotstone:
     cmpl $42, %r8d
     jne .LrotateTheBoxnextr
     movslq %edx, %rax
-    movb $42, (%r9,%rax)
+    movb $42, (%r9,%rax,1)
     movl %edx, %r10d
     decl %r10d
 .LrotateTheBoxnextr:
@@ -107,23 +107,23 @@ rotateTheBox:
     incl %edx
     imull %edx, %eax
     cdqe 
-    leaq (%r8,%rax), %r11  # 输出行 c 的起点
+    leaq (%r8,%rax,1), %r11  # 输出行 c 的起点
     xorl %edx, %edx
 .LrotateTheBoxwr:
     cmpl %r12d, %edx
     jge .LrotateTheBoxwrd
     movslq %edx, %rax
-    movzbl (%r9,%rax), %r8d  # colbuf[r]
+    movzbl (%r9,%rax,1), %r8d  # colbuf[r]
     movl %r12d, %eax
     decl %eax
     subl %edx, %eax  # m-1-r
     cdqe 
-    movb %r8b, (%r11,%rax)
+    movb %r8b, (%r11,%rax,1)
     incl %edx
     jmp .LrotateTheBoxwr
 .LrotateTheBoxwrd:
     movslq %r12d, %rax
-    movb $0, (%r11,%rax)  # 行尾 NUL
+    movb $0, (%r11,%rax,1)  # 行尾 NUL
     incl %ecx
     jmp .LrotateTheBoxcol
 .LrotateTheBoxcold:
@@ -138,7 +138,7 @@ rotateTheBox:
     incl %edx
     imull %edx, %eax
     cdqe 
-    leaq (%r8,%rax), %rdx
+    leaq (%r8,%rax,1), %rdx
     movslq %ecx, %rax
     movq %rdx, (%r9,%rax,8)
     incl %ecx

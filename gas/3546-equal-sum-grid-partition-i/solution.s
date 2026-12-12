@@ -61,7 +61,7 @@ canPartitionGrid:
     incl %edx
     jmp .LcanPartitionGridh_sum
 .LcanPartitionGridh_check:
-    leaq (%r9,%r9), %r11
+    leaq (%r9,%r9,1), %r11
     cmpq %r8, %r11
     jne .LcanPartitionGridh_next
     leal 1(%rcx), %eax
@@ -91,7 +91,7 @@ canPartitionGrid:
     incl %edx
     jmp .LcanPartitionGridv_sum
 .LcanPartitionGridv_check:
-    leaq (%r9,%r9), %r11
+    leaq (%r9,%r9,1), %r11
     cmpq %r8, %r11
     jne .LcanPartitionGridv_next
     leal 1(%rcx), %eax

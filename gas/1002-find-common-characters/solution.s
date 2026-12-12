@@ -55,7 +55,7 @@ commonChars:
     movq (%r12,%rax,8), %rsi
     xorl %ecx, %ecx
 .LcommonCharscountloop:
-    movzbl (%rsi,%rcx), %eax
+    movzbl (%rsi,%rcx,1), %eax
     testl %eax, %eax
     jz .LcommonCharsmerge
     subl $97, %eax

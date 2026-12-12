@@ -22,7 +22,7 @@ generateTag:
 .LgenerateTagscan:
     cmpl $100, %ecx
     jge .LgenerateTagdone
-    movzbl (%rdi,%rdx), %eax
+    movzbl (%rdi,%rdx,1), %eax
     testb %al, %al
     jz .LgenerateTagdone
     incl %edx
@@ -54,7 +54,7 @@ generateTag:
 .LgenerateTagto_lower:
     addb $32, %al
 .LgenerateTagstore:
-    movb %al, (%r8,%rcx)
+    movb %al, (%r8,%rcx,1)
     incl %ecx
     testl %r10d, %r10d
     jz .LgenerateTagscan
@@ -62,7 +62,7 @@ generateTag:
     incl %r9d
     jmp .LgenerateTagscan
 .LgenerateTagdone:
-    movb $0, (%r8,%rcx)
+    movb $0, (%r8,%rcx,1)
     movq %r8, %rax
     ret
     .section .note.GNU-stack,"",@progbits

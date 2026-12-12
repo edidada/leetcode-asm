@@ -32,7 +32,7 @@ concatWithReverse:
     incl %ecx
     jmp .LconcatWithReversecopy
 .LconcatWithReversedone:
-    leal (%rsi,%rsi), %eax
+    leal (%rsi,%rsi,1), %eax
     movl %eax, (%rbx)
     movq %r8, %rax
     popq %rbx

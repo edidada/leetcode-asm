@@ -12,7 +12,7 @@ reverseDegree:
     xorl %eax, %eax  # sum = 0
     xorl %ecx, %ecx  # i = 0
 .LreverseDegreeloop:
-    movzbl (%rdi,%rcx), %edx
+    movzbl (%rdi,%rcx,1), %edx
     testb %dl, %dl
     jz .LreverseDegreedone
     subl $97, %edx

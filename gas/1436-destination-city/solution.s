@@ -32,8 +32,8 @@ destCity:
     movq (%rbx), %rsi  # paths[j][0]
     xorl %r8d, %r8d
 .LdestCitycmp:
-    movzbl (%r15,%r8), %eax
-    movzbl (%rsi,%r8), %r9d
+    movzbl (%r15,%r8,1), %eax
+    movzbl (%rsi,%r8,1), %r9d
     cmpl %r9d, %eax
     jne .LdestCitynextj
     testl %eax, %eax

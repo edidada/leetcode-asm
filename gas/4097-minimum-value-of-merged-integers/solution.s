@@ -12,7 +12,7 @@ minMergedInteger:
     movl $2147483647, %r9d  # 当前最小
     xorl %ecx, %ecx  # 对下标
 .LminMergedIntegerpair:
-    leal (%rcx,2), %eax
+    leal (,%rcx,2), %eax
     cmpl %esi, %eax
     jge .LminMergedIntegerdone
     movslq %eax, %rax

@@ -23,7 +23,7 @@ numberOfSubstrings:
     movq %rdi, %r12
     xorl %r13d, %r13d  # n = 0
 .LnumberOfSubstringsscan:
-    cmpb $0, (%r12,%r13)
+    cmpb $0, (%r12,%r13,1)
     je .LnumberOfSubstringsscan_done
     incl %r13d
     jmp .LnumberOfSubstringsscan
@@ -36,7 +36,7 @@ numberOfSubstrings:
 .LnumberOfSubstringsback:
     testl %ecx, %ecx
     js .LnumberOfSubstringsback_done
-    cmpb $48, (%r12,%rcx)
+    cmpb $48, (%r12,%rcx,1)
     jne .LnumberOfSubstringsnot_zero
     movl %ecx, (%r14,%rcx,4)
     jmp .LnumberOfSubstringsback_next

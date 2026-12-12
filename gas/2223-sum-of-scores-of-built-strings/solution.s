@@ -14,7 +14,7 @@ sumScores:
     pushq %rbx
     xorl %eax, %eax
 .LsumScoressl:
-    cmpb $0, (%rdi,%rax)
+    cmpb $0, (%rdi,%rax,1)
     je .LsumScoressld
     incl %eax
     jmp .LsumScoressl
@@ -50,9 +50,9 @@ sumScores:
     cmpl %r9d, %edx
     jge .LsumScorescmpd
     movslq %eax, %r11
-    movzbl (%rdi,%r11), %esi
+    movzbl (%rdi,%r11,1), %esi
     movslq %edx, %r11
-    movzbl (%rdi,%r11), %r11d
+    movzbl (%rdi,%r11,1), %r11d
     cmpl %r11d, %esi
     jne .LsumScorescmpd
     incl %eax

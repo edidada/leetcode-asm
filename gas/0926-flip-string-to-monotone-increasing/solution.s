@@ -13,7 +13,7 @@ minFlipsMonoIncr:
     xorl %r9d, %r9d  # ones
     xorl %ecx, %ecx
 .LminFlipsMonoIncrloop:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testl %eax, %eax
     jz .LminFlipsMonoIncrdone
     cmpl $49, %eax

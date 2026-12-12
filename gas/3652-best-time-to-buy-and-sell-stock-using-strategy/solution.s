@@ -53,7 +53,7 @@ maxProfit:
     movq (%r11,%rsi,8), %r10  # 不修改时的利润
     xorl %ecx, %ecx
 .LmaxProfitwloop:
-    leal (%rcx,%r15), %eax
+    leal (%rcx,%r15,1), %eax
     cmpl %r13d, %eax
     jg .LmaxProfitdone
     decl %eax  # end = s + k - 1

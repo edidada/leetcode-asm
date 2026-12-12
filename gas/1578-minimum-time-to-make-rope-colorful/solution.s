@@ -19,14 +19,14 @@ minCost:
     cmpl %r8d, %ecx
     jge .LminCostdn
     movslq %ecx, %rax
-    movzbl (%rbx,%rax), %r10d  # 当前颜色
+    movzbl (%rbx,%rax,1), %r10d  # 当前颜色
     xorl %r11d, %r11d  # 段内总和
     xorl %edx, %edx  # 段内最大
 .LminCostrun:
     cmpl %r8d, %ecx
     jge .LminCostrund
     movslq %ecx, %rax
-    movzbl (%rbx,%rax), %esi
+    movzbl (%rbx,%rax,1), %esi
     cmpl %r10d, %esi
     jne .LminCostrund
     movl (%r12,%rax,4), %esi

@@ -41,18 +41,18 @@ maxSumOfSquares:
     jne .LmaxSumOfSquareszero
     movl %ebp, %eax
     addl $48, %eax
-    movb %al, (%rdi,%rcx)
+    movb %al, (%rdi,%rcx,1)
     jmp .LmaxSumOfSquaresn
 .LmaxSumOfSquaresnine:
-    movb $57, (%rdi,%rcx)
+    movb $57, (%rdi,%rcx,1)
     jmp .LmaxSumOfSquaresn
 .LmaxSumOfSquareszero:
-    movb $48, (%rdi,%rcx)
+    movb $48, (%rdi,%rcx,1)
 .LmaxSumOfSquaresn:
     incl %ecx
     jmp .LmaxSumOfSquaresl
 .LmaxSumOfSquaresld:
-    movb $0, (%rdi,%rcx)
+    movb $0, (%rdi,%rcx,1)
 .LmaxSumOfSquaresempty:
     leaq ob3(%rip), %rax
     popq %r12

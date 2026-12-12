@@ -41,7 +41,7 @@ kClosest:
     cmpl %r13d, %ecx
     jge .LkClosestpickinit
     movslq %ecx, %rax
-    movb $0, (%rdx,%rax)
+    movb $0, (%rdx,%rax,1)
     incl %ecx
     jmp .LkClosestclear
 .LkClosestpickinit:
@@ -56,7 +56,7 @@ kClosest:
     cmpl %r13d, %ecx
     jge .LkClosestfound
     movslq %ecx, %rax
-    cmpb $0, (%rdx,%rax)
+    cmpb $0, (%rdx,%rax,1)
     jne .LkClosestscannext
     movq (%r12,%rax,8), %r11  # 点坐标
     movslq (%r11), %rax
@@ -73,7 +73,7 @@ kClosest:
     jmp .LkClosestscan
 .LkClosestfound:
     movslq %r9d, %rax
-    movb $1, (%rdx,%rax)
+    movb $1, (%rdx,%rax,1)
     movq (%r12,%rax,8), %r11  # 选中的点
     movslq %r8d, %rcx
     leaq (%rbp,%rcx,8), %r10  # kc_data 每行两个 int

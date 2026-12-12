@@ -24,7 +24,7 @@ answerString:
     movq %rdi, %r15  # word
     xorl %eax, %eax
 .LanswerStringslen:
-    cmpb $0, (%r15,%rax)
+    cmpb $0, (%r15,%rax,1)
     je .LanswerStringslen_done
     incl %eax
     jmp .LanswerStringslen
@@ -59,10 +59,10 @@ answerString:
 .LanswerStringcmp_loop:
     cmpl %r11d, %ecx
     jge .LanswerStringprefix_equal
-    leal (%rbx,%rcx), %eax
-    movzbl (%r15,%rax), %edx  # best 的字符
-    leal (%rbp,%rcx), %eax
-    movzbl (%r15,%rax), %eax  # 候选的字符
+    leal (%rbx,%rcx,1), %eax
+    movzbl (%r15,%rax,1), %edx  # best 的字符
+    leal (%rbp,%rcx,1), %eax
+    movzbl (%r15,%rax,1), %eax  # 候选的字符
     cmpl %edx, %eax
     jg .LanswerStringbetter
     jl .LanswerStringnext_cand
@@ -83,13 +83,13 @@ answerString:
 .LanswerStringcopy_loop:
     cmpl %r14d, %ecx
     jge .LanswerStringcopy_done
-    leal (%rbx,%rcx), %eax
-    movzbl (%r15,%rax), %eax
-    movb %al, (%rdx,%rcx)
+    leal (%rbx,%rcx,1), %eax
+    movzbl (%r15,%rax,1), %eax
+    movb %al, (%rdx,%rcx,1)
     incl %ecx
     jmp .LanswerStringcopy_loop
 .LanswerStringcopy_done:
-    movb $0, (%rdx,%r14)
+    movb $0, (%rdx,%r14,1)
     movq %rdx, %rax
 .LanswerStringout:
     popq %r15

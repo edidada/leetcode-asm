@@ -19,7 +19,7 @@ longestDecomposition:
     movq %rdi, %rbx
     xorl %ecx, %ecx
 .LlongestDecompositionsl:
-    cmpb $0, (%rbx,%rcx)
+    cmpb $0, (%rbx,%rcx,1)
     je .LlongestDecompositionsd
     incl %ecx
     jmp .LlongestDecompositionsl
@@ -45,13 +45,13 @@ longestDecomposition:
     movl %r13d, %eax
     addl %r8d, %eax
     cdqe 
-    movzbl (%rbx,%rax), %edx
+    movzbl (%rbx,%rax,1), %edx
     movl %r14d, %eax
     subl %ecx, %eax
     incl %eax
     addl %r8d, %eax
     cdqe 
-    movzbl (%rbx,%rax), %esi
+    movzbl (%rbx,%rax,1), %esi
     cmpb %sil, %dl
     jne .LlongestDecompositionnomatch
     incl %r8d

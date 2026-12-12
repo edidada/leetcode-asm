@@ -89,7 +89,7 @@ mergeSimilarItems:
     je .LmergeSimilarItemsnextv
     movslq %r11d, %rax
     shlq $3, %rax  # 每行 2 个 int
-    leaq (%r8,%rax), %rdx
+    leaq (%r8,%rax,1), %rdx
     movl %ecx, (%rdx)
     movl (%rdi,%rcx,4), %eax
     movl %eax, 4(%rdx)

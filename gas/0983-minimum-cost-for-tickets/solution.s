@@ -36,7 +36,7 @@ mincostTickets:
     movl (%rbx,%rax,4), %eax
     movslq %eax, %rdx
     leaq trav(%rip), %rcx
-    movb $1, (%rcx,%rdx)
+    movb $1, (%rcx,%rdx,1)
     incl %r14d
     jmp .LmincostTicketsmk
 .LmincostTicketsmkd:
@@ -47,7 +47,7 @@ mincostTickets:
     jg .LmincostTicketsdld
     movslq %r15d, %r8
     leaq trav(%rip), %rsi
-    cmpb $0, (%rsi,%r8)
+    cmpb $0, (%rsi,%r8,1)
     jne .LmincostTicketstv
     leaq dp(%rip), %rsi
     movl -4(%rsi,%r8,4), %eax

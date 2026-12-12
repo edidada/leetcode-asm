@@ -19,7 +19,7 @@ shortestBeautifulSubstring:
     movl %esi, %r12d  # k
     xorl %r13d, %r13d
 .LshortestBeautifulSubstringlen:
-    cmpb $0, (%rbx,%r13)
+    cmpb $0, (%rbx,%r13,1)
     je .LshortestBeautifulSubstringlend
     incl %r13d
     jmp .LshortestBeautifulSubstringlen
@@ -36,7 +36,7 @@ shortestBeautifulSubstring:
     cmpl %r13d, %r10d
     jge .LshortestBeautifulSubstringnexti
     movslq %r10d, %rax
-    cmpb $49, (%rbx,%rax)
+    cmpb $49, (%rbx,%rax,1)
     jne .LshortestBeautifulSubstringchk1
     incl %r8d
 .LshortestBeautifulSubstringchk1:
@@ -56,12 +56,12 @@ shortestBeautifulSubstring:
 .LshortestBeautifulSubstringlx:
     cmpl %r11d, %ecx
     jge .LshortestBeautifulSubstringinxt
-    leal (%r9d,%ecx), %edx
+    leal (%r9d,%ecx,1), %edx
     movslq %edx, %rdx
-    movzbl (%rbx,%rdx), %edi
-    leal (%r15d,%ecx), %edx
+    movzbl (%rbx,%rdx,1), %edi
+    leal (%r15d,%ecx,1), %edx
     movslq %edx, %rdx
-    movzbl (%rbx,%rdx), %esi
+    movzbl (%rbx,%rdx,1), %esi
     cmpl %esi, %edi
     jl .LshortestBeautifulSubstringtake2
     jg .LshortestBeautifulSubstringinxt
@@ -86,14 +86,14 @@ shortestBeautifulSubstring:
 .LshortestBeautifulSubstringcp:
     cmpl %r14d, %ecx
     jge .LshortestBeautifulSubstringcpd
-    leal (%r15d,%ecx), %eax
+    leal (%r15d,%ecx,1), %eax
     cdqe 
-    movb (%rbx,%rax), %al
-    movb %al, (%rdi,%rcx)
+    movb (%rbx,%rax,1), %al
+    movb %al, (%rdi,%rcx,1)
     incl %ecx
     jmp .LshortestBeautifulSubstringcp
 .LshortestBeautifulSubstringcpd:
-    movb $0, (%rdi,%rcx)
+    movb $0, (%rdi,%rcx,1)
     movq %rdi, %rax
     jmp .LshortestBeautifulSubstringret
 .LshortestBeautifulSubstringempty:

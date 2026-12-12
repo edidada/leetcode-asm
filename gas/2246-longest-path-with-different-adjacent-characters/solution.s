@@ -69,9 +69,9 @@ longestPath:
     movslq %r15d, %rax
     movl (%rbx,%rax,4), %r8d  # p
     movslq %r15d, %r9
-    movzbl (%r13,%r9), %r10d
+    movzbl (%r13,%r9,1), %r10d
     movslq %r8d, %r9
-    movzbl (%r13,%r9), %r11d
+    movzbl (%r13,%r9,1), %r11d
     cmpl %r11d, %r10d
     je .LlongestPathnx
     # cand = h[i]

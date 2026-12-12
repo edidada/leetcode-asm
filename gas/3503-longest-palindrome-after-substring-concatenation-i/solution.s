@@ -27,21 +27,21 @@ longestPalindrome:
 .LlongestPalindromeclear_buf:
     cmpl $64, %ecx
     jge .LlongestPalindromeclear_done
-    movb $0, (%rbx,%rcx)
+    movb $0, (%rbx,%rcx,1)
     incl %ecx
     jmp .LlongestPalindromeclear_buf
 .LlongestPalindromeclear_done:
     # 求长度
     xorl %r14d, %r14d
 .LlongestPalindromelen_s:
-    cmpb $0, (%r12,%r14)
+    cmpb $0, (%r12,%r14,1)
     je .LlongestPalindromelen_s_done
     incl %r14d
     jmp .LlongestPalindromelen_s
 .LlongestPalindromelen_s_done:
     xorl %r15d, %r15d
 .LlongestPalindromelen_t:
-    cmpb $0, (%r13,%r15)
+    cmpb $0, (%r13,%r15,1)
     je .LlongestPalindromelen_t_done
     incl %r15d
     jmp .LlongestPalindromelen_t
@@ -77,10 +77,10 @@ longestPalindrome:
     subl %r8d, %eax
     cmpl %eax, %ecx
     jge .LlongestPalindromecopy_t_start
-    leal (%r8d,%ecx), %esi
+    leal (%r8d,%ecx,1), %esi
     movslq %esi, %rsi
-    movb (%r12,%rsi), %al
-    movb %al, (%rbx,%rcx)
+    movb (%r12,%rsi,1), %al
+    movb %al, (%rbx,%rcx,1)
     incl %ecx
     jmp .LlongestPalindromecopy_s
 .LlongestPalindromecopy_t_start:
@@ -90,10 +90,10 @@ longestPalindrome:
     subl %r10d, %eax
     cmpl %eax, %esi
     jge .LlongestPalindromebuilt
-    leal (%r10d,%esi), %eax
+    leal (%r10d,%esi,1), %eax
     movslq %eax, %rax
-    movb (%r13,%rax), %al
-    movb %al, (%rbx,%rcx)
+    movb (%r13,%rax,1), %al
+    movb %al, (%rbx,%rcx,1)
     incl %ecx
     incl %esi
     jmp .LlongestPalindromecopy_t
@@ -104,8 +104,8 @@ longestPalindrome:
 .LlongestPalindromepal:
     cmpl %esi, %ecx
     jge .LlongestPalindromepal_ok
-    movb (%rbx,%rcx), %al
-    cmpb (%rbx,%rsi), %al
+    movb (%rbx,%rcx,1), %al
+    cmpb (%rbx,%rsi,1), %al
     jne .LlongestPalindrometj_next
     incl %ecx
     decl %esi

@@ -27,7 +27,7 @@ maxSubstrings:
     movq %rdi, %r12  # word
     xorl %r13d, %r13d
 .LmaxSubstringslen:
-    cmpb $0, (%r12,%r13)
+    cmpb $0, (%r12,%r13,1)
     je .LmaxSubstringslen_done
     incl %r13d
     jmp .LmaxSubstringslen
@@ -51,7 +51,7 @@ maxSubstrings:
     movl %ebx, %edx
     subl $3, %edx
     js .LmaxSubstringsno_add
-    movzbl (%r12,%rdx), %ecx
+    movzbl (%r12,%rdx,1), %ecx
     subl $97, %ecx
     xorl %r8d, %r8d
     testl %edx, %edx
@@ -63,7 +63,7 @@ maxSubstrings:
     movl %r8d, (%r15,%rcx,4)
 .LmaxSubstringsno_add:
     movl %eax, %r9d  # 不选当前字符
-    movzbl (%r12,%rbx), %ecx
+    movzbl (%r12,%rbx,1), %ecx
     subl $97, %ecx
     movl (%r15,%rcx,4), %r8d
     testl %r8d, %r8d

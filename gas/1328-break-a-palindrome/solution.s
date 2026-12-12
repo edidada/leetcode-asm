@@ -17,7 +17,7 @@ breakPalindrome:
     movq %rdi, %rbx
     xorl %r12d, %r12d
 .LbreakPalindromelen:
-    cmpb $0, (%rbx,%r12)
+    cmpb $0, (%rbx,%r12,1)
     je .LbreakPalindromego
     incl %r12d
     jmp .LbreakPalindromelen
@@ -30,9 +30,9 @@ breakPalindrome:
 .LbreakPalindromef:
     cmpl %ecx, %edx
     jge .LbreakPalindromelastb
-    cmpb $97, (%rbx,%rdx)
+    cmpb $97, (%rbx,%rdx,1)
     je .LbreakPalindromen
-    movb $97, (%rbx,%rdx)
+    movb $97, (%rbx,%rdx,1)
     movq %rbx, %rax
     jmp .LbreakPalindromeout
 .LbreakPalindromen:
@@ -42,7 +42,7 @@ breakPalindrome:
     movl %r12d, %eax
     decl %eax
     movslq %eax, %rax
-    movb $98, (%rbx,%rax)
+    movb $98, (%rbx,%rax,1)
     movq %rbx, %rax
     jmp .LbreakPalindromeout
 .LbreakPalindromeempty:

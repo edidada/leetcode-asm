@@ -37,7 +37,7 @@ findLatestStep:
     jge .LfindLatestStepzd
     movslq %ecx, %rdx
     movl $0, (%r14,%rdx,4)
-    movb $0, (%r8,%rdx)
+    movb $0, (%r8,%rdx,1)
     incl %ecx
     jmp .LfindLatestStepz
 .LfindLatestStepzd:
@@ -51,7 +51,7 @@ findLatestStep:
     movq (%rsp), %r8
     movq 8(%rsp), %r9
     movslq %edi, %rax
-    movb $1, (%r8,%rax)
+    movb $1, (%r8,%rax,1)
     xorl %r10d, %r10d  # la
     xorl %r11d, %r11d  # ra
     movl %edi, %edx
@@ -59,7 +59,7 @@ findLatestStep:
     testl %edx, %edx
     jle .LfindLatestStepnoleft
     movslq %edx, %rcx
-    cmpb $0, (%r8,%rcx)
+    cmpb $0, (%r8,%rcx,1)
     je .LfindLatestStepnoleft
     movl (%r9,%rcx,4), %r10d
 .LfindLatestStepnoleft:
@@ -68,7 +68,7 @@ findLatestStep:
     cmpl %r12d, %edx
     jg .LfindLatestStepnoright
     movslq %edx, %rcx
-    cmpb $0, (%r8,%rcx)
+    cmpb $0, (%r8,%rcx,1)
     je .LfindLatestStepnoright
     movl (%r9,%rcx,4), %r11d
 .LfindLatestStepnoright:

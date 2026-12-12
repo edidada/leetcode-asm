@@ -27,7 +27,7 @@ numRookCaptures:
 .LnumRookCapturesfindcol:
     cmpl $8, %ecx
     jge .LnumRookCapturesfindnext
-    cmpb $82, (%rbx,%rcx)
+    cmpb $82, (%rbx,%rcx,1)
     je .LnumRookCapturesfound
     incl %ecx
     jmp .LnumRookCapturesfindcol
@@ -46,7 +46,7 @@ numRookCaptures:
     js .LnumRookCapturesdowninit
     movslq %ebp, %rax
     movq (%r12,%rax,8), %rbx
-    movzbl (%rbx,%r14), %eax
+    movzbl (%rbx,%r14,1), %eax
     cmpl $46, %eax
     je .LnumRookCapturesupnext
     cmpl $112, %eax
@@ -64,7 +64,7 @@ numRookCaptures:
     jge .LnumRookCapturesleftinit
     movslq %ebp, %rax
     movq (%r12,%rax,8), %rbx
-    movzbl (%rbx,%r14), %eax
+    movzbl (%rbx,%r14,1), %eax
     cmpl $46, %eax
     je .LnumRookCapturesdownnext
     cmpl $112, %eax
@@ -82,7 +82,7 @@ numRookCaptures:
 .LnumRookCapturesleft:
     testl %ebp, %ebp
     js .LnumRookCapturesrightinit
-    movzbl (%rbx,%rbp), %eax
+    movzbl (%rbx,%rbp,1), %eax
     cmpl $46, %eax
     je .LnumRookCapturesleftnext
     cmpl $112, %eax
@@ -98,7 +98,7 @@ numRookCaptures:
 .LnumRookCapturesright:
     cmpl $8, %ebp
     jge .LnumRookCapturesdone
-    movzbl (%rbx,%rbp), %eax
+    movzbl (%rbx,%rbp,1), %eax
     cmpl $46, %eax
     je .LnumRookCapturesrightnext
     cmpl $112, %eax

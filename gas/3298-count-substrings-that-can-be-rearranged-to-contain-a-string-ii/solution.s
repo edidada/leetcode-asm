@@ -22,7 +22,7 @@ validSubstringCount:
     xorl %ecx, %ecx
     xorl %r10d, %r10d
 .LvalidSubstringCountfill2:
-    movzbl (%r9,%rcx), %eax
+    movzbl (%r9,%rcx,1), %eax
     testb %al, %al
     jz .LvalidSubstringCountfill_done
     subl $97, %eax
@@ -33,7 +33,7 @@ validSubstringCount:
 .LvalidSubstringCountfill_done:
     xorl %esi, %esi
 .LvalidSubstringCountlen1:
-    cmpb $0, (%r8,%rsi)
+    cmpb $0, (%r8,%rsi,1)
     je .LvalidSubstringCountlen_done
     incl %esi
     jmp .LvalidSubstringCountlen1
@@ -44,7 +44,7 @@ validSubstringCount:
 .LvalidSubstringCountright:
     cmpl %esi, %edx
     jge .LvalidSubstringCountdone
-    movzbl (%r8,%rdx), %eax
+    movzbl (%r8,%rdx,1), %eax
     subl $97, %eax
     movl 104(%rsp,%rax,4), %ecx
     incl %ecx
@@ -60,7 +60,7 @@ validSubstringCount:
     subl %edx, %eax
     movslq %eax, %rax
     addq %rax, %rbx
-    movzbl (%r8,%r11), %eax
+    movzbl (%r8,%r11,1), %eax
     subl $97, %eax
     movl 104(%rsp,%rax,4), %ecx
     decl %ecx

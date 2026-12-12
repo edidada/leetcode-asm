@@ -17,7 +17,7 @@ minInsertions:
     xorl %ecx, %ecx  # i
 .LminInsertionsl:
     movslq %ecx, %rax
-    movzbl (%rbx,%rax), %eax
+    movzbl (%rbx,%rax,1), %eax
     testl %eax, %eax
     jz .LminInsertionsdn
     cmpl $40, %eax
@@ -27,7 +27,7 @@ minInsertions:
     jmp .LminInsertionsl
 .LminInsertionsclose:
     movslq %ecx, %rax
-    cmpb $41, 1(%rbx,%rax)
+    cmpb $41, 1(%rbx,%rax,1)
     jne .LminInsertionssingle
     testl %r12d, %r12d
     jz .LminInsertionsneedopen

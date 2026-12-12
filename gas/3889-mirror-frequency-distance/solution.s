@@ -25,7 +25,7 @@ mirrorFrequency:
 .LmirrorFrequencycount:
     xorl %ecx, %ecx
 .LmirrorFrequencywalk:
-    movzbl (%rdi,%rcx), %eax
+    movzbl (%rdi,%rcx,1), %eax
     testl %eax, %eax
     jz .LmirrorFrequencysum
     cmpl $48, %eax

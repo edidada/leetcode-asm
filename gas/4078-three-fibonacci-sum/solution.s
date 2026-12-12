@@ -24,7 +24,7 @@ threeFibonacciSum:
     je .LthreeFibonacciSumyes
     cmpl %eax, %edx
     jg .LthreeFibonacciSumno
-    leal (%rcx,%rdx), %r8d
+    leal (%rcx,%rdx,1), %r8d
     movl %edx, %ecx
     movl %r8d, %edx
     jmp .LthreeFibonacciSumloop

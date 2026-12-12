@@ -18,7 +18,7 @@ removeZeros:
 .LremoveZerosloop:
     xorl %edx, %edx
     divq %r8
-    movb %dl, (%rsi,%rcx)
+    movb %dl, (%rsi,%rcx,1)
     incl %ecx
     testq %rax, %rax
     jnz .LremoveZerosloop
@@ -27,7 +27,7 @@ removeZeros:
 .LremoveZeroscomp:
     testl %ecx, %ecx
     js .LremoveZerosdone
-    movzbl (%rsi,%rcx), %edx
+    movzbl (%rsi,%rcx,1), %edx
     decl %ecx
     testl %edx, %edx
     jz .LremoveZeroscomp

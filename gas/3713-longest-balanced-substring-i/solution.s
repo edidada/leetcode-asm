@@ -21,7 +21,7 @@ longestBalanced:
     movq %rdi, %r12  # s
     xorl %r13d, %r13d  # n
 .LlongestBalancedlen:
-    cmpb $0, (%r12,%r13)
+    cmpb $0, (%r12,%r13,1)
     je .LlongestBalancedlen_done
     incl %r13d
     jmp .LlongestBalancedlen
@@ -44,7 +44,7 @@ longestBalanced:
 .LlongestBalancedrloop:
     cmpl %r13d, %r14d
     jge .LlongestBalancednext_l
-    movzbl (%r12,%r14), %eax
+    movzbl (%r12,%r14,1), %eax
     subl $97, %eax
     cdqe 
     incl (%r11,%rax,4)

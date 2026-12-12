@@ -25,7 +25,7 @@ removeSubstring:
     movl %esi, %r13d
     xorl %eax, %eax
 .LremoveSubstringsl:
-    cmpb $0, (%r12,%rax)
+    cmpb $0, (%r12,%rax,1)
     je .LremoveSubstringsd
     incq %rax
     jmp .LremoveSubstringsl
@@ -48,10 +48,10 @@ removeSubstring:
     leaq cl7(%rip), %rdi
     movl (%rdi,%rax,4), %r8d
 .LremoveSubstringfirst:
-    movzbl (%r12,%rbx), %eax
+    movzbl (%r12,%rbx,1), %eax
     movslq %r15d, %rdx
     leaq sb7(%rip), %rdi
-    movb %al, (%rdi,%rdx)
+    movb %al, (%rdi,%rdx,1)
     cmpb $40, %al
     jne .LremoveSubstringclose
     incl %ecx
@@ -98,12 +98,12 @@ removeSubstring:
 .LremoveSubstringcp:
     cmpl %r15d, %ecx
     jge .LremoveSubstringcpd
-    movb (%rsi,%rcx), %al
-    movb %al, (%rdi,%rcx)
+    movb (%rsi,%rcx,1), %al
+    movb %al, (%rdi,%rcx,1)
     incl %ecx
     jmp .LremoveSubstringcp
 .LremoveSubstringcpd:
-    movb $0, (%rdi,%rcx)
+    movb $0, (%rdi,%rcx,1)
     leaq ob7(%rip), %rax
     popq %r15
     popq %r14
