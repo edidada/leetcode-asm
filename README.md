@@ -8,15 +8,15 @@
 
 ## 当前进度
 
-截至 **2026-12-12**，已完成 **1995 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-12**，已完成 **2000 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
-> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1865 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
+> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1870 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
 
 ### GAS（AT&T 语法）分支进度
 
 `linux_gas` 分支额外维护 `gas/` 目录，用 GNU `as` 的 **AT&T 语法**实现同一批题目，由 `.github/workflows/gas-ci.yml` 在 Linux x86-64 上逐题汇编、链接并运行测试。
 
-截至 **2026-12-12**，`gas/` 已完成 **1995 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
+截至 **2026-12-12**，`gas/` 已完成 **2000 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
 
 | 批次 | 题号范围 | 题数 | CI |
 |------|----------|------|----|
@@ -48,7 +48,8 @@
 | 新题批（NASM + GAS 同步） | 4132–4137 | 3 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步） | 0003–0045 | 10 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步·续） | 0004–0048 | 7 | 通过 |
-| **合计** |  | **1995** |  |
+| 早期遗留补齐（NASM + GAS 同步·六） | 0040/0043/0044/0065/0087 | 5 | 通过 |
+| **合计** |  | **2000** |  |
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -185,7 +186,7 @@
 
 ### 早期遗留题补齐（NASM + GAS 同步）
 
-下面 36 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
+下面 41 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -206,6 +207,11 @@
 | 45 | [Jump Game II](https://leetcode.com/problems/jump-game-ii/) | 分层贪心（`curEnd`/`farthest`） | O(n) | O(1) |
 | 46 | [Permutations](https://leetcode.com/problems/permutations/) | 交换法回溯 + `malloc` 出排列 | O(n!·n) | O(n) |
 | 48 | [Rotate Image](https://leetcode.com/problems/rotate-image/) | 先转置再逐行反转，原地 | O(n²) | O(1) |
+| 40 | [Combination Sum II](https://leetcode.com/problems/combination-sum-ii/) | 排序副本 + DFS 只用一次、同层去重 + 剩余和剪枝 | O(2^n) | O(n) |
+| 43 | [Multiply Strings](https://leetcode.com/problems/multiply-strings/) | 竖式乘法累加 `res[i+j+1]` + 倒序进位去前导零 | O(m·n) | O(m+n) |
+| 44 | [Wildcard Matching](https://leetcode.com/problems/wildcard-matching/) | 两行滚动 DP + 每行交换行指针 | O(n·m) | O(m) |
+| 65 | [Valid Number](https://leetcode.com/problems/valid-number/) | 9 状态 DFA，接受态 2/3/5/8 | O(n) | O(1) |
+| 87 | [Scramble String](https://leetcode.com/problems/scramble-string/) | 31³ 记忆化 + 枚举切点比较两种拼法 | O(n⁴) | O(n³) |
 
 每道题的目录中包含：
 
@@ -288,6 +294,8 @@ leetcode-asm/
 ## License
 
 [MIT](LICENSE)
+
+
 
 
 
