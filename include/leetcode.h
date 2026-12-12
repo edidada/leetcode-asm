@@ -429,5 +429,21 @@ int **subsets(int *nums, int numsSize, int *returnSize, int **returnColumnSizes)
 struct ListNode *deleteDuplicates(struct ListNode *head);
 struct ListNode *rotateRight(struct ListNode *head, int k);
 
+/* ---- 早期遗留题补齐（第三批：0052 / 0057 / 0060 / 0071 / 0079） ---- */
+int totalNQueens(int n);
+int **insert(int **intervals, int intervalsSize, int *intervalsColSize,
+             int *newInterval, int newIntervalSize, int *returnSize, int **returnColumnSizes);
+char *getPermutation(int n, int k);
+char *simplifyPath(char *path);
+bool exist(char **board, int boardSize, int *boardColSize, char *word);
+
+/* ---- 早期遗留题补齐（第三批：0052 / 0057 / 0060 / 0071 / 0079） ---- */
+int totalNQueens(int n);
+int **insert(int **intervals, int intervalsSize, int *intervalsColSize,
+             int *newInterval, int newIntervalSize, int *returnSize, int **returnColumnSizes);
+char *getPermutation(int n, int k);
+char *simplifyPath(char *path);
+bool exist(char **board, int boardSize, int *boardColSize, char *word);
+
 #endif
 
