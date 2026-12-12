@@ -1,192 +1,166 @@
 ; LeetCode 93. Restore IP Addresses
 ; char **restoreIpAddresses(char *s, int *returnSize)
+;
+; 三重循环枚举前三段的长度 a/b/c（各 1..3），第四段长度由总长推出，
+; 逐段校验「无多余前导零」「值 <= 255」，全部合法才写入结果区。
 
 default rel
 
-%define MAXRES 64
-
 section .bss
 align 8
-sb_s:    resq 1
-sb_len:  resd 1
-sb_cnt:  resd 1
-sb_clen: resd 1
-sb_cur:  resb 24
-sb_buf:  resb MAXRES * 24
-sb_res:  resq MAXRES
+s93_arena: resb 64 * 24
+s93_out:   resq 64
 
 section .text
-
-; void r93_rec(int pos, int part)
-r93_rec:
-    push    rbx
-    push    r12
-    push    r13
-    push    r14
-    push    r15
-
-    mov     r12d, edi                ; pos
-    mov     r13d, esi                ; part
-    mov     r15d, [rel sb_clen]
-
-    cmp     r13d, 4
-    jne     .not_end
-    cmp     r12d, [rel sb_len]
-    jne     .ret
-    ; emit sb_cur into buffer
-    lea     rax, [rel sb_cur]
-    movsxd  rcx, r15d
-    mov     byte [rax + rcx], 0
-    mov     eax, [rel sb_cnt]
-    imul    eax, eax, 24
-    lea     rdi, [rel sb_buf]
-    movsxd  rax, eax
-    add     rdi, rax
-    lea     rsi, [rel sb_cur]
-    mov     ecx, r15d
-    inc     ecx
-    rep movsb
-
-    mov     eax, [rel sb_cnt]
-    imul    edx, eax, 24
-    lea     rcx, [rel sb_buf]
-    movsxd  rdx, edx
-    add     rcx, rdx
-    lea     rdx, [rel sb_res]
-    movsxd  rax, eax
-    mov     [rdx + rax*8], rcx
-    inc     eax
-    mov     [rel sb_cnt], eax
-    jmp     .ret
-
-.not_end:
-    mov     r8d, [rel sb_len]
-    sub     r8d, r12d                ; remaining digits
-    mov     r9d, 4
-    sub     r9d, r13d                ; parts left
-    cmp     r8d, r9d
-    jl      .ret
-    lea     eax, [r9d + r9d*2]
-    cmp     r8d, eax
-    jg      .ret
-
-    mov     r14d, 1                  ; k = digits in this part
-.digit:
-    cmp     r14d, 3
-    jg      .ret
-    lea     eax, [r12d + r14d]
-    cmp     eax, [rel sb_len]
-    jg      .ret
-    cmp     r14d, 1
-    jle     .value
-    mov     rcx, [rel sb_s]
-    movsxd  rax, r12d
-    cmp     byte [rcx + rax], 48
-    je      .nextk
-.value:
-    xor     ebx, ebx                 ; build value
-    xor     r8d, r8d                 ; j
-.vloop:
-    cmp     r8d, r14d
-    jge     .vdone
-    imul    ebx, ebx, 10
-    mov     rcx, [rel sb_s]
-    mov     eax, r12d
-    add     eax, r8d
-    movsxd  rax, eax
-    movzx   edx, byte [rcx + rax]
-    sub     edx, 48
-    add     ebx, edx
-    inc     r8d
-    jmp     .vloop
-.vdone:
-    cmp     ebx, 255
-    jg      .ret
-    ; append digits
-    xor     r8d, r8d
-.al:
-    cmp     r8d, r14d
-    jge     .ald
-    mov     eax, [rel sb_clen]
-    lea     rcx, [rel sb_cur]
-    movsxd  rdx, eax
-    mov     rcx, [rel sb_s]
-    mov     eax, r12d
-    add     eax, r8d
-    movsxd  rax, eax
-    movzx   edx, byte [rcx + rax]
-    mov     eax, [rel sb_clen]
-    lea     rcx, [rel sb_cur]
-    movsxd  rax, eax
-    mov     [rcx + rax], dl
-    inc     eax
-    mov     [rel sb_clen], eax
-    inc     r8d
-    jmp     .al
-.ald:
-    cmp     r13d, 3
-    jge     .nodot
-    mov     eax, [rel sb_clen]
-    lea     rcx, [rel sb_cur]
-    movsxd  rdx, eax
-    mov     byte [rcx + rdx], 46
-    inc     eax
-    mov     [rel sb_clen], eax
-.nodot:
-    lea     edi, [r12d + r14d]
-    lea     esi, [r13d + 1]
-    call    r93_rec
-    mov     eax, [rel sb_clen]
-    sub     eax, r14d
-    cmp     r13d, 3
-    jge     .nodot2
-    dec     eax
-.nodot2:
-    mov     [rel sb_clen], eax
-.nextk:
-    inc     r14d
-    jmp     .digit
-
-.ret:
-    pop     r15
-    pop     r14
-    pop     r13
-    pop     r12
-    pop     rbx
-    ret
 
 global restoreIpAddresses
 restoreIpAddresses:
     push    rbx
+    push    rbp
     push    r12
-    sub     rsp, 8
+    push    r13
+    push    r14
+    push    r15
+    sub     rsp, 56
 
-    mov     [rel sb_s], rdi
-    mov     r12, rsi
+    mov     r12, rdi                 ; s
+    mov     r13, rsi                 ; returnSize
 
     xor     ecx, ecx
 .sl:
-    mov     rax, [rel sb_s]
-    movsxd  rdx, ecx
-    cmp     byte [rax + rdx], 0
+    cmp     byte [r12 + rcx], 0
     je      .sld
     inc     ecx
     jmp     .sl
 .sld:
-    mov     [rel sb_len], ecx
-    mov     dword [rel sb_cnt], 0
-    mov     dword [rel sb_clen], 0
+    mov     r14d, ecx                ; n
+    xor     r15d, r15d               ; cnt
 
+    mov     ebx, 1
+.la:
+    cmp     ebx, 3
+    jg      .done
+    mov     ebp, 1
+.lb:
+    cmp     ebp, 3
+    jg      .na
+    mov     dword [rsp + 16], 1
+.lc:
+    cmp     dword [rsp + 16], 3
+    jg      .nb
+    mov     eax, r14d
+    sub     eax, ebx
+    sub     eax, ebp
+    sub     eax, [rsp + 16]
+    cmp     eax, 1                   ; d 至少 1 位
+    jl      .nc
+    cmp     eax, 3                   ; d 至多 3 位
+    jg      .nc
+
+    mov     [rsp + 0], ebx
+    mov     [rsp + 4], ebp
+    mov     ecx, [rsp + 16]
+    mov     [rsp + 8], ecx
+    mov     [rsp + 12], eax
+
+    mov     eax, r15d
+    imul    eax, eax, 24
+    lea     rcx, [s93_arena]
+    movsxd  rax, eax
+    add     rcx, rax
+    mov     [rsp + 24], rcx          ; 本条的字符串缓冲
+    mov     dword [rsp + 32], 0      ; 已消费的输入位置 pos
+    mov     dword [rsp + 40], 0      ; 已写入的长度 off
+    mov     dword [rsp + 48], 0      ; 段号 i
+.seg:
+    mov     ecx, [rsp + 48]
+    cmp     ecx, 4
+    jge     .emit
+    movsxd  rcx, ecx
+    mov     esi, [rsp + rcx * 4]     ; len
+    cmp     esi, 1
+    jle     .val
+    mov     edx, [rsp + 32]
+    movsxd  rdx, edx
+    cmp     byte [r12 + rdx], 48     ; 多位数不能以 '0' 开头
+    je      .nc
+.val:
     xor     edi, edi
-    xor     esi, esi
-    call    r93_rec
-
-    mov     eax, [rel sb_cnt]
-    mov     [r12], eax
-    lea     rax, [rel sb_res]
-
-    add     rsp, 8
+    xor     r8d, r8d
+.vl:
+    cmp     r8d, esi
+    jge     .vd
+    imul    edi, edi, 10
+    mov     edx, [rsp + 32]
+    add     edx, r8d
+    movsxd  rdx, edx
+    movzx   eax, byte [r12 + rdx]
+    sub     eax, 48
+    add     edi, eax
+    inc     r8d
+    jmp     .vl
+.vd:
+    cmp     edi, 255
+    jg      .nc
+    xor     r8d, r8d
+.cl:
+    cmp     r8d, esi
+    jge     .cd
+    mov     edx, [rsp + 32]
+    add     edx, r8d
+    movsxd  rdx, edx
+    movzx   eax, byte [r12 + rdx]
+    mov     edx, [rsp + 40]
+    add     edx, r8d
+    mov     rdi, [rsp + 24]
+    movsxd  rdx, edx
+    mov     [rdi + rdx], al
+    inc     r8d
+    jmp     .cl
+.cd:
+    mov     edx, [rsp + 32]
+    add     edx, esi
+    mov     [rsp + 32], edx
+    mov     edx, [rsp + 40]
+    add     edx, esi
+    cmp     dword [rsp + 48], 3
+    jge     .nodot
+    mov     rdi, [rsp + 24]
+    movsxd  rdx, edx
+    mov     byte [rdi + rdx], 46
+    inc     edx
+.nodot:
+    mov     [rsp + 40], edx
+    inc     dword [rsp + 48]
+    jmp     .seg
+.emit:
+    mov     ecx, [rsp + 40]
+    mov     rdi, [rsp + 24]
+    movsxd  rcx, ecx
+    mov     byte [rdi + rcx], 0
+    mov     eax, r15d
+    lea     rdx, [s93_out]
+    mov     [rdx + rax * 8], rdi
+    inc     r15d
+.nc:
+    inc     dword [rsp + 16]
+    jmp     .lc
+.nb:
+    inc     ebp
+    jmp     .lb
+.na:
+    inc     ebx
+    jmp     .la
+.done:
+    mov     eax, r15d
+    mov     [r13], eax
+    lea     rax, [s93_out]
+    add     rsp, 56
+    pop     r15
+    pop     r14
+    pop     r13
     pop     r12
+    pop     rbp
     pop     rbx
     ret
 
