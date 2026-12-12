@@ -474,7 +474,7 @@ struct ListNode *detectCycle(struct ListNode *head);
 void reorderList(struct ListNode *head);
 struct ListNode *insertionSortList(struct ListNode *head);
 char *reverseWords(char *s);
-int maxProduct(int *nums, int numsSize);
+int maxProductSub(int *nums, int numsSize);
 int findMin(int *nums, int numsSize);
 int findMinII(int *nums, int numsSize);
 
