@@ -1,120 +1,119 @@
 ; LeetCode 4137. Sort Array Using Prefix Reversals II
 ; int sortArray(int *nums, int n, int *pre, int preSize, int *cost, int costSize)
 ;
-; n <= 8，状态数最多 8! = 40320，直接对「排列」跑 Dijkstra：
-;   状态用字典序排名（Lehmer code）编码成 0..n!-1；
-;   每个状态按 pre 里给出的前缀长度做反转，边权为 cost。
-; 堆里存 64 位打包键 (dist << 17) | rank，rank < 40320 < 2^17。
+; n <= 8，状态数最多 8! = 40320：把排列用 Lehmer code 编码成 0..n!-1，
+; 以「排列排名」为结点跑 Dijkstra；每个状态按 pre 里的前缀长度扩展，
+; 边权为对应 cost。堆用两个并行数组存 (dist, rank)，比较时先 dist 后 rank。
 ;
-; System V AMD64 ABI: rdi = nums, esi = n, rdx = pre, ecx = preSize,
-;                     r8 = cost, r9 = costSize
+; System V AMD64: rdi = nums, esi = n, rdx = pre, ecx = preSize,
+;                 r8 = cost, r9 = costSize
 
 default rel
 
-%define MAXN 8
 %define MAXST 40320
 %define HEAPCAP 400000
 %define INF 0x3fffffffffffffff
 
 section .bss
 align 8
-fact: resq 16
+fact: resq 12
 dist: resq MAXST
-heap: resq HEAPCAP
+hd:   resq HEAPCAP
+hr:   resq HEAPCAP
 pb:   resb 16
 qb:   resb 16
 av:   resb 16
 
 section .text
 
-; long long enc_perm(const unsigned char *p, int n) —— 排列的字典序排名
+; long long enc_perm(const unsigned char *p, int n) —— 字典序排名
 enc_perm:
-    xor     eax, eax                ; rank
-    xor     r8d, r8d                ; i
-.ei:
+    xor     eax, eax
+    xor     r8d, r8d
+.en1:
     cmp     r8d, esi
-    jge     .edone
+    jge     .en9
     movsxd  r9, r8d
-    movzx   r10d, byte [rdi + r9]   ; p[i]
-    xor     r11d, r11d              ; cnt
+    movzx   r10d, byte [rdi + r9]
+    xor     r11d, r11d
     mov     ecx, r8d
-    inc     ecx                     ; j = i+1
-.ej:
+    inc     ecx
+.en2:
     cmp     ecx, esi
-    jge     .ejd
+    jge     .en3
     movsxd  rdx, ecx
     movzx   edx, byte [rdi + rdx]
     cmp     edx, r10d
-    jge     .ejn
+    jge     .en4
     inc     r11d
-.ejn:
+.en4:
     inc     ecx
-    jmp     .ej
-.ejd:
+    jmp     .en2
+.en3:
     mov     edx, esi
     dec     edx
-    sub     edx, r8d                ; n-1-i
+    sub     edx, r8d
     movsxd  rdx, edx
     lea     rcx, [rel fact]
     mov     rcx, qword [rcx + rdx*8]
     imul    r11, rcx
     add     rax, r11
     inc     r8d
-    jmp     .ei
-.edone:
+    jmp     .en1
+.en9:
     ret
 
 ; void dec_perm(int rank, int n, unsigned char *out)
 dec_perm:
-    mov     r8d, edi                ; rank
+    mov     r8d, edi
     lea     rdi, [rel av]
-    mov     r9, rdx                 ; out
+    mov     r9, rdx
     xor     ecx, ecx
-.di:
+.de1:
     cmp     ecx, esi
-    jge     .did
+    jge     .de2
     movsxd  rax, ecx
     mov     byte [rdi + rax], cl
     inc     ecx
-    jmp     .di
-.did:
-    xor     r10d, r10d              ; i
-.dl:
+    jmp     .de1
+.de2:
+    xor     r10d, r10d
+.de3:
     cmp     r10d, esi
-    jge     .ddone
+    jge     .de9
     mov     eax, esi
     dec     eax
     sub     eax, r10d
     movsxd  rax, eax
     lea     rcx, [rel fact]
-    mov     rcx, qword [rcx + rax*8]    ; f
+    mov     rcx, qword [rcx + rax*8]
     mov     rax, r8
     xor     edx, edx
-    div     rcx                     ; rax = idx, rdx = 余数
+    div     rcx
     mov     r8, rdx
-    mov     r11, rax                ; idx
-    xor     ecx, ecx                ; pos
-    xor     eax, eax                ; 已跳过的可用元素数
-.dsel:
+    mov     r11, rax
+    xor     ecx, ecx
+    xor     eax, eax
+.de4:
     cmp     ecx, esi
-    jge     .ddone
+    jge     .de9
     movsxd  rdx, ecx
     movzx   edx, byte [rdi + rdx]
-    cmp     edx, 255
-    je      .dskip
+    cmp     dl, 255
+    je      .de5
     cmp     rax, r11
-    je      .dtake
+    je      .de6
     inc     eax
-.dskip:
+.de5:
     inc     ecx
-    jmp     .dsel
-.dtake:
+    jmp     .de4
+.de6:
     mov     byte [rdi + rcx], 255
     movsxd  rax, r10d
     mov     byte [r9 + rax], dl
     inc     r10d
-    jmp     .dl
-.ddone:
+    jmp     .de3
+.de9:
     ret
 
 ; void rev_prefix(const unsigned char *src, unsigned char *dst, int n, int len)
@@ -122,7 +121,7 @@ rev_prefix:
     xor     eax, eax
 .rp1:
     cmp     eax, ecx
-    jge     .rp1d
+    jge     .rp2
     movsxd  r8, eax
     mov     r9d, ecx
     dec     r9d
@@ -132,70 +131,114 @@ rev_prefix:
     mov     byte [rsi + r8], r10b
     inc     eax
     jmp     .rp1
-.rp1d:
 .rp2:
     cmp     eax, edx
-    jge     .rp2d
+    jge     .rp9
     movsxd  r8, eax
     movzx   r10d, byte [rdi + r8]
     mov     byte [rsi + r8], r10b
     inc     eax
     jmp     .rp2
-.rp2d:
+.rp9:
     ret
 
-; void heap_push(u64 key)  —— key 在 r8，堆尾在 r14d，堆基址在 r15
+; heap_push(d = r8, rank = r9)；r14 = 堆大小，r15 = hd 基址
 heap_push:
-    mov     eax, r14d
+    mov     rax, r14
+    inc     r14
     mov     qword [r15 + rax*8], r8
-    inc     r14d
-.su:
-    cmp     eax, 0
-    jle     .sud
-    mov     ecx, eax
-    dec     ecx
-    shr     ecx, 1
+    lea     rcx, [rel hr]
+    mov     dword [rcx + rax*4], r9d
+.hp1:
+    test    rax, rax
+    jz      .hp9
+    lea     rcx, [rax - 1]
+    shr     rcx, 1
     mov     rdx, qword [r15 + rcx*8]
-    mov     r9, qword [r15 + rax*8]
-    cmp     r9, rdx
-    jge     .sud
-    mov     qword [r15 + rcx*8], r9
+    cmp     r8, rdx
+    jl      .hp3
+    jg      .hp9
+    lea     r11, [rel hr]
+    mov     edx, dword [r11 + rcx*4]
+    cmp     r9d, edx
+    jge     .hp9
+.hp3:
+    mov     rdx, qword [r15 + rcx*8]
+    mov     r10, qword [r15 + rax*8]
+    mov     qword [r15 + rcx*8], r10
     mov     qword [r15 + rax*8], rdx
-    mov     eax, ecx
-    jmp     .su
-.sud:
+    lea     r11, [rel hr]
+    mov     edx, dword [r11 + rcx*4]
+    mov     r10d, dword [r11 + rax*4]
+    mov     dword [r11 + rcx*4], r10d
+    mov     dword [r11 + rax*4], edx
+    mov     rax, rcx
+    jmp     .hp1
+.hp9:
     ret
 
-; u64 heap_pop() —— 返回堆顶，堆尾在 r14d，堆基址在 r15
+; heap_pop() -> rax = dist, rdx = rank
 heap_pop:
+    sub     rsp, 16
     mov     rax, qword [r15]
-    dec     r14d
-    mov     rdx, qword [r15 + r14*8]
-    mov     qword [r15], rdx
+    lea     rcx, [rel hr]
+    mov     edx, dword [rcx]
+    mov     qword [rsp], rax
+    mov     qword [rsp + 8], rdx
+    dec     r14
+    jz      .ho9
+    mov     r8, qword [r15 + r14*8]
+    mov     qword [r15], r8
+    mov     r9d, dword [rcx + r14*4]
+    mov     dword [rcx], r9d
     xor     ecx, ecx
-.sd:
-    lea     r8d, [rcx + rcx + 1]
-    cmp     r8d, r14d
-    jge     .sdd
-    mov     r9d, r8d
-    lea     r10d, [r8 + 1]
-    cmp     r10d, r14d
-    jge     .chosen
+.ho1:
+    lea     r8, [rcx + rcx + 1]
+    cmp     r8, r14
+    jge     .ho9
+    mov     r9, r8
+    lea     r10, [r8 + 1]
+    cmp     r10, r14
+    jge     .ho2
     mov     r11, qword [r15 + r10*8]
-    mov     rdx, qword [r15 + r9*8]
-    cmp     r11, rdx
-    jge     .chosen
-    mov     r9d, r10d
-.chosen:
-    mov     rdx, qword [r15 + r9*8]
-    mov     r11, qword [r15 + rcx*8]
-    cmp     rdx, r11
-    jge     .sdd
-    mov     qword [r15 + rcx*8], rdx
-    mov     qword [r15 + r9*8], r11
-    mov     ecx, r9d
-    jmp     .sd
-.sdd:
+    mov     rax, qword [r15 + r8*8]
+    cmp     r11, rax
+    jl      .ho3
+    jg      .ho2
+    lea     rdx, [rel hr]
+    mov     r11d, dword [rdx + r10*4]
+    mov     eax, dword [rdx + r8*4]
+    cmp     r11d, eax
+    jge     .ho2
+.ho3:
+    mov     r9, r10
+.ho2:
+    mov     r11, qword [r15 + r9*8]
+    mov     rax, qword [r15 + rcx*8]
+    cmp     r11, rax
+    jl      .ho4
+    jg      .ho9
+    lea     rdx, [rel hr]
+    mov     r11d, dword [rdx + r9*4]
+    mov     eax, dword [rdx + rcx*4]
+    cmp     r11d, eax
+    jge     .ho9
+.ho4:
+    mov     r11, qword [r15 + r9*8]
+    mov     rax, qword [r15 + rcx*8]
+    mov     qword [r15 + rcx*8], r11
+    mov     qword [r15 + r9*8], rax
+    lea     rdx, [rel hr]
+    mov     r11d, dword [rdx + r9*4]
+    mov     eax, dword [rdx + rcx*4]
+    mov     dword [rdx + rcx*4], r11d
+    mov     dword [rdx + r9*4], eax
+    mov     rcx, r9
+    jmp     .ho1
+.ho9:
+    mov     rax, qword [rsp]
+    mov     rdx, qword [rsp + 8]
+    add     rsp, 16
     ret
 
 global sortArray
@@ -208,75 +251,79 @@ sortArray:
     push    r15
     sub     rsp, 40
 
-    mov     [rsp + 24], rdi         ; nums
-    mov     r12d, esi               ; n
-    mov     rbx, rdx                ; pre
-    mov     r13d, ecx               ; preSize
-    mov     rbp, r8                 ; cost
+    mov     [rsp + 24], rdi
+    mov     r12d, esi
+    mov     rbx, rdx
+    mov     r13d, ecx
+    mov     rbp, r8
 
-    ; 阶乘表
     lea     rax, [rel fact]
     mov     qword [rax], 1
     mov     ecx, 1
-.fact:
+.fa1:
     cmp     ecx, r12d
-    jg      .fact_done
+    jg      .fa2
     mov     rdx, qword [rax + rcx*8 - 8]
     imul    rdx, rcx
     mov     qword [rax + rcx*8], rdx
     inc     ecx
-    jmp     .fact
-.fact_done:
+    jmp     .fa1
+.fa2:
 
-    ; dist 全置 INF
     lea     rdi, [rel dist]
     mov     rax, INF
-    mov     rcx, MAXST
+    mov     ecx, MAXST
     rep stosq
 
-    ; 起点排名
     mov     rdi, [rsp + 24]
+    lea     rsi, [rel pb]
+    xor     ecx, ecx
+.cp1:
+    cmp     ecx, r12d
+    jge     .cp2
+    movsxd  rax, ecx
+    mov     edx, dword [rdi + rax*4]
+    mov     byte [rsi + rax], dl
+    inc     ecx
+    jmp     .cp1
+.cp2:
+
+    lea     rdi, [rel pb]
     mov     esi, r12d
     call    enc_perm
+    lea     rcx, [rel dist]
+    mov     qword [rcx + rax*8], 0
 
-    lea     r10, [rel dist]
-    mov     qword [r10 + rax*8], 0
-    mov     r8, rax                 ; key = 0<<17 | start
-    lea     r15, [rel heap]
+    xor     r8d, r8d
+    mov     r9, rax
+    lea     r15, [rel hd]
     xor     r14d, r14d
     call    heap_push
 
-.main:
-    cmp     r14d, 0
-    je      .none
+.mn1:
+    test    r14, r14
+    jz      .mn7
     call    heap_pop
-    mov     r8, rax
-    shr     r8, 17                  ; d
-    mov     r9, rax
-    and     r9, 0x1ffff             ; 状态
-    mov     [rsp], r8
-    mov     [rsp + 8], r9
+    mov     qword [rsp], rax
+    mov     qword [rsp + 8], rdx
+    lea     rcx, [rel dist]
+    cmp     rax, qword [rcx + rdx*8]
+    jg      .mn1
+    test    rdx, rdx
+    jz      .mn6
 
-    lea     r10, [rel dist]
-    mov     rax, qword [r10 + r9*8]
-    cmp     r8, rax
-    jg      .main                   ; 过期条目
-
-    test    r9, r9
-    jz      .found                  ; 0 号状态就是升序排列
-
-    mov     edi, r9d
+    mov     edi, edx
     mov     esi, r12d
     lea     rdx, [rel pb]
     call    dec_perm
 
     mov     dword [rsp + 16], 0
-.ops:
-    mov     eax, [rsp + 16]
+.op1:
+    mov     eax, dword [rsp + 16]
     cmp     eax, r13d
-    jge     .main
+    jge     .mn1
     movsxd  rcx, eax
-    mov     ecx, dword [rbx + rcx*4]    ; len = pre[j]
+    mov     ecx, dword [rbx + rcx*4]
 
     lea     rdi, [rel pb]
     lea     rsi, [rel qb]
@@ -285,36 +332,30 @@ sortArray:
 
     lea     rdi, [rel qb]
     mov     esi, r12d
-    call    enc_perm                ; rax = 新状态
-
+    call    enc_perm
     mov     r9, rax
-    mov     eax, [rsp + 16]
+
+    mov     eax, dword [rsp + 16]
     movsxd  rcx, eax
-    movsxd  rcx, dword [rbp + rcx*4]    ; cost[j]
-    mov     r8, [rsp]
-    add     r8, rcx                 ; nd
+    movsxd  rcx, dword [rbp + rcx*4]
+    mov     r8, qword [rsp]
+    add     r8, rcx
 
-    lea     r10, [rel dist]
-    mov     rdx, qword [r10 + r9*8]
-    cmp     r8, rdx
-    jge     .op_next
-    mov     qword [r10 + r9*8], r8
-    mov     r11, r8
-    shl     r11, 17
-    or      r11, r9
-    mov     r8, r11
+    lea     rcx, [rel dist]
+    cmp     r8, qword [rcx + r9*8]
+    jge     .op2
+    mov     qword [rcx + r9*8], r8
     call    heap_push
-
-.op_next:
+.op2:
     inc     dword [rsp + 16]
-    jmp     .ops
+    jmp     .op1
 
-.found:
+.mn6:
     mov     eax, dword [rsp]
-    jmp     .ret
-.none:
+    jmp     .rt
+.mn7:
     mov     eax, -1
-.ret:
+.rt:
     add     rsp, 40
     pop     r15
     pop     r14
