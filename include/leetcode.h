@@ -462,5 +462,21 @@ struct Node *connectII(struct Node *root);
 /* ---- 早期遗留题补齐（第七批：0095） ---- */
 struct TreeNode **generateTrees(int n, int *returnSize);
 
+/* ---- 早期遗留题补齐（第八批：0124 - 0154） ---- */
+int maxPathSum(struct TreeNode *root);
+int longestConsecutive(int *nums, int numsSize);
+int sumNumbers(struct TreeNode *root);
+void solve(char **board, int boardSize, int *boardColSize);
+int minCut(char *s);
+int canCompleteCircuit(int *gas, int gasSize, int *cost, int costSize);
+int candy(int *ratings, int ratingsSize);
+struct ListNode *detectCycle(struct ListNode *head);
+void reorderList(struct ListNode *head);
+struct ListNode *insertionSortList(struct ListNode *head);
+char *reverseWords(char *s);
+int maxProduct(int *nums, int numsSize);
+int findMin(int *nums, int numsSize);
+int findMinII(int *nums, int numsSize);
+
 #endif
 

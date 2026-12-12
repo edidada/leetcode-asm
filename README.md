@@ -8,15 +8,15 @@
 
 ## 当前进度
 
-截至 **2026-12-12**，已完成 **2021 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-12**，已完成 **2035 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
-> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1891 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
+> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1905 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
 
 ### GAS（AT&T 语法）分支进度
 
 `linux_gas` 分支额外维护 `gas/` 目录，用 GNU `as` 的 **AT&T 语法**实现同一批题目，由 `.github/workflows/gas-ci.yml` 在 Linux x86-64 上逐题汇编、链接并运行测试。
 
-截至 **2026-12-12**，`gas/` 已完成 **2021 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
+截至 **2026-12-12**，`gas/` 已完成 **2035 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
 
 | 批次 | 题号范围 | 题数 | CI |
 |------|----------|------|----|
@@ -54,7 +54,8 @@
 | 早期遗留补齐（NASM + GAS 同步·九） | 0105/0106/0109/0114/0115 | 5 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步·十） | 0116/0117 | 2 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步·十一） | 0095 | 1 | 通过 |
-| **合计** |  | **2021** |  |
+| 早期遗留补齐（NASM + GAS 同步·十二） | 0124–0154 | 14 | 通过 |
+| **合计** |  | **2035** |  |
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -191,7 +192,7 @@
 
 ### 早期遗留题补齐（NASM + GAS 同步）
 
-下面 62 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
+下面 76 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -238,6 +239,20 @@
 | 116 | [Populating Next Right Pointers in Each Node](https://leetcode.com/problems/populating-next-right-pointers-in-each-node/) | 分层 BFS + 同层 `next` 串联 | O(n) | O(n) |
 | 117 | [Populating Next Right Pointers in Each Node II](https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/) | 分层 BFS，子节点判空后入队 | O(n) | O(n) |
 | 95 | [Unique Binary Search Trees II](https://leetcode.com/problems/unique-binary-search-trees-ii/) | 递归枚举根 + 记忆化 Catalan 计数预分配 | O(Catalan(n)·n) | O(Catalan(n)·n) |
+| 124 | [Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/) | 后序递归返回单边最大增益（负值截断），每层更新全局最优 | O(n) | O(h) |
+| 128 | [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) | 复制后 qsort + 线性扫描（重复值跳过） | O(n log n) | O(n) |
+| 129 | [Sum Root to Leaf Numbers](https://leetcode.com/problems/sum-root-to-leaf-numbers/) | DFS 累加 val*10+node->val，叶子处求和 | O(n) | O(h) |
+| 130 | [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) | 边界 'O' 洪水填充标 '#'，再统一翻面 | O(mn) | O(mn) |
+| 132 | [Palindrome Partitioning II](https://leetcode.com/problems/palindrome-partitioning-ii/) | 回文子串表 + 一维 DP 求最少切割 | O(n²) | O(n²) |
+| 134 | [Gas Station](https://leetcode.com/problems/gas-station/) | 一次扫描累计油量，负值即换起点 | O(n) | O(1) |
+| 135 | [Candy](https://leetcode.com/problems/candy/) | 左右各扫一遍修正，再求和 | O(n) | O(n) |
+| 142 | [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) | Floyd 判圈 + 回到 head 同速求入环点 | O(n) | O(1) |
+| 143 | [Reorder List](https://leetcode.com/problems/reorder-list/) | 找中点 + 反转后半段 + 交替拼接 | O(n) | O(1) |
+| 147 | [Insertion Sort List](https://leetcode.com/problems/insertion-sort-list/) | 哑结点 + 线性找插入位置 | O(n²) | O(1) |
+| 151 | [Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/) | 尾部扫描单词写入静态缓冲，单空格连接 | O(n) | O(n) |
+| 152 | [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/) | 维护最大/最小结尾乘积，负数先交换 | O(n) | O(1) |
+| 153 | [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) | 二分：比较 mid 与 hi | O(log n) | O(1) |
+| 154 | [Find Minimum in Rotated Sorted Array II](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/) | 二分，相等时 hi-- | O(log n) | O(1) |
 
 每道题的目录中包含：
 
