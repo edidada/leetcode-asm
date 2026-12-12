@@ -4,7 +4,7 @@
 
 ## 总览
 
-- 已完成：**2000 道**
+- 已完成：**2005 道**
 - 题号范围：1 - 4137
 - 最近更新：2026-12-12
 - 最近一次批量新增：5 道（早期遗留缺口 0052 / 0057 / 0060 / 0071 / 0079；NASM 与 GAS 双分支同步）
@@ -13,6 +13,7 @@
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-12 | 5 | 2005 | 早期遗留缺口 0049 / 0051 / 0068 / 0076 / 0085（NASM 与 GAS 同步） |
 | 2026-12-12 | 5 | 2000 | 早期遗留缺口 0040 / 0043 / 0044 / 0065 / 0087（NASM 与 GAS 同步） |
 | 2026-12-12 | 5 | 1995 | 早期遗留缺口 0052 / 0057 / 0060 / 0071 / 0079（NASM 与 GAS 同步） |
 | 2026-12-12 | 5 | 1990 | 早期遗留缺口 0047 / 0061 / 0077 / 0078 / 0082（NASM 与 GAS 同步） |
@@ -51,6 +52,16 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（5）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 49 | Group Anagrams | `0049-group-anagrams` |
+| 51 | N-Queens | `0051-n-queens` |
+| 68 | Text Justification | `0068-text-justification` |
+| 76 | Minimum Window Substring | `0076-minimum-window-substring` |
+| 85 | Maximal Rectangle | `0085-maximal-rectangle` |
+
+## 上一批新增题目（5）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
@@ -845,6 +856,9 @@
 | 4030 | Check ASCII Palindromic | `4030-check-ascii-palindromic` |
 | 4088 | Difference Between Peaks and Valleys | `4088-difference-between-peaks-and-valleys` |
 | 4092 | Binary Digit Score | `4092-binary-digit-score` |
+
+
+
 
 
 

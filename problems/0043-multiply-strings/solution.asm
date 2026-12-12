@@ -18,7 +18,7 @@ multiply:
     push    r13
     push    r14
     push    r15
-    sub     rsp, 8
+    sub     rsp, 16
 
     mov     r12, rdi
     mov     r13, rsi
@@ -112,10 +112,14 @@ multiply:
 .build:
     mov     r9d, ecx
     sub     r9d, r8d
+    mov     [rsp], r8d
+    mov     [rsp + 4], r9d
     mov     edi, r9d
     inc     edi
     call    malloc wrt ..plt
     mov     rbx, rax
+    mov     r8d, [rsp]
+    mov     r9d, [rsp + 4]
     xor     r10d, r10d
 .bl:
     cmp     r10d, r9d
@@ -142,7 +146,7 @@ multiply:
     mov     word [rax], 48
 
 .out:
-    add     rsp, 8
+    add     rsp, 16
     pop     r15
     pop     r14
     pop     r13
@@ -151,3 +155,4 @@ multiply:
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits
+
