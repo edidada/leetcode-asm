@@ -8,15 +8,15 @@
 
 ## 当前进度
 
-截至 **2026-12-12**，已完成 **1969 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-12**，已完成 **1976 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
-> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表保留前 130 道的说明，新增 1839 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
+> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1846 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
 
 ### GAS（AT&T 语法）分支进度
 
 `linux_gas` 分支额外维护 `gas/` 目录，用 GNU `as` 的 **AT&T 语法**实现同一批题目，由 `.github/workflows/gas-ci.yml` 在 Linux x86-64 上逐题汇编、链接并运行测试。
 
-截至 **2026-12-12**，`gas/` 已完成 **1969 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
+截至 **2026-12-12**，`gas/` 已完成 **1976 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
 
 | 批次 | 题号范围 | 题数 | CI |
 |------|----------|------|----|
@@ -47,7 +47,8 @@
 | 新题批（NASM + GAS 同步） | 4126–4136 | 8 | 通过 |
 | 新题批（NASM + GAS 同步） | 4132–4137 | 3 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步） | 0003–0045 | 10 | 通过 |
-| **合计** |  | **1969** |  |
+| 早期遗留补齐（NASM + GAS 同步·续） | 0004–0048 | 7 | 通过 |
+| **合计** |  | **1976** |  |
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -181,6 +182,30 @@
 | 997 | [Find the Town Judge](https://leetcode.com/problems/find-the-town-judge/) | 入度 - 出度 = n-1 | O(n+m) | O(n) |
 | 1009 | [Complement of Base 10 Integer](https://leetcode.com/problems/complement-of-base-10-integer/) | 全 1 掩码异或 | O(1) | O(1) |
 | 1108 | [Defanging an IP Address](https://leetcode.com/problems/defanging-an-ip-address/) | 替换 '.' 为 "[.]" | O(n) | O(n) |
+
+### 早期遗留题补齐（NASM + GAS 同步）
+
+下面 17 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
+
+| # | 题目 | 汇编实现要点 | 时间 | 空间 |
+|---|------|--------------|------|------|
+| 3 | [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | 滑动窗口 + 256 项 `last[]` | O(n) | O(1) |
+| 4 | [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) | 双指针只走到中位位置 + `cvtsi2sd`/`divsd` | O(m+n) | O(1) |
+| 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | 中心扩展（奇/偶两种中心） | O(n²) | O(1) |
+| 6 | [Zigzag Conversion](https://leetcode.com/problems/zigzag-conversion/) | 按周期 `2·numRows-2` 逐行取值 | O(n) | O(n) |
+| 8 | [String to Integer (atoi)](https://leetcode.com/problems/string-to-integer-atoi/) | 64 位累加 + 按符号钳制 | O(n) | O(1) |
+| 10 | [Regular Expression Matching](https://leetcode.com/problems/regular-expression-matching/) | 21×21 静态 DP 表 | O(n·m) | O(n·m) |
+| 12 | [Integer to Roman](https://leetcode.com/problems/integer-to-roman/) | 13 项降序贪心表 | O(1) | O(1) |
+| 16 | [3Sum Closest](https://leetcode.com/problems/3sum-closest/) | 排序副本 + 双指针夹逼 | O(n²) | O(n) |
+| 22 | [Generate Parentheses](https://leetcode.com/problems/generate-parentheses/) | 回溯先 `(` 后 `)`，`malloc` 出串 | O(卡特兰数·n) | O(n) |
+| 29 | [Divide Two Integers](https://leetcode.com/problems/divide-two-integers/) | 64 位绝对值 + 移位减法 | O(log²n) | O(1) |
+| 31 | [Next Permutation](https://leetcode.com/problems/next-permutation/) | 从右找升点、交换后反转后缀 | O(n) | O(1) |
+| 32 | [Longest Valid Parentheses](https://leetcode.com/problems/longest-valid-parentheses/) | 下标栈 + `-1` 哨兵 | O(n) | O(n) |
+| 36 | [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/) | 行/列/宫各一个 27×dword 位掩码 | O(1) | O(1) |
+| 38 | [Count and Say](https://leetcode.com/problems/count-and-say/) | 两个 4.5KB 缓冲轮换做 RLE | O(结果长度) | O(结果长度) |
+| 45 | [Jump Game II](https://leetcode.com/problems/jump-game-ii/) | 分层贪心（`curEnd`/`farthest`） | O(n) | O(1) |
+| 46 | [Permutations](https://leetcode.com/problems/permutations/) | 交换法回溯 + `malloc` 出排列 | O(n!·n) | O(n) |
+| 48 | [Rotate Image](https://leetcode.com/problems/rotate-image/) | 先转置再逐行反转，原地 | O(n²) | O(1) |
 
 每道题的目录中包含：
 
