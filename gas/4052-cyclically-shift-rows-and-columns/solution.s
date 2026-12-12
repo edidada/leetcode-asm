@@ -13,9 +13,9 @@
     .bss
     .balign 16
 cs_tmp:
-    .zero NMAX*NMAX * 4
+    .zero 40000 * 4
 cs_out:
-    .zero NMAX*NMAX * 4
+    .zero 40000 * 4
 cs_rows:
     .zero 200 * 8
 cs_cols:

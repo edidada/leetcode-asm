@@ -174,6 +174,6 @@ streamCheckerQuery:
     ret
     .globl streamCheckerFree
 streamCheckerFree:
-    jmp free wrt ..LstreamCheckerFreeplt
+    jmp free@PLT
     .section .note.GNU-stack,"",@progbits
 

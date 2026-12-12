@@ -13,7 +13,7 @@
     .bss
     .balign 16
 mg_rows:
-    .zero RMAX*2 * 4
+    .zero 4000 * 4
 mg_ptrs:
     .zero 2000 * 8
 mg_cols:

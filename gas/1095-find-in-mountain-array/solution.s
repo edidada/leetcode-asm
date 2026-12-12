@@ -113,10 +113,10 @@ findInMountainArray:
     # int ma_get(MountainArray* a, int i) —— 尾调用接口里的 get
 ma_get:
     movq 16(%rdi), %rax
-    jmp rax
+    jmp *%rax
     # int ma_len(MountainArray* a) —— 尾调用接口里的 length
 ma_len:
     movq 24(%rdi), %rax
-    jmp rax
+    jmp *%rax
     .section .note.GNU-stack,"",@progbits
 

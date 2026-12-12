@@ -54,7 +54,8 @@ minimumDistance:
     incl %ebx
     jmp .LminimumDistancel
 .LminimumDistanceld:
-    cmpq $9223372036854775807, %r14
+    movabsq $9223372036854775807, %rax
+    cmpq %rax, %r14
     jne .LminimumDistancefin
     movl $-1, %eax
     jmp .LminimumDistanceret

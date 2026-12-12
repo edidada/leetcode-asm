@@ -37,7 +37,7 @@ findSolution:
     jle .LfindSolutionfin
     movl %r13d, %edi
     movl %r14d, %esi
-    call r12
+    call *%r12
     cmpl %r15d, %eax
     je .LfindSolutioneq
     jl .LfindSolutionincx

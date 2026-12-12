@@ -17,7 +17,7 @@ mi_sum:
 mi_flag:
     .zero 1001 * 4
 mi_rows:
-    .zero VMAX*2 * 4
+    .zero 2002 * 4
 mi_ptrs:
     .zero 1001 * 8
 mi_cols:

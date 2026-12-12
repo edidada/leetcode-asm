@@ -15,7 +15,7 @@ ll_rows:
     .zero 100 * 8
     .balign 4
 ll_vals:
-    .zero NMAX*NMAX * 4
+    .zero 10000 * 4
 ll_cols:
     .zero 100 * 4
     .text

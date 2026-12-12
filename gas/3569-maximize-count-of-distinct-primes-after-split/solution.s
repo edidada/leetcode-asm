@@ -23,7 +23,7 @@ tp_sieve:
 tp_id:
     .zero 100001 * 4
 tp_counts:
-    .zero 9600 * 2
+    .zero 2457600 * 2
 tp_total:
     .zero 9600 * 4
 tp_first:
