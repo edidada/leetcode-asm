@@ -1,5 +1,6 @@
 ; LeetCode 44. Wildcard Matching
 ; bool isMatch(char *s, char *p)
+; 单行 DP，从左到右扫并用 saved 保存上一行 dp[j-1]
 
 default rel
 
@@ -7,8 +8,7 @@ default rel
 
 section .bss
 align 8
-wm_a: resb MAXL
-wm_b: resb MAXL
+wm_dp: resb MAXL
 
 section .text
 
@@ -39,79 +39,80 @@ isMatch:
     inc     r15d
     jmp     .lp
 .lp_done:
-    lea     r8, [rel wm_a]
-    lea     r9, [rel wm_b]
-
-    mov     byte [r8], 1
-    mov     ecx, 1
+    lea     rdi, [rel wm_dp]
+    mov     byte [rdi], 1
+    mov     r9d, 1
 .init:
-    cmp     ecx, r15d
+    cmp     r9d, r15d
     jg      .init_done
-    movsxd  rax, ecx
+    movsxd  rax, r9d
     movzx   edx, byte [r13 + rax - 1]
     cmp     edx, 42
-    jne     .init_zero
-    cmp     byte [r8 + rax - 1], 0
-    je      .init_zero
-    mov     byte [r8 + rax], 1
-    inc     ecx
+    jne     .iz
+    cmp     byte [rdi + rax - 1], 0
+    je      .iz
+    mov     byte [rdi + rax], 1
+    inc     r9d
     jmp     .init
-.init_zero:
-    movsxd  rax, ecx
-    mov     byte [r8 + rax], 0
-    inc     ecx
+.iz:
+    mov     byte [rdi + rax], 0
+    inc     r9d
     jmp     .init
 .init_done:
-    xor     r10d, r10d
+    mov     r9d, 1
 .i_loop:
-    cmp     r10d, r14d
-    jge     .res
-    mov     byte [r9], 0
-    mov     ecx, 1
+    cmp     r9d, r14d
+    jg      .res
+    lea     rdi, [rel wm_dp]
+    movzx   r11d, byte [rdi]
+    mov     byte [rdi], 0
+    mov     r10d, 1
 .j_loop:
-    cmp     ecx, r15d
+    cmp     r10d, r15d
     jg      .row_done
-    movsxd  rax, ecx
+    movsxd  rax, r10d
+    movzx   ebx, byte [rdi + rax]
     movzx   edx, byte [r13 + rax - 1]
     cmp     edx, 42
     je      .star
     cmp     edx, 63
     je      .single
-    movsxd  rax, r10d
-    movzx   ebx, byte [r12 + rax - 1]
-    cmp     edx, ebx
-    jne     .set_zero
+    movsxd  rcx, r9d
+    movzx   ecx, byte [r12 + rcx - 1]
+    cmp     edx, ecx
+    jne     .zero
 .single:
-    movsxd  rax, ecx
-    movzx   ebx, byte [r8 + rax - 1]
-    mov     [r9 + rax], bl
-    inc     ecx
+    mov     [rdi + rax], r11b
+    mov     r11d, ebx
+    inc     r10d
     jmp     .j_loop
 .star:
-    movsxd  rax, ecx
-    movzx   ebx, byte [r9 + rax - 1]
-    movzx   edx, byte [r8 + rax]
-    or      ebx, edx
-    test    ebx, ebx
-    jz      .set_zero
-    mov     byte [r9 + rax], 1
-    inc     ecx
+    movzx   ecx, byte [rdi + rax]
+    movzx   edx, byte [rdi + rax - 1]
+    or      ecx, edx
+    test    ecx, ecx
+    jz      .star_zero
+    mov     byte [rdi + rax], 1
+    jmp     .star_next
+.star_zero:
+    mov     byte [rdi + rax], 0
+.star_next:
+    mov     r11d, ebx
+    inc     r10d
     jmp     .j_loop
-.set_zero:
-    movsxd  rax, ecx
-    mov     byte [r9 + rax], 0
-    inc     ecx
+.zero:
+    mov     byte [rdi + rax], 0
+    mov     r11d, ebx
+    inc     r10d
     jmp     .j_loop
 .row_done:
-    mov     rax, r8
-    mov     r8, r9
-    mov     r9, rax
-    inc     r10d
+    inc     r9d
     jmp     .i_loop
 
 .res:
+    lea     rdi, [rel wm_dp]
     movsxd  rax, r15d
-    movzx   eax, byte [r8 + rax]
+    movzx   eax, byte [rdi + rax]
 
     pop     r15
     pop     r14
