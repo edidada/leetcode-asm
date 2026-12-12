@@ -32,6 +32,7 @@ getPermutation:
     jge     .Lkp_fill_done
     movl    %ecx, %eax
     incl    %eax
+    addl    $48, %eax
     movslq  %ecx, %rdx
     movb    %al, (%rbx,%rdx)
     incl    %ecx
@@ -97,3 +98,4 @@ getPermutation:
     .size getPermutation, .-getPermutation
 
     .section .note.GNU-stack,"",@progbits
+
