@@ -108,20 +108,20 @@ pathSum:
     push    r12
 
     mov     r12, rcx                 ; returnColumnSizes
-    mov     [rel ps_tgt], edx
+    mov     [rel ps_tgt], esi
     mov     dword [rel ps_cnt], 0
     mov     dword [rel ps_dep], 0
 
     sub     rsp, 24
-    mov     [rsp], rsi               ; returnSize
+    mov     [rsp], rdx               ; returnSize
     test    rdi, rdi
     jz      .pdone
     xor     esi, esi
     call    p13_rec
 .pdone:
-    mov     rsi, [rsp]
+    mov     rdx, [rsp]
     mov     eax, [rel ps_cnt]
-    mov     [rsi], eax
+    mov     [rdx], eax
     lea     rax, [rel ps_cols]
     mov     [r12], rax
     lea     rax, [rel ps_out]

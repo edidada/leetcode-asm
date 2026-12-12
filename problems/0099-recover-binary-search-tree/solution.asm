@@ -16,7 +16,7 @@ r9_walk:
     jz      .out
     push    rbx
     mov     rbx, rdi
-    mov     rdi, [rbx]
+    mov     rdi, [rbx + 8]
     call    r9_walk
     mov     eax, [rel sb_cnt]
     lea     rcx, [rel sb_nodes]

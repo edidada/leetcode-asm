@@ -102,19 +102,19 @@ zigzagLevelOrder:
     test    eax, 1
     jz      .norev
     xor     r8d, r8d
-    mov     r9d, [rel bfs_nc]
-    dec     r9d
+    mov     ecx, [rel bfs_nc]
+    dec     ecx
 .rev:
-    cmp     r8d, r9d
+    cmp     r8d, ecx
     jge     .norev
-    movsxd  rcx, r8d
-    mov     edx, [r15 + rcx*4]
-    movsxd  rdi, r9d
-    mov     esi, [r15 + rdi*4]
-    mov     [r15 + rcx*4], esi
-    mov     [r15 + rdi*4], edx
+    movsxd  rdx, r8d
+    movsxd  rsi, ecx
+    mov     edi, [r15 + rdx*4]
+    mov     eax, [r15 + rsi*4]
+    mov     [r15 + rdx*4], eax
+    mov     [r15 + rsi*4], edi
     inc     r8d
-    dec     r9d
+    dec     ecx
     jmp     .rev
 .norev:
     mov     rax, [rel bfs_cur]
