@@ -4,16 +4,16 @@
 
 ## 总览
 
-- 已完成：**1905 道**
+- 已完成：**1934 道**
 - 题号范围：1 - 4125
 - 最近更新：2026-12-12
-- 最近一次批量新增：29 道（2871 - 3107 区间中的免费题，按题号升序）
+- 最近一次批量新增：29 道（3111 - 3714 区间中的免费题，按题号升序）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
-| 2026-12-12 | 29 | 1905 | 按题号升序（2871 - 3107 区间中的免费题，跳过 pandas/设计类/树图类题目） |
+| 2026-12-12 | 29 | 1934 | 按题号升序（3111 - 3714 区间中的免费题，跳过 SQL/pandas/设计类题目） |
 | 2026-12-11 | 29 | 1876 | 按题号升序（2449 - 2856 区间中的免费题，跳过设计类/树类/返回数组类题目） |
 | 2026-12-11 | 29 | 1847 | 按题号升序（2101 - 2447 区间中的免费题，跳过 2132 二维前缀和难题与设计类题目） |
 | 2026-12-11 | 29 | 1818 | 按题号升序（1616 - 2099 区间中的免费题，跳过设计类/交互类；1616-1654 的 11 道先行提交，本批补齐 29 道） |
@@ -43,6 +43,40 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（29）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 3111 | Minimum Rectangles to Cover Points | `3111-minimum-rectangles-to-cover-points` |
+| 3113 | Find the Number of Subarrays Where Boundary Elements Are Maximum | `3113-find-the-number-of-subarrays-where-boundary-elements-are-maximum` |
+| 3129 | Find All Possible Stable Binary Arrays I | `3129-find-all-possible-stable-binary-arrays-i` |
+| 3144 | Minimum Substring Partition of Equal Character Frequency | `3144-minimum-substring-partition-of-equal-character-frequency` |
+| 3169 | Count Days Without Meetings | `3169-count-days-without-meetings` |
+| 3170 | Lexicographically Minimum String After Removing Stars | `3170-lexicographically-minimum-string-after-removing-stars` |
+| 3171 | Find Subarray With Bitwise OR Closest to K | `3171-find-subarray-with-bitwise-or-closest-to-k` |
+| 3175 | Find the First Player to Win K Games in a Row | `3175-find-the-first-player-to-win-k-games-in-a-row` |
+| 3176 | Find the Maximum Length of a Good Subsequence I | `3176-find-the-maximum-length-of-a-good-subsequence-i` |
+| 3179 | Find the N-th Value After K Seconds | `3179-find-the-n-th-value-after-k-seconds` |
+| 3180 | Maximum Total Reward Using Operations I | `3180-maximum-total-reward-using-operations-i` |
+| 3193 | Count the Number of Inversions | `3193-count-the-number-of-inversions` |
+| 3194 | Minimum Average of Smallest and Largest Elements | `3194-minimum-average-of-smallest-and-largest-elements` |
+| 3217 | Delete Nodes From Linked List Present in Array | `3217-delete-nodes-from-linked-list-present-in-array` |
+| 3291 | Minimum Number of Valid Strings to Form Target I | `3291-minimum-number-of-valid-strings-to-form-target-i` |
+| 3302 | Find the Lexicographically Smallest Valid Sequence | `3302-find-the-lexicographically-smallest-valid-sequence` |
+| 3362 | Zero Array Transformation III | `3362-zero-array-transformation-iii` |
+| 3404 | Count Special Subsequences | `3404-count-special-subsequences` |
+| 3409 | Longest Subsequence With Decreasing Adjacent Difference | `3409-longest-subsequence-with-decreasing-adjacent-difference` |
+| 3448 | Count Substrings Divisible By Last Digit | `3448-count-substrings-divisible-by-last-digit` |
+| 3453 | Separate Squares I | `3453-separate-squares-i` |
+| 3458 | Select K Disjoint Special Substrings | `3458-select-k-disjoint-special-substrings` |
+| 3489 | Zero Array Transformation IV | `3489-zero-array-transformation-iv` |
+| 3524 | Find X Value of Array I | `3524-find-x-value-of-array-i` |
+| 3634 | Minimum Removals to Balance Array | `3634-minimum-removals-to-balance-array` |
+| 3638 | Maximum Balanced Shipments | `3638-maximum-balanced-shipments` |
+| 3669 | Balanced K-Factor Decomposition | `3669-balanced-k-factor-decomposition` |
+| 3703 | Remove K-Balanced Substrings | `3703-remove-k-balanced-substrings` |
+| 3714 | Longest Balanced Substring II | `3714-longest-balanced-substring-ii` |
+
+## 上一批新增题目（29）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
