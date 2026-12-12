@@ -80,19 +80,19 @@ zigzagLevelOrder:
     testl   $1, %eax
     jz      .LzigzagLevelOrder_norev
     xorl    %r8d, %r8d
-    movl    bfs_nc(%rip), %r9d
-    decl    %r9d
+    movl    bfs_nc(%rip), %ecx
+    decl    %ecx
 .LzigzagLevelOrder_rev:
-    cmpl    %r9d, %r8d
+    cmpl    %ecx, %r8d
     jge     .LzigzagLevelOrder_norev
-    movslq  %r8d, %rcx
-    movl    (%r15,%rcx,4), %edx
-    movslq  %r9d, %rdi
-    movl    (%r15,%rdi,4), %esi
-    movl    %esi, (%r15,%rcx,4)
-    movl    %edx, (%r15,%rdi,4)
+    movslq  %r8d, %rdx
+    movslq  %ecx, %rsi
+    movl    (%r15,%rdx,4), %edi
+    movl    (%r15,%rsi,4), %eax
+    movl    %eax, (%r15,%rdx,4)
+    movl    %edi, (%r15,%rsi,4)
     incl    %r8d
-    decl    %r9d
+    decl    %ecx
     jmp     .LzigzagLevelOrder_rev
 .LzigzagLevelOrder_norev:
     movq    bfs_cur(%rip), %rax

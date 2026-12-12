@@ -11,18 +11,18 @@ pathSum:
     pushq   %r12
     subq    $24, %rsp
     movq    %rcx, %r12              # returnColumnSizes
-    movl    %edx, ps_tgt(%rip)
+    movl    %esi, ps_tgt(%rip)
     movl    $0, ps_cnt(%rip)
     movl    $0, ps_dep(%rip)
-    movq    %rsi, (%rsp)
+    movq    %rdx, (%rsp)
     testq   %rdi, %rdi
     jz      .Lps_done
     xorl    %esi, %esi
     call    .Lps_rec
 .Lps_done:
-    movq    (%rsp), %rsi
+    movq    (%rsp), %rdx
     movl    ps_cnt(%rip), %eax
-    movl    %eax, (%rsi)
+    movl    %eax, (%rdx)
     leaq    ps_cols(%rip), %rax
     movq    %rax, (%r12)
     leaq    ps_out(%rip), %rax

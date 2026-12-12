@@ -52,6 +52,9 @@ restoreIpAddresses:
     jne     .Lr93_nend
     cmpl    s93_len(%rip), %r12d
     jne     .Lr93_ret
+    leaq    s93_cur(%rip), %rax
+    movslq  %r15d, %rcx
+    movb    `$0, (%rax,%rcx)
     movl    s93_cnt(%rip), %eax
     imull   $24, %eax, %eax
     movslq  %eax, %rax
