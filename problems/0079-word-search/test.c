@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #include "test_util.h"
 
 bool exist(char **board, int boardSize, int *boardColSize, char *word);
@@ -53,3 +54,4 @@ int main(void)
     puts("79. Word Search: OK");
     return 0;
 }
+
