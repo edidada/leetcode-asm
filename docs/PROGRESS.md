@@ -4,7 +4,7 @@
 
 ## 总览
 
-- 已完成：**1995 道**
+- 已完成：**2000 道**
 - 题号范围：1 - 4137
 - 最近更新：2026-12-12
 - 最近一次批量新增：5 道（早期遗留缺口 0052 / 0057 / 0060 / 0071 / 0079；NASM 与 GAS 双分支同步）
@@ -13,6 +13,7 @@
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-12 | 5 | 2000 | 早期遗留缺口 0040 / 0043 / 0044 / 0065 / 0087（NASM 与 GAS 同步） |
 | 2026-12-12 | 5 | 1995 | 早期遗留缺口 0052 / 0057 / 0060 / 0071 / 0079（NASM 与 GAS 同步） |
 | 2026-12-12 | 5 | 1990 | 早期遗留缺口 0047 / 0061 / 0077 / 0078 / 0082（NASM 与 GAS 同步） |
 | 2026-12-12 | 9 | 1985 | 早期遗留缺口 0015 / 0017 / 0018 / 0023 / 0024 / 0025 / 0030 / 0037 / 0039（NASM 与 GAS 同步） |
@@ -50,6 +51,16 @@
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
 ## 本批新增题目（5）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 40 | Combination Sum II | `0040-combination-sum-ii` |
+| 43 | Multiply Strings | `0043-multiply-strings` |
+| 44 | Wildcard Matching | `0044-wildcard-matching` |
+| 65 | Valid Number | `0065-valid-number` |
+| 87 | Scramble String | `0087-scramble-string` |
+
+## 上一批新增题目（5）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
@@ -834,6 +845,8 @@
 | 4030 | Check ASCII Palindromic | `4030-check-ascii-palindromic` |
 | 4088 | Difference Between Peaks and Valleys | `4088-difference-between-peaks-and-valleys` |
 | 4092 | Binary Digit Score | `4092-binary-digit-score` |
+
+
 
 
 
