@@ -8,7 +8,8 @@
     # 按该收益从大到小取前 n/2 个。这里用下标插入排序实现。
     .bss
     .balign 4
-tcs_idx:  resd 256
+tcs_idx:
+    .zero 256 * 4
     .text
     .globl twoCitySchedCost
 twoCitySchedCost:

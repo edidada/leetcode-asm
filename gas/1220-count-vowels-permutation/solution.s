@@ -9,8 +9,10 @@
     # 反推新状态：na = e+i+u, ne = a+i, ni = e+o, no = i, nu = i+o
     .bss
     .balign 8
-cv_n:  resd 1
-cv_step:  resd 1
+cv_n:
+    .zero 1 * 4
+cv_step:
+    .zero 1 * 4
     .text
     .globl countVowelPermutation
 countVowelPermutation:

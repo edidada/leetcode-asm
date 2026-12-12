@@ -8,10 +8,14 @@
     # System V AMD64 ABI: rdi = words, esi = wordsSize, rdx = returnSize
     .bss
     .balign 8
-cc_min:  resd 26
-cc_cnt:  resd 26
-cc_chars:  resb 52
-cc_ptrs:  resq 26
+cc_min:
+    .zero 26 * 4
+cc_cnt:
+    .zero 26 * 4
+cc_chars:
+    .zero 52 * 1
+cc_ptrs:
+    .zero 26 * 8
     .text
     .globl commonChars
 commonChars:

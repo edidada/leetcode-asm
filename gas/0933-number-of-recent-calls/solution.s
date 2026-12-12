@@ -10,8 +10,10 @@
     .equ MAXP, 20000
     .bss
     .balign 8
-calls:  resd MAXP
-state:  resd 1
+calls:
+    .zero 20000 * 4
+state:
+    .zero 1 * 4
     .text
     .globl recentCounterCreate
 recentCounterCreate:

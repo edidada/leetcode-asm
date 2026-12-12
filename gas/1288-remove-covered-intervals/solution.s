@@ -7,7 +7,8 @@
     # 按「起点升序、终点降序」排序，随后扫描：只有终点大于此前最大终点的区间才不被覆盖。
     .bss
     .balign 16
-iv88:  resd 2000
+iv88:
+    .zero 2000 * 4
     .text
     .globl removeCoveredIntervals
 removeCoveredIntervals:

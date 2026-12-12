@@ -8,7 +8,8 @@
     .equ MAXV, 100000
     .bss
     .balign 4
-cnt:  resd MAXV + 1
+cnt:
+    .zero 100000 * 4
     .text
     .globl minIncrementForUnique
 minIncrementForUnique:

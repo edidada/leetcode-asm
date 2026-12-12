@@ -8,8 +8,10 @@
     # 最后按栈内容展开覆盖回原缓冲区。原地改写，O(n)。
     .bss
     .balign 8
-rd_buf:  resb 100005
-rd_cnt:  resd 100005
+rd_buf:
+    .zero 100005 * 1
+rd_cnt:
+    .zero 100005 * 4
     .text
     .globl removeDuplicates
 removeDuplicates:

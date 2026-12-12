@@ -8,10 +8,14 @@
     # System V AMD64 ABI: rdi = emails, esi = emailsSize
     .bss
     .balign 8
-ue_store:  resb 100000
-ue_off:  resd 1005
-ue_len:  resd 1005
-ue_tmp:  resb 2100
+ue_store:
+    .zero 100000 * 1
+ue_off:
+    .zero 1005 * 4
+ue_len:
+    .zero 1005 * 4
+ue_tmp:
+    .zero 2100 * 1
     .text
     .globl numUniqueEmailAddresses
 numUniqueEmailAddresses:

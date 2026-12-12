@@ -10,10 +10,14 @@
     #   rdi = points, esi = n, rdx = colSize, ecx = k, r8 = returnSize, r9 = returnColumnSizes
     .bss
     .balign 8
-kc_data:  resd 4000
-kc_cols:  resd 1000
-kc_ptrs:  resq 1000
-kc_used:  resb 1000
+kc_data:
+    .zero 4000 * 4
+kc_cols:
+    .zero 1000 * 4
+kc_ptrs:
+    .zero 1000 * 8
+kc_used:
+    .zero 1000 * 1
     .text
     .globl kClosest
 kClosest:

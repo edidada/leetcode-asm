@@ -9,7 +9,8 @@
     .equ MOD, 1000000007
     .bss
     .balign 4
-stk:  resd MAXN
+stk:
+    .zero 40000 * 4
     .text
     .globl sumSubarrayMins
 sumSubarrayMins:

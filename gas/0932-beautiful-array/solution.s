@@ -9,8 +9,10 @@
     .equ MAXN, 1000
     .bss
     .balign 4
-arr:  resd MAXN
-brs:  resd 64
+arr:
+    .zero 1000 * 4
+brs:
+    .zero 64 * 4
     .text
     .globl beautifulArray
 beautifulArray:

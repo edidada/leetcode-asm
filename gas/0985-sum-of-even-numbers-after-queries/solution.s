@@ -11,7 +11,8 @@
     #   r8  = queriesColSize, r9 = returnSize
     .bss
     .balign 8
-seq_ans:  resd 10005
+seq_ans:
+    .zero 10005 * 4
     .text
     .globl sumEvenAfterQueries
 sumEvenAfterQueries:

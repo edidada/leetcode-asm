@@ -21,8 +21,10 @@ nb:
     .long 2, 4, -1, -1
     .bss
     .balign 4
-a:  resd 12
-b:  resd 12
+a:
+    .zero 12 * 4
+b:
+    .zero 12 * 4
     .text
     .globl knightDialer
 knightDialer:

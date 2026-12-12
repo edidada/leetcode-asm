@@ -8,7 +8,8 @@
     .equ MAXN, 5000
     .bss
     .balign 4
-stk:  resd MAXN
+stk:
+    .zero 5000 * 4
     .text
     .globl maxWidthRamp
 maxWidthRamp:

@@ -12,8 +12,10 @@ dcv:
     .byte 0, 0, -1, 1
     .bss
     .balign 4
-qr:  resd 10000
-qc:  resd 10000
+qr:
+    .zero 10000 * 4
+qc:
+    .zero 10000 * 4
     .text
     .globl orangesRotting
 orangesRotting:

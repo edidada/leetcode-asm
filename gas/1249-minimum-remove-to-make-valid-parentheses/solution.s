@@ -8,8 +8,10 @@
     # 最后栈里剩下的 '(' 全部标记删除，再把保留字符压实到原缓冲区。
     .bss
     .balign 8
-mr_stack:  resd 100005
-mr_del:  resb 100005
+mr_stack:
+    .zero 100005 * 4
+mr_del:
+    .zero 100005 * 1
     .text
     .globl minRemoveToMakeValid
 minRemoveToMakeValid:

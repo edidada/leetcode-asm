@@ -8,8 +8,10 @@
     .equ MAXC, 4096
     .bss
     .balign 4
-res:  resd MAXC
-rcnt:  resd 1
+res:
+    .zero 4096 * 4
+rcnt:
+    .zero 1 * 4
     .text
     .globl powerfulIntegers
 powerfulIntegers:

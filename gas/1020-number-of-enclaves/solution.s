@@ -12,8 +12,10 @@ dcv:
     .byte 0, 0, -1, 1
     .bss
     .balign 4
-qr:  resd 260000
-qc:  resd 260000
+qr:
+    .zero 260000 * 4
+qc:
+    .zero 260000 * 4
     .text
     .globl numEnclaves
 numEnclaves:

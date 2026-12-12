@@ -8,7 +8,8 @@
     .equ MOD, 1000000007
     .bss
     .balign 4
-cnt:  resd 101
+cnt:
+    .zero 101 * 4
     .text
     .globl threeSumMulti
 threeSumMulti:

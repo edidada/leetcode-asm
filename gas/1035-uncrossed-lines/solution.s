@@ -7,8 +7,10 @@
     # 连线不交叉 = 最长公共子序列，用滚动数组做 LCS DP。
     .bss
     .balign 4
-uc_prev:  resd 1024
-uc_cur:  resd 1024
+uc_prev:
+    .zero 1024 * 4
+uc_cur:
+    .zero 1024 * 4
     .text
     .globl maxUncrossedLines
 maxUncrossedLines:

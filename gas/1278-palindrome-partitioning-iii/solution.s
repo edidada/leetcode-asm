@@ -8,8 +8,10 @@
     # dp[m][i] = 把前 i 个字符切成 m 段回文的最小总改动。
     .bss
     .balign 16
-cost78:  resd 10201
-dp78:  resd 10201
+cost78:
+    .zero 10201 * 4
+dp78:
+    .zero 10201 * 4
     .text
     .globl palindromePartition
 palindromePartition:

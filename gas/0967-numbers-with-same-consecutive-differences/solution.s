@@ -8,8 +8,10 @@
     .equ MAXC, 8192
     .bss
     .balign 4
-cur:  resd MAXC
-nxt:  resd MAXC
+cur:
+    .zero 8192 * 4
+nxt:
+    .zero 8192 * 4
     .text
     .globl numsSameConsecDiff
 numsSameConsecDiff:

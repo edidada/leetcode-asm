@@ -8,8 +8,10 @@
     # 每种组合下最大值就是 (该组合表达式的最大值 - 最小值)。
     .bss
     .balign 4
-mave_mx:  resd 4
-mave_mn:  resd 4
+mave_mx:
+    .zero 4 * 4
+mave_mn:
+    .zero 4 * 4
     .text
     .globl maxAbsValExpr
 maxAbsValExpr:

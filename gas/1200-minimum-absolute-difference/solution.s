@@ -8,9 +8,12 @@
     # System V AMD64 ABI: rdi = arr, esi = n, rdx = returnSize, rcx = returnColumnSizes
     .bss
     .balign 8
-md_data:  resd 10000
-md_cols:  resd 5000
-md_ptrs:  resq 5000
+md_data:
+    .zero 10000 * 4
+md_cols:
+    .zero 5000 * 4
+md_ptrs:
+    .zero 5000 * 8
     .text
     .globl minimumAbsDifference
 minimumAbsDifference:

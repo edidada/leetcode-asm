@@ -7,7 +7,8 @@
     # 层序遍历：每层累加节点值，记录和最大的一层（并列取层号最小）。
     .bss
     .balign 8
-mls_q:  resq 10005
+mls_q:
+    .zero 10005 * 8
     .text
     .globl maxLevelSum
 maxLevelSum:

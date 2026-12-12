@@ -8,7 +8,8 @@
     # dp[i] = max(dp[i], dp[i-len] + len * max(arr[i-len..i-1]))
     .bss
     .balign 4
-pas_dp:  resd 512
+pas_dp:
+    .zero 512 * 4
     .text
     .globl maxSumAfterPartitioning
 maxSumAfterPartitioning:

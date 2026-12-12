@@ -9,11 +9,16 @@
     .equ MAXC, 10000
     .bss
     .balign 4
-qr:  resd MAXC
-qc:  resd MAXC
-sr:  resd MAXC
-sc:  resd MAXC
-qtail:  resd 1
+qr:
+    .zero 10000 * 4
+qc:
+    .zero 10000 * 4
+sr:
+    .zero 10000 * 4
+sc:
+    .zero 10000 * 4
+qtail:
+    .zero 1 * 4
     .text
     .globl shortestBridge
 shortestBridge:

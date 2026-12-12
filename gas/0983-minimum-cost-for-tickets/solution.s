@@ -8,8 +8,10 @@
     # 出行日取 dp[d-1]+c1、dp[max(0,d-7)]+c7、dp[max(0,d-30)]+c30 的最小值。
     .bss
     .balign 4
-dp:  resd 366
-trav:  resb 366
+dp:
+    .zero 366 * 4
+trav:
+    .zero 366 * 1
     .text
     .globl mincostTickets
 mincostTickets:

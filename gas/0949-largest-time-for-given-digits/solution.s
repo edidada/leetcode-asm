@@ -7,9 +7,12 @@
     # 枚举 4 个数字的所有排列，取合法（HH < 24、MM < 60）的最大时刻。
     .bss
     .balign 4
-bd:  resd 4
-best:  resd 1
-out:  resb 8
+bd:
+    .zero 4 * 4
+best:
+    .zero 1 * 4
+out:
+    .zero 8 * 1
     .text
     .globl largestTimeFromDigits
 largestTimeFromDigits:

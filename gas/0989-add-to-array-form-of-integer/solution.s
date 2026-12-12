@@ -8,7 +8,8 @@
     # System V AMD64 ABI: rdi = num, esi = numSize, edx = k, rcx = returnSize
     .bss
     .balign 8
-af_buf:  resd 10005
+af_buf:
+    .zero 10005 * 4
     .text
     .globl addToArrayForm
 addToArrayForm:

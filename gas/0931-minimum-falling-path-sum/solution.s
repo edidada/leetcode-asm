@@ -8,8 +8,10 @@
     .equ MAXN, 110
     .bss
     .balign 4
-dp:  resd MAXN
-tmp:  resd MAXN
+dp:
+    .zero 110 * 4
+tmp:
+    .zero 110 * 4
     .text
     .globl minFallingPathSum
 minFallingPathSum:

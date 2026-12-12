@@ -8,7 +8,8 @@
     .equ MAXS, 1024
     .bss
     .balign 4
-stk:  resd MAXS
+stk:
+    .zero 1024 * 4
     .text
     .globl validateStackSequences
 validateStackSequences:

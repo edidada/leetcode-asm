@@ -8,7 +8,8 @@
     #          = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])（matrix[i][j]=1）
     .bss
     .balign 16
-dp77:  resd 90000
+dp77:
+    .zero 90000 * 4
     .text
     .globl countSquares
 countSquares:

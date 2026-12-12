@@ -8,8 +8,10 @@
     # 每次先按步长 k-1 枚举分割点，若区间长度满足 (len-1)%(k-1)==0 再加整段石子总和。
     .bss
     .balign 4
-dp:  resd 1024
-pre:  resd 32
+dp:
+    .zero 1024 * 4
+pre:
+    .zero 32 * 4
     .text
     .globl mergeStones
 mergeStones:

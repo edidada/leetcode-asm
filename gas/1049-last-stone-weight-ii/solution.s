@@ -8,7 +8,8 @@
     # 用布尔可达数组做子集和，最后 sum - 2*maxReachable。
     .bss
     .balign 4
-lsw_reach:  resb 3010
+lsw_reach:
+    .zero 3010 * 1
     .text
     .globl lastStoneWeightII
 lastStoneWeightII:

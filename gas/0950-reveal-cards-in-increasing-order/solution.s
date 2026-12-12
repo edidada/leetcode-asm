@@ -9,9 +9,12 @@
     .equ MAXN, 1024
     .bss
     .balign 4
-srt:  resd MAXN
-ans:  resd MAXN
-q:  resd MAXN * 2
+srt:
+    .zero 1024 * 4
+ans:
+    .zero 1024 * 4
+q:
+    .zero 1024 * 4
     .text
     .globl deckRevealedIncreasing
 deckRevealedIncreasing:

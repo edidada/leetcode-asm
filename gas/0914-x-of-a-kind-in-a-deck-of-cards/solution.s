@@ -8,7 +8,8 @@
     .equ MAXV, 1000
     .bss
     .balign 4
-cnt:  resd MAXV
+cnt:
+    .zero 1000 * 4
     .text
     .globl hasGroupsSizeX
 hasGroupsSizeX:

@@ -8,7 +8,8 @@
     .equ MAXN, 100001
     .bss
     .balign 4
-cnt:  resd MAXN
+cnt:
+    .zero 100001 * 4
     .text
     .globl numSubarraysWithSum
 numSubarraysWithSum:

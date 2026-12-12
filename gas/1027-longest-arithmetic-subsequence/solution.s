@@ -9,7 +9,8 @@
     # dp 为 1000*1024 的字表，0 表示未设置（等价于单元素长度 1）。
     .bss
     .balign 2
-dp:  resw 1024000
+dp:
+    .zero 1024000 * 2
     .text
     .globl longestArithSeqLength
 longestArithSeqLength:

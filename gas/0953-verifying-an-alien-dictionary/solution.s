@@ -7,7 +7,8 @@
     # 按 order 建立字符排名表，然后逐对比较相邻单词。
     .bss
     .balign 1
-rank:  resb 256
+rank:
+    .zero 256 * 1
     .text
     .globl isAlienSorted
 isAlienSorted:

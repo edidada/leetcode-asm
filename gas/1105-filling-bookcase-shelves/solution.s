@@ -8,7 +8,8 @@
     # 若 books[j..i-1] 的厚度和不超过 shelfWidth，则 dp[i] = min(dp[j] + max 高度)。
     .bss
     .balign 4
-bk_dp:  resd 1005
+bk_dp:
+    .zero 1005 * 4
     .text
     .globl minHeightShelves
 minHeightShelves:

@@ -14,11 +14,16 @@
     #   否则                -> 不可取
     .bss
     .balign 4
-msi_vals:  resd 4005
-msi_dp:  resd 4005
-msi_pre:  resd 4005
-msi_b:  resd 2005
-msi_flag:  resb 4005
+msi_vals:
+    .zero 4005 * 4
+msi_dp:
+    .zero 4005 * 4
+msi_pre:
+    .zero 4005 * 4
+msi_b:
+    .zero 2005 * 4
+msi_flag:
+    .zero 4005 * 1
     .text
     .globl makeArrayIncreasing
 makeArrayIncreasing:

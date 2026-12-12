@@ -8,7 +8,8 @@
     # 结尾的 0 属于最后一段。
     .bss
     .balign 4
-res:  resd 2
+res:
+    .zero 2 * 4
     .text
     .globl threeEqualParts
 threeEqualParts:

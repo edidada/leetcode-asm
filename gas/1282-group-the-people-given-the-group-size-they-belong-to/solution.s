@@ -8,9 +8,12 @@
     # System V AMD64 ABI: rdi = groupSizes, esi = n, rdx = returnSize
     .bss
     .balign 8
-gp_data:  resd 5000
-gp_cols:  resd 1000
-gp_ptrs:  resq 1000
+gp_data:
+    .zero 5000 * 4
+gp_cols:
+    .zero 1000 * 4
+gp_ptrs:
+    .zero 1000 * 8
     .text
     .globl groupThePeople
 groupThePeople:

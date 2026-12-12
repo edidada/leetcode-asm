@@ -8,9 +8,12 @@
     .equ MAXW, 10000
     .bss
     .balign 4
-req:  resd 32
-cnt:  resd 32
-outw:  resq MAXW
+req:
+    .zero 32 * 4
+cnt:
+    .zero 32 * 4
+outw:
+    .zero 10000 * 8
     .text
     .globl wordSubsets
 wordSubsets:

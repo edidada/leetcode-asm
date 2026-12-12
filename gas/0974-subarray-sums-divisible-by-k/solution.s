@@ -8,7 +8,8 @@
     .equ MAXK, 10001
     .bss
     .balign 4
-cnt:  resd MAXK
+cnt:
+    .zero 10001 * 4
     .text
     .globl subarraysDivByK
 subarraysDivByK:

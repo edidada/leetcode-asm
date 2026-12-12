@@ -8,7 +8,8 @@
     .equ MAXN, 1024
     .bss
     .balign 4
-ops:  resd MAXN * 3
+ops:
+    .zero 1024 * 4
     .text
     .globl pancakeSort
 pancakeSort:

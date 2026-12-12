@@ -8,7 +8,8 @@
     .equ MAXN, 100000
     .bss
     .balign 4
-sufmin:  resd MAXN
+sufmin:
+    .zero 100000 * 4
     .text
     .globl partitionDisjoint
 partitionDisjoint:
