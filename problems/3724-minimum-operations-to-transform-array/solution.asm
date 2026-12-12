@@ -1,5 +1,5 @@
 ; LeetCode 3724. Minimum Operations to Transform Array
-; long long minOperations(int* nums1, int nums1Size, int* nums2, int* nums2Size)
+; long long minOperations(int* nums1, int nums1Size, int* nums2, int nums2Size)
 ;
 default rel
 
