@@ -1,0 +1,54 @@
+name: Linux GAS CMake CI
+
+on:
+  push:
+    branches: [linux_gas]
+    paths:
+      - 'gas/**'
+      - 'cmake/**'
+      - '.github/workflows/gas-cmake.yml'
+  pull_request:
+    paths:
+      - 'gas/**'
+      - 'cmake/**'
+      - '.github/workflows/gas-cmake.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gas-cmake-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gas-cmake:
+    name: CMake build and ctest (Linux x86-64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake
+
+      - name: Configure
+        run: cmake -S gas -B build-gas -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build-gas --parallel "$(nproc)"
+
+      - name: Test
+        run: ctest --test-dir build-gas --output-on-failure --timeout 20 -j "$(nproc)"
+
+      - name: Report
+        if: always()
+        run: |
+          echo "### GAS CMake build"
+          echo ""
+          if [ -f build-gas/CTestTestfile.cmake ]; then
+            echo "- registered tests: $(ctest --test-dir build-gas -N 2>/dev/null | grep -c 'Test #')"
+          fi
+          echo "- build dir: build-gas"
