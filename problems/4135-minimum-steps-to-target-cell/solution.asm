@@ -12,6 +12,20 @@ default rel
 
 %define MAXN 100000
 
+; 尝试把相邻格 eax 入队（距离 r15d）
+%macro TRY_RELAX 0
+    movsxd  rcx, eax
+    lea     rdi, [rel dist]
+    cmp     dword [rdi + rcx*4], -1
+    jne     %%skip
+    mov     dword [rdi + rcx*4], r15d
+    lea     rdi, [rel queue]
+    movsxd  rdx, r8d
+    mov     dword [rdi + rdx*4], eax
+    inc     r8d
+%%skip:
+%endmacro
+
 section .bss
 align 4
 dist:  resd MAXN
@@ -137,16 +151,16 @@ minStepsToTarget:
     jz      .go_down
     mov     eax, ebp
     sub     eax, r13d
-    jmp     .try
+    TRY_RELAX
 .go_down:
     test    r14d, 4
     jz      .go_left
-    lea     ecx, [r12 - 1]
-    cmp     r10d, ecx
+    lea     eax, [r12 - 1]
+    cmp     r10d, eax
     jge     .go_left
     mov     eax, ebp
     add     eax, r13d
-    jmp     .try
+    TRY_RELAX
 .go_left:
     test    r14d, 8
     jz      .go_right
@@ -154,25 +168,16 @@ minStepsToTarget:
     jz      .go_right
     mov     eax, ebp
     dec     eax
-    jmp     .try
+    TRY_RELAX
 .go_right:
     test    r14d, 2
     jz      .bfs_next
-    lea     ecx, [r13 - 1]
-    cmp     r11d, ecx
+    lea     eax, [r13 - 1]
+    cmp     r11d, eax
     jge     .bfs_next
     mov     eax, ebp
     inc     eax
-.try:
-    movsxd  rcx, eax
-    lea     rdi, [rel dist]
-    cmp     dword [rdi + rcx*4], -1
-    jne     .bfs_next
-    mov     dword [rdi + rcx*4], r15d
-    lea     rdi, [rel queue]
-    movsxd  rdx, r8d
-    mov     dword [rdi + rdx*4], eax
-    inc     r8d
+    TRY_RELAX
 .bfs_next:
     inc     r9d
     jmp     .bfs

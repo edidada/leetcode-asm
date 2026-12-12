@@ -73,6 +73,17 @@ rangeWeightedSum:
     mov     r14d, ecx               ; queriesSize
     mov     r15, r9                 ; returnSize
 
+    ; ---- 清空树状数组：调用间共享 .bss，必须先清零前 n+1 项 ----
+    lea     rdi, [rel fw1]
+    xor     eax, eax
+    mov     ecx, r12d
+    inc     ecx
+    rep stosq
+    lea     rdi, [rel fw2]
+    mov     ecx, r12d
+    inc     ecx
+    rep stosq
+
     ; ---- 建树 ----
     xor     ebp, ebp
 .build:

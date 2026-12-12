@@ -52,25 +52,27 @@ simulateArray:
     cmp     eax, r12d
     jge     .each_done
     movsxd  rcx, eax
-    mov     edx, dword [r8 + rcx*4]     ; v = cur[i]
+    mov     r10d, dword [r8 + rcx*4]    ; v = cur[i]
+    xor     r11d, r11d                  ; delta
 
     test    eax, eax
     jz      .right
     mov     esi, dword [r8 + rcx*4 - 4] ; cur[i-1]
-    cmp     edx, esi
+    cmp     r10d, esi
     jle     .right
-    inc     edx                         ; 严格大于左邻则 +1
+    inc     r11d                        ; 严格大于左邻则 +1
 .right:
     lea     esi, [rax + 1]
     cmp     esi, r12d
     jge     .store
     movsxd  rsi, esi
     mov     esi, dword [r8 + rsi*4]     ; cur[i+1]
-    cmp     edx, esi
+    cmp     r10d, esi
     jg      .store
-    dec     edx                         ; 不大于右邻则 -1
+    dec     r11d                        ; 不大于右邻则 -1
 .store:
-    mov     dword [r9 + rcx*4], edx
+    add     r10d, r11d
+    mov     dword [r9 + rcx*4], r10d
     inc     eax
     jmp     .each
 .each_done:
