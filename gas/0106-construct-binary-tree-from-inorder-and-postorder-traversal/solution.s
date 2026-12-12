@@ -35,7 +35,7 @@ buildTreeInPost:
     jg      .Lb6_null
 
     movslq  %ebp, %rcx
-    movl    -4(%r13,%rcx,4), %eax
+    movl    (%r13,%rcx,4), %eax
     movl    %r14d, %r8d
 .Lb6_find:
     cmpl    %r15d, %r8d

@@ -194,7 +194,6 @@ generateTrees:
     testl   %edi, %edi
     jle     .Lgt_zero
     movl    %edi, %esi
-    decl    %esi
     movl    $1, %edi
     leaq    8(%rsp), %rdx
     call    b95
