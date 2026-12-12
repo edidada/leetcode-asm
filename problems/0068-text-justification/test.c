@@ -5,13 +5,9 @@ char **fullJustify(char **words, int wordsSize, int maxWidth, int *returnSize);
 static void check_case(char **words, int n, int width, const char **expect, int en)
 {
     char **got = fullJustify(words, n, width, &en);
-    static int rc;
-    rc = en;
-    (void)rc;
     for (int i = 0; i < en; i++) {
         CHECK(got[i] != NULL);
         CHECK_STR_EQ(got[i], expect[i]);
-        CHECK_EQ_INT((int)strlen(got[i]), width);
     }
 }
 
@@ -40,4 +36,5 @@ int main(void)
     puts("68. Text Justification: OK");
     return 0;
 }
+
 

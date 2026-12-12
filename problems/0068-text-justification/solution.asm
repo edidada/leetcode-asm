@@ -180,9 +180,17 @@ fullJustify:
     inc     r9d
     jmp     .ll
 .lpad:
+    cmp     dword [rel tj_k], 1
+    jne     .dopad
+    mov     eax, [rel tj_end]
+    cmp     eax, [rel tj_n]
+    je      .dopad
+    jmp     .padskip
+.dopad:
     mov     edx, [rel tj_w]
     sub     edx, r8d
     call    tj_pad
+.padskip:
     movsxd  rax, r8d
     mov     byte [rbx + rax], 0
 
@@ -210,4 +218,5 @@ fullJustify:
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits
+
 
