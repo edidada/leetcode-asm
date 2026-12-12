@@ -1,0 +1,21 @@
+# 1510. Stone Game IV
+
+[LeetCode](https://leetcode.com/problems/stone-game-iv/)
+
+## 思路
+
+标准博弈 DP：`dp[i]` 表示还剩 `i` 颗石子时先手是否必胜。
+
+```
+dp[0] = false
+dp[i] = 存在 j >= 1 且 j*j <= i，使 dp[i - j*j] == false
+```
+
+从小到大递推，答案即 `dp[n]`。
+
+## 复杂度
+
+- 时间：O(n√n)
+- 空间：O(n)
+
+> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。

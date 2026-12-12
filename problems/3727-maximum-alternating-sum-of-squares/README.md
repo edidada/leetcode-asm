@@ -4,16 +4,11 @@
 
 ## 思路
 
-按平方值升序后，最大的 ceil(n/2) 个放在正号位、最小的 floor(n/2) 个放在负号位即可取到最大值。
+平方之后元素的正负号就无关了，而加号位置的个数固定是 ceil(n/2)。要最大化“加号位置之和 - 减号位置之和”，就让最大的 ceil(n/2) 个平方值都放到加号位置，其余放减号位置。排序后直接算即可。
 
 ## 复杂度
 
-- 时间：O(n + A)
-- 空间：O(A)
+- 时间：O(n log n)
+- 空间：O(n)
 
-## 文件
-
-- `solution.asm`：NASM x86-64（System V ABI）实现
-- `test.c`：C 测试驱动
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+> LeetCode does not accept assembly submissions; verified by the C test driver locally and in CI.

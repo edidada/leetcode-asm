@@ -4,16 +4,11 @@
 
 ## 思路
 
-枚举“反转前 k 个”与“反转后 k 个”共 2n 种方案，逐一与当前最优串比较取字典序最小者。
+n <= 1000，直接枚举所有操作：对每个 k 试“翻转前 k 个”和“翻转后 k 个”，共 2n 个候选串，逐一和当前最优比较取最小即可。
 
 ## 复杂度
 
 - 时间：O(n^2)
 - 空间：O(n)
 
-## 文件
-
-- `solution.asm`：NASM x86-64（System V ABI）实现
-- `test.c`：C 测试驱动
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+> LeetCode does not accept assembly submissions; verified by the C test driver locally and in CI.

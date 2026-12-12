@@ -1,32 +1,41 @@
 ; LeetCode 3726. Remove Zeros in Decimal Representation
 ; long long removeZeros(long long n)
-; 从低位到高位取出非零数字，用乘数按位拼回，零位被跳过。
 ;
-; System V AMD64 ABI
-
 default rel
+
+section .bss
+b6:     resb 64
 
 section .text
 global removeZeros
 removeZeros:
+    push    rbx
+    lea     rsi, [rel b6]
     mov     rax, rdi
-    xor     r8, r8
-    mov     ecx, 1
-    mov     r9, 10
+    xor     ecx, ecx
+    mov     r8, 10
 .loop:
-    test    rax, rax
-    jz      .done
     xor     edx, edx
-    div     r9
-    test    rdx, rdx
-    jz      .next
-    imul    rdx, rcx
-    add     r8, rdx
-    imul    rcx, r9
-.next:
-    jmp     .loop
+    div     r8
+    mov     [rsi + rcx], dl
+    inc     ecx
+    test    rax, rax
+    jnz     .loop
+    xor     r9, r9
+    dec     ecx
+.comp:
+    test    ecx, ecx
+    js      .done
+    movzx   edx, byte [rsi + rcx]
+    dec     ecx
+    test    edx, edx
+    jz      .comp
+    imul    r9, r9, 10
+    add     r9, rdx
+    jmp     .comp
 .done:
-    mov     rax, r8
+    mov     rax, r9
+    pop     rbx
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits

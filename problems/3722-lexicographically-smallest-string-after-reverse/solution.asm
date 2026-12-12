@@ -1,121 +1,128 @@
 ; LeetCode 3722. Lexicographically Smallest String After Reverse
-; char *lexSmallestString(char *s)
-; 枚举“反转前 k 个”与“反转后 k 个”共 2n 种方案，逐一与当前最优串比较取字典序最小者。
+; char* lexSmallest(char* s)
 ;
-; System V AMD64 ABI
-
 default rel
 
 section .bss
-align 8
-ls_best:
-    resb 1024
-ls_tmp:
-    resb 1024
+bs2:    resb 1100
+cs2:    resb 1100
 
 section .text
-global lexSmallestString
-lexSmallestString:
+
+; ---- 若 cs2 比 bs2 小则复制过去（长度 r13） ----
+takebest:
+    lea     rsi, [rel cs2]
+    lea     rdi, [rel bs2]
+    xor     ecx, ecx
+.cmp:
+    cmp     rcx, r13
+    jge     .ret
+    mov     al, [rsi + rcx]
+    mov     dl, [rdi + rcx]
+    cmp     al, dl
+    jb      .copy
+    ja      .ret
+    inc     rcx
+    jmp     .cmp
+.copy:
+    xor     ecx, ecx
+.cp2:
+    cmp     rcx, r13
+    jge     .ret
+    mov     al, [rsi + rcx]
+    mov     [rdi + rcx], al
+    inc     rcx
+    jmp     .cp2
+.ret:
+    ret
+
+global lexSmallest
+lexSmallest:
     push    rbx
     push    rbp
     push    r12
     push    r13
     push    r14
     push    r15
-    ; 求长度
+    mov     r12, rdi
     xor     eax, eax
-.len:
-    cmp     byte [rdi + rax], 0
-    je      .len_done
-    inc     eax
-    jmp     .len
-.len_done:
-    mov     r12d, eax
-    mov     rbx, rdi
-    lea     r13, [rel ls_best]
-    lea     r14, [rel ls_tmp]
-    ; best = s
+.sl:
+    cmp     byte [r12 + rax], 0
+    je      .sd
+    inc     rax
+    jmp     .sl
+.sd:
+    mov     r13, rax
+    lea     rdi, [rel bs2]
     xor     ecx, ecx
-.copy_best:
-    mov     al, byte [rbx + rcx]
-    mov     byte [r13 + rcx], al
-    test    al, al
-    jz      .side_setup
-    inc     ecx
-    jmp     .copy_best
-.side_setup:
-    xor     r15d, r15d
-.side:
-    cmp     r15d, 2
-    jge     .done
-    mov     ebp, 1
-.kloop:
-    cmp     ebp, r12d
-    jg      .next_side
-    xor     ecx, ecx
-.build:
-    cmp     ecx, r12d
-    jge     .built
-    test    r15d, r15d
-    jnz     .build_suffix
-    cmp     ecx, ebp
-    jge     .plain_pre
-    mov     eax, ebp
-    dec     eax
-    sub     eax, ecx
-    jmp     .store
-.plain_pre:
-    mov     eax, ecx
-    jmp     .store
-.build_suffix:
-    mov     eax, r12d
-    sub     eax, ebp
-    cmp     ecx, eax
-    jl      .plain_suf
-    mov     edx, r12d
-    shl     edx, 1
-    sub     edx, ebp
-    dec     edx
-    sub     edx, ecx
-    mov     eax, edx
-    jmp     .store
-.plain_suf:
-    mov     eax, ecx
-.store:
-    mov     dl, byte [rbx + rax]
-    mov     byte [r14 + rcx], dl
-    inc     ecx
-    jmp     .build
-.built:
-    mov     byte [r14 + r12], 0
-    ; 比较 tmp 与 best
-    xor     ecx, ecx
-.cmp:
-    cmp     ecx, r12d
-    jge     .knext
-    mov     al, byte [r14 + rcx]
-    mov     dl, byte [r13 + rcx]
-    cmp     al, dl
-    jb      .replace
-    ja      .knext
-    inc     ecx
-    jmp     .cmp
-.replace:
-    xor     ecx, ecx
-.rep_loop:
-    mov     al, byte [r14 + rcx]
-    mov     byte [r13 + rcx], al
-    inc     ecx
-    cmp     ecx, r12d
-    jle     .rep_loop
-.knext:
-    inc     ebp
-    jmp     .kloop
-.next_side:
-    inc     r15d
-    jmp     .side
-.done:
+.cp0:
+    cmp     rcx, r13
+    jge     .cp0d
+    mov     al, [r12 + rcx]
+    mov     [rdi + rcx], al
+    inc     rcx
+    jmp     .cp0
+.cp0d:
+    mov     byte [rdi + rcx], 0
+    xor     r14, r14
+.kl:
+    inc     r14
+    cmp     r14, r13
+    jg      .kd
+    xor     rcx, rcx
+.al:
+    cmp     rcx, r14
+    jge     .a2
+    mov     rax, r14
+    dec     rax
+    sub     rax, rcx
+    mov     dl, [r12 + rax]
+    lea     rdi, [rel cs2]
+    mov     [rdi + rcx], dl
+    inc     rcx
+    jmp     .al
+.a2:
+    cmp     rcx, r13
+    jge     .a3
+    mov     dl, [r12 + rcx]
+    lea     rdi, [rel cs2]
+    mov     [rdi + rcx], dl
+    inc     rcx
+    jmp     .a2
+.a3:
+    lea     rdi, [rel cs2]
+    mov     byte [rdi + r13], 0
+    call    takebest
     mov     rax, r13
+    sub     rax, r14
+    xor     rcx, rcx
+.bl:
+    cmp     rcx, rax
+    jge     .b2
+    mov     dl, [r12 + rcx]
+    lea     rdi, [rel cs2]
+    mov     [rdi + rcx], dl
+    inc     rcx
+    jmp     .bl
+.b2:
+    cmp     rcx, r13
+    jge     .b3
+    mov     rdx, r13
+    add     rdx, rax
+    dec     rdx
+    sub     rdx, rcx
+    mov     dl, [r12 + rdx]
+    lea     rdi, [rel cs2]
+    mov     [rdi + rcx], dl
+    inc     rcx
+    jmp     .b2
+.b3:
+    lea     rdi, [rel cs2]
+    mov     byte [rdi + r13], 0
+    call    takebest
+    jmp     .kl
+.kd:
+    lea     rax, [rel bs2]
     pop     r15
     pop     r14
     pop     r13

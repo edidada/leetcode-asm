@@ -35,7 +35,7 @@ containsDuplicate:
     jge     .unique
     movsxd  rax, dword [r12 + rbx * 4]
     mov     r8, rax
-    movabs  r9, 0x9E3779B97F4A7C15
+    mov     r9, 0x9E3779B97F4A7C15
     imul    r8, r9
     shr     r8, 44
 .probe:

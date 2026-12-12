@@ -1,29 +1,43 @@
 ; LeetCode 3718. Smallest Missing Multiple of K
-; int smallestMissingMultiple(int *nums, int numsSize, int k)
-; 从 k 开始逐个枚举 k 的倍数，第一个不在数组中的倍数就是答案。
+; int missingMultiple(int* nums, int numsSize, int k)
 ;
-; System V AMD64 ABI
-
 default rel
 
+section .bss
+align 4
+mk8:    resd 100005
+
 section .text
-global smallestMissingMultiple
-smallestMissingMultiple:
-    mov     r8d, edx
-.loop:
-    xor     r9d, r9d
-.chk:
-    cmp     r9d, esi
-    jge     .found
-    cmp     dword [rdi + r9 * 4], r8d
-    je      .next
-    inc     r9d
-    jmp     .chk
-.found:
-    mov     eax, r8d
+global missingMultiple
+missingMultiple:
+    push    rbx
+    mov     rbx, rdi
+    lea     rdi, [rel mk8]
+    mov     ecx, 100005
+    xor     eax, eax
+    rep stosd
+    lea     rdi, [rel mk8]
+    xor     ecx, ecx
+.mk:
+    cmp     ecx, esi
+    jge     .mkd
+    movsxd  rax, ecx
+    mov     eax, [rbx + rax*4]
+    movsxd  rax, eax
+    mov     dword [rdi + rax*4], 1
+    inc     ecx
+    jmp     .mk
+.mkd:
+    mov     ecx, edx
+.find:
+    movsxd  rax, ecx
+    cmp     dword [rdi + rax*4], 0
+    je      .fin
+    add     ecx, edx
+    jmp     .find
+.fin:
+    mov     eax, ecx
+    pop     rbx
     ret
-.next:
-    add     r8d, edx
-    jmp     .loop
 
 section .note.GNU-stack noalloc noexec nowrite progbits

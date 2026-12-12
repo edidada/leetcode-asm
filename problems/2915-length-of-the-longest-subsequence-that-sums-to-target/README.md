@@ -1,0 +1,16 @@
+# 2915. Length of the Longest Subsequence That Sums to Target
+
+[LeetCode](https://leetcode.com/problems/length-of-the-longest-subsequence-that-sums-to-target/)
+
+## 思路
+
+0/1 背包：dp[s] 表示和为 s 的最长子序列长度，初始 `dp[0] = 0`、其余为 -1（不可达）。
+
+对每个数 v，倒序枚举 s 从 target 到 v：`dp[s] = max(dp[s], dp[s-v] + 1)`（dp[s-v] 可达时）。倒序保证每个数只用一次。
+
+## 复杂度
+
+- 时间：O(n * target)
+- 空间：O(target)
+
+> LeetCode does not accept assembly submissions; verified by the C test driver locally and in CI.
