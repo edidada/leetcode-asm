@@ -1,0 +1,35 @@
+name: Auto merge linux_gas into main
+
+on:
+  push:
+    branches: [linux_gas]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-merge-linux-gas
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge linux_gas into main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin linux_gas
+          if git merge-base --is-ancestor origin/linux_gas HEAD; then
+            echo "linux_gas 已在 main 中，无需合并"
+            exit 0
+          fi
+          git merge --no-edit origin/linux_gas
+          git push origin HEAD:main
