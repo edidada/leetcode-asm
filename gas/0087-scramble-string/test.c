@@ -23,7 +23,7 @@ int main(void)
     check_case("abb", "bba", 1);
     check_case("abcd", "badc", 1);
     check_case("abcd", "abcd", 1);
-    check_case("abc", "bca", 0);
+    check_case("abc", "bca", 1);
     check_case("abab", "baba", 1);
     check_case("abcdefghij", "abcdefghij", 1);
     check_case("greatgreatgreat", "greatgreatgreat", 1);
@@ -31,3 +31,4 @@ int main(void)
     puts("87. Scramble String: OK");
     return 0;
 }
+

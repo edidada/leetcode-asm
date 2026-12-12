@@ -15,7 +15,7 @@ multiply:
     pushq   %r13
     pushq   %r14
     pushq   %r15
-    subq    $8, %rsp
+    subq    $16, %rsp
 
     movq    %rdi, %r12
     movq    %rsi, %r13
@@ -109,10 +109,14 @@ multiply:
 .Lmb_build:
     movl    %ecx, %r9d
     subl    %r8d, %r9d
+    movl    %r8d, (%rsp)
+    movl    %r9d, 4(%rsp)
     movl    %r9d, %edi
     incl    %edi
     call    malloc@PLT
     movq    %rax, %rbx
+    movl    (%rsp), %r8d
+    movl    4(%rsp), %r9d
     xorl    %r10d, %r10d
 .Lmb_bl:
     cmpl    %r9d, %r10d
@@ -139,7 +143,7 @@ multiply:
     movw    $48, (%rax)
 
 .Lmb_out:
-    addq    $8, %rsp
+    addq    $16, %rsp
     popq    %r15
     popq    %r14
     popq    %r13
@@ -149,3 +153,4 @@ multiply:
     .size multiply, .-multiply
 
     .section .note.GNU-stack,"",@progbits
+

@@ -1,11 +1,10 @@
 # LeetCode 44. Wildcard Matching
 # bool isMatch(char *s, char *p)
+# 单行 DP，从左到右扫并用 saved 保存上一行 dp[j-1]
 
     .bss
     .align 8
-.Lwm_a:
-    .zero 2048
-.Lwm_b:
+.Lwm_dp:
     .zero 2048
 
     .text
@@ -37,79 +36,80 @@ isMatch:
     incl    %r15d
     jmp     .Lwm_lp
 .Lwm_lp_done:
-    leaq    .Lwm_a(%rip), %r8
-    leaq    .Lwm_b(%rip), %r9
-
-    movb    $1, (%r8)
-    movl    $1, %ecx
+    leaq    .Lwm_dp(%rip), %rdi
+    movb    $1, (%rdi)
+    movl    $1, %r9d
 .Lwm_init:
-    cmpl    %r15d, %ecx
+    cmpl    %r15d, %r9d
     jg      .Lwm_init_done
-    movslq  %ecx, %rax
+    movslq  %r9d, %rax
     movzbl  -1(%r13,%rax), %edx
     cmpl    $42, %edx
-    jne     .Lwm_init_zero
-    cmpb    $0, -1(%r8,%rax)
-    je      .Lwm_init_zero
-    movb    $1, (%r8,%rax)
-    incl    %ecx
+    jne     .Lwm_iz
+    cmpb    $0, -1(%rdi,%rax)
+    je      .Lwm_iz
+    movb    $1, (%rdi,%rax)
+    incl    %r9d
     jmp     .Lwm_init
-.Lwm_init_zero:
-    movslq  %ecx, %rax
-    movb    $0, (%r8,%rax)
-    incl    %ecx
+.Lwm_iz:
+    movb    $0, (%rdi,%rax)
+    incl    %r9d
     jmp     .Lwm_init
 .Lwm_init_done:
-    xorl    %r10d, %r10d
+    movl    $1, %r9d
 .Lwm_i:
-    cmpl    %r14d, %r10d
-    jge     .Lwm_res
-    movb    $0, (%r9)
-    movl    $1, %ecx
+    cmpl    %r14d, %r9d
+    jg      .Lwm_res
+    leaq    .Lwm_dp(%rip), %rdi
+    movzbl  (%rdi), %r11d
+    movb    $0, (%rdi)
+    movl    $1, %r10d
 .Lwm_j:
-    cmpl    %r15d, %ecx
+    cmpl    %r15d, %r10d
     jg      .Lwm_row_done
-    movslq  %ecx, %rax
+    movslq  %r10d, %rax
+    movzbl  (%rdi,%rax), %ebx
     movzbl  -1(%r13,%rax), %edx
     cmpl    $42, %edx
     je      .Lwm_star
     cmpl    $63, %edx
     je      .Lwm_single
-    movslq  %r10d, %rax
-    movzbl  -1(%r12,%rax), %ebx
-    cmpl    %ebx, %edx
+    movslq  %r9d, %rcx
+    movzbl  -1(%r12,%rcx), %ecx
+    cmpl    %ecx, %edx
     jne     .Lwm_zero
 .Lwm_single:
-    movslq  %ecx, %rax
-    movzbl  -1(%r8,%rax), %ebx
-    movb    %bl, (%r9,%rax)
-    incl    %ecx
+    movb    %r11b, (%rdi,%rax)
+    movl    %ebx, %r11d
+    incl    %r10d
     jmp     .Lwm_j
 .Lwm_star:
-    movslq  %ecx, %rax
-    movzbl  -1(%r9,%rax), %ebx
-    movzbl  (%r8,%rax), %edx
-    orl     %edx, %ebx
-    testl   %ebx, %ebx
-    jz      .Lwm_zero
-    movb    $1, (%r9,%rax)
-    incl    %ecx
+    movzbl  (%rdi,%rax), %ecx
+    movzbl  -1(%rdi,%rax), %edx
+    orl     %edx, %ecx
+    testl   %ecx, %ecx
+    jz      .Lwm_szero
+    movb    $1, (%rdi,%rax)
+    jmp     .Lwm_snext
+.Lwm_szero:
+    movb    $0, (%rdi,%rax)
+.Lwm_snext:
+    movl    %ebx, %r11d
+    incl    %r10d
     jmp     .Lwm_j
 .Lwm_zero:
-    movslq  %ecx, %rax
-    movb    $0, (%r9,%rax)
-    incl    %ecx
+    movb    $0, (%rdi,%rax)
+    movl    %ebx, %r11d
+    incl    %r10d
     jmp     .Lwm_j
 .Lwm_row_done:
-    movq    %r8, %rax
-    movq    %r9, %r8
-    movq    %rax, %r9
-    incl    %r10d
+    incl    %r9d
     jmp     .Lwm_i
 
 .Lwm_res:
+    leaq    .Lwm_dp(%rip), %rdi
     movslq  %r15d, %rax
-    movzbl  (%r8,%rax), %eax
+    movzbl  (%rdi,%rax), %eax
 
     popq    %r15
     popq    %r14

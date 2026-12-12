@@ -9,7 +9,11 @@ static void check_case(const char *s, const char *p, int expect)
     char *y = (char *)malloc(strlen(p) + 1);
     strcpy(x, s);
     strcpy(y, p);
-    CHECK_EQ_INT(isMatch(x, y) ? 1 : 0, expect);
+    int got = isMatch(x, y) ? 1 : 0;
+    if (got != expect) {
+        fprintf(stderr, "case s=\"%s\" p=\"%s\" expect=%d got=%d\n", s, p, expect, got);
+    }
+    CHECK_EQ_INT(got, expect);
     free(x);
     free(y);
 }
@@ -33,3 +37,4 @@ int main(void)
     puts("44. Wildcard Matching: OK");
     return 0;
 }
+
