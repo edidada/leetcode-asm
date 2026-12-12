@@ -6,8 +6,8 @@
 
 - 与主线 `problems/` 完全隔离：**未改动** `CMakeLists.txt`、`.github/workflows/ci.yml`、`include/`、`tests/` 及任何已有文件。
 - 汇编器使用 GNU `as`，链接器使用 `gcc`；C 测试驱动直接复用仓库现有的 `include/leetcode.h` 与 `tests/test_util.h`。
-- 编译与测试**只在 GitHub Actions（Linux x86-64）上执行**，由 `.github/workflows/gas-ci.yml` 负责；本机与 WSL 均不编译。
-- 本目录和 workflow 文件均为**纯新增文件**，将来把 `linux_gas` 合并回 `main` 不会产生文件冲突。
+- 编译与测试**只在 GitHub Actions（Linux x86-64）上执行**，由两个 workflow 负责：`.github/workflows/gas-ci.yml`（逐题 `as` + `gcc` + 运行的脚本版）与 `.github/workflows/gas-cmake.yml`（CMake + CTest 版）；本机与 WSL 默认不编译。
+- 本目录、`cmake/GasSamples.cmake` 和两个 workflow 文件均为**纯新增文件**，顶层 `CMakeLists.txt`、`.github/workflows/ci.yml`、`CMakePresets.json` 未改动，将来把 `linux_gas` 合并回 `main` 不会产生文件冲突。
 
 ## 目录结构
 
@@ -16,6 +16,22 @@
 - `solution.s` — GAS / AT&T 语法实现（System V AMD64 ABI）
 - `test.c` — 从主线 `problems/` 复制的 C 测试驱动
 - `README.md` — 思路与复杂度说明
+
+## 构建与测试
+
+本目录带一个**独立的 CMake 工程**（`gas/CMakeLists.txt`），与顶层 NASM 工程互不影响：
+
+```bash
+cmake -S gas -B build-gas -DCMAKE_BUILD_TYPE=Release
+cmake --build build-gas --parallel
+ctest --test-dir build-gas --output-on-failure --timeout 20 -j 8
+```
+
+- 题目由 `cmake/GasSamples.cmake` 自动发现：只要 `gas/<题号-slug>/` 下同时存在 `solution.s` 与 `test.c`，configure 时就会生成可执行目标和对应的 CTest 用例，新增题目无需改 CMake 文件；configure 阶段会打印 `GAS samples: N`。
+- 目标名是把目录名中的 `-` 换成 `_` 并加 `gas_` 前缀，例如 `gas_0001_two_sum`。
+- C 代码编译带 `-Wall -Wextra`，汇编源文件不传这些警告选项。
+- 该工程在 Windows 上会直接 `FATAL_ERROR`（题解依赖 System V x86-64 ABI），需在 WSL、Linux 容器或 Linux CI 中构建。
+- CI 侧由 `.github/workflows/gas-cmake.yml` 执行同一套 `cmake` / `ctest` 命令；脚本版 `.github/workflows/gas-ci.yml` 仍在，两者都会逐题汇编、链接并运行测试，结果应保持一致。
 
 ## 当前进度
 
