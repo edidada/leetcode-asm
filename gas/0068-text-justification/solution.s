@@ -189,9 +189,17 @@ fullJustify:
     incl    %r9d
     jmp     .Ltj_ll
 .Ltj_lpad:
+    cmpl    $1, .Ltj_k(%rip)
+    jne     .Ltj_dopad
+    movl    .Ltj_end(%rip), %eax
+    cmpl    .Ltj_n(%rip), %eax
+    je      .Ltj_dopad
+    jmp     .Ltj_padskip
+.Ltj_dopad:
     movl    .Ltj_w(%rip), %edx
     subl    %r8d, %edx
     call    .Ltj_pad
+.Ltj_padskip:
     movslq  %r8d, %rax
     movb    $0, (%rbx,%rax)
 
@@ -220,4 +228,5 @@ fullJustify:
     .size fullJustify, .-fullJustify
 
     .section .note.GNU-stack,"",@progbits
+
 
