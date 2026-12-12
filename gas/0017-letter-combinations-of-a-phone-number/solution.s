@@ -31,6 +31,8 @@
     pushq   %rbx
     pushq   %r12
     pushq   %r13
+    pushq   %r14
+    subq    $8, %rsp
 
     movl    %edi, %r12d             # depth
     cmpl    .Llc_n(%rip), %r12d
@@ -85,6 +87,8 @@
     jmp     .Llr_j
 
 .Llr_done:
+    addq    $8, %rsp
+    popq    %r14
     popq    %r13
     popq    %r12
     popq    %rbx
@@ -127,3 +131,4 @@ letterCombinations:
     .size letterCombinations, .-letterCombinations
 
     .section .note.GNU-stack,"",@progbits
+

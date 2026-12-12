@@ -127,7 +127,7 @@ combinationSum:
     movl    (%r12,%rax,4), %edx
     movl    %edx, (%rbx,%rax,4)
     incl    %ecx
-    jmp     .Lcp
+    jmp     .Lcopy
 .Lcopy_done:
     xorl    %edi, %edi
     movl    %r14d, %esi

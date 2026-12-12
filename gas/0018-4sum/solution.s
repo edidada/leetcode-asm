@@ -94,7 +94,9 @@ fourSum:
     subl    $2, %eax
     cmpl    %eax, %r9d
     jge     .Li_next
-    cmpl    %r8d, %r9d
+    movl    %r8d, %eax
+    incl    %eax
+    cmpl    %eax, %r9d
     je      .Lj_go
     movslq  %r9d, %rax
     movl    (%rbx,%rax,4), %edx
