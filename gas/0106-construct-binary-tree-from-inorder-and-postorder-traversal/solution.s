@@ -8,7 +8,9 @@
 buildTreeInPost:
     xorl    %r8d, %r8d
     movl    %ecx, %r9d
+    decl    %r9d
     movl    %esi, %ecx
+    decl    %ecx
     movq    %rdx, %rsi
     xorl    %edx, %edx
     jmp     .Lb6_rec
@@ -30,14 +32,14 @@ buildTreeInPost:
     movl    %r8d, %ebx
     movl    %r9d, %ebp
     cmpl    %r15d, %r14d
-    jge     .Lb6_null
+    jg      .Lb6_null
 
     movslq  %ebp, %rcx
     movl    -4(%r13,%rcx,4), %eax
     movl    %r14d, %r8d
 .Lb6_find:
     cmpl    %r15d, %r8d
-    jge     .Lb6_null
+    jg      .Lb6_null
     movslq  %r8d, %rcx
     cmpl    %eax, (%r12,%rcx,4)
     je      .Lb6_found

@@ -459,5 +459,8 @@ int numDistinct(char *s, char *t);
 struct Node *connect(struct Node *root);
 struct Node *connectII(struct Node *root);
 
+/* ---- 早期遗留题补齐（第七批：0095） ---- */
+struct TreeNode **generateTrees(int n, int *returnSize);
+
 #endif
 
