@@ -34,6 +34,9 @@ r93_rec:
     cmp     r12d, [rel sb_len]
     jne     .ret
     ; emit sb_cur into buffer
+    lea     rax, [rel sb_cur]
+    movsxd  rcx, r15d
+    mov     byte [rax + rcx], 0
     mov     eax, [rel sb_cnt]
     imul    eax, eax, 24
     lea     rdi, [rel sb_buf]

@@ -441,5 +441,12 @@ int **levelOrderBottom(struct TreeNode *root, int *returnSize, int **returnColum
 int **pathSum(struct TreeNode *root, int targetSum, int *returnSize, int **returnColumnSizes);
 int **generate(int numRows, int *returnSize, int **returnColumnSizes);
 
+/* ---- 早期遗留题补齐（第五批：0105 / 0106 / 0109 / 0114 / 0115） ---- */
+struct TreeNode *buildTree(int *preorder, int preorderSize, int *inorder, int inorderSize);
+struct TreeNode *buildTreeInPost(int *inorder, int inorderSize, int *postorder, int postorderSize);
+struct TreeNode *sortedListToBST(struct ListNode *head);
+void flatten(struct TreeNode *root);
+int numDistinct(char *s, char *t);
+
 #endif
 
