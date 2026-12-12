@@ -4,15 +4,17 @@
 
 ## 总览
 
-- 已完成：**2005 道**
+- 已完成：**2018 道**
 - 题号范围：1 - 4137
 - 最近更新：2026-12-12
-- 最近一次批量新增：5 道（早期遗留缺口 0052 / 0057 / 0060 / 0071 / 0079；NASM 与 GAS 双分支同步）
+- 最近一次批量新增：5 道（早期遗留缺口 0105 / 0106 / 0109 / 0114 / 0115；NASM 与 GAS 双分支同步）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-12 | 5 | 2018 | 早期遗留缺口 0105 / 0106 / 0109 / 0114 / 0115（NASM 与 GAS 同步） |
+| 2026-12-12 | 8 | 2013 | 早期遗留缺口 0090 / 0093 / 0099 / 0102 / 0103 / 0107 / 0113 / 0118（NASM 与 GAS 同步） |
 | 2026-12-12 | 5 | 2005 | 早期遗留缺口 0049 / 0051 / 0068 / 0076 / 0085（NASM 与 GAS 同步） |
 | 2026-12-12 | 5 | 2000 | 早期遗留缺口 0040 / 0043 / 0044 / 0065 / 0087（NASM 与 GAS 同步） |
 | 2026-12-12 | 5 | 1995 | 早期遗留缺口 0052 / 0057 / 0060 / 0071 / 0079（NASM 与 GAS 同步） |
@@ -53,6 +55,28 @@
 
 ## 本批新增题目（5）
 
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 105 | Construct Binary Tree from Preorder and Inorder Traversal | `0105-construct-binary-tree-from-preorder-and-inorder-traversal` |
+| 106 | Construct Binary Tree from Inorder and Postorder Traversal | `0106-construct-binary-tree-from-inorder-and-postorder-traversal` |
+| 109 | Convert Sorted List to Binary Search Tree | `0109-convert-sorted-list-to-binary-search-tree` |
+| 114 | Flatten Binary Tree to Linked List | `0114-flatten-binary-tree-to-linked-list` |
+| 115 | Distinct Subsequences | `0115-distinct-subsequences` |
+
+## 上一批新增题目（8）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 90 | Subsets II | `0090-subsets-ii` |
+| 93 | Restore IP Addresses | `0093-restore-ip-addresses` |
+| 99 | Recover Binary Search Tree | `0099-recover-binary-search-tree` |
+| 102 | Binary Tree Level Order Traversal | `0102-binary-tree-level-order-traversal` |
+| 103 | Binary Tree Zigzag Level Order Traversal | `0103-binary-tree-zigzag-level-order-traversal` |
+| 107 | Binary Tree Level Order Traversal II | `0107-binary-tree-level-order-traversal-ii` |
+| 113 | Path Sum II | `0113-path-sum-ii` |
+| 118 | Pascal's Triangle | `0118-pascals-triangle` |
+
+## 上一批新增题目（5）
 | 题号 | 标题 | 目录 |
 |---|---|---|
 | 49 | Group Anagrams | `0049-group-anagrams` |
