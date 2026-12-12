@@ -23,7 +23,7 @@ isValidSudoku:
     movq    %rsp, %rdi              # rows / cols / box 共 27 个 dword
     xorl    %eax, %eax
     movl    $27, %ecx
-    rep stosd
+    rep stosl
 
     xorl    %r13d, %r13d            # r
 .Lsd_row:
