@@ -97,7 +97,7 @@ orderOfLargestPlusSign:
     jmp     .Lps_pb_skip
 .Lps_pb_free:
     incl    %ebp
-    cmpl    %ebp, (%rbx,%rdx,4)
+    cmpl    (%rbx,%rdx,4), %ebp
     jge     .Lps_pb_skip
     movl    %ebp, (%rbx,%rdx,4)
 .Lps_pb_skip:
@@ -127,7 +127,7 @@ orderOfLargestPlusSign:
     jmp     .Lps_pc_skip
 .Lps_pc_free:
     incl    %ebp
-    cmpl    %ebp, (%rbx,%rdx,4)
+    cmpl    (%rbx,%rdx,4), %ebp
     jge     .Lps_pc_skip
     movl    %ebp, (%rbx,%rdx,4)
 .Lps_pc_skip:
@@ -160,7 +160,7 @@ orderOfLargestPlusSign:
     jmp     .Lps_pd_skip
 .Lps_pd_free:
     incl    %ebp
-    cmpl    %ebp, (%rbx,%rdx,4)
+    cmpl    (%rbx,%rdx,4), %ebp
     jge     .Lps_pd_skip
     movl    %ebp, (%rbx,%rdx,4)
 .Lps_pd_skip:
