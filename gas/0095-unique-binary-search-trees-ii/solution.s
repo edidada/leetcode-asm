@@ -131,25 +131,25 @@ b95:
     movq    %rax, %rbx               # right
     movl    28(%rsp), %ebp           # rc
 
-    movl    $0, 36(%rsp)
+    movl    $0, 44(%rsp)
 .Lb95_il:
-    movl    36(%rsp), %eax
+    movl    44(%rsp), %eax
     cmpl    %r15d, %eax
     jge     .Lb95_inext
-    movl    $0, 40(%rsp)
+    movl    $0, 48(%rsp)
 .Lb95_jl:
-    movl    40(%rsp), %eax
+    movl    48(%rsp), %eax
     cmpl    %ebp, %eax
     jge     .Lb95_jnext
     movl    $24, %edi
     call    malloc@PLT
     movl    20(%rsp), %edx
     movl    %edx, (%rax)             # val = k
-    movl    36(%rsp), %ecx
+    movl    44(%rsp), %ecx
     movslq  %ecx, %rcx
     movq    (%r14,%rcx,8), %rdx
     movq    %rdx, 8(%rax)            # left
-    movl    40(%rsp), %ecx
+    movl    48(%rsp), %ecx
     movslq  %ecx, %rcx
     movq    (%rbx,%rcx,8), %rdx
     movq    %rdx, 16(%rax)           # right
@@ -158,10 +158,10 @@ b95:
     movslq  %ecx, %rcx
     movq    %rax, (%rdx,%rcx,8)
     incl    8(%rsp)
-    incl    40(%rsp)
+    incl    48(%rsp)
     jmp     .Lb95_jl
 .Lb95_jnext:
-    incl    36(%rsp)
+    incl    44(%rsp)
     jmp     .Lb95_il
 .Lb95_inext:
     movq    %r14, %rdi
