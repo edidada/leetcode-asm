@@ -112,8 +112,9 @@ fullJustify:
     addl    %ecx, %eax
     movl    %edx, %r8d
     subl    .Ltj_i(%rip), %r8d
-    addl    %r8d, %eax
-    cmpl    .Ltj_w(%rip), %eax
+    movl    %eax, %r11d
+    addl    %r8d, %r11d
+    cmpl    .Ltj_w(%rip), %r11d
     jg      .Ltj_consd
     movl    %eax, .Ltj_chars(%rip)
     incl    %edx
@@ -219,3 +220,4 @@ fullJustify:
     .size fullJustify, .-fullJustify
 
     .section .note.GNU-stack,"",@progbits
+

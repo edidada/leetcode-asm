@@ -79,7 +79,7 @@
     imull   $16, %eax, %edx
     leaq    .Lqn_sols(%rip), %rsi
     movslq  %edx, %rdx
-    addq    %rdx, %rsi
+    leaq    (%rsi,%rdx,4), %rsi
     leaq    .Lqn_path(%rip), %rdi
     xorl    %ecx, %ecx
 .Lqn_cp:
@@ -245,3 +245,4 @@ solveNQueens:
     .size solveNQueens, .-solveNQueens
 
     .section .note.GNU-stack,"",@progbits
+
