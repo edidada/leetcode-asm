@@ -34,6 +34,7 @@ getPermutation:
     jge     .fill_done
     mov     eax, ecx
     inc     eax
+    add     eax, 48
     movsxd  rdx, ecx
     mov     [rbx + rdx], al
     inc     ecx
@@ -98,3 +99,4 @@ getPermutation:
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits
+
