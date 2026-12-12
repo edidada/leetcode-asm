@@ -429,21 +429,17 @@ int **subsets(int *nums, int numsSize, int *returnSize, int **returnColumnSizes)
 struct ListNode *deleteDuplicates(struct ListNode *head);
 struct ListNode *rotateRight(struct ListNode *head, int k);
 
-/* ---- 早期遗留题补齐（第三批：0052 / 0057 / 0060 / 0071 / 0079） ---- */
-int totalNQueens(int n);
-int **insert(int **intervals, int intervalsSize, int *intervalsColSize,
-             int *newInterval, int newIntervalSize, int *returnSize, int **returnColumnSizes);
-char *getPermutation(int n, int k);
-char *simplifyPath(char *path);
-bool exist(char **board, int boardSize, int *boardColSize, char *word);
 
-/* ---- 早期遗留题补齐（第三批：0052 / 0057 / 0060 / 0071 / 0079） ---- */
-int totalNQueens(int n);
-int **insert(int **intervals, int intervalsSize, int *intervalsColSize,
-             int *newInterval, int newIntervalSize, int *returnSize, int **returnColumnSizes);
-char *getPermutation(int n, int k);
-char *simplifyPath(char *path);
-bool exist(char **board, int boardSize, int *boardColSize, char *word);
+
+/* ---- 早期遗留题补齐（第四批：0090 / 0093 / 0099 / 0102 / 0103 / 0107 / 0113 / 0118） ---- */
+int **subsetsWithDup(int *nums, int numsSize, int *returnSize, int **returnColumnSizes);
+char **restoreIpAddresses(char *s, int *returnSize);
+void recoverTree(struct TreeNode *root);
+int **levelOrder(struct TreeNode *root, int *returnSize, int **returnColumnSizes);
+int **zigzagLevelOrder(struct TreeNode *root, int *returnSize, int **returnColumnSizes);
+int **levelOrderBottom(struct TreeNode *root, int *returnSize, int **returnColumnSizes);
+int **pathSum(struct TreeNode *root, int targetSum, int *returnSize, int **returnColumnSizes);
+int **generate(int numRows, int *returnSize, int **returnColumnSizes);
 
 #endif
 
