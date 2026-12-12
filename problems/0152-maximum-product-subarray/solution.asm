@@ -1,5 +1,5 @@
 ; LeetCode 152. Maximum Product Subarray
-; int maxProduct(int *nums, int numsSize)
+; int maxProductSub(int *nums, int numsSize)
 ;
 ; 维护以当前位置结尾的最大/最小乘积；遇到负数先交换两者再更新。
 
@@ -7,8 +7,8 @@ default rel
 
 section .text
 
-global maxProduct
-maxProduct:
+global maxProductSub
+maxProductSub:
     mov     eax, [rdi]
     mov     r8d, eax
     mov     r9d, eax
