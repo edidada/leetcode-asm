@@ -8,15 +8,15 @@
 
 ## 当前进度
 
-截至 **2026-12-12**，已完成 **2018 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-12**，已完成 **2020 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
-> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1888 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
+> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1890 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
 
 ### GAS（AT&T 语法）分支进度
 
 `linux_gas` 分支额外维护 `gas/` 目录，用 GNU `as` 的 **AT&T 语法**实现同一批题目，由 `.github/workflows/gas-ci.yml` 在 Linux x86-64 上逐题汇编、链接并运行测试。
 
-截至 **2026-12-12**，`gas/` 已完成 **2018 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
+截至 **2026-12-12**，`gas/` 已完成 **2020 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
 
 | 批次 | 题号范围 | 题数 | CI |
 |------|----------|------|----|
@@ -52,7 +52,8 @@
 | 早期遗留补齐（NASM + GAS 同步·七） | 0049/0051/0068/0076/0085 | 5 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步·八） | 0090/0093/0099/0102/0103/0107/0113/0118 | 8 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步·九） | 0105/0106/0109/0114/0115 | 5 | 通过 |
-| **合计** |  | **2018** |  |
+| 早期遗留补齐（NASM + GAS 同步·十） | 0116/0117 | 2 | 通过 |
+| **合计** |  | **2020** |  |
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -189,7 +190,7 @@
 
 ### 早期遗留题补齐（NASM + GAS 同步）
 
-下面 59 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
+下面 61 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -233,6 +234,8 @@
 | 114 | [Flatten Binary Tree to Linked List](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) | 后序递归返回尾节点原地拼接 | O(n) | O(h) |
 | 115 | [Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/) | 一维 DP 倒序更新 `dp[j] += dp[j-1]` | O(n·m) | O(m) |
 | 118 | [Pascal's Triangle](https://leetcode.com/problems/pascals-triangle/) | 逐行 `malloc`，首尾 1 中间相邻和 | O(n²) | O(n²) |
+| 116 | [Populating Next Right Pointers in Each Node](https://leetcode.com/problems/populating-next-right-pointers-in-each-node/) | 分层 BFS + 同层 `next` 串联 | O(n) | O(n) |
+| 117 | [Populating Next Right Pointers in Each Node II](https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/) | 分层 BFS，子节点判空后入队 | O(n) | O(n) |
 
 每道题的目录中包含：
 
