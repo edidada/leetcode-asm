@@ -1,8 +1,8 @@
-name: GAS CI
+name: Linux GAS CI
 
 on:
   push:
-    branches: [linux_gas, main]
+    branches: [linux_gas]
     paths:
       - 'gas/**'
       - '.github/workflows/gas-ci.yml'
