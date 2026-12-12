@@ -80,7 +80,7 @@ qn_rec:
     imul    edx, eax, MAXN
     lea     rsi, [rel qn_sols]
     movsxd  rdx, edx
-    add     rsi, rdx
+    lea     rsi, [rsi + rdx*4]
     lea     rdi, [rel qn_path]
     xor     ecx, ecx
 .cp:
@@ -244,3 +244,4 @@ solveNQueens:
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits
+
