@@ -82,7 +82,7 @@ combinationSum3:
     movl    %ebp, (%r14)
     leaq    sizes216(%rip), %rax
     movq    %rax, (%r15)
-    leaq    comb216(%rip), %rax
+    leaq    rowp216(%rip), %rax
     addq    $8, %rsp
     popq    %r15
     popq    %r14
