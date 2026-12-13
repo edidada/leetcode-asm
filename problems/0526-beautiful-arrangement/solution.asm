@@ -47,10 +47,12 @@ dfs526:
     or      edx, eax
     push    rcx
     push    rsi
+    push    rdi
     mov     esi, edx
     lea     eax, [rdi + 1]
     mov     edi, eax
     call    dfs526
+    pop     rdi
     pop     rsi
     pop     rcx
 .nxt:

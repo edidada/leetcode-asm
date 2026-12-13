@@ -18,9 +18,9 @@ reshapeMatrix:
     push    r15
     sub     rsp, 56
 
-    mov     [rsp + 0], r8             ; r
+    mov     [rsp + 0], rcx            ; r（第 4 个参数）
     mov     [rsp + 8], rdi            ; nums
-    mov     [rsp + 24], rcx           ; c
+    mov     [rsp + 24], r8            ; c（第 5 个参数）
     mov     [rsp + 32], r9            ; returnSize
     mov     rax, [rsp + 104]          ; returnColumnSizes（7th arg）
     mov     [rsp + 40], rax
@@ -31,7 +31,7 @@ reshapeMatrix:
     mov     ecx, [rsp + 48]
     imul    eax, ecx                  ; 元素总数 n*m
     mov     [rsp + 16], rax
-    mov     ecx, r8d
+    mov     ecx, [rsp + 0]
     mov     edx, [rsp + 24]
     imul    ecx, edx                  ; r*c
 

@@ -97,7 +97,10 @@ longestPalindromeSubseq:
     dec     ebx
     jmp     .outer
 .done:
-    mov     eax, [r14]
+    mov     ecx, r13d
+    dec     ecx
+    movsxd  rcx, ecx
+    mov     eax, [r14 + rcx*4]
     pop     r15
     pop     r14
     pop     r13
