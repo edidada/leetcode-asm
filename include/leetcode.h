@@ -478,5 +478,16 @@ int maxProductSub(int *nums, int numsSize);
 int findMin(int *nums, int numsSize);
 int findMinII(int *nums, int numsSize);
 
+/* ---- 早期遗留题补齐（第九批：0149 - 0227） ---- */
+int maxPoints(int **points, int pointsSize, int *pointsColSize);
+int maximumGap(int *nums, int numsSize);
+int compareVersion(char *version1, char *version2);
+char *fractionToDecimal(int numerator, int denominator);
+char *largestNumber(int *nums, int numsSize);
+int *rightSideView(struct TreeNode *root, int *returnSize);
+int **combinationSum3(int k, int n, int *returnSize, int **returnColumnSizes);
+bool containsNearbyAlmostDuplicate(int *nums, int numsSize, int indexDiff, int valueDiff);
+int calculateII(char *s);
+
 #endif
 

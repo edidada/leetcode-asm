@@ -4,15 +4,16 @@
 
 ## 总览
 
-- 已完成：**2035 道**
+- 已完成：**2044 道**
 - 题号范围：1 - 4137
 - 最近更新：2026-12-12
-- 最近一次批量新增：14 道（0124 / 0128 / 0129 / 0130 / 0132 / 0134 / 0135 / 0142 / 0143 / 0147 / 0151 / 0152 / 0153 / 0154；NASM 与 GAS 双分支同步）
+- 最近一次批量新增：9 道（0149 / 0164 / 0165 / 0166 / 0179 / 0199 / 0216 / 0220 / 0227；NASM 与 GAS 双分支同步）
 
 ## 批次记录
 
 | 日期 | 新增 | 累计 | 说明 |
 |---|---|---|---|
+| 2026-12-12 | 9 | 2044 | 早期遗留缺口 0149 / 0164 / 0165 / 0166 / 0179 / 0199 / 0216 / 0220 / 0227（NASM 与 GAS 同步） |
 | 2026-12-12 | 14 | 2035 | 早期遗留缺口 0124 / 0128 / 0129 / 0130 / 0132 / 0134 / 0135 / 0142 / 0143 / 0147 / 0151 / 0152 / 0153 / 0154（NASM 与 GAS 同步） |
 | 2026-12-12 | 1 | 2021 | 早期遗留缺口 0095（NASM 与 GAS 同步） |
 | 2026-12-12 | 2 | 2020 | 早期遗留缺口 0116 / 0117（NASM 与 GAS 同步） |
@@ -56,7 +57,21 @@
 | 2026-12-09 | 19 | 1362 | 3823 - 3890 |
 | 2026-12-09 | 40 | 1343 | 3652 - 3819 |
 
-## 本批新增题目（14）
+## 本批新增题目（9）
+
+| 题号 | 标题 | 目录 |
+|---|---|---|
+| 149 | Max Points on a Line | `0149-max-points-on-a-line` |
+| 164 | Maximum Gap | `0164-maximum-gap` |
+| 165 | Compare Version Numbers | `0165-compare-version-numbers` |
+| 166 | Fraction to Recurring Decimal | `0166-fraction-to-recurring-decimal` |
+| 179 | Largest Number | `0179-largest-number` |
+| 199 | Binary Tree Right Side View | `0199-binary-tree-right-side-view` |
+| 216 | Combination Sum III | `0216-combination-sum-iii` |
+| 220 | Contains Duplicate III | `0220-contains-duplicate-iii` |
+| 227 | Basic Calculator II | `0227-basic-calculator-ii` |
+
+## 上一批新增题目（14）
 
 | 题号 | 标题 | 目录 |
 |---|---|---|
@@ -75,7 +90,7 @@
 | 153 | Find Minimum in Rotated Sorted Array | `0153-find-minimum-in-rotated-sorted-array` |
 | 154 | Find Minimum in Rotated Sorted Array II | `0154-find-minimum-in-rotated-sorted-array-ii` |
 
-## 上一批新增题目（1）
+## 更早一批新增题目（1）
 
 ## 上一批新增题目（2）
 

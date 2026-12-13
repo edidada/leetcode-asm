@@ -8,15 +8,15 @@
 
 ## 当前进度
 
-截至 **2026-12-12**，已完成 **2035 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-12**，已完成 **2044 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
-> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1905 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
+> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1914 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
 
 ### GAS（AT&T 语法）分支进度
 
 `linux_gas` 分支额外维护 `gas/` 目录，用 GNU `as` 的 **AT&T 语法**实现同一批题目，由 `.github/workflows/gas-ci.yml` 在 Linux x86-64 上逐题汇编、链接并运行测试。
 
-截至 **2026-12-12**，`gas/` 已完成 **2035 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
+截至 **2026-12-12**，`gas/` 已完成 **2044 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
 
 | 批次 | 题号范围 | 题数 | CI |
 |------|----------|------|----|
@@ -55,7 +55,8 @@
 | 早期遗留补齐（NASM + GAS 同步·十） | 0116/0117 | 2 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步·十一） | 0095 | 1 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步·十二） | 0124–0154 | 14 | 通过 |
-| **合计** |  | **2035** |  |
+| 早期遗留补齐（NASM + GAS 同步·十三） | 0149–0227 | 9 | 通过 |
+| **合计** |  | **2044** |  |
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -192,7 +193,7 @@
 
 ### 早期遗留题补齐（NASM + GAS 同步）
 
-下面 76 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
+下面 85 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -253,6 +254,15 @@
 | 152 | [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/) | 维护最大/最小结尾乘积，负数先交换 | O(n) | O(1) |
 | 153 | [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) | 二分：比较 mid 与 hi | O(log n) | O(1) |
 | 154 | [Find Minimum in Rotated Sorted Array II](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/) | 二分，相等时 hi-- | O(log n) | O(1) |
+| 149 | [Max Points on a Line](https://leetcode.com/problems/max-points-on-a-line/) | 枚举点对求方向，叉积判定共线 | O(n³) | O(1) |
+| 164 | [Maximum Gap](https://leetcode.com/problems/maximum-gap/) | 复制后 qsort，取相邻最大差 | O(n log n) | O(n) |
+| 165 | [Compare Version Numbers](https://leetcode.com/problems/compare-version-numbers/) | 逐段解析数字比较，缺段按 0 | O(n) | O(1) |
+| 166 | [Fraction to Recurring Decimal](https://leetcode.com/problems/fraction-to-recurring-decimal/) | 64 位长除法 + 余数哈希检测循环节 | O(len) | O(len) |
+| 179 | [Largest Number](https://leetcode.com/problems/largest-number/) | 转字符串后按 a+b 与 b+a 排序拼接 | O(n log n) | O(n) |
+| 199 | [Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/) | 层序 BFS，取每层最后一个 | O(n) | O(n) |
+| 216 | [Combination Sum III](https://leetcode.com/problems/combination-sum-iii/) | 枚举 1..9 的 512 个子集筛选 | O(2^9) | O(1) |
+| 220 | [Contains Duplicate III](https://leetcode.com/problems/contains-duplicate-iii/) | 滑窗暴力，64 位差值绝对值 | O(n*k) | O(1) |
+| 227 | [Basic Calculator II](https://leetcode.com/problems/basic-calculator-ii/) | term 累积乘除、result 累积加减 | O(n) | O(1) |
 
 每道题的目录中包含：
 
