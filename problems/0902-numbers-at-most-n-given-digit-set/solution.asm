@@ -1,6 +1,6 @@
 ; 902. Numbers At Most N Given Digit Set
 ; int atMostNGivenDigitSet(char **digits, int digitsSize, int n)
-; 逐位统计：短于 len(n) 的位直接累加 d^k，等长时按前缀是否可用累加并决定是否提前结束。
+; 短位数直接求和 m^k；同位数逐位统计小于当前位的数字个数乘以对应幂，全部命中再 +1。
 default rel
 section .bss
 align 32
@@ -23,41 +23,52 @@ atMostNGivenDigitSet:
     xor     ecx, ecx
 .dv:
     xor     edx, edx
-    mov     r8d, 10
-    div     r8d
+    mov     esi, 10
+    div     esi
     mov     [rbx + rcx*4], edx
     inc     ecx
     test    eax, eax
     jnz     .dv
     mov     r15d, ecx
+    xor     ecx, ecx
+    mov     edx, r15d
+    dec     edx
+.rv:
+    cmp     ecx, edx
+    jge     .rvd
+    mov     eax, [rbx + rcx*4]
+    mov     esi, [rbx + rdx*4]
+    mov     [rbx + rcx*4], esi
+    mov     [rbx + rdx*4], eax
+    inc     ecx
+    dec     edx
+    jmp     .rv
+.rvd:
     lea     rbp, [rel pw902]
     mov     qword [rbp], 1
-    movsxd  rax, r13d
+    movsxd  rdi, r13d
     mov     ecx, 1
 .pw:
     cmp     ecx, r15d
     jg      .pwd
-    mov     rdx, [rbp + rcx*8 - 8]
-    imul    rdx, rax
-    mov     [rbp + rcx*8], rdx
+    mov     rax, [rbp + rcx*8 - 8]
+    imul    rax, rdi
+    mov     [rbp + rcx*8], rax
     inc     ecx
     jmp     .pw
 .pwd:
     xor     r8d, r8d
     mov     ecx, 1
-    mov     edx, r15d
-    dec     edx
-.sm:
-    test    edx, edx
-    jle     .smd
+.sum:
+    cmp     ecx, r15d
+    jge     .sumd
     movsxd  rax, ecx
     add     r8, [rbp + rax*8]
     inc     ecx
-    dec     edx
-    jmp     .sm
-.smd:
+    jmp     .sum
+.sumd:
     xor     r9d, r9d
-.po:
+.pos:
     cmp     r9d, r15d
     jge     .plus
     mov     eax, r15d
@@ -65,49 +76,48 @@ atMostNGivenDigitSet:
     sub     eax, r9d
     movsxd  rax, eax
     mov     r10d, [rbx + rax*4]
-    xor     ecx, ecx
     xor     r11d, r11d
-.cn:
+    xor     ecx, ecx
+.cnt:
     cmp     ecx, r13d
-    jge     .cnd
+    jge     .cntd
     movsxd  rdx, ecx
     mov     rdx, [r12 + rdx*8]
     movzx   esi, byte [rdx]
+    sub     esi, 48
     cmp     esi, r10d
-    jge     .cnx
+    jge     .cntn
     inc     r11d
-.cnx:
+.cntn:
     inc     ecx
-    jmp     .cn
-.cnd:
+    jmp     .cnt
+.cntd:
     movsxd  rdx, r11d
-    mov     ecx, r15d
-    dec     ecx
-    sub     ecx, r9d
-    movsxd  rcx, ecx
-    imul    rdx, [rbp + rcx*8]
+    mov     eax, r15d
+    dec     eax
+    sub     eax, r9d
+    movsxd  rax, eax
+    imul    rdx, [rbp + rax*8]
     add     r8, rdx
     xor     ecx, ecx
 .in:
     cmp     ecx, r13d
-    jge     .inf
+    jge     .ret
     movsxd  rdx, ecx
     mov     rdx, [r12 + rdx*8]
     movzx   esi, byte [rdx]
+    sub     esi, 48
     cmp     esi, r10d
     je      .inx
     inc     ecx
     jmp     .in
 .inx:
     inc     r9d
-    jmp     .po
-.inf:
-    mov     rax, r8
-    jmp     .ret
+    jmp     .pos
 .plus:
     inc     r8
-    mov     rax, r8
 .ret:
+    mov     eax, r8d
     pop     r15
     pop     r14
     pop     r13

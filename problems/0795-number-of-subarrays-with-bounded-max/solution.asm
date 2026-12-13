@@ -9,22 +9,22 @@ numSubarrayBoundedMax:
     push    r12
     push    r13
     push    r14
-    sub     rsp, 8
+    push    r15
     mov     r12, rdi
     mov     r13d, esi
-    mov     r14d, edx
+    mov     r15d, edx
     mov     ebx, ecx
     mov     esi, ebx
     call    cnt795
     mov     r14d, eax
-    mov     eax, ebx
+    mov     eax, r15d
     sub     eax, 1
     mov     esi, eax
     call    cnt795
     mov     edx, eax
     mov     eax, r14d
     sub     eax, edx
-    add     rsp, 8
+    pop     r15
     pop     r14
     pop     r13
     pop     r12

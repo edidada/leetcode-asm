@@ -4,7 +4,7 @@
 default rel
 section .bss
 align 32
-df798: resd 100002
+brd798: resd 100004
 section .text
 global bestRotation
 bestRotation:
@@ -15,70 +15,65 @@ bestRotation:
     push    r14
     push    r15
     mov     r12, rdi
-    mov     r13d, esi
-    lea     rbx, [rel df798]
-    mov     ecx, r13d
-    inc     ecx
+    movsxd  r13, esi
+    lea     rbx, [rel brd798]
+    lea     rcx, [r13 + 1]
     xor     eax, eax
 .z:
     mov     [rbx + rcx*4 - 4], eax
-    dec     ecx
+    dec     rcx
     jnz     .z
     xor     r8d, r8d
-.wl:
-    cmp     r8d, r13d
-    jge     .wld
+.loop:
+    cmp     r8, r13
+    jge     .done
     movsxd  rax, r8d
-    mov     r9d, [r12 + rax*4]
-    cmp     r8d, r9d
+    movsxd  r9, dword [r12 + rax*4]
+    cmp     r8, r9
     jl      .second
-    mov     eax, r8d
-    sub     eax, r9d
-    mov     dword [rbx], 1
-    inc     eax
-    movsxd  rax, eax
-    mov     dword [rbx + rax*4], -1
+    add     dword [rbx], 1
+    mov     rcx, r8
+    sub     rcx, r9
+    inc     ecx
+    movsxd  rcx, ecx
+    dec     dword [rbx + rcx*4]
 .second:
-    mov     eax, r8d
-    inc     eax
-    cmp     eax, r13d
+    lea     rcx, [r8 + 1]
+    cmp     rcx, r13
     jge     .next
-    mov     ecx, r13d
-    add     ecx, r8d
-    sub     ecx, r9d
-    mov     edx, r13d
-    dec     edx
-    cmp     ecx, edx
-    jle     .r2
-    mov     ecx, edx
-.r2:
-    movsxd  rax, eax
-    mov     dword [rbx + rax*4], 1
-    mov     eax, ecx
-    inc     eax
-    movsxd  rax, eax
-    mov     dword [rbx + rax*4], -1
+    mov     rdx, r13
+    add     rdx, r8
+    sub     rdx, r9
+    lea     rax, [r13 - 1]
+    cmp     rdx, rax
+    jle     .r
+    mov     rdx, rax
+.r:
+    cmp     rcx, rdx
+    jg      .next
+    add     dword [rbx + rcx*4], 1
+    lea     rax, [rdx + 1]
+    dec     dword [rbx + rax*4]
 .next:
-    inc     r8d
-    jmp     .wl
-.wld:
+    inc     r8
+    jmp     .loop
+.done:
     xor     ecx, ecx
     xor     eax, eax
     xor     r9d, r9d
     mov     r10d, -1
 .ps:
-    cmp     ecx, r13d
-    jge     .psd
-    movsxd  rdx, ecx
-    add     eax, [rbx + rdx*4]
+    cmp     rcx, r13
+    jge     .ret
+    add     eax, dword [rbx + rcx*4]
     cmp     eax, r10d
     jle     .psn
     mov     r10d, eax
     mov     r9d, ecx
 .psn:
-    inc     ecx
+    inc     rcx
     jmp     .ps
-.psd:
+.ret:
     mov     eax, r9d
     pop     r15
     pop     r14

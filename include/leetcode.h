@@ -671,8 +671,8 @@ int minRefuelStops(int target, int startFuel, int **stations, int stationsSize, 
 int atMostNGivenDigitSet(char **digits, int digitsSize, int n);
 int numPermsDISequence(char *s);
 int snakesAndLadders(int **board, int boardSize, int *boardColSize);
+int minimumMalwareSpread(int **graph, int graphSize, int *graphColSize, int *initial, int initialSize);
 int minimizeMalwareSpread(int **graph, int graphSize, int *graphColSize, int *initial, int initialSize);
-int minimizeMalwareSpreadII(int **graph, int graphSize, int *graphColSize, int *initial, int initialSize);
 int *movesToStamp(char *stamp, char *target, int *returnSize);
 int removeStones(int **stones, int stonesSize, int *stonesColSize);
 int *distanceK(struct TreeNode *root, struct TreeNode *target, int k, int *returnSize);

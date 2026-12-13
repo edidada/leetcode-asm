@@ -1,12 +1,11 @@
 ; 909. Snakes and Ladders
-; int snakesAndLadders(int **board, int boardSize, int *boardColSize)
-; 先按蛇形编号把每格映射成"下一格"，再 BFS 求最少掷骰次数。
+; int snakesAndLadders(int **board, int boardSize)
+; BFS 1..n*n，每步投 1..6；蛇梯映射按 (r=(v-1)/n, pos=(v-1)%n, 奇数行 c=n-1-pos, 行 n-1-r) 取值。
 default rel
 section .bss
 align 32
-nxt909:  resd 401
-dist909: resd 401
-q909:    resd 401
+ds909: resd 1024
+q909:  resd 1024
 section .text
 global snakesAndLadders
 snakesAndLadders:
@@ -16,94 +15,88 @@ snakesAndLadders:
     push    r13
     push    r14
     push    r15
+    sub     rsp, 8
     mov     r12, rdi
     mov     r13d, esi
-    lea     rbx, [rel nxt909]
     mov     eax, r13d
     imul    eax, r13d
     mov     r14d, eax
-    mov     ecx, 1
-.cp:
+    lea     rbx, [rel ds909]
+    lea     rbp, [rel q909]
+    xor     ecx, ecx
+.z:
     cmp     ecx, r14d
-    jg      .cpd
-    mov     eax, ecx
+    jg      .zd
+    mov     dword [rbx + rcx*4], -1
+    inc     ecx
+    jmp     .z
+.zd:
+    mov     dword [rbx + 4], 0
+    mov     dword [rbp], 1
+    mov     r15, 1
+    xor     r8d, r8d
+.bfs:
+    cmp     r8, r15
+    jge     .none
+    movsxd  rax, r8d
+    mov     r9d, [rbp + rax*4]
+    inc     r8d
+    movsxd  rax, r9d
+    mov     r10d, [rbx + rax*4]
+    lea     r11d, [r10d + 1]
+    mov     ecx, 1
+.nb:
+    cmp     ecx, 6
+    jg      .bfs
+    lea     edx, [r9d + ecx]
+    cmp     edx, r14d
+    jg      .bfs
+    movsxd  rax, edx
+    cmp     dword [rbx + rax*4], -1
+    jne     .nb2
+    mov     r9d, edx
+    mov     eax, edx
     dec     eax
     xor     edx, edx
     div     r13d
-    mov     r8d, edx
-    test    eax, 1
-    jz      .even
-    mov     r9d, r13d
-    dec     r9d
-    sub     r9d, r8d
-    jmp     .havec
+    mov     edi, eax
+    mov     esi, edx
+    test    edi, 1
+    je      .even
+    mov     eax, r13d
+    dec     eax
+    sub     eax, esi
+    mov     esi, eax
 .even:
-    mov     r9d, r8d
-.havec:
-    mov     r10d, r13d
-    dec     r10d
-    sub     r10d, eax
-    movsxd  r10, r10d
-    mov     r11, [r12 + r10*8]
-    movsxd  r9, r9d
-    mov     eax, [r11 + r9*4]
+    mov     eax, r13d
+    dec     eax
+    sub     eax, edi
+    movsxd  rax, eax
+    mov     rax, [r12 + rax*8]
+    movsxd  rsi, esi
+    mov     eax, [rax + rsi*4]
+    mov     edx, r9d
     cmp     eax, -1
-    jne     .hasval
-    mov     eax, ecx
-.hasval:
-    movsxd  r8, ecx
-    mov     [rbx + r8*4], eax
-    inc     ecx
-    jmp     .cp
-.cpd:
-    lea     rbp, [rel dist909]
-    lea     r15, [rel q909]
-    mov     ecx, r14d
-    inc     ecx
-    mov     eax, -1
-.zd:
-    mov     [rbp + rcx*4 - 4], eax
-    dec     ecx
-    jnz     .zd
-    mov     dword [rbp + 4], 0
-    mov     dword [r15], 1
-    xor     r8d, r8d
-    mov     r9d, 1
-.bf:
-    cmp     r8d, r9d
-    jge     .bfd
-    movsxd  rax, r8d
-    mov     r10d, [r15 + rax*4]
-    inc     r8d
-    cmp     r10d, r14d
-    je      .bfd
-    movsxd  rax, r10d
-    mov     r11d, [rbp + rax*4]
-    mov     ecx, 1
-.st:
-    mov     esi, r10d
-    add     esi, ecx
-    cmp     esi, r14d
-    jg      .bf
-    movsxd  rax, esi
-    mov     esi, [rbx + rax*4]
-    movsxd  rdx, esi
-    cmp     dword [rbp + rdx*4], -1
-    jne     .stn
+    je      .nb3
+    mov     edx, eax
+.nb3:
+    movsxd  rax, edx
+    cmp     dword [rbx + rax*4], -1
+    jne     .nb2
+    mov     [rbx + rax*4], r11d
+    mov     [rbp + r15*4], edx
+    inc     r15
+    cmp     edx, r14d
+    jne     .nb2
     mov     eax, r11d
-    inc     eax
-    mov     [rbp + rdx*4], eax
-    movsxd  rax, r9d
-    mov     [r15 + rax*4], esi
-    inc     r9d
-.stn:
+    jmp     .ret
+.nb2:
     inc     ecx
-    cmp     ecx, 6
-    jle     .st
-    jmp     .bf
-.bfd:
-    movsxd  rax, r14d
-    mov     eax, [rbp + rax*4]
+    jmp     .nb
+.none:
+    mov     eax, -1
+.ret:
+    add     rsp, 8
     pop     r15
     pop     r14
     pop     r13
