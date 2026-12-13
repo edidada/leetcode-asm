@@ -15,7 +15,7 @@ findRotation:
     push    r14
     mov     r12, rdi                ; mat
     mov     r13d, esi               ; n
-    mov     r14, rdx                ; target
+    mov     r14, rcx                ; target
     xor     ebp, ebp                ; 已尝试次数
 .try:
     mov     rdi, r12

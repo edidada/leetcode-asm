@@ -13,6 +13,12 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_ASM_NASM_OBJECT_FORMAT elf64)
 set(CMAKE_ASM_NASM_FLAGS "${CMAKE_ASM_NASM_FLAGS} -Ox -Wall")
 
+# NASM 目标普遍使用绝对寻址的静态数据（重定位 R_X86_64_32S），
+# PIE 链接会直接失败，因此在 Linux 上关闭 PIE。
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    add_link_options(-no-pie)
+endif()
+
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
