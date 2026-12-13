@@ -30,9 +30,9 @@ maxAreaOfIsland:
     movsxd  rcx, eax
     mov     rsi, [rdi + rcx*8]
     movsxd  rcx, edx
-    cmp     byte [rsi + rcx], 1
+    cmp     dword [rsi + rcx*4], 1
     jne     .knext
-    mov     byte [rsi + rcx], 0
+    mov     dword [rsi + rcx*4], 0
     mov     [r15], r10d
     mov     r14d, 1
     xor     esi, esi
@@ -53,9 +53,9 @@ maxAreaOfIsland:
     movsxd  rcx, ecx
     mov     rcx, [rdi + rcx*8]
     movsxd  rax, r11d
-    cmp     byte [rcx + rax], 1
+    cmp     dword [rcx + rax*4], 1
     jne     .u1
-    mov     byte [rcx + rax], 0
+    mov     dword [rcx + rax*4], 0
     mov     ecx, r9d
     imul    ecx, r12d
     add     ecx, r11d
@@ -71,9 +71,9 @@ maxAreaOfIsland:
     movsxd  rcx, ecx
     mov     rcx, [rdi + rcx*8]
     movsxd  rax, r11d
-    cmp     byte [rcx + rax], 1
+    cmp     dword [rcx + rax*4], 1
     jne     .d1
-    mov     byte [rcx + rax], 0
+    mov     dword [rcx + rax*4], 0
     mov     ecx, r9d
     imul    ecx, r12d
     add     ecx, r11d
@@ -88,9 +88,9 @@ maxAreaOfIsland:
     movsxd  rax, r9d
     mov     rax, [rdi + rax*8]
     movsxd  rcx, ecx
-    cmp     byte [rax + rcx], 1
+    cmp     dword [rax + rcx*4], 1
     jne     .l1
-    mov     byte [rax + rcx], 0
+    mov     dword [rax + rcx*4], 0
     mov     ecx, r9d
     imul    ecx, r12d
     add     ecx, r11d
@@ -106,9 +106,9 @@ maxAreaOfIsland:
     movsxd  rax, r9d
     mov     rax, [rdi + rax*8]
     movsxd  rcx, ecx
-    cmp     byte [rax + rcx], 1
+    cmp     dword [rax + rcx*4], 1
     jne     .r1
-    mov     byte [rax + rcx], 0
+    mov     dword [rax + rcx*4], 0
     mov     ecx, r9d
     imul    ecx, r12d
     add     ecx, r11d
