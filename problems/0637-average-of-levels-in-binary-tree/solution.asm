@@ -23,7 +23,7 @@ averageOfLevels:
 
     mov     r12, rsi
     mov     qword [q637], rdi
-    mov     r13d, 1               ; 队首
+    xor     r13d, r13d            ; 队首
     mov     r14d, 1               ; 队尾
     xor     r15d, r15d            ; 层数
 

@@ -50,6 +50,7 @@ p395_rec:
     cmp     ebx, r13d
     jge     .cd
     movzx   eax, byte [r15 + rbx]
+    sub     eax, 'a'
     inc     dword [rsp + rax*4]
     inc     ebx
     jmp     .cl
@@ -74,17 +75,19 @@ p395_rec:
 .split:
     mov     dword [rsp + 104], 0
     mov     ebx, r12d
-    mov     r9d, r12d
+    mov     [rsp + 108], r12d
 .sl2:
+    mov     r9d, [rsp + 108]
     cmp     r9d, r13d
     jge     .tail
     movzx   eax, byte [r15 + r9]
+    sub     eax, 'a'
     mov     eax, [rsp + rax*4]
     test    eax, eax
     jz      .sep
     cmp     eax, r14d
     jl      .sep
-    inc     r9d
+    inc     dword [rsp + 108]
     jmp     .sl2
 .sep:
     cmp     r9d, ebx
@@ -98,7 +101,7 @@ p395_rec:
     mov     [rsp + 104], eax
 .adv:
     lea     ebx, [r9 + 1]
-    lea     r9d, [r9 + 1]
+    mov     [rsp + 108], ebx
     jmp     .sl2
 .tail:
     cmp     r13d, ebx

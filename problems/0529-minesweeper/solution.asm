@@ -1,7 +1,7 @@
 ; LeetCode 529. Minesweeper
 ; char **updateBoard(char **board, int boardSize, int *boardColSize,
-;                    char *click? 实际为 int *click, int clickSize,
-;                    int *returnSize, int **returnColumnSizes)
+;                    int *click, int clickSize, int *returnSize,
+;                    int **returnColumnSizes)
 ;
 ; 点中地雷直接翻成 X；否则统计周围雷数，为 0 时置 B 并递归展开邻居。
 
@@ -64,12 +64,13 @@ updateBoard:
 
 ; edi=r, esi=c
 p529_dfs:
+    push    rbp
     push    rbx
     push    r12
     push    r13
     push    r14
     push    r15
-    sub     rsp, 8
+    sub     rsp, 24
 
     mov     r15d, edi
     mov     ebx, esi
@@ -83,14 +84,16 @@ p529_dfs:
     jne     .out
 
     xor     r8d, r8d
-    mov     r9d, -1
+    mov     dword [rsp + 0], -1
 .dr:
-    cmp     r9d, 1
+    cmp     dword [rsp + 0], 1
     jg      .cdone
-    mov     r10d, -1
+    mov     dword [rsp + 4], -1
 .dc:
-    cmp     r10d, 1
+    cmp     dword [rsp + 4], 1
     jg      .dn
+    mov     r9d, [rsp + 0]
+    mov     r10d, [rsp + 4]
     test    r9d, r9d
     jnz     .chk
     test    r10d, r10d
@@ -112,10 +115,10 @@ p529_dfs:
     jne     .cn
     inc     r8d
 .cn:
-    inc     r10d
+    inc     dword [rsp + 4]
     jmp     .dc
 .dn:
-    inc     r9d
+    inc     dword [rsp + 0]
     jmp     .dr
 .cdone:
     mov     eax, r15d
@@ -127,14 +130,16 @@ p529_dfs:
     jmp     .out
 .blank:
     mov     byte [rdi + rbx], 'B'
-    mov     r9d, -1
+    mov     dword [rsp + 0], -1
 .er:
-    cmp     r9d, 1
+    cmp     dword [rsp + 0], 1
     jg      .out
-    mov     r10d, -1
+    mov     dword [rsp + 4], -1
 .ec:
-    cmp     r10d, 1
+    cmp     dword [rsp + 4], 1
     jg      .en
+    mov     r9d, [rsp + 0]
+    mov     r10d, [rsp + 4]
     test    r9d, r9d
     jnz     .echk
     test    r10d, r10d
@@ -153,18 +158,19 @@ p529_dfs:
     jge     .ecn
     call    p529_dfs
 .ecn:
-    inc     r10d
+    inc     dword [rsp + 4]
     jmp     .ec
 .en:
-    inc     r9d
+    inc     dword [rsp + 0]
     jmp     .er
 .out:
-    add     rsp, 8
+    add     rsp, 24
     pop     r15
     pop     r14
     pop     r13
     pop     r12
     pop     rbx
+    pop     rbp
     ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits

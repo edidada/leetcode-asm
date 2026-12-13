@@ -20,6 +20,7 @@ smallestGoodBase:
 
     ; 解析 n
     xor     eax, eax
+    xor     r15d, r15d
     mov     rbx, 0
 .pl:
     movzx   eax, byte [rdi + rbx]

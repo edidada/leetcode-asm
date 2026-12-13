@@ -39,19 +39,12 @@ findMinMoves:
     mov     eax, [rdi + rbx*4]
     sub     eax, r13d
     add     r14d, eax
-    ; need = ceil(|prefix| / (i+1))
-    mov     ecx, r14d
-    test    ecx, ecx
+    ; 跨界搬运下界 = |prefix|
+    mov     eax, r14d
+    test    eax, eax
     jns     .pos
-    neg     ecx
+    neg     eax
 .pos:
-    lea     edx, [rbx + 1]
-    mov     eax, ecx
-    add     eax, edx
-    dec     eax
-    xor     edx, edx
-    lea     ecx, [rbx + 1]
-    div     ecx
     cmp     eax, r15d
     jle     .single
     mov     r15d, eax

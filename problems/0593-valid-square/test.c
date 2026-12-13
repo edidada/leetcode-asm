@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdbool.h>
 #include "test_util.h"
 
 bool validSquare(int *p1, int p1Size, int *p2, int p2Size,

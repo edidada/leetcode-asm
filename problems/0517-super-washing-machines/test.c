@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdbool.h>
 #include "test_util.h"
 
 int findMinMoves(int *machines, int machinesSize);

@@ -77,8 +77,8 @@ p623_rec:
     call    malloc wrt ..plt
     mov     dword [rax], r13d
     mov     rcx, [rsp + 0]
-    mov     [rax + 8], rcx
-    mov     qword [rax + 16], 0
+    mov     qword [rax + 8], 0
+    mov     [rax + 16], rcx
     mov     [r12 + 16], rax
     jmp     .out
 .deeper:
