@@ -18,7 +18,7 @@ deleteNode450:
     jl      .left
     jg      .right
     ; 命中
-    mov     rax, [rbx]
+    mov     rax, [rbx + 8]
     test    rax, rax
     jz      .useright
     mov     rax, [rbx + 16]
@@ -27,7 +27,7 @@ deleteNode450:
     ; 找右子树最小结点
     mov     rcx, [rbx + 16]
 .findmin:
-    mov     rdx, [rcx]
+    mov     rdx, [rcx + 8]
     test    rdx, rdx
     jz      .gotmin
     mov     rcx, rdx
@@ -39,7 +39,7 @@ deleteNode450:
     mov     rdx, [rbx + 16]         ; parent
     mov     rcx, rdx                ; p
 .strip:
-    mov     rax, [rcx]
+    mov     rax, [rcx + 8]
     test    rax, rax
     jz      .delmin
     mov     rdx, rcx
@@ -52,18 +52,18 @@ deleteNode450:
     mov     [rbx + 16], rax
     jmp     .retroot
 .notroot:
-    mov     [rdx], rax
+    mov     [rdx + 8], rax
 .retroot:
     mov     rax, rbx
     jmp     .ep
 .useleft:
-    mov     rax, [rbx]
+    mov     rax, [rbx + 8]
     jmp     .ep
 .useright:
     mov     rax, [rbx + 16]
     jmp     .ep
 .left:
-    mov     rdi, [rbx]
+    mov     rdi, [rbx + 8]
     mov     esi, r12d
     call    deleteNode450
     mov     [rbx], rax

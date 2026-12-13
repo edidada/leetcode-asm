@@ -44,7 +44,7 @@ dfs464:
     mov     edx, r13d
     call    dfs464
     test    eax, eax
-    jz      .next
+    jnz     .next
 .win:
     mov     r14d, 1
     jmp     .store

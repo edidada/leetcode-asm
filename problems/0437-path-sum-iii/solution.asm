@@ -21,7 +21,7 @@ countDown437:
     jne     .nocount
     mov     r13d, 1
 .nocount:
-    mov     rdi, [rbx]
+    mov     rdi, [rbx + 8]
     mov     esi, r12d
     sub     esi, [rbx]
     call    countDown437
@@ -53,7 +53,7 @@ pathSum437:
     mov     esi, r12d
     call    countDown437
     add     r13d, eax
-    mov     rdi, [rbx]
+    mov     rdi, [rbx + 8]
     mov     esi, r12d
     call    pathSum437
     add     r13d, eax
