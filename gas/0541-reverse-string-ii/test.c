@@ -4,17 +4,22 @@ char *reverseStr(char *s, int k);
 
 int main(void)
 {
-    char b1[] = "abcdefg";
-    CHECK_STR_EQ(reverseStr(b1, 2), "bacdfeg");
-
-    char b2[] = "abcd";
-    CHECK_STR_EQ(reverseStr(b2, 2), "bacd");
-
-    char b3[] = "abc";
-    CHECK_STR_EQ(reverseStr(b3, 1), "abc");
-
-    char b4[] = "abcdef";
-    CHECK_STR_EQ(reverseStr(b4, 3), "cbadef");
+    {
+        char s[] = "abcdefg";
+        CHECK_STR_EQ(reverseStr(s, 2), "bacdfeg");
+    }
+    {
+        char s[] = "abcd";
+        CHECK_STR_EQ(reverseStr(s, 2), "bacd");
+    }
+    {
+        char s[] = "abc";
+        CHECK_STR_EQ(reverseStr(s, 5), "cba");
+    }
+    {
+        char s[] = "a";
+        CHECK_STR_EQ(reverseStr(s, 1), "a");
+    }
 
     puts("541. Reverse String II: OK");
     return 0;

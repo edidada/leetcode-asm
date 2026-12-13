@@ -1,45 +1,40 @@
 # LeetCode 551. Student Attendance Record I
 # bool checkRecord(char *s)
-# GAS (AT&T syntax) / System V AMD64 ABI
-# rdi = s, 返回值 al
-# 最多一个 'A'，且不能出现连续三个 'L'
 
-    .text
-    .globl  checkRecord
-    .type   checkRecord, @function
+	.text
+	.globl	checkRecord
+	.type	checkRecord, @function
 checkRecord:
-    xorl    %eax, %eax              # 'A' 计数
-    xorl    %ecx, %ecx              # 下标
-    xorl    %edx, %edx              # 连续 'L' 计数
-.Lcr_loop:
-    movb    (%rdi,%rcx), %r8b
-    testb   %r8b, %r8b
-    jz      .Lcr_true
-    cmpb    $65, %r8b               # 'A'
-    jne     .Lcr_not_absent
-    incl    %eax
-    cmpl    $1, %eax
-    jg      .Lcr_false
-    xorl    %edx, %edx
-    jmp     .Lcr_next
-.Lcr_not_absent:
-    cmpb    $76, %r8b               # 'L'
-    jne     .Lcr_reset_late
-    incl    %edx
-    cmpl    $3, %edx
-    jge     .Lcr_false
-    jmp     .Lcr_next
-.Lcr_reset_late:
-    xorl    %edx, %edx
-.Lcr_next:
-    incl    %ecx
-    jmp     .Lcr_loop
-.Lcr_true:
-    movl    $1, %eax
-    ret
-.Lcr_false:
-    xorl    %eax, %eax
-    ret
-    .size   checkRecord, .-checkRecord
-
-    .section .note.GNU-stack,"",@progbits
+	xorl	%eax, %eax
+	xorl	%ecx, %ecx
+	xorl	%edx, %edx
+.L551loop:
+	movsbl	(%rdi,%rdx), %r8d
+	testl	%r8d, %r8d
+	jz	.L551ok
+	cmpb	$65, %r8b
+	jne	.L551chkL
+	incl	%eax
+	cmpl	$1, %eax
+	jg	.L551no
+	xorl	%ecx, %ecx
+	jmp	.L551next
+.L551chkL:
+	cmpb	$76, %r8b
+	jne	.L551reset
+	incl	%ecx
+	cmpl	$3, %ecx
+	jge	.L551no
+	jmp	.L551next
+.L551reset:
+	xorl	%ecx, %ecx
+.L551next:
+	incl	%edx
+	jmp	.L551loop
+.L551ok:
+	movl	$1, %eax
+	ret
+.L551no:
+	xorl	%eax, %eax
+	ret
+	.size	checkRecord, .-checkRecord

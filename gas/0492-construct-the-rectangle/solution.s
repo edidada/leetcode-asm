@@ -1,54 +1,50 @@
 # LeetCode 492. Construct the Rectangle
 # int *constructRectangle(int area, int *returnSize)
-# GAS (AT&T syntax) / System V AMD64 ABI
-#
-# 从 floor(sqrt(area)) 向下找第一个能整除 area 的宽度 w，长度即 area/w。
 
-    .bss
-    .align  8
-res492:
-    .zero   8
-
-    .text
-    .globl  constructRectangle
-    .type   constructRectangle, @function
+	.text
+	.globl	constructRectangle
+	.type	constructRectangle, @function
 constructRectangle:
-    pushq   %rbx
-    pushq   %rbp
-    pushq   %r12
-    pushq   %r13
-    movl    %edi, %r12d
-    movq    %rsi, %r13
-    movl    $1, %ecx
-    movl    $1, %r8d
-.Lcr_loop:
-    movl    %ecx, %eax
-    imull   %ecx, %eax
-    cmpl    %r12d, %eax
-    jg      .Lcr_sq
-    movl    %ecx, %r8d
-    incl    %ecx
-    jmp     .Lcr_loop
-.Lcr_sq:
-.Lcr_dv:
-    movl    %r12d, %eax
-    xorl    %edx, %edx
-    divl    %r8d
-    testl   %edx, %edx
-    jz      .Lcr_found
-    decl    %r8d
-    jmp     .Lcr_dv
-.Lcr_found:
-    leaq    res492(%rip), %rcx
-    movl    %eax, (%rcx)
-    movl    %r8d, 4(%rcx)
-    movl    $2, (%r13)
-    leaq    res492(%rip), %rax
-    popq    %r13
-    popq    %r12
-    popq    %rbp
-    popq    %rbx
-    ret
-    .size   constructRectangle, .-constructRectangle
+	pushq	%rbx
+	pushq	%r12
+	pushq	%r13
+	pushq	%r14
+	subq	$8, %rsp
 
-    .section .note.GNU-stack,"",@progbits
+	movl	%edi, %r12d
+	movq	%rsi, %r13
+	movl	$1, %ebx
+.L492sq:
+	leaq	1(%rbx), %rax
+	imulq	%rax, %rax
+	movslq	%r12d, %rdx
+	cmpq	%rdx, %rax
+	jg	.L492chk
+	incq	%rbx
+	jmp	.L492sq
+.L492chk:
+	movl	%r12d, %eax
+	xorl	%edx, %edx
+	divl	%ebx
+	testl	%edx, %edx
+	jz	.L492ok
+	decq	%rbx
+	jmp	.L492chk
+.L492ok:
+	movl	$8, %edi
+	call	malloc@PLT
+	movq	%rax, %r14
+	movl	%r12d, %eax
+	xorl	%edx, %edx
+	divl	%ebx
+	movl	%eax, (%r14)
+	movl	%ebx, 4(%r14)
+	movl	$2, (%r13)
+	movq	%r14, %rax
+	addq	$8, %rsp
+	popq	%r14
+	popq	%r13
+	popq	%r12
+	popq	%rbx
+	ret
+	.size	constructRectangle, .-constructRectangle
