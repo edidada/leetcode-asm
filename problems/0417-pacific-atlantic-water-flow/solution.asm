@@ -125,11 +125,11 @@ pacificAtlantic:
     ; ---- 取交集并计数 ----
     mov     eax, dword [rel rows417]
     imul    eax, dword [rel cols417]
-    mov     r10d, eax                    ; total
+    mov     dword [rel total417], eax
     xor     r11d, r11d
     xor     ecx, ecx
 .cnt:
-    cmp     ecx, r10d
+    cmp     ecx, dword [rel total417]
     jge     .cnt_done
     lea     rdx, [rel pac417]
     cmp     byte [rdx + rcx], 0
@@ -160,7 +160,7 @@ pacificAtlantic:
     xor     ecx, ecx
     xor     r8d, r8d                     ; 输出下标
 .fill:
-    cmp     ecx, r10d
+    cmp     ecx, dword [rel total417]
     jge     .fill_done
     lea     rdx, [rel pac417]
     cmp     byte [rdx + rcx], 0
@@ -314,6 +314,7 @@ rows417:    resd 1
 cols417:    resd 1
 sp417:      resd 1
 cnt417:     resd 1
+total417:   resd 1
 tmpr417:    resd 1
 tmpc417:    resd 1
 
