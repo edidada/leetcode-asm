@@ -691,4 +691,19 @@ struct ListNode *addTwoNumbers(struct ListNode *l1, struct ListNode *l2);
 int pathSum437(struct TreeNode *root, int targetSum);
 struct TreeNode *deleteNode450(struct TreeNode *root, int key);
 int canIWin(int maxChoosableInteger, int desiredTotal);
+/* 第二十四批：0131 - 0637 */
+char ***partition(char *s, int *returnSize, int **returnColumnSizes);
+bool isAdditiveNumber(char *num);
+int longestSubstring(char *s, int k);
+bool makesquare(int *matchsticks, int matchsticksSize);
+char *smallestGoodBase(char *n);
+int findMinMoves(int *machines, int machinesSize);
+char **updateBoard(char **board, int boardSize, int *boardColSize,
+                   int *click, int clickSize, int *returnSize,
+                   int **returnColumnSizes);
+int leastBricks(int **wall, int wallSize, int *wallColSize);
+bool validSquare(int *p1, int p1Size, int *p2, int p2Size,
+                 int *p3, int p3Size, int *p4, int p4Size);
+struct TreeNode *addOneRow(struct TreeNode *root, int val, int depth);
+double *averageOfLevels(struct TreeNode *root, int *returnSize);
 #endif
