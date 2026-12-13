@@ -14,7 +14,7 @@ deleteNode450:
 	cmpl	%eax, %r12d
 	jl	.L450_left
 	jg	.L450_right
-	movq	(%rbx), %rax
+	movq	8(%rbx), %rax
 	testq	%rax, %rax
 	jz	.L450_useright
 	movq	16(%rbx), %rax
@@ -22,7 +22,7 @@ deleteNode450:
 	jz	.L450_useleft
 	movq	16(%rbx), %rcx
 .L450_findmin:
-	movq	(%rcx), %rdx
+	movq	8(%rcx), %rdx
 	testq	%rdx, %rdx
 	jz	.L450_gotmin
 	movq	%rdx, %rcx
@@ -33,7 +33,7 @@ deleteNode450:
 	movq	16(%rbx), %rdx
 	movq	%rdx, %rcx
 .L450_strip:
-	movq	(%rcx), %rax
+	movq	8(%rcx), %rax
 	testq	%rax, %rax
 	jz	.L450_delmin
 	movq	%rcx, %rdx
@@ -46,12 +46,12 @@ deleteNode450:
 	movq	%rax, 16(%rbx)
 	jmp	.L450_retroot
 .L450_notroot:
-	movq	%rax, (%rdx)
+	movq	%rax, 8(%rdx)
 .L450_retroot:
 	movq	%rbx, %rax
 	jmp	.L450_ep
 .L450_useleft:
-	movq	(%rbx), %rax
+	movq	8(%rbx), %rax
 	jmp	.L450_ep
 .L450_useright:
 	movq	16(%rbx), %rax

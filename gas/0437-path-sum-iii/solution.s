@@ -17,7 +17,7 @@
 	jne	.L437_nocount
 	movl	$1, %r13d
 .L437_nocount:
-	movq	(%rbx), %rdi
+	movq	8(%rbx), %rdi
 	movl	%r12d, %esi
 	subl	(%rbx), %esi
 	call	.L437_down
@@ -48,7 +48,7 @@ pathSum437:
 	movl	%r12d, %esi
 	call	.L437_down
 	addl	%eax, %r13d
-	movq	(%rbx), %rdi
+	movq	8(%rbx), %rdi
 	movl	%r12d, %esi
 	call	pathSum437
 	addl	%eax, %r13d
