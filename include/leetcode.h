@@ -620,4 +620,8 @@ char *optimalDivision(int *nums, int numsSize);
 int arrayNesting(int *nums, int numsSize);
 bool checkInclusion(char *s1, char *s2);
 int triangleNumber(int *nums, int numsSize);
+/* 第十七批：0148 - 0695 */
+struct ListNode *sortList(struct ListNode *head);
+int superPow(int a, int *b, int bSize);
+char *decodeString(char *s);
 #endif
