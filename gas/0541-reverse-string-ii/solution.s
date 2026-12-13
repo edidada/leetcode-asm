@@ -1,51 +1,61 @@
 # LeetCode 541. Reverse String II
 # char *reverseStr(char *s, int k)
-# GAS (AT&T syntax) / System V AMD64 ABI
-# rdi = s, esi = k, 返回值 rax
-# 以 2k 为块原地反转每块前 min(k, 剩余长度) 个字符
 
-    .text
-    .globl  reverseStr
-    .type   reverseStr, @function
+	.text
+	.globl	reverseStr
+	.type	reverseStr, @function
 reverseStr:
-    xorl    %eax, %eax
-.Lrs2_slen:
-    cmpb    $0, (%rdi,%rax)
-    je      .Lrs2_got
-    incl    %eax
-    jmp     .Lrs2_slen
-.Lrs2_got:
-    movl    %eax, %r8d              # 串长
-    xorl    %r9d, %r9d              # 块起点
-.Lrs2_outer:
-    cmpl    %r8d, %r9d
-    jge     .Lrs2_done
-    movl    %r9d, %r10d
-    addl    %esi, %r10d
-    cmpl    %r8d, %r10d
-    jle     .Lrs2_have_end
-    movl    %r8d, %r10d
-.Lrs2_have_end:
-    movl    %r9d, %r11d
-    decl    %r10d
-.Lrs2_rev:
-    cmpl    %r10d, %r11d
-    jge     .Lrs2_next_block
-    movb    (%rdi,%r11), %al
-    movb    (%rdi,%r10), %dl
-    movb    %dl, (%rdi,%r11)
-    movb    %al, (%rdi,%r10)
-    incl    %r11d
-    decl    %r10d
-    jmp     .Lrs2_rev
-.Lrs2_next_block:
-    movl    %esi, %eax
-    shll    $1, %eax
-    addl    %eax, %r9d
-    jmp     .Lrs2_outer
-.Lrs2_done:
-    movq    %rdi, %rax
-    ret
-    .size   reverseStr, .-reverseStr
+	pushq	%rbx
+	pushq	%rbp
+	pushq	%r12
+	pushq	%r13
+	pushq	%r14
+	pushq	%r15
 
-    .section .note.GNU-stack,"",@progbits
+	movq	%rdi, %r12
+	movl	%esi, %r13d
+	xorl	%r14d, %r14d
+.L541slen:
+	cmpb	$0, (%r12,%r14)
+	je	.L541slend
+	incl	%r14d
+	jmp	.L541slen
+.L541slend:
+	xorl	%ebp, %ebp
+.L541block:
+	cmpl	%r14d, %ebp
+	jge	.L541done
+	movl	%ebp, %r8d
+	leal	-1(%rbp,%r13), %r9d
+	cmpl	%r14d, %r9d
+	jl	.L541rok
+	movl	%r14d, %r9d
+	decl	%r9d
+.L541rok:
+.L541swap:
+	cmpl	%r9d, %r8d
+	jge	.L541swd
+	movslq	%r8d, %rax
+	movslq	%r9d, %rcx
+	movb	(%r12,%rax), %dl
+	movb	(%r12,%rcx), %r10b
+	movb	%r10b, (%r12,%rax)
+	movb	%dl, (%r12,%rcx)
+	incl	%r8d
+	decl	%r9d
+	jmp	.L541swap
+.L541swd:
+	movl	%r13d, %eax
+	addl	%eax, %eax
+	addl	%eax, %ebp
+	jmp	.L541block
+.L541done:
+	movq	%r12, %rax
+	popq	%r15
+	popq	%r14
+	popq	%r13
+	popq	%r12
+	popq	%rbp
+	popq	%rbx
+	ret
+	.size	reverseStr, .-reverseStr

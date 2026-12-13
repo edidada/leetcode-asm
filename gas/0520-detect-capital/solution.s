@@ -1,45 +1,41 @@
 # LeetCode 520. Detect Capital
 # bool detectCapitalUse(char *word)
-# GAS (AT&T syntax) / System V AMD64 ABI
-#
-# 统计大写字母个数，合法情况只有三种：全大写、全小写、仅首字母大写。
 
-    .text
-    .globl  detectCapitalUse
-    .type   detectCapitalUse, @function
+	.text
+	.globl	detectCapitalUse
+	.type	detectCapitalUse, @function
 detectCapitalUse:
-    xorl    %ecx, %ecx
-    xorl    %edx, %edx
-.Ldc_loop:
-    movzbl  (%rdi,%rdx), %eax
-    testb   %al, %al
-    jz      .Ldc_done
-    incl    %edx
-    cmpb    $65, %al
-    jb      .Ldc_next
-    cmpb    $90, %al
-    ja      .Ldc_next
-    incl    %ecx
-.Ldc_next:
-    jmp     .Ldc_loop
-.Ldc_done:
-    testl   %ecx, %ecx
-    jz      .Ldc_yes
-    cmpl    %edx, %ecx
-    je      .Ldc_yes
-    cmpl    $1, %ecx
-    jne     .Ldc_no
-    movzbl  (%rdi), %eax
-    cmpb    $65, %al
-    jb      .Ldc_no
-    cmpb    $90, %al
-    ja      .Ldc_no
-.Ldc_yes:
-    movl    $1, %eax
-    ret
-.Ldc_no:
-    xorl    %eax, %eax
-    ret
-    .size   detectCapitalUse, .-detectCapitalUse
-
-    .section .note.GNU-stack,"",@progbits
+	xorl	%eax, %eax
+	xorl	%ecx, %ecx
+	xorl	%r8d, %r8d
+.L520loop:
+	movsbl	(%rdi,%rcx), %edx
+	testl	%edx, %edx
+	jz	.L520done
+	cmpb	$65, %dl
+	jb	.L520next
+	cmpb	$90, %dl
+	ja	.L520next
+	incl	%eax
+	testl	%ecx, %ecx
+	jnz	.L520next
+	movl	$1, %r8d
+.L520next:
+	incl	%ecx
+	jmp	.L520loop
+.L520done:
+	testl	%eax, %eax
+	jz	.L520yes
+	cmpl	%ecx, %eax
+	je	.L520yes
+	cmpl	$1, %eax
+	jne	.L520no
+	testl	%r8d, %r8d
+	jz	.L520no
+.L520yes:
+	movl	$1, %eax
+	ret
+.L520no:
+	xorl	%eax, %eax
+	ret
+	.size	detectCapitalUse, .-detectCapitalUse
