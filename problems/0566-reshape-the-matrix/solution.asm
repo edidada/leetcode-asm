@@ -16,13 +16,13 @@ reshapeMatrix:
     push    r13
     push    r14
     push    r15
-    sub     rsp, 56
+    sub     rsp, 64
 
     mov     [rsp + 0], rcx            ; r（第 4 个参数）
     mov     [rsp + 8], rdi            ; nums
     mov     [rsp + 24], r8            ; c（第 5 个参数）
     mov     [rsp + 32], r9            ; returnSize
-    mov     rax, [rsp + 104]          ; returnColumnSizes（7th arg）
+    mov     rax, [rsp + 112]          ; returnColumnSizes（7th arg）
     mov     [rsp + 40], rax
     mov     eax, [rdx]                ; m = numsColSize[0]
     mov     [rsp + 48], rax
@@ -104,7 +104,7 @@ reshapeMatrix:
     mov     qword [rdi], 0
     xor     eax, eax
 .done:
-    add     rsp, 56
+    add     rsp, 64
     pop     r15
     pop     r14
     pop     r13
