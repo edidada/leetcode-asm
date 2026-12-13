@@ -8,10 +8,10 @@ findShortestSubArray:
 	leaq	first697(%rip), %rbx
 	leaq	cnt697(%rip), %r12
 	leaq	last697(%rip), %r13
-	movl	$50000, %ecx
+	movl	$49999, %ecx
 .L697init:
-	decl	%ecx
 	movl	$-1, (%rbx,%rcx,4)
+	decl	%ecx
 	jns	.L697init
 	xorl	%ecx, %ecx
 .L697scan:
