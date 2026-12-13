@@ -13,28 +13,28 @@ global firstBadVersion
 firstBadVersion:
     push    r12
     push    r13
-    sub     rsp, 8
+    push    r14
     mov     r12d, 1
     mov     r13d, edi
 .loop:
     cmp     r12d, r13d
     jge     .done
-    mov     r8d, r13d
-    sub     r8d, r12d
-    shr     r8d, 1
-    add     r8d, r12d
-    mov     edi, r8d
+    mov     r14d, r13d
+    sub     r14d, r12d
+    shr     r14d, 1
+    add     r14d, r12d
+    mov     edi, r14d
     call    isBadVersion wrt ..plt
     test    eax, eax
     jz      .good
-    mov     r13d, r8d
+    mov     r13d, r14d
     jmp     .loop
 .good:
-    lea     r12d, [r8 + 1]
+    lea     r12d, [r14 + 1]
     jmp     .loop
 .done:
     mov     eax, r12d
-    add     rsp, 8
+    pop     r14
     pop     r13
     pop     r12
     ret
