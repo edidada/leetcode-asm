@@ -635,4 +635,11 @@ int **findSubsequences(int *nums, int numsSize, int *returnSize, int **returnCol
 int nextGreaterElement3(int n);
 int findPaths(int m, int n, int maxMove, int startRow, int startColumn);int findIntegers(int n);
 int leastInterval(char *tasks, int tasksSize, int n);
+
+/* 第十七批续：0646 - 0695 */
+int findLongestChain(int **pairs, int pairsSize, int *pairsColSize);
+int countSubstrings(char *s);
+int minSteps(int n);
+int findNumberOfLIS(int *nums, int numsSize);
+int maxAreaOfIsland(int **grid, int gridSize, int *gridColSize);
 #endif
