@@ -52,6 +52,7 @@ maxAreaOfIsland:
 	movl	%r9d, %ecx
 	imull	%r12d, %ecx
 	addl	%r11d, %ecx
+	subl	%r12d, %ecx
 	movslq	%r14d, %rax
 	movl	%ecx, (%r15,%rax,4)
 	incl	%r14d
@@ -69,6 +70,7 @@ maxAreaOfIsland:
 	movl	%r9d, %ecx
 	imull	%r12d, %ecx
 	addl	%r11d, %ecx
+	addl	%r12d, %ecx
 	movslq	%r14d, %rax
 	movl	%ecx, (%r15,%rax,4)
 	incl	%r14d
