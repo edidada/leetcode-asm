@@ -9,7 +9,7 @@
 	pushq	%r13
 	pushq	%r14
 	pushq	%r15
-	subq	$120, %rsp
+	subq	$128, %rsp
 	movq	%rdi, %r12
 	movl	%esi, %r13d
 	movl	%edx, %r14d
@@ -38,6 +38,24 @@
 	incl	%ecx
 	jmp	.L395_c
 .L395_cd:
+	xorl	%ecx, %ecx
+.L395_chk:
+	cmpl	$26, %ecx
+	jge	.L395_allgood
+	movslq	%ecx, %rax
+	movl	(%rsp,%rax,4), %edx
+	testl	%edx, %edx
+	jz	.L395_chkn
+	cmpl	%r15d, %edx
+	jl	.L395_split
+.L395_chkn:
+	incl	%ecx
+	jmp	.L395_chk
+.L395_allgood:
+	movl	%r14d, %eax
+	subl	%r13d, %eax
+	jmp	.L395_ret
+.L395_split:
 	movl	%r13d, %eax
 	movl	%eax, 104(%rsp)
 	movl	%r13d, %ecx
@@ -82,7 +100,7 @@
 	movl	%eax, %ebx
 .L395_ret:
 	movl	%ebx, %eax
-	addq	$120, %rsp
+	addq	$128, %rsp
 	popq	%r15
 	popq	%r14
 	popq	%r13

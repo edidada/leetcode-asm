@@ -37,6 +37,7 @@ findMinMoves:
 	jge	.L517_ld
 	movslq	(%r13,%rcx,4), %rax
 	addq	%rax, %rbx
+	subq	%r15, %rbx
 	movq	%rbx, %rdx
 	testq	%rdx, %rdx
 	jns	.L517_p
