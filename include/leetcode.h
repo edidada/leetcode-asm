@@ -650,4 +650,13 @@ int longestUnivaluePath(struct TreeNode *root);
 int countBinarySubstrings(char *s);
 int findShortestSubArray(int *nums, int numsSize);
 struct TreeNode *searchBST(struct TreeNode *root, int val);
+
+/* 第十八批：0739 - 0866 */
+int *dailyTemperatures(int *temperatures, int temperaturesSize, int *returnSize);
+int minimumLengthEncoding(char **words, int wordsSize);
+int numFactoredBinaryTrees(int *arr, int arrSize);
+int largestOverlap(int **img1, int img1Size, int *img1ColSize,
+                   int **img2, int img2Size, int *img2ColSize);
+int carFleet(int target, int *position, int positionSize, int *speed, int speedSize);
+int primePalindrome(int n);
 #endif
