@@ -23,9 +23,9 @@ maxAreaOfIsland:
 	movslq	%eax, %rcx
 	movq	(%rdi,%rcx,8), %rsi
 	movslq	%edx, %rcx
-	cmpb	$1, (%rsi,%rcx)
+	cmpl	$1, (%rsi,%rcx,4)
 	jne	.L695knext
-	movb	$0, (%rsi,%rcx)
+	movl	$0, (%rsi,%rcx,4)
 	movl	%r10d, (%r15)
 	movl	$1, %r14d
 	xorl	%esi, %esi
@@ -46,12 +46,13 @@ maxAreaOfIsland:
 	movslq	%ecx, %rcx
 	movq	(%rdi,%rcx,8), %rcx
 	movslq	%r11d, %rax
-	cmpb	$1, (%rcx,%rax)
+	cmpl	$1, (%rcx,%rax,4)
 	jne	.L695u1
-	movb	$0, (%rcx,%rax)
+	movl	$0, (%rcx,%rax,4)
 	movl	%r9d, %ecx
 	imull	%r12d, %ecx
 	addl	%r11d, %ecx
+	subl	%r12d, %ecx
 	movslq	%r14d, %rax
 	movl	%ecx, (%r15,%rax,4)
 	incl	%r14d
@@ -63,12 +64,13 @@ maxAreaOfIsland:
 	movslq	%ecx, %rcx
 	movq	(%rdi,%rcx,8), %rcx
 	movslq	%r11d, %rax
-	cmpb	$1, (%rcx,%rax)
+	cmpl	$1, (%rcx,%rax,4)
 	jne	.L695d1
-	movb	$0, (%rcx,%rax)
+	movl	$0, (%rcx,%rax,4)
 	movl	%r9d, %ecx
 	imull	%r12d, %ecx
 	addl	%r11d, %ecx
+	addl	%r12d, %ecx
 	movslq	%r14d, %rax
 	movl	%ecx, (%r15,%rax,4)
 	incl	%r14d
@@ -79,9 +81,9 @@ maxAreaOfIsland:
 	movslq	%r9d, %rax
 	movq	(%rdi,%rax,8), %rax
 	movslq	%ecx, %rcx
-	cmpb	$1, (%rax,%rcx)
+	cmpl	$1, (%rax,%rcx,4)
 	jne	.L695l1
-	movb	$0, (%rax,%rcx)
+	movl	$0, (%rax,%rcx,4)
 	movl	%r9d, %ecx
 	imull	%r12d, %ecx
 	addl	%r11d, %ecx
@@ -97,9 +99,9 @@ maxAreaOfIsland:
 	movslq	%r9d, %rax
 	movq	(%rdi,%rax,8), %rax
 	movslq	%ecx, %rcx
-	cmpb	$1, (%rax,%rcx)
+	cmpl	$1, (%rax,%rcx,4)
 	jne	.L695r1
-	movb	$0, (%rax,%rcx)
+	movl	$0, (%rax,%rcx,4)
 	movl	%r9d, %ecx
 	imull	%r12d, %ecx
 	addl	%r11d, %ecx
