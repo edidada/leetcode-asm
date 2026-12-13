@@ -18,7 +18,7 @@ int main(void)
         CHECK_EQ_INT(n, 5);
         long long s = 0;
         for (int i = 0; i < n; ++i) s += r[i];
-        CHECK_EQ_INT(s, -34);
+        CHECK_EQ_INT(s, -58);
     }
     {
         int n = 0;

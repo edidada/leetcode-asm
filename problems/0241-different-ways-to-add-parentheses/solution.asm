@@ -1,8 +1,6 @@
-; 241. Different Ways to Add Parentheses -- 分治，每个结点 malloc 自己的结果数组
+; 241. Different Ways to Add Parentheses
 default rel
 extern malloc
-extern realloc
-extern free
 section .text
 
 ; rec241(e=rdi, lo=esi, hi=edx, cnt=rcx) -> int*
@@ -13,66 +11,22 @@ rec241:
     push    r13
     push    r14
     push    r15
-    sub     rsp, 72
+    sub     rsp, 56
 
     mov     r12, rdi
     mov     r13d, esi
     mov     r14d, edx
     mov     r15, rcx
 
-    mov     ebx, r13d
-    xor     ebp, ebp
-.scan:
-    cmp     ebx, r14d
-    jg      .scand
-    movsxd  rax, ebx
-    movzx   eax, byte [r12 + rax]
-    cmp     al, '+'
-    je      .has
-    cmp     al, '-'
-    je      .has
-    cmp     al, '*'
-    jne     .sn
-.has:
-    mov     ebp, 1
-    jmp     .scand
-.sn:
-    inc     ebx
-    jmp     .scan
-.scand:
-    test    ebp, ebp
-    jnz     .split
-
-    xor     eax, eax
-    mov     ebx, r13d
-.pnum:
-    cmp     ebx, r14d
-    jg      .pnumd
-    imul    eax, eax, 10
-    movsxd  rdx, ebx
-    movzx   edx, byte [r12 + rdx]
-    sub     edx, 48
-    add     eax, edx
-    inc     ebx
-    jmp     .pnum
-.pnumd:
-    mov     [rsp + 64], eax
-    mov     edi, 4
+    mov     edi, 16384
     call    malloc wrt ..plt
-    mov     edx, [rsp + 64]
-    mov     [rax], edx
-    mov     dword [r15], 1
-    jmp     .ret
-
-.split:
-    mov     qword [rsp + 0], 0
-    mov     dword [rsp + 48], 0
-    mov     [rsp + 8], r13d
-    xor     ebx, ebx
-.outer:
-    mov     eax, [rsp + 8]
+    mov     rbx, rax
+    xor     ebp, ebp
+    mov     [rsp + 0], r13d
+.loop:
+    mov     eax, [rsp + 0]
     cmp     eax, r14d
-    jg      .outerd
+    jg      .endloop
     cdqe
     movzx   ecx, byte [r12 + rax]
     cmp     cl, '+'
@@ -80,53 +34,40 @@ rec241:
     cmp     cl, '-'
     je      .op
     cmp     cl, '*'
-    jne     .onx
+    je      .op
+    inc     dword [rsp + 0]
+    jmp     .loop
 .op:
-    mov     [rsp + 56], rcx
+    mov     [rsp + 40], rcx
     mov     rdi, r12
     mov     esi, r13d
-    mov     edx, [rsp + 8]
+    mov     edx, [rsp + 0]
     dec     edx
+    lea     rcx, [rsp + 8]
+    call    rec241
+    mov     [rsp + 24], rax
+    mov     rdi, r12
+    mov     esi, [rsp + 0]
+    inc     esi
+    mov     edx, r14d
     lea     rcx, [rsp + 16]
     call    rec241
     mov     [rsp + 32], rax
-    mov     rdi, r12
-    mov     esi, [rsp + 8]
-    inc     esi
-    mov     edx, r14d
-    lea     rcx, [rsp + 24]
-    call    rec241
-    mov     [rsp + 40], rax
-
-    mov     eax, [rsp + 16]
-    imul    eax, [rsp + 24]
-    add     eax, [rsp + 48]
-    movsxd  rsi, eax
-    cmp     rsi, [rsp + 0]
-    jle     .havecap
-    lea     edx, [rax*2 + 8]
-    mov     [rsp + 0], rdx
-    mov     rdi, rbx
-    movsxd  rsi, edx
-    shl     rsi, 2
-    call    realloc wrt ..plt
-    mov     rbx, rax
-.havecap:
     xor     r8d, r8d
 .la:
-    cmp     r8d, [rsp + 16]
+    cmp     r8d, [rsp + 8]
     jge     .lan
-    mov     r10, [rsp + 32]
+    mov     r10, [rsp + 24]
     movsxd  rax, r8d
     mov     eax, [r10 + rax*4]
     xor     r9d, r9d
 .lb:
-    cmp     r9d, [rsp + 24]
+    cmp     r9d, [rsp + 16]
     jge     .lbn
-    mov     r11, [rsp + 40]
+    mov     r11, [rsp + 32]
     movsxd  rdx, r9d
     mov     edx, [r11 + rdx*4]
-    mov     rsi, [rsp + 56]
+    mov     rsi, [rsp + 40]
     cmp     sil, '+'
     je      .addv
     cmp     sil, '-'
@@ -139,30 +80,39 @@ rec241:
 .subv:
     sub     eax, edx
 .st:
-    mov     ecx, [rsp + 48]
-    movsxd  rdi, ecx
+    movsxd  rdi, ebp
     mov     [rbx + rdi*4], eax
-    inc     ecx
-    mov     [rsp + 48], ecx
+    inc     ebp
     inc     r9d
     jmp     .lb
 .lbn:
     inc     r8d
     jmp     .la
 .lan:
-    mov     rdi, [rsp + 32]
-    call    free wrt ..plt
-    mov     rdi, [rsp + 40]
-    call    free wrt ..plt
-.onx:
-    inc     dword [rsp + 8]
-    jmp     .outer
-.outerd:
-    mov     eax, [rsp + 48]
-    mov     [r15], eax
+    inc     dword [rsp + 0]
+    jmp     .loop
+.endloop:
+    test    ebp, ebp
+    jnz     .store
+    xor     eax, eax
+    mov     ecx, r13d
+.pn:
+    cmp     ecx, r14d
+    jg      .pnd
+    imul    eax, eax, 10
+    movsxd  rdx, ecx
+    movzx   edx, byte [r12 + rdx]
+    sub     edx, 48
+    add     eax, edx
+    inc     ecx
+    jmp     .pn
+.pnd:
+    mov     [rbx], eax
+    mov     ebp, 1
+.store:
+    mov     [r15], ebp
     mov     rax, rbx
-.ret:
-    add     rsp, 72
+    add     rsp, 56
     pop     r15
     pop     r14
     pop     r13
