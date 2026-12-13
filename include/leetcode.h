@@ -671,8 +671,8 @@ int minRefuelStops(int target, int startFuel, int **stations, int stationsSize, 
 int atMostNGivenDigitSet(char **digits, int digitsSize, int n);
 int numPermsDISequence(char *s);
 int snakesAndLadders(int **board, int boardSize, int *boardColSize);
+int minimumMalwareSpread(int **graph, int graphSize, int *graphColSize, int *initial, int initialSize);
 int minimizeMalwareSpread(int **graph, int graphSize, int *graphColSize, int *initial, int initialSize);
-int minimizeMalwareSpreadII(int **graph, int graphSize, int *graphColSize, int *initial, int initialSize);
 int *movesToStamp(char *stamp, char *target, int *returnSize);
 int removeStones(int **stones, int stonesSize, int *stonesColSize);
 int *distanceK(struct TreeNode *root, struct TreeNode *target, int k, int *returnSize);
@@ -684,4 +684,11 @@ int *kthSmallestPrimeFraction(int *arr, int arrSize, int k, int *returnSize);
 int bestRotation(int *nums, int numsSize);
 int numSimilarGroups(char **strs, int strsSize);
 int numSubarrayBoundedMax(int *nums, int numsSize, int left, int right);
+/* 第十九批：0433 - 0464 */
+int minMutation(char *startGene, char *endGene, char **bank, int bankSize);
+int *findAnagrams(char *s, char *p, int *returnSize);
+struct ListNode *addTwoNumbers(struct ListNode *l1, struct ListNode *l2);
+int pathSum437(struct TreeNode *root, int targetSum);
+struct TreeNode *deleteNode450(struct TreeNode *root, int key);
+int canIWin(int maxChoosableInteger, int desiredTotal);
 #endif
