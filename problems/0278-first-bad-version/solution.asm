@@ -25,7 +25,7 @@ firstBadVersion:
     add     r14d, r12d
     mov     edi, r14d
     call    isBadVersion wrt ..plt
-    test    eax, eax
+    test    al, al
     jz      .good
     mov     r13d, r14d
     jmp     .loop
