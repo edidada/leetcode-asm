@@ -4,7 +4,7 @@
 int main(void)
 {
     int a1[] = {5, 4, 0, 3, 1, 2};
-    CHECK_EQ_INT(arrayNesting(a1, 6), 4);
+    CHECK_EQ_INT(arrayNesting(a1, 6), 3);
 
     int a2[] = {0, 1, 2};
     CHECK_EQ_INT(arrayNesting(a2, 3), 1);
