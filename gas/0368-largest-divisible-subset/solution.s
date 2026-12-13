@@ -59,8 +59,7 @@ largestDivisibleSubset:
 	cmpl	(%r15,%rax,4), %edx
 	jle	.L368nextj
 	movl	%edx, (%r15,%rax,4)
-	movslq	%r11d, %rax
-	movl	%eax, (%rbx,%rcx,4)
+	movl	%r11d, (%rbx,%rax,4)
 .L368nextj:
 	incl	%r11d
 	jmp	.L368inner
@@ -86,11 +85,8 @@ largestDivisibleSubset:
 	movslq	%r8d, %rax
 	movl	(%r15,%rax,4), %ecx
 	movl	%ecx, (%r14)
-	movslq	%ecx, %rdi
-	shlq	$2, %rdi
-	call	malloc@PLT
-	movq	%rax, %r9
-	movl	(%r14), %r10d
+	leaq	out368(%rip), %r9
+	movl	%ecx, %r10d
 	decl	%r10d
 	movl	%r8d, %r11d
 .L368fill:
@@ -101,8 +97,7 @@ largestDivisibleSubset:
 	movslq	%r10d, %rcx
 	movl	%edx, (%r9,%rcx,4)
 	decl	%r10d
-	movl	(%rbx,%rax,4), %edx
-	movl	%edx, %r11d
+	movl	(%rbx,%rax,4), %r11d
 	jmp	.L368fill
 .L368filld:
 	movq	%r9, %rax
@@ -125,3 +120,4 @@ largestDivisibleSubset:
 	.align	4
 dp368:	.zero	8192
 pre368:	.zero	8192
+out368:	.zero	8192
