@@ -12,7 +12,10 @@ oddEvenList:
     jz      .Loe_ret
     movq    8(%rdi), %rax
     testq   %rax, %rax
-    jz      .Loe_ret
+    jnz     .Loe_two
+    movq    %rdi, %rax
+    ret
+.Loe_two:
     movq    %rdi, %r8
     movq    %rax, %r9
 .Loe_loop:

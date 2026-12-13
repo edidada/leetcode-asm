@@ -1,6 +1,9 @@
 # LeetCode 406. Queue Reconstruction by Height
 # int **reconstructQueue(int **people, int peopleSize, int *peopleColSize,
 #                        int *returnSize, int **returnColumnSizes)
+#
+# 每个元素打包成 64 位键 (key = ((h 取反) << 32) | k)，按无符号升序即「身高降序、k 升序」；
+# 排序后依次把元素插入到第 k 个位置（按 8 字节整体搬移）。
 
 	.text
 	.globl	reconstructQueue
@@ -18,102 +21,105 @@ reconstructQueue:
 	movl	%esi, %r13d
 	movq	%rcx, %r14
 	movq	%r8, %r15
-	leaq	ord406(%rip), %rbx
+	leaq	keys406(%rip), %rbx
 
 	xorl	%ecx, %ecx
-.L406init:
+.Lk_build:
 	cmpl	%r13d, %ecx
-	jge	.L406initd
-	movl	%ecx, (%rbx,%rcx,4)
+	jge	.Lk_built
+	movslq	%ecx, %rdx
+	movq	(%r12,%rdx,8), %rax
+	movl	(%rax), %r8d
+	movl	4(%rax), %r9d
+	movl	$0xffffffff, %r10d
+	subl	%r8d, %r10d
+	shlq	$32, %r10
+	movl	%r9d, %eax
+	orq	%r10, %rax
+	movq	%rax, (%rbx,%rdx,8)
 	incl	%ecx
-	jmp	.L406init
-.L406initd:
+	jmp	.Lk_build
+.Lk_built:
 	movl	$1, %ebp
-.L406si:
+.Ls_i:
 	cmpl	%r13d, %ebp
-	jge	.L406sd
-	movl	(%rbx,%rbp,4), %r11d
-	movslq	%r11d, %rax
-	movq	(%r12,%rax,8), %r8
-	movl	(%r8), %r9d
-	movl	4(%r8), %r10d
+	jge	.Ls_done
+	movslq	%ebp, %rdx
+	movq	(%rbx,%rdx,8), %r11
 	movl	%ebp, %ecx
 	decl	%ecx
-.L406sj:
+.Ls_j:
 	cmpl	$0, %ecx
-	jl	.L406sp
-	movslq	(%rbx,%rcx,4), %rax
-	movq	(%r12,%rax,8), %rax
-	movl	(%rax), %edx
-	cmpl	%r9d, %edx
-	jg	.L406ss
-	jl	.L406sp
-	movl	4(%rax), %edx
-	cmpl	%r10d, %edx
-	jle	.L406sp
-.L406ss:
-	movl	(%rbx,%rcx,4), %eax
-	movl	%eax, 4(%rbx,%rcx,4)
+	jl	.Ls_place
+	movslq	%ecx, %rax
+	movq	(%rbx,%rax,8), %r8
+	cmpq	%r11, %r8
+	jbe	.Ls_place
+	movq	%r8, 8(%rbx,%rax,8)
 	decl	%ecx
-	jmp	.L406sj
-.L406sp:
-	movl	%r11d, 4(%rbx,%rcx,4)
+	jmp	.Ls_j
+.Ls_place:
+	movslq	%ecx, %rax
+	movq	%r11, 8(%rbx,%rax,8)
 	incl	%ebp
-	jmp	.L406si
-.L406sd:
-	leaq	rh406(%rip), %r8
-	leaq	rk406(%rip), %r9
-	xorl	%ebp, %ebp
-.L406ins:
-	cmpl	%r13d, %ebp
-	jge	.L406insd
-	movslq	(%rbx,%rbp,4), %rax
-	movq	(%r12,%rax,8), %rdx
-	movl	(%rdx), %r10d
-	movl	4(%rdx), %r11d
-	movl	%ebp, %ecx
-.L406sh:
-	cmpl	%r11d, %ecx
-	jle	.L406pl
-	movl	-4(%r8,%rcx,4), %eax
-	movl	%eax, (%r8,%rcx,4)
-	movl	-4(%r9,%rcx,4), %eax
-	movl	%eax, (%r9,%rcx,4)
-	decl	%ecx
-	jmp	.L406sh
-.L406pl:
-	movl	%r10d, (%r8,%rcx,4)
-	movl	%r11d, (%r9,%rcx,4)
-	incl	%ebp
-	jmp	.L406ins
-.L406insd:
+	jmp	.Ls_i
+.Ls_done:
 	movl	%r13d, %edi
 	shll	$3, %edi
 	call	malloc@PLT
 	movq	%rax, %rbx
 	movl	%r13d, %edi
+	shll	$3, %edi
+	call	malloc@PLT
+	movq	%rax, %rbp
+	movl	%r13d, %edi
 	shll	$2, %edi
 	call	malloc@PLT
 	movq	%rax, (%r15)
 	movl	%r13d, (%r14)
-	xorl	%ebp, %ebp
-.L406out:
-	cmpl	%r13d, %ebp
-	jge	.L406outd
-	movl	$8, %edi
-	call	malloc@PLT
-	movslq	%ebp, %rcx
-	movq	%rax, (%rbx,%rcx,8)
-	movl	(%r8,%rcx,4), %edx
-	movl	%edx, (%rax)
-	movl	(%r9,%rcx,4), %edx
-	movl	%edx, 4(%rax)
-	movq	(%r15), %rdx
-	movl	$2, (%rdx,%rcx,4)
-	incl	%ebp
-	jmp	.L406out
-.L406outd:
-	movq	%rbx, %rax
+	leaq	keys406(%rip), %r8
+	xorl	%ecx, %ecx
+.Lp_loop:
+	cmpl	%r13d, %ecx
+	jge	.Lp_done
+	movslq	%ecx, %rdx
+	movq	(%r8,%rdx,8), %r9
+	movl	%r9d, %r10d
+	movq	%r9, %r11
+	shrq	$32, %r11
+	notl	%r11d
+	movl	%r10d, %eax
+	shlq	$32, %rax
+	orq	%r11, %rax
+	movq	%rax, %r11
+	movl	%ecx, %eax
+.Lp_shift:
+	cmpl	%r10d, %eax
+	jle	.Lp_ins
+	movslq	%eax, %rdx
+	movq	-8(%rbx,%rdx,8), %r9
+	movq	%r9, (%rbx,%rdx,8)
+	decl	%eax
+	jmp	.Lp_shift
+.Lp_ins:
+	movslq	%eax, %rdx
+	movq	%r11, (%rbx,%rdx,8)
+	incl	%ecx
+	jmp	.Lp_loop
+.Lp_done:
+	xorl	%ecx, %ecx
+	movq	(%r15), %r8
+.Lp_ptr:
+	cmpl	%r13d, %ecx
+	jge	.Lp_ptr_done
+	movslq	%ecx, %rdx
+	leaq	(%rbx,%rdx,8), %rax
+	movq	%rax, (%rbp,%rdx,8)
+	movl	$2, (%r8,%rdx,4)
+	incl	%ecx
+	jmp	.Lp_ptr
+.Lp_ptr_done:
+	movq	%rbp, %rax
 	addq	$8, %rsp
 	popq	%r15
 	popq	%r14
@@ -125,10 +131,6 @@ reconstructQueue:
 	.size	reconstructQueue, .-reconstructQueue
 
 	.bss
-	.align	4
-ord406:
-	.zero	8020
-rh406:
-	.zero	8020
-rk406:
-	.zero	8020
+	.align	8
+keys406:
+	.zero	16040

@@ -42,6 +42,17 @@ calculateMinimumHP:
 .Ldg_col:
     cmpl    $0, %ebp
     jl      .Ldg_row_done
+    movl    %r13d, %ecx
+    decl    %ecx
+    cmpl    %ecx, %ebx
+    jne     .Ldg_cell
+    movl    %r14d, %ecx
+    decl    %ecx
+    cmpl    %ecx, %ebp
+    jne     .Ldg_cell
+    movl    $1, %eax
+    jmp     .Ldg_min_ok
+.Ldg_cell:
     movl    4(%r15,%rbp,4), %eax
     movl    (%r15,%rbp,4), %edx
     cmpl    %edx, %eax
