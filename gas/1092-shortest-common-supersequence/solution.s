@@ -1,223 +1,228 @@
-# GAS (AT&T syntax) translation of NASM solution
-# System V AMD64 ABI
+.intel_syntax noprefix
+# LeetCode 1092. Shortest Common Supersequence
+# char* shortestCommonSupersequence(char* str1, char* str2)
+# 
+# 先求后缀 LCS 表 dp[i][j] = LCS(s1[i:], s2[j:])，从后往前填；
+# 再从头重建：字符相同则同时输出、同时前进；否则比较 dp[i+1][j] 与 dp[i][j+1]，
+# 走 LCS 更大的那边，把落单字符先输出；最后补齐剩余部分。
 
-    # LeetCode 1092. Shortest Common Supersequence
-    # char* shortestCommonSupersequence(char* str1, char* str2)
-    #
-    # 先求后缀 LCS 表 dp[i][j] = LCS(s1[i:], s2[j:])，从后往前填；
-    # 再从头重建：字符相同则同时输出、同时前进；否则比较 dp[i+1][j] 与 dp[i][j+1]，
-    # 走 LCS 更大的那边，把落单字符先输出；最后补齐剩余部分。
-    .bss
-    .balign 4
-sc_dp:
-    .zero 1006004 * 4
-sc_buf:
-    .zero 4096 * 1
-    .text
-    .globl shortestCommonSupersequence
+.extern malloc
+
+.bss
+.balign 4
+.balign 8
+sc_dp: .zero 4024016
+.balign 8
+sc_buf: .zero 4096
+
+.text
+.globl shortestCommonSupersequence
 shortestCommonSupersequence:
-    pushq %rbx
-    pushq %rbp
-    pushq %r12
-    pushq %r13
-    pushq %r14
-    pushq %r15
-    subq $9, %rsp
-    movq %rdi, %rbx
-    movq %rsi, %r12
-    xorl %ecx, %ecx
-.LshortestCommonSupersequencel1:
-    cmpb $0, (%rbx,%rcx,1)
-    je .LshortestCommonSupersequencel1d
-    incl %ecx
-    jmp .LshortestCommonSupersequencel1
-.LshortestCommonSupersequencel1d:
-    movl %ecx, %r13d
-    xorl %ecx, %ecx
-.LshortestCommonSupersequencel2:
-    cmpb $0, (%r12,%rcx,1)
-    je .LshortestCommonSupersequencel2d
-    incl %ecx
-    jmp .LshortestCommonSupersequencel2
-.LshortestCommonSupersequencel2d:
-    movl %ecx, %r14d
-    movl %r14d, %ebp
-    incl %ebp
-    leaq sc_dp(%rip), %r15
-    movslq %r14d, %rcx
-    xorl %eax, %eax
-.LshortestCommonSupersequencec0:
-    cmpq $0, %rcx
-    jl .LshortestCommonSupersequencec0d
-    movl %r13d, %eax
-    imull %ebp, %eax
-    addl %ecx, %eax
-    movslq %eax, %rax
-    movl $0, (%r15,%rax,4)
-    decq %rcx
-    jmp .LshortestCommonSupersequencec0
-.LshortestCommonSupersequencec0d:
-    xorl %ecx, %ecx
-.LshortestCommonSupersequencer0:
-    cmpl %r13d, %ecx
-    jg .LshortestCommonSupersequencer0d
-    movl %ecx, %eax
-    imull %ebp, %eax
-    addl %r14d, %eax
-    movslq %eax, %rax
-    movl $0, (%r15,%rax,4)
-    incl %ecx
-    jmp .LshortestCommonSupersequencer0
-.LshortestCommonSupersequencer0d:
-    movl %r13d, %r8d
-    decl %r8d
-.LshortestCommonSupersequencei:
-    testl %r8d, %r8d
-    js .LshortestCommonSupersequenceid
-    movl %r14d, %r9d
-    decl %r9d
-.LshortestCommonSupersequencej:
-    testl %r9d, %r9d
-    js .LshortestCommonSupersequencejd
-    movslq %r8d, %rax
-    movzbl (%rbx,%rax,1), %ecx
-    movslq %r9d, %rax
-    movzbl (%r12,%rax,1), %eax
-    cmpl %eax, %ecx
-    jne .LshortestCommonSupersequencene
-    leal 1(%r8d), %eax
-    imull %ebp, %eax
-    addl %r9d, %eax
-    incl %eax
-    movslq %eax, %rax
-    movl (%r15,%rax,4), %edx
-    incl %edx
-    jmp .LshortestCommonSupersequencest
-.LshortestCommonSupersequencene:
-    leal 1(%r8d), %eax
-    imull %ebp, %eax
-    addl %r9d, %eax
-    movslq %eax, %rax
-    movl (%r15,%rax,4), %edx
-    movl %r8d, %eax
-    imull %ebp, %eax
-    addl %r9d, %eax
-    incl %eax
-    movslq %eax, %rax
-    movl (%r15,%rax,4), %eax
-    cmpl %edx, %eax
-    jle .LshortestCommonSupersequencest
-    movl %eax, %edx
-.LshortestCommonSupersequencest:
-    movl %r8d, %eax
-    imull %ebp, %eax
-    addl %r9d, %eax
-    movslq %eax, %rax
-    movl %edx, (%r15,%rax,4)
-    decl %r9d
-    jmp .LshortestCommonSupersequencej
-.LshortestCommonSupersequencejd:
-    decl %r8d
-    jmp .LshortestCommonSupersequencei
-.LshortestCommonSupersequenceid:
-    xorl %r8d, %r8d
-    xorl %r9d, %r9d
-    xorl %r10d, %r10d
-    leaq sc_buf(%rip), %r11
-.LshortestCommonSupersequencerec:
-    cmpl %r13d, %r8d
-    jge .LshortestCommonSupersequencetail2
-    cmpl %r14d, %r9d
-    jge .LshortestCommonSupersequencetail1
-    movslq %r8d, %rax
-    movzbl (%rbx,%rax,1), %ecx
-    movslq %r9d, %rax
-    movzbl (%r12,%rax,1), %eax
-    cmpl %eax, %ecx
-    jne .LshortestCommonSupersequencenq
-    movslq %r10d, %rax
-    movb %cl, (%r11,%rax,1)
-    incl %r10d
-    incl %r8d
-    incl %r9d
-    jmp .LshortestCommonSupersequencerec
-.LshortestCommonSupersequencenq:
-    leal 1(%r8d), %eax
-    imull %ebp, %eax
-    addl %r9d, %eax
-    movslq %eax, %rax
-    movl (%r15,%rax,4), %edx
-    movl %r8d, %eax
-    imull %ebp, %eax
-    addl %r9d, %eax
-    incl %eax
-    movslq %eax, %rax
-    movl (%r15,%rax,4), %eax
-    cmpl %eax, %edx
-    jl .LshortestCommonSupersequencetake2
-    movslq %r8d, %rax
-    movzbl (%rbx,%rax,1), %ecx
-    movslq %r10d, %rax
-    movb %cl, (%r11,%rax,1)
-    incl %r10d
-    incl %r8d
-    jmp .LshortestCommonSupersequencerec
-.LshortestCommonSupersequencetake2:
-    movslq %r9d, %rax
-    movzbl (%r12,%rax,1), %ecx
-    movslq %r10d, %rax
-    movb %cl, (%r11,%rax,1)
-    incl %r10d
-    incl %r9d
-    jmp .LshortestCommonSupersequencerec
-.LshortestCommonSupersequencetail1:
-    cmpl %r13d, %r8d
-    jge .LshortestCommonSupersequenceemit
-    movslq %r8d, %rax
-    movzbl (%rbx,%rax,1), %ecx
-    movslq %r10d, %rax
-    movb %cl, (%r11,%rax,1)
-    incl %r10d
-    incl %r8d
-    jmp .LshortestCommonSupersequencetail1
-.LshortestCommonSupersequencetail2:
-    cmpl %r14d, %r9d
-    jge .LshortestCommonSupersequenceemit
-    movslq %r9d, %rax
-    movzbl (%r12,%rax,1), %ecx
-    movslq %r10d, %rax
-    movb %cl, (%r11,%rax,1)
-    incl %r10d
-    incl %r9d
-    jmp .LshortestCommonSupersequencetail2
-.LshortestCommonSupersequenceemit:
-    movl %r10d, (%rsp)
-    movslq %r10d, %rdi
-    incq %rdi
-    call malloc@PLT
-    movl (%rsp), %r10d
-    movq %rax, %rbx
-    xorl %ecx, %ecx
-    leaq sc_buf(%rip), %rsi
-.LshortestCommonSupersequencecp:
-    cmpl %r10d, %ecx
-    jge .LshortestCommonSupersequencecpd
-    movslq %ecx, %rax
-    movb (%rsi,%rax,1), %dl
-    movb %dl, (%rbx,%rax,1)
-    incl %ecx
-    jmp .LshortestCommonSupersequencecp
-.LshortestCommonSupersequencecpd:
-    movslq %r10d, %rax
-    movb $0, (%rbx,%rax,1)
-    movq %rbx, %rax
-    addq $9, %rsp
-    popq %r15
-    popq %r14
-    popq %r13
-    popq %r12
-    popq %rbp
-    popq %rbx
-    ret
-    .section .note.GNU-stack,"",@progbits
+push    rbx
+push    rbp
+push    r12
+push    r13
+push    r14
+push    r15
+sub     rsp, 8
 
+mov     rbx, rdi
+mov     r12, rsi
+xor     ecx, ecx
+L_shortestCommonSupersequence__l1:
+cmp     byte ptr [rbx + rcx], 0
+je      L_shortestCommonSupersequence__l1d
+inc     ecx
+jmp     L_shortestCommonSupersequence__l1
+L_shortestCommonSupersequence__l1d:
+mov     r13d, ecx
+xor     ecx, ecx
+L_shortestCommonSupersequence__l2:
+cmp     byte ptr [r12 + rcx], 0
+je      L_shortestCommonSupersequence__l2d
+inc     ecx
+jmp     L_shortestCommonSupersequence__l2
+L_shortestCommonSupersequence__l2d:
+mov     r14d, ecx
+
+mov     ebp, r14d
+inc     ebp
+
+lea     r15, [rip+sc_dp]
+movsxd  rcx, r14d
+xor     eax, eax
+L_shortestCommonSupersequence__c0:
+cmp     rcx, 0
+jl      L_shortestCommonSupersequence__c0d
+mov     eax, r13d
+imul    eax, ebp
+add     eax, ecx
+movsxd  rax, eax
+mov     dword ptr [r15 + rax*4], 0
+dec     rcx
+jmp     L_shortestCommonSupersequence__c0
+L_shortestCommonSupersequence__c0d:
+xor     ecx, ecx
+L_shortestCommonSupersequence__r0:
+cmp     ecx, r13d
+jg      L_shortestCommonSupersequence__r0d
+mov     eax, ecx
+imul    eax, ebp
+add     eax, r14d
+movsxd  rax, eax
+mov     dword ptr [r15 + rax*4], 0
+inc     ecx
+jmp     L_shortestCommonSupersequence__r0
+L_shortestCommonSupersequence__r0d:
+mov     r8d, r13d
+dec     r8d
+L_shortestCommonSupersequence__i:
+test    r8d, r8d
+js      L_shortestCommonSupersequence__id
+mov     r9d, r14d
+dec     r9d
+L_shortestCommonSupersequence__j:
+test    r9d, r9d
+js      L_shortestCommonSupersequence__jd
+movsxd  rax, r8d
+movzx   ecx, byte ptr [rbx + rax]
+movsxd  rax, r9d
+movzx   eax, byte ptr [r12 + rax]
+cmp     ecx, eax
+jne     L_shortestCommonSupersequence__ne
+lea     eax, [r8d + 1]
+imul    eax, ebp
+add     eax, r9d
+inc     eax
+movsxd  rax, eax
+mov     edx, [r15 + rax*4]
+inc     edx
+jmp     L_shortestCommonSupersequence__st
+L_shortestCommonSupersequence__ne:
+lea     eax, [r8d + 1]
+imul    eax, ebp
+add     eax, r9d
+movsxd  rax, eax
+mov     edx, [r15 + rax*4]
+mov     eax, r8d
+imul    eax, ebp
+add     eax, r9d
+inc     eax
+movsxd  rax, eax
+mov     eax, [r15 + rax*4]
+cmp     eax, edx
+jle     L_shortestCommonSupersequence__st
+mov     edx, eax
+L_shortestCommonSupersequence__st:
+mov     eax, r8d
+imul    eax, ebp
+add     eax, r9d
+movsxd  rax, eax
+mov     [r15 + rax*4], edx
+dec     r9d
+jmp     L_shortestCommonSupersequence__j
+L_shortestCommonSupersequence__jd:
+dec     r8d
+jmp     L_shortestCommonSupersequence__i
+L_shortestCommonSupersequence__id:
+xor     r8d, r8d
+xor     r9d, r9d
+xor     r10d, r10d
+lea     r11, [rip+sc_buf]
+L_shortestCommonSupersequence__rec:
+cmp     r8d, r13d
+jge     L_shortestCommonSupersequence__tail2
+cmp     r9d, r14d
+jge     L_shortestCommonSupersequence__tail1
+movsxd  rax, r8d
+movzx   ecx, byte ptr [rbx + rax]
+movsxd  rax, r9d
+movzx   eax, byte ptr [r12 + rax]
+cmp     ecx, eax
+jne     L_shortestCommonSupersequence__nq
+movsxd  rax, r10d
+mov     [r11 + rax], cl
+inc     r10d
+inc     r8d
+inc     r9d
+jmp     L_shortestCommonSupersequence__rec
+L_shortestCommonSupersequence__nq:
+lea     eax, [r8d + 1]
+imul    eax, ebp
+add     eax, r9d
+movsxd  rax, eax
+mov     edx, [r15 + rax*4]
+mov     eax, r8d
+imul    eax, ebp
+add     eax, r9d
+inc     eax
+movsxd  rax, eax
+mov     eax, [r15 + rax*4]
+cmp     edx, eax
+jl      L_shortestCommonSupersequence__take2
+movsxd  rax, r8d
+movzx   ecx, byte ptr [rbx + rax]
+movsxd  rax, r10d
+mov     [r11 + rax], cl
+inc     r10d
+inc     r8d
+jmp     L_shortestCommonSupersequence__rec
+L_shortestCommonSupersequence__take2:
+movsxd  rax, r9d
+movzx   ecx, byte ptr [r12 + rax]
+movsxd  rax, r10d
+mov     [r11 + rax], cl
+inc     r10d
+inc     r9d
+jmp     L_shortestCommonSupersequence__rec
+L_shortestCommonSupersequence__tail1:
+cmp     r8d, r13d
+jge     L_shortestCommonSupersequence__emit
+movsxd  rax, r8d
+movzx   ecx, byte ptr [rbx + rax]
+movsxd  rax, r10d
+mov     [r11 + rax], cl
+inc     r10d
+inc     r8d
+jmp     L_shortestCommonSupersequence__tail1
+L_shortestCommonSupersequence__tail2:
+cmp     r9d, r14d
+jge     L_shortestCommonSupersequence__emit
+movsxd  rax, r9d
+movzx   ecx, byte ptr [r12 + rax]
+movsxd  rax, r10d
+mov     [r11 + rax], cl
+inc     r10d
+inc     r9d
+jmp     L_shortestCommonSupersequence__tail2
+L_shortestCommonSupersequence__emit:
+mov     [rsp + 0], r10d
+movsxd  rdi, r10d
+inc     rdi
+call malloc@PLT
+mov     r10d, [rsp + 0]
+mov     rbx, rax
+xor     ecx, ecx
+lea     rsi, [rip+sc_buf]
+L_shortestCommonSupersequence__cp:
+cmp     ecx, r10d
+jge     L_shortestCommonSupersequence__cpd
+movsxd  rax, ecx
+mov     dl, [rsi + rax]
+mov     [rbx + rax], dl
+inc     ecx
+jmp     L_shortestCommonSupersequence__cp
+L_shortestCommonSupersequence__cpd:
+movsxd  rax, r10d
+mov     byte ptr [rbx + rax], 0
+mov     rax, rbx
+add     rsp, 8
+pop     r15
+pop     r14
+pop     r13
+pop     r12
+pop     rbp
+pop     rbx
+ret
+
+.section .note.GNU-stack,"",@progbits

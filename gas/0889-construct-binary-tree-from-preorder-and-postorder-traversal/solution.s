@@ -1,78 +1,79 @@
+.intel_syntax noprefix
 # LeetCode 889. Construct Binary Tree from Preorder and Postorder Traversal
-	.text
-	.globl constructFromPrePost
-constructFromPrePost:
-	pushq %rbx
-	pushq %r12
-	pushq %r13
-	pushq %r14
-	pushq %r15
-	subq $16, %rsp
-	call build889
-	addq $16, %rsp
-	popq %r15
-	popq %r14
-	popq %r13
-	popq %r12
-	popq %rbx
-	ret
 
-# build889(rdi=pre, rsi=post, edx=len) -> rax
+.text
+.globl constructFromPrePost
+.extern malloc
+
+# struct TreeNode *build889(int *pre, int preN, int *post, int postN)
 build889:
-	pushq %rbx
-	pushq %r12
-	pushq %r13
-	pushq %r14
-	pushq %r15
-	testl %edx, %edx
-	jz 9f
-	movq %rdi, %r12
-	movq %rsi, %r13
-	movl %edx, %r14d
-	movl $24, %edi
-	call malloc@PLT
-	movq %rax, %r15
-	movl (%r12), %edx
-	movl %edx, (%r15)
-	movq $0, 8(%r15)
-	movq $0, 16(%r15)
-	cmpl $1, %r14d
-	jle 8f
-	movl 4(%r12), %ebx
-	xorl %ecx, %ecx
-1:	movl %r14d, %eax
-	decl %eax
-	cmpl %eax, %ecx
-	jge 8f
-	cmpl (%r13,%rcx,4), %ebx
-	je 2f
-	incl %ecx
-	jmp 1b
-2:	# 左段长度 = ecx+1
-	movl %ecx, %edx
-	incl %edx
-	movl %edx, (%rsp)
-	movq %r12, %rdi
-	addq $4, %rdi
-	movq %r13, %rsi
-	call build889
-	movq %rax, 8(%r15)
-	movl (%rsp), %eax
-	movl %r14d, %edx
-	subl %eax, %edx
-	decl %edx
-	movslq %eax, %rcx
-	leaq (%r12,%rcx,4), %rdi
-	leaq (%r13,%rcx,4), %rsi
-	call build889
-	movq %rax, 16(%r15)
-8:	movq %r15, %rax
-	jmp 10f
-9:	xorl %eax, %eax
-10:	popq %r15
-	popq %r14
-	popq %r13
-	popq %r12
-	popq %rbx
-	ret
-	.section .note.GNU-stack,"",@progbits
+push rbx
+push rbp
+push r12
+push r13
+push r14
+push r15
+sub rsp, 8
+mov r12, rdi  # pre
+mov r13d, esi  # preN
+mov r14, rdx  # post
+mov r15d, ecx  # postN
+mov edi, 24
+call malloc@PLT
+mov rbx, rax
+mov eax, [r12]
+mov [rbx], eax
+mov qword ptr [rbx+8], 0
+mov qword ptr [rbx+16], 0
+cmp r13d, 1
+jle L_build889__done
+# 左子树根 = pre[1]，在 post 中定位
+mov ebp, [r12+4]
+xor ecx, ecx
+L_build889__find:
+cmp ecx, r15d
+jge L_build889__done
+cmp [r14 + rcx*4], ebp
+je L_build889__found
+inc ecx
+jmp L_build889__find
+L_build889__found:
+lea eax, [rcx+1]  # 左子树结点数
+mov [rsp], eax
+lea rdi, [r12+4]
+mov esi, eax
+mov rdx, r14
+mov ecx, eax
+call build889
+mov [rbx+8], rax
+mov eax, [rsp]
+mov ecx, r13d
+dec ecx
+sub ecx, eax  # 右子树结点数
+jle L_build889__done
+mov esi, ecx
+movsxd rdx, eax
+lea rdi, [r12 + rdx*4 + 4]
+lea r8, [r14 + rdx*4]
+mov rdx, r8
+mov ecx, esi
+call build889
+mov [rbx+16], rax
+L_build889__done:
+mov rax, rbx
+add rsp, 8
+pop r15
+pop r14
+pop r13
+pop r12
+pop rbp
+pop rbx
+ret
+
+# struct TreeNode *constructFromPrePost(int *preorder, int preorderSize,
+# int *postorder, int postorderSize)
+constructFromPrePost:
+jmp build889
+
+.section .note.GNU-stack,"",@progbits
+

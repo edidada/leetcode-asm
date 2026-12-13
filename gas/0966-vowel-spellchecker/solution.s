@@ -1,139 +1,181 @@
+.intel_syntax noprefix
 # LeetCode 966. Vowel Spellchecker
-	.text
-	.globl spellchecker
-spellchecker:
-	pushq %rbx
-	pushq %r12
-	pushq %r13
-	pushq %r14
-	pushq %r15
-	subq $24, %rsp
-	movq %rdi, wl966(%rip)
-	movl %esi, wln966(%rip)
-	movq %rdx, qs966(%rip)
-	movl %ecx, qn966(%rip)
-	movq %r8, rsz966(%rip)
-	movl %ecx, %eax
-	movl %eax, 8(%rsp)
-	movslq %ecx, %rdi
-	shlq $3, %rdi
-	call malloc@PLT
-	movq %rax, out966(%rip)
-	xorl %r12d, %r12d
-1:	cmpl 8(%rsp), %r12d
-	jge 6f
-	movq $0, (%rsp)
-	xorl %r13d, %r13d
-2:	cmpl $3, %r13d
-	jge 5f
-	xorl %r14d, %r14d
-3:	cmpl wln966(%rip), %r14d
-	jge 4f
-	movq wl966(%rip), %rax
-	movslq %r14d, %rcx
-	movq (%rax,%rcx,8), %rdi
-	movq qs966(%rip), %rax
-	movslq %r12d, %rcx
-	movq (%rax,%rcx,8), %rsi
-	movl %r13d, %edx
-	call cmp966
-	testl %eax, %eax
-	jz 31f
-	movq wl966(%rip), %rax
-	movslq %r14d, %rcx
-	movq (%rax,%rcx,8), %rax
-	movq %rax, (%rsp)
-	jmp 4f
-31:	incl %r14d
-	jmp 3b
-4:	cmpq $0, (%rsp)
-	jne 5f
-	incl %r13d
-	jmp 2b
-5:	movq (%rsp), %rax
-	testq %rax, %rax
-	jnz 51f
-	leaq empty966(%rip), %rax
-51:	movq out966(%rip), %rdx
-	movslq %r12d, %rcx
-	movq %rax, (%rdx,%rcx,8)
-	incl %r12d
-	jmp 1b
-6:	movq rsz966(%rip), %rax
-	movl 8(%rsp), %edx
-	movl %edx, (%rax)
-	movq out966(%rip), %rax
-	addq $24, %rsp
-	popq %r15
-	popq %r14
-	popq %r13
-	popq %r12
-	popq %rbx
-	ret
 
-# cmp966(rdi=w, rsi=q, edx=mode) -> eax 1/0
-cmp966:
-1:	movzbl (%rdi), %eax
-	movzbl (%rsi), %ecx
-	testl %edx, %edx
-	jz 3f
-	cmpl $65, %eax
-	jl 11f
-	cmpl $90, %eax
-	jg 11f
-	addl $32, %eax
-11:	cmpl $65, %ecx
-	jl 12f
-	cmpl $90, %ecx
-	jg 12f
-	addl $32, %ecx
-12:	cmpl $2, %edx
-	jne 3f
-	# both vowels -> equal
-	cmpl $97, %eax
-	je 13f
-	cmpl $101, %eax
-	je 13f
-	cmpl $105, %eax
-	je 13f
-	cmpl $111, %eax
-	je 13f
-	cmpl $117, %eax
-	jne 3f
-13:	cmpl $97, %ecx
-	je 2f
-	cmpl $101, %ecx
-	je 2f
-	cmpl $105, %ecx
-	je 2f
-	cmpl $111, %ecx
-	je 2f
-	cmpl $117, %ecx
-	je 2f
-3:	cmpl %ecx, %eax
-	jne 5f
-	testl %eax, %eax
-	jz 4f
-	incq %rdi
-	incq %rsi
-	jmp 1b
-2:	testl %eax, %eax
-	jz 4f
-	incq %rdi
-	incq %rsi
-	jmp 1b
-4:	movl $1, %eax
-	ret
-5:	xorl %eax, %eax
-	ret
-	.bss
-	.align 8
-wl966:	.space 8
-qs966:	.space 8
-rsz966:	.space 8
-out966:	.space 8
-	.align 4
-wln966:	.space 4
-qn966:	.space 4
-empty966:	.space 4
-	.section .note.GNU-stack,"",@progbits
+.bss
+.balign 8
+emp966: .zero 1
+.text
+.globl spellchecker
+.extern malloc
+
+# 小写化：al -> al
+low966:
+cmp al, 'A'
+jb L_low966__r
+cmp al, 'Z'
+ja L_low966__r
+add al, 32
+L_low966__r:
+ret
+
+# 元音归一：al -> al（先小写，aeiou -> '*'）
+vw966:
+call low966
+cmp al, 'a'
+je L_vw966__st
+cmp al, 'e'
+je L_vw966__st
+cmp al, 'i'
+je L_vw966__st
+cmp al, 'o'
+je L_vw966__st
+cmp al, 'u'
+jne L_vw966__r
+L_vw966__st:
+mov al, '*'
+L_vw966__r:
+ret
+
+# int eqci966(const char *a, const char *b)
+eqci966:
+L_eqci966__l:
+movzx eax, byte ptr [rdi]
+movzx ecx, byte ptr [rsi]
+call low966
+mov dl, al
+mov al, cl
+call low966
+cmp dl, al
+jne L_eqci966__no
+test dl, dl
+jz L_eqci966__yes
+inc rdi
+inc rsi
+jmp L_eqci966__l
+L_eqci966__yes:
+mov eax, 1
+ret
+L_eqci966__no:
+xor eax, eax
+ret
+
+# int eqvw966(const char *a, const char *b)
+eqvw966:
+L_eqvw966__l:
+movzx eax, byte ptr [rdi]
+movzx ecx, byte ptr [rsi]
+call vw966
+mov dl, al
+mov al, cl
+call vw966
+cmp dl, al
+jne L_eqvw966__no
+test dl, dl
+jz L_eqvw966__yes
+inc rdi
+inc rsi
+jmp L_eqvw966__l
+L_eqvw966__yes:
+mov eax, 1
+ret
+L_eqvw966__no:
+xor eax, eax
+ret
+
+# char **spellchecker(char **wordlist, int wordlistSize, char **queries,
+# int queriesSize, int *returnSize)
+spellchecker:
+push rbx
+push rbp
+push r12
+push r13
+push r14
+push r15
+sub rsp, 40
+mov [rsp], rdi  # wordlist
+mov [rsp+8], esi  # wl
+mov [rsp+16], rdx  # queries
+mov [rsp+24], ecx  # qn
+mov [rsp+32], r8  # returnSize
+movsxd rdi, ecx
+shl rdi, 3
+call malloc@PLT
+mov r12, rax  # out
+mov eax, [rsp+24]
+mov rdx, [rsp+32]
+mov [rdx], eax
+xor r13d, r13d  # i
+L_spellchecker__qloop:
+cmp r13d, [rsp+24]
+jge L_spellchecker__done
+mov r14, [rsp+16]
+mov r14, [r14 + r13*8]  # query
+# 1) 精确
+xor ebx, ebx
+L_spellchecker__e1:
+cmp ebx, [rsp+8]
+jge L_spellchecker__e2start
+mov r15, [rsp]
+mov r15, [r15 + rbx*8]
+mov rdi, r14
+mov rsi, r15
+L_spellchecker__s1:
+movzx eax, byte ptr [rdi]
+cmp al, [rsi]
+jne L_spellchecker__e1n
+test al, al
+jz L_spellchecker__hit
+inc rdi
+inc rsi
+jmp L_spellchecker__s1
+L_spellchecker__e1n:
+inc ebx
+jmp L_spellchecker__e1
+L_spellchecker__e2start:
+xor ebx, ebx
+L_spellchecker__e2:
+cmp ebx, [rsp+8]
+jge L_spellchecker__e3start
+mov r15, [rsp]
+mov r15, [r15 + rbx*8]
+mov rdi, r14
+mov rsi, r15
+call eqci966
+test eax, eax
+jnz L_spellchecker__hit
+inc ebx
+jmp L_spellchecker__e2
+L_spellchecker__e3start:
+xor ebx, ebx
+L_spellchecker__e3:
+cmp ebx, [rsp+8]
+jge L_spellchecker__miss
+mov r15, [rsp]
+mov r15, [r15 + rbx*8]
+mov rdi, r14
+mov rsi, r15
+call eqvw966
+test eax, eax
+jnz L_spellchecker__hit
+inc ebx
+jmp L_spellchecker__e3
+L_spellchecker__miss:
+lea r15, [rip+emp966]
+mov byte ptr [r15], 0
+L_spellchecker__hit:
+mov [r12 + r13*8], r15
+inc r13d
+jmp L_spellchecker__qloop
+L_spellchecker__done:
+mov rax, r12
+add rsp, 40
+pop r15
+pop r14
+pop r13
+pop r12
+pop rbp
+pop rbx
+ret
+
+.section .note.GNU-stack,"",@progbits
+
