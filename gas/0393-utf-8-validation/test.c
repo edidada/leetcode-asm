@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #include "test_util.h"
 
 bool validUtf8(int *data, int dataSize);
