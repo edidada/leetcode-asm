@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #include "test_util.h"
 
 bool canFinish(int numCourses, int **prerequisites, int prerequisitesSize, int *prerequisitesColSize);
