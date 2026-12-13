@@ -1,8 +1,11 @@
-; 241. Different Ways to Add Parentheses -- 分治 + bump 分配器
+; 241. Different Ways to Add Parentheses -- 分治，每个结点 malloc 自己的结果数组
 default rel
+extern malloc
+extern realloc
+extern free
 section .text
 
-; rec(e=rdi, lo=esi, hi=edx, cnt=rcx) -> int*
+; rec241(e=rdi, lo=esi, hi=edx, cnt=rcx) -> int*
 rec241:
     push    rbx
     push    rbp
@@ -53,23 +56,21 @@ rec241:
     inc     ebx
     jmp     .pnum
 .pnumd:
-    mov     edx, [rel idx241]
-    movsxd  r8, edx
-    lea     r9, [rel pool241]
-    mov     [r9 + r8*4], eax
-    inc     edx
-    mov     [rel idx241], edx
+    mov     [rsp + 64], eax
+    mov     edi, 4
+    call    malloc wrt ..plt
+    mov     edx, [rsp + 64]
+    mov     [rax], edx
     mov     dword [r15], 1
-    lea     rax, [r9 + r8*4]
     jmp     .ret
 
 .split:
-    mov     eax, [rel idx241]
-    mov     [rsp + 0], eax
+    mov     qword [rsp + 0], 0
     mov     dword [rsp + 48], 0
-    mov     [rsp + 40], r13d
+    mov     [rsp + 8], r13d
+    xor     ebx, ebx
 .outer:
-    mov     eax, [rsp + 40]
+    mov     eax, [rsp + 8]
     cmp     eax, r14d
     jg      .outerd
     cdqe
@@ -84,31 +85,45 @@ rec241:
     mov     [rsp + 56], rcx
     mov     rdi, r12
     mov     esi, r13d
-    mov     edx, [rsp + 40]
+    mov     edx, [rsp + 8]
     dec     edx
     lea     rcx, [rsp + 16]
     call    rec241
-    mov     [rsp + 8], rax
+    mov     [rsp + 32], rax
     mov     rdi, r12
-    mov     esi, [rsp + 40]
+    mov     esi, [rsp + 8]
     inc     esi
     mov     edx, r14d
     lea     rcx, [rsp + 24]
     call    rec241
-    mov     [rsp + 32], rax
+    mov     [rsp + 40], rax
 
+    mov     eax, [rsp + 16]
+    imul    eax, [rsp + 24]
+    add     eax, [rsp + 48]
+    movsxd  rsi, eax
+    cmp     rsi, [rsp + 0]
+    jle     .havecap
+    lea     edx, [rax*2 + 8]
+    mov     [rsp + 0], rdx
+    mov     rdi, rbx
+    movsxd  rsi, edx
+    shl     rsi, 2
+    call    realloc wrt ..plt
+    mov     rbx, rax
+.havecap:
     xor     r8d, r8d
 .la:
     cmp     r8d, [rsp + 16]
-    jge     .onx
+    jge     .lan
+    mov     r10, [rsp + 32]
+    movsxd  rax, r8d
+    mov     eax, [r10 + rax*4]
     xor     r9d, r9d
 .lb:
     cmp     r9d, [rsp + 24]
     jge     .lbn
-    mov     r10, [rsp + 8]
-    movsxd  rax, r8d
-    mov     eax, [r10 + rax*4]
-    mov     r11, [rsp + 32]
+    mov     r11, [rsp + 40]
     movsxd  rdx, r9d
     mov     edx, [r11 + rdx*4]
     mov     rsi, [rsp + 56]
@@ -117,35 +132,35 @@ rec241:
     cmp     sil, '-'
     je      .subv
     imul    eax, edx
-    jmp     .store
+    jmp     .st
 .addv:
     add     eax, edx
-    jmp     .store
+    jmp     .st
 .subv:
     sub     eax, edx
-.store:
-    mov     ecx, [rel idx241]
+.st:
+    mov     ecx, [rsp + 48]
     movsxd  rdi, ecx
-    lea     r11, [rel pool241]
-    mov     [r11 + rdi*4], eax
+    mov     [rbx + rdi*4], eax
     inc     ecx
-    mov     [rel idx241], ecx
-    inc     dword [rsp + 48]
+    mov     [rsp + 48], ecx
     inc     r9d
     jmp     .lb
 .lbn:
     inc     r8d
     jmp     .la
+.lan:
+    mov     rdi, [rsp + 32]
+    call    free wrt ..plt
+    mov     rdi, [rsp + 40]
+    call    free wrt ..plt
 .onx:
-    inc     dword [rsp + 40]
+    inc     dword [rsp + 8]
     jmp     .outer
 .outerd:
     mov     eax, [rsp + 48]
     mov     [r15], eax
-    mov     eax, [rsp + 0]
-    movsxd  rax, eax
-    lea     r9, [rel pool241]
-    lea     rax, [r9 + rax*4]
+    mov     rax, rbx
 .ret:
     add     rsp, 72
     pop     r15
@@ -163,7 +178,6 @@ diffWaysToCompute:
     sub     rsp, 24
     mov     r12, rdi
     mov     rbx, rsi
-    mov     dword [rel idx241], 0
     xor     edx, edx
 .len:
     cmp     byte [r12 + rdx], 0
@@ -182,8 +196,3 @@ diffWaysToCompute:
     pop     r12
     pop     rbx
     ret
-
-section .bss
-align 4
-idx241: resd 1
-pool241: resd 200000

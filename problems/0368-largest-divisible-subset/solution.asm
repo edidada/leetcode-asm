@@ -1,7 +1,6 @@
 ; 368. Largest Divisible Subset
 default rel
 extern qsort
-extern malloc
 section .text
 
 cmp368:
@@ -66,8 +65,7 @@ largestDivisibleSubset:
     cmp     edx, [r15 + rax*4]
     jle     .nextj
     mov     [r15 + rax*4], edx
-    movsxd  rax, r11d
-    mov     [rbx + rcx*4], eax
+    mov     [rbx + rax*4], r11d
 .nextj:
     inc     r11d
     jmp     .inner
@@ -93,11 +91,8 @@ largestDivisibleSubset:
     movsxd  rax, r8d
     mov     ecx, [r15 + rax*4]
     mov     [r14], ecx
-    movsxd  rdi, ecx
-    shl     rdi, 2
-    call    malloc wrt ..plt
-    mov     r9, rax
-    mov     r10d, [r14]
+    lea     r9, [rel out368]
+    mov     r10d, ecx
     dec     r10d
     mov     r11d, r8d
 .fill:
@@ -108,8 +103,7 @@ largestDivisibleSubset:
     movsxd  rcx, r10d
     mov     [r9 + rcx*4], edx
     dec     r10d
-    mov     edx, [rbx + rax*4]
-    mov     r11d, edx
+    mov     r11d, [rbx + rax*4]
     jmp     .fill
 .filld:
     mov     rax, r9
@@ -132,3 +126,4 @@ section .bss
 align 4
 dp368: resd 2048
 pre368: resd 2048
+out368: resd 2048
