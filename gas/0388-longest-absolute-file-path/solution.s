@@ -39,7 +39,6 @@ lengthLongestPath:
 	testl	%ecx, %ecx
 	jz	.L388noprefix
 	movl	-4(%r13,%rcx,4), %edx
-	incl	%edx
 .L388noprefix:
 	movl	%edx, (%r13,%rcx,4)
 	movl	%r15d, %esi
