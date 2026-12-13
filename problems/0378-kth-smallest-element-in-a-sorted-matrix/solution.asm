@@ -14,8 +14,8 @@ kthSmallest:
     mov     r14d, ecx               ; k
     mov     r15, rdx                ; colSize
 
-    mov     eax, [r12]
-    mov     ebx, eax                ; lo = matrix[0][0]
+    mov     rax, [r12]
+    mov     ebx, [rax]                ; lo = matrix[0][0]
     mov     eax, r13d
     dec     eax
     cdqe
