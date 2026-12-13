@@ -1,19 +1,9 @@
 # 575. Distribute Candies
 
-[LeetCode](https://leetcode.com/problems/distribute-candies/)
+- 语言：NASM / GAS（AT&T），System V AMD64 ABI
+- 思路：排序后统计不同种类数 `k`，妹妹能拿到 `min(k, n/2)` 种（种类再多也只能吃一半）。
+- 复杂度：时间 O(n log n)，空间 O(1)。
 
-## 思路
+## 测试
 
-统计不同糖果种类数，答案为 min(种类数, n / 2)。
-
-## 复杂度
-
-- 时间：O(n)
-- 空间：O(1)
-
-## 文件
-
-- `solution.asm`：NASM x86-64（System V ABI）实现
-- `test.c`：C 测试驱动
-
-> LeetCode 不直接支持汇编提交，本题通过 CI 的 C 测试程序验证。
+- `[1,1,2,2,3,3]` → 3；`[1,1,2,3]` → 2；全相同 → 1；全不同 4 个 → 2。

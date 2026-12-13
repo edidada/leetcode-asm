@@ -1,20 +1,77 @@
 ; LeetCode 506. Relative Ranks
 ; char **findRelativeRanks(int *score, int scoreSize, int *returnSize)
-;
-; 名次 = 1 + 比它大的元素个数；前三名返回奖牌字符串，其余返回数字字符串。
 
 default rel
 
-section .rodata
-g506: db "Gold Medal", 0
-s506: db "Silver Medal", 0
-b506: db "Bronze Medal", 0
+extern malloc
+extern qsort
+
+section .data
+m506_g: db 'Gold Medal', 0
+m506_s: db 'Silver Medal', 0
+m506_b: db 'Bronze Medal', 0
 
 section .bss
-out506: resq 10000
-buf506: resb 100000
+align 8
+sf506: resq 1
 
 section .text
+
+cmp506:
+    mov     eax, [rdi]
+    mov     edx, [rsi]
+    mov     rcx, [rel sf506]
+    movsxd  r8, eax
+    movsxd  r9, edx
+    mov     r8d, [rcx + r8*4]
+    mov     r9d, [rcx + r9*4]
+    mov     eax, r9d
+    sub     eax, r8d
+    ret
+
+; char *mk506(int value)
+mk506:
+    push    rbx
+    push    r12
+    push    r13
+    mov     r12d, edi
+    mov     edi, 12
+    call    malloc wrt ..plt
+    mov     r13, rax
+    mov     eax, r12d
+    mov     ecx, 10
+    xor     ebx, ebx
+.dig:
+    xor     edx, edx
+    div     ecx
+    add     dl, '0'
+    movsxd  r8, ebx
+    mov     [r13 + r8], dl
+    inc     ebx
+    test    eax, eax
+    jnz     .dig
+    xor     ecx, ecx
+    lea     edx, [rbx - 1]
+.rev:
+    cmp     ecx, edx
+    jge     .revd
+    movsxd  r8, ecx
+    movsxd  r9, edx
+    mov     al, [r13 + r8]
+    mov     r10b, [r13 + r9]
+    mov     [r13 + r8], r10b
+    mov     [r13 + r9], al
+    inc     ecx
+    dec     edx
+    jmp     .rev
+.revd:
+    movsxd  r8, ebx
+    mov     byte [r13 + r8], 0
+    mov     rax, r13
+    pop     r13
+    pop     r12
+    pop     rbx
+    ret
 
 global findRelativeRanks
 findRelativeRanks:
@@ -24,81 +81,74 @@ findRelativeRanks:
     push    r13
     push    r14
     push    r15
+    sub     rsp, 8
+
     mov     r12, rdi
     mov     r13d, esi
-    mov     r14, rdx
-    lea     r15, [buf506]
+    mov     [rsp], rdx
+    mov     [rel sf506], rdi
+
+    movsxd  rdi, r13d
+    shl     rdi, 2
+    call    malloc wrt ..plt
+    mov     r14, rax
+    xor     ecx, ecx
+.init:
+    cmp     ecx, r13d
+    jge     .initd
+    movsxd  rax, ecx
+    mov     [r14 + rax*4], ecx
+    inc     ecx
+    jmp     .init
+.initd:
+    mov     rdi, r14
+    movsxd  rsi, r13d
+    mov     edx, 4
+    lea     rcx, [rel cmp506]
+    call    qsort wrt ..plt
+
+    movsxd  rdi, r13d
+    shl     rdi, 3
+    call    malloc wrt ..plt
+    mov     r15, rax
+    mov     rax, [rsp]
+    mov     [rax], r13d
+
     xor     ebx, ebx
-.out:
+.loop:
     cmp     ebx, r13d
     jge     .done
-    mov     eax, [r12 + rbx*4]
-    xor     ecx, ecx
-    mov     edx, 1
-.cnt:
-    cmp     ecx, r13d
-    jge     .cntd
-    mov     edi, [r12 + rcx*4]
-    cmp     edi, eax
-    jle     .cn
-    inc     edx
-.cn:
-    inc     ecx
-    jmp     .cnt
-.cntd:
-    cmp     edx, 1
-    jne     .r2
-    lea     rdi, [g506]
+    movsxd  rax, ebx
+    mov     ebp, [r14 + rax*4]       ; 原始下标
+    test    ebx, ebx
+    jnz     .c1
+    lea     rax, [rel m506_g]
     jmp     .store
-.r2:
-    cmp     edx, 2
-    jne     .r3
-    lea     rdi, [s506]
+.c1:
+    cmp     ebx, 1
+    jne     .c2
+    lea     rax, [rel m506_s]
     jmp     .store
-.r3:
-    cmp     edx, 3
-    jne     .rn
-    lea     rdi, [b506]
+.c2:
+    cmp     ebx, 2
+    jne     .c3
+    lea     rax, [rel m506_b]
     jmp     .store
-.rn:
-    lea     rdi, [out506]
-    mov     [rdi + rbx*8], r15
-    mov     eax, edx
-    call    .wnum
-    mov     byte [r15], 0
-    inc     r15
-    jmp     .next
+.c3:
+    lea     edi, [rbx + 1]
+    call    mk506
 .store:
-    lea     rcx, [out506]
-    mov     [rcx + rbx*8], rdi
-.next:
+    movsxd  rcx, ebp
+    mov     [r15 + rcx*8], rax
     inc     ebx
-    jmp     .out
+    jmp     .loop
 .done:
-    mov     [r14], r13d
-    lea     rax, [out506]
+    mov     rax, r15
+    add     rsp, 8
     pop     r15
     pop     r14
     pop     r13
     pop     r12
     pop     rbp
     pop     rbx
-    ret
-.wnum:
-    mov     r9d, 10
-    xor     r8d, r8d
-.d1:
-    xor     edx, edx
-    div     r9d
-    add     dl, 48
-    push    rdx
-    inc     r8d
-    test    eax, eax
-    jnz     .d1
-.d2:
-    pop     rdx
-    mov     [r15], dl
-    inc     r15
-    dec     r8d
-    jnz     .d2
     ret

@@ -1,18 +1,9 @@
 # 506. Relative Ranks
 
-[LeetCode](https://leetcode.com/problems/relative-ranks/)
+- 语言：NASM / GAS（AT&T），System V AMD64 ABI
+- 思路：对「下标数组」按分数降序排序（比较函数通过 `qsort` 回调，全局保存分数数组指针），再按名次生成字符串：前三名返回固定串，其余用整数转字符串（原地逆序写数字）。
+- 复杂度：时间 O(n log n)，空间 O(n)。
 
-## 思路
+## 测试
 
-名次定义为 1 加上比它大的元素个数（O(n^2) 暴力），前三名映射到奖牌字符串，其余数字格式化输出。
-
-## 复杂度
-
-- 时间 O(n^2)，空间 O(n) 输出
-
-## 文件
-
-- `solution.asm` / `solution.s`：NASM / GAS 实现
-- `test.c`：C 测试驱动（固定用例）
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+- `[5,4,3,2,1]` → Gold/Silver/Bronze/4/5；`[10,3,8,9,4]` → Gold/5/Bronze/Silver/4。
