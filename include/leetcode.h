@@ -706,4 +706,12 @@ bool validSquare(int *p1, int p1Size, int *p2, int p2Size,
                  int *p3, int p3Size, int *p4, int p4Size);
 struct TreeNode *addOneRow(struct TreeNode *root, int val, int depth);
 double *averageOfLevels(struct TreeNode *root, int *returnSize);
+/* 第二十五批：0236 - 0440 */
+struct TreeNode *lowestCommonAncestor(struct TreeNode *root, struct TreeNode *p, struct TreeNode *q);
+int hIndex(int *citations, int citationsSize);
+bool isRectangleCover(int **rectangles, int rectanglesSize, int *rectanglesColSize);
+int **pacificAtlantic(int **heights, int heightsSize, int *heightsColSize,
+                      int *returnSize, int **returnColumnSizes);
+int **levelOrderNary(struct NaryNode *root, int *returnSize, int **returnColumnSizes);
+int findKthNumber(int n, int k);
 #endif
