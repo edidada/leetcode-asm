@@ -14,7 +14,10 @@ oddEvenList:
     jz      .ret_head
     mov     rax, [rdi + 8]
     test    rax, rax
-    jz      .ret_head
+    jnz     .two
+    mov     rax, rdi
+    jmp     .ret_head
+.two:
     mov     r8, rdi
     mov     r9, rax
 .loop:

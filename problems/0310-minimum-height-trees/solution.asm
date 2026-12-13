@@ -33,7 +33,7 @@ findMinHeightTrees:
     mov     r12d, edi
     mov     rbp, rsi
     mov     r11d, edx
-    mov     r15, rcx
+    mov     r15, r8
 
     lea     r13, [rel head310]
     lea     r14, [rel deg310]

@@ -44,6 +44,17 @@ calculateMinimumHP:
 .col:
     cmp     ebp, 0
     jl      .row_done
+    mov     ecx, r13d
+    dec     ecx
+    cmp     ebx, ecx
+    jne     .not_corner
+    mov     ecx, r14d
+    dec     ecx
+    cmp     ebp, ecx
+    jne     .not_corner
+    mov     eax, 1
+    jmp     .min_ok
+.not_corner:
     mov     eax, [r15 + rbp*4 + 4]
     mov     edx, [r15 + rbp*4]
     cmp     eax, edx

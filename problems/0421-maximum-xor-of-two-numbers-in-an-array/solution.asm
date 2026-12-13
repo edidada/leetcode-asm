@@ -26,6 +26,18 @@ findMaximumXOR:
     mov     r13d, esi
     lea     r14, [rel ch0421]
     lea     r15, [rel ch1421]
+    mov     eax, r13d
+    imul    eax, eax, 31
+    add     eax, 2
+    xor     ecx, ecx
+.z421:
+    cmp     ecx, eax
+    jge     .z421d
+    mov     dword [r14 + rcx*4], 0
+    mov     dword [r15 + rcx*4], 0
+    inc     ecx
+    jmp     .z421
+.z421d:
     mov     dword [cnt421], 1
 
     xor     r9d, r9d

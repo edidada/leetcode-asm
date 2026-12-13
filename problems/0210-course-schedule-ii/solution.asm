@@ -30,7 +30,7 @@ findOrder:
     mov     r12d, edi
     mov     rbp, rsi
     mov     [m210], edx
-    mov     r15, rcx
+    mov     r15, r8
     mov     dword [r15], 0
     lea     r13, [rel head210]
     lea     r14, [rel indeg210]

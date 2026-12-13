@@ -18,8 +18,8 @@ int main(void)
         CHECK(validUtf8(d, 1));
     }
     {
-        int d[] = {240, 162, 138, 147, 145};
-        CHECK(validUtf8(d, 5));
+        int d[] = {240, 162, 138, 147};
+        CHECK(validUtf8(d, 4));
     }
     {
         int d[] = {145};

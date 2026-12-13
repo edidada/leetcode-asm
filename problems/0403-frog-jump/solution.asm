@@ -66,24 +66,22 @@ canCross:
     mov     eax, ebp
     imul    eax, r13d
     add     eax, r8d
-    cmp     byte [r14 + rax], 0
-    je      .in_next
+    movsxd  r9, eax
+    cmp     byte [r14 + r9], 0
+    jne     .hit
+    cmp     byte [r14 + r9 - 1], 0
+    jne     .hit
+    cmp     r8d, r13d
+    jge     .in_next
+    cmp     byte [r14 + r9 + 1], 0
+    jne     .hit
+    jmp     .in_next
+.hit:
     mov     eax, ebx
     imul    eax, r13d
-    mov     r9d, eax
-    lea     r10d, [r8d - 1]
-    test    r10d, r10d
-    js      .k1
-    lea     eax, [r9d + r10d]
-    mov     byte [r14 + rax], 1
-.k1:
-    lea     eax, [r9d + r8d]
-    mov     byte [r14 + rax], 1
-    lea     r10d, [r8d + 1]
-    cmp     r10d, r13d
-    jg      .in_next
-    lea     eax, [r9d + r10d]
-    mov     byte [r14 + rax], 1
+    add     eax, r8d
+    movsxd  r9, eax
+    mov     byte [r14 + r9], 1
 .in_next:
     inc     ebp
     jmp     .inner
