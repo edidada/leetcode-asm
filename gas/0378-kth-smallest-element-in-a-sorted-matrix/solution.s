@@ -12,7 +12,8 @@ kthSmallest:
 	movl	%esi, %r13d
 	movl	%ecx, %r14d
 	movq	%rdx, %r15
-	movl	(%r12), %ebx
+	movq	(%r12), %rax
+	movl	(%rax), %ebx
 	movl	%r13d, %eax
 	decl	%eax
 	cltq
