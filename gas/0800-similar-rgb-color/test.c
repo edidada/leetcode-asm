@@ -9,7 +9,7 @@ int main(void)
     CHECK_STR_EQ(similarRGB("#ffffff"), "#ffffff");
     CHECK_STR_EQ(similarRGB("#000000"), "#000000");
     CHECK_STR_EQ(similarRGB("#123456"), "#113355");
-    CHECK_STR_EQ(similarRGB("#ABCDEF"), "#aabbcc");
+    CHECK_STR_EQ(similarRGB("#ABCDEF"), "#aaccee");
 
     puts("800. Similar RGB Color: OK");
     return 0;
