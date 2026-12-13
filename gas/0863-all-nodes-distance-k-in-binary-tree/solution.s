@@ -1,4 +1,21 @@
 	.text
+	.globl	f863_find
+f863_find:
+	leaq	arr863(%rip), %rdx
+	xorl	%ecx, %ecx
+1:	movl	n863(%rip), %eax
+	cmpl	%eax, %ecx
+	jge	2f
+	movslq	%ecx, %rax
+	cmpq	(%rdx,%rax,8), %rdi
+	je	3f
+	incl	%ecx
+	jmp	1b
+2:	movl	$-1, %eax
+	ret
+3:	movl	%ecx, %eax
+	ret
+
 	.globl	distanceK
 	.type	distanceK, @function
 distanceK:
@@ -10,159 +27,156 @@ distanceK:
 	pushq	%r15
 	subq	$8, %rsp
 	movq	%rdi, %r12
-	movl	%esi, %r13d
+	movq	%rsi, %r13
 	movl	%edx, %r14d
 	movq	%rcx, %r15
-	leaq	nodes863(%rip), %rbx
-	leaq	par863(%rip), %rbp
-	leaq	st863(%rip), %rdi
+	movl	$0, n863(%rip)
+	leaq	sp863(%rip), %rbx
+	leaq	sq863(%rip), %rbp
 	movq	%r12, (%rbx)
 	movl	$-1, (%rbp)
-	leaq	l863(%rip), %rax
-	movl	$-1, (%rax)
-	leaq	r863(%rip), %rax
-	movl	$-1, (%rax)
-	movl	$0, (%rdi)
 	movl	$1, %r8d
-	movl	$1, %r9d
-.L863wl:
+.Ldfs:
 	testl	%r8d, %r8d
-	je	.L863wld
+	je	.Ldfsd
 	decl	%r8d
 	movslq	%r8d, %rax
-	movl	(%rdi,%rax,4), %eax
-	movslq	%eax, %rcx
-	movq	(%rbx,%rcx,8), %rdx
-	movq	8(%rdx), %r10
-	testq	%r10, %r10
-	je	.L863nl
-	movslq	%r9d, %rax
-	movq	%r10, (%rbx,%rax,8)
-	movl	%ecx, (%rbp,%rax,4)
-	leaq	l863(%rip), %rsi
-	movl	%eax, (%rsi,%rcx,4)
-	leaq	r863(%rip), %rsi
-	movl	$-1, (%rsi,%rax,4)
-	movl	%eax, (%rdi,%rax,4)
-	incl	%r8d
-	incl	%r9d
-.L863nl:
-	movq	16(%rdx), %r10
-	testq	%r10, %r10
-	je	.L863nr
-	movslq	%r9d, %rax
-	movq	%r10, (%rbx,%rax,8)
-	movl	%ecx, (%rbp,%rax,4)
-	leaq	r863(%rip), %rsi
-	movl	%eax, (%rsi,%rcx,4)
-	movl	$-1, (%rsi,%rax,4)
-	movl	%eax, (%rdi,%rax,4)
-	incl	%r8d
-	incl	%r9d
-.L863nr:
-	jmp	.L863wl
-.L863wld:
-	movl	%r9d, (%rsp)
-	xorl	%ecx, %ecx
-.L863ft:
-	cmpl	%r9d, %ecx
-	jge	.L863ftd
-	movslq	%ecx, %rax
-	movq	(%rbx,%rax,8), %rdx
-	movl	(%rdx), %eax
-	cmpl	%r13d, %eax
-	je	.L863ftd
-	incl	%ecx
-	jmp	.L863ft
-.L863ftd:
-	movl	%ecx, %r10d
-	leaq	dist863(%rip), %rdi
-	movl	%r9d, %ecx
-	movl	$-1, %eax
-.L863zd:
-	movl	%eax, -4(%rdi,%rcx,4)
-	decl	%ecx
-	jne	.L863zd
-	leaq	q863(%rip), %rsi
-	movslq	%r10d, %rax
-	movl	$0, (%rdi,%rax,4)
-	movl	%r10d, (%rsi)
-	leaq	l863(%rip), %rbx
-	leaq	r863(%rip), %rbp
-	leaq	par863(%rip), %r12
-	xorl	%r8d, %r8d
-	movl	$1, %r11d
-.L863bf:
-	cmpl	%r11d, %r8d
-	jge	.L863bfd
+	movq	(%rbx,%rax,8), %r9
+	movl	(%rbp,%rax,4), %r10d
+	movl	n863(%rip), %eax
+	movslq	%eax, %rax
+	leaq	arr863(%rip), %rdx
+	movq	%r9, (%rdx,%rax,8)
+	leaq	par863(%rip), %rdx
+	movl	%r10d, (%rdx,%rax,4)
+	incl	%eax
+	movl	%eax, n863(%rip)
+	movq	8(%r9), %rdx
+	testq	%rdx, %rdx
+	je	1f
 	movslq	%r8d, %rax
-	movl	(%rsi,%rax,4), %ecx
+	movq	%rdx, (%rbx,%rax,8)
+	movl	n863(%rip), %edx
+	decl	%edx
+	movl	%edx, (%rbp,%rax,4)
 	incl	%r8d
-	movslq	%ecx, %rax
-	movl	(%rdi,%rax,4), %edx
-	cmpl	%r14d, %edx
-	jge	.L863bf
-	movslq	%ecx, %rax
-	movl	(%rbx,%rax,4), %r13d
-	testl	%r13d, %r13d
-	js	.L863s1
-	movslq	%r13d, %rax
-	cmpl	$-1, (%rdi,%rax,4)
-	jne	.L863s1
-	leal	1(%rdx), %r9d
-	movl	%r9d, (%rdi,%rax,4)
+1:	movq	16(%r9), %rdx
+	testq	%rdx, %rdx
+	je	.Ldfs
+	movslq	%r8d, %rax
+	movq	%rdx, (%rbx,%rax,8)
+	movl	n863(%rip), %edx
+	decl	%edx
+	movl	%edx, (%rbp,%rax,4)
+	incl	%r8d
+	jmp	.Ldfs
+.Ldfsd:
+	movq	%r13, %rdi
+	call	f863_find
+	movl	%eax, %r9d
+	cmpl	$-1, %r9d
+	jne	1f
+	xorl	%eax, %eax
+	movl	$0, (%r15)
+	jmp	.Lret
+1:
+	# dist init -1
+	leaq	d863(%rip), %rbx
+	movl	n863(%rip), %ecx
+	xorl	%eax, %eax
+.Ldz:
+	cmpl	%ecx, %eax
+	jge	.Ldzd
+	movl	$-1, (%rbx,%rax,4)
+	incl	%eax
+	jmp	.Ldz
+.Ldzd:
+	movl	$0, (%rbx,%r9,4)
+	leaq	q863(%rip), %rbp
+	movl	%r9d, (%rbp)
+	movl	$1, %r8d
+	xorl	%r10d, %r10d
+.Lbfs:
+	cmpl	%r8d, %r10d
+	jge	.Lbfsd
+	movslq	%r10d, %rax
+	movl	(%rbp,%rax,4), %r11d
+	incl	%r10d
+	movl	(%rbx,%r11,4), %r13d
+	# neighbors: left, right, parent
+	movl	$0, %r9d
+.Ln3:
+	cmpl	$3, %r9d
+	jge	.Lbfs
 	movslq	%r11d, %rax
-	movl	%r13d, (%rsi,%rax,4)
-	incl	%r11d
-.L863s1:
-	movslq	%ecx, %rax
-	movl	(%rbp,%rax,4), %r13d
-	testl	%r13d, %r13d
-	js	.L863s2
-	movslq	%r13d, %rax
-	cmpl	$-1, (%rdi,%rax,4)
-	jne	.L863s2
-	leal	1(%rdx), %r9d
-	movl	%r9d, (%rdi,%rax,4)
-	movslq	%r11d, %rax
-	movl	%r13d, (%rsi,%rax,4)
-	incl	%r11d
-.L863s2:
-	movslq	%ecx, %rax
-	movl	(%r12,%rax,4), %r13d
-	testl	%r13d, %r13d
-	js	.L863s3
-	movslq	%r13d, %rax
-	cmpl	$-1, (%rdi,%rax,4)
-	jne	.L863s3
-	leal	1(%rdx), %r9d
-	movl	%r9d, (%rdi,%rax,4)
-	movslq	%r11d, %rax
-	movl	%r13d, (%rsi,%rax,4)
-	incl	%r11d
-.L863s3:
-	jmp	.L863bf
-.L863bfd:
-	leaq	nodes863(%rip), %rbp
-	xorl	%ecx, %ecx
-	xorl	%r9d, %r9d
-.L863cl:
-	cmpl	(%rsp), %ecx
-	jge	.L863cld
-	movslq	%ecx, %rax
-	cmpl	%r14d, (%rdi,%rax,4)
-	jne	.L863cln
-	movq	(%rbp,%rax,8), %rdx
-	movl	(%rdx), %edx
-	leaq	res863(%rip), %rax
-	movl	%edx, (%rax,%r9,4)
+	leaq	arr863(%rip), %rdx
+	movq	(%rdx,%rax,8), %rsi
+	cmpl	$0, %r9d
+	jne	2f
+	movq	8(%rsi), %rsi
+	jmp	3f
+2:	cmpl	$1, %r9d
+	jne	4f
+	movq	16(%rsi), %rsi
+	jmp	3f
+4:	leaq	par863(%rip), %rdx
+	movl	(%rdx,%rax,4), %eax
+	cmpl	$-1, %eax
+	je	.Ln3n
+	movslq	%eax, %rax
+	leaq	arr863(%rip), %rdx
+	movq	(%rdx,%rax,8), %rsi
+3:	testq	%rsi, %rsi
+	je	.Ln3n
+	movq	%rsi, %rdi
+	pushq	%r8
+	pushq	%r9
+	pushq	%r10
+	pushq	%r11
+	call	f863_find
+	popq	%r11
+	popq	%r10
+	popq	%r9
+	popq	%r8
+	cmpl	$-1, %eax
+	je	.Ln3n
+	movslq	%eax, %rax
+	cmpl	$-1, (%rbx,%rax,4)
+	jne	.Ln3n
+	leal	1(%r13d), %edx
+	movl	%edx, (%rbx,%rax,4)
+	movl	%eax, (%rbp,%r8,4)
+	incl	%r8d
+.Ln3n:
 	incl	%r9d
-.L863cln:
+	jmp	.Ln3
+.Lbfsd:
+	leaq	out863(%rip), %rbx
+	xorl	%ecx, %ecx
+	xorl	%esi, %esi
+.Lcol:
+	cmpl	%r8d, %ecx
+	jge	.Lcold
+	movslq	%ecx, %rax
+	movl	(%rbp,%rax,4), %edx
+	movslq	%edx, %rdx
+	leaq	d863(%rip), %rdi
+	movl	(%rdi,%rdx,4), %edi
+	cmpl	%r14d, %edi
+	jne	.Lcoln
+	movslq	%esi, %rdi
+	leaq	arr863(%rip), %r9
+	movq	(%r9,%rdx,8), %r9
+	movl	(%r9), %r9d
+	movl	%r9d, (%rbx,%rdi,4)
+	incl	%esi
+.Lcoln:
 	incl	%ecx
-	jmp	.L863cl
-.L863cld:
-	movl	%r9d, (%r15)
-	leaq	res863(%rip), %rax
+	jmp	.Lcol
+.Lcold:
+	movl	%esi, (%r15)
+	leaq	out863(%rip), %rax
+.Lret:
 	addq	$8, %rsp
 	popq	%r15
 	popq	%r14
@@ -174,20 +188,20 @@ distanceK:
 	.size	distanceK, .-distanceK
 	.bss
 	.align	32
-nodes863:
-	.zero	4008
+n863:
+	.zero	8
+sp863:
+	.zero	8192
+sq863:
+	.zero	4096
+arr863:
+	.zero	8192
 par863:
-	.zero	2004
-l863:
-	.zero	2004
-r863:
-	.zero	2004
-st863:
-	.zero	2004
-dist863:
-	.zero	2004
+	.zero	4096
+d863:
+	.zero	4096
 q863:
-	.zero	2004
-res863:
-	.zero	2004
+	.zero	4096
+out863:
+	.zero	4096
 	.section	.note.GNU-stack,"",@progbits

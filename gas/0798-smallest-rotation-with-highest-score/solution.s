@@ -9,70 +9,65 @@ bestRotation:
 	pushq	%r14
 	pushq	%r15
 	movq	%rdi, %r12
-	movl	%esi, %r13d
-	leaq	df798(%rip), %rbx
-	movl	%r13d, %ecx
-	incl	%ecx
+	movslq	%esi, %r13
+	leaq	brd(%rip), %rbx
+	leaq	1(%r13), %rcx
 	xorl	%eax, %eax
-.L798z:
+.Lz:
 	movl	%eax, -4(%rbx,%rcx,4)
-	decl	%ecx
-	jne	.L798z
+	decq	%rcx
+	jne	.Lz
 	xorl	%r8d, %r8d
-.L798wl:
-	cmpl	%r13d, %r8d
-	jge	.L798wld
+.Lloop:
+	cmpq	%r13, %r8
+	jge	.Ldone
 	movslq	%r8d, %rax
-	movl	(%r12,%rax,4), %r9d
-	cmpl	%r9d, %r8d
-	jl	.L798second
-	movl	%r8d, %eax
-	subl	%r9d, %eax
-	movl	$1, (%rbx)
-	incl	%eax
-	movslq	%eax, %rax
-	movl	$-1, (%rbx,%rax,4)
-.L798second:
-	movl	%r8d, %eax
-	incl	%eax
-	cmpl	%r13d, %eax
-	jge	.L798next
-	movl	%r13d, %ecx
-	addl	%r8d, %ecx
-	subl	%r9d, %ecx
-	movl	%r13d, %edx
-	decl	%edx
-	cmpl	%edx, %ecx
-	jle	.L798r2
-	movl	%edx, %ecx
-.L798r2:
-	movslq	%eax, %rax
-	movl	$1, (%rbx,%rax,4)
-	movl	%ecx, %eax
-	incl	%eax
-	movslq	%eax, %rax
-	movl	$-1, (%rbx,%rax,4)
-.L798next:
-	incl	%r8d
-	jmp	.L798wl
-.L798wld:
+	movslq	(%r12,%rax,4), %r9
+	cmpq	%r9, %r8
+	jl	.Lsecond
+	addl	$1, (%rbx)
+	movq	%r8, %rcx
+	subq	%r9, %rcx
+	incl	%ecx
+	movslq	%ecx, %rcx
+	decl	(%rbx,%rcx,4)
+.Lsecond:
+	leaq	1(%r8), %rcx
+	cmpq	%r13, %rcx
+	jge	.Lnext
+	movq	%r13, %rdx
+	addq	%r8, %rdx
+	subq	%r9, %rdx
+	leaq	-1(%r13), %rax
+	cmpq	%rax, %rdx
+	jle	.Lr
+	movq	%rax, %rdx
+.Lr:
+	cmpq	%rdx, %rcx
+	jg	.Lnext
+	addl	$1, (%rbx,%rcx,4)
+	leaq	1(%rdx), %rax
+	subl	$1, (%rbx,%rax,4)
+.Lnext:
+	incq	%r8
+	jmp	.Lloop
+.Ldone:
 	xorl	%ecx, %ecx
 	xorl	%eax, %eax
 	xorl	%r9d, %r9d
 	movl	$-1, %r10d
-.L798ps:
-	cmpl	%r13d, %ecx
-	jge	.L798psd
-	movslq	%ecx, %rdx
-	addl	(%rbx,%rdx,4), %eax
+.Lps:
+	cmpq	%r13, %rcx
+	jge	.Lret
+	addl	(%rbx,%rcx,4), %eax
 	cmpl	%r10d, %eax
-	jle	.L798psn
+	jle	.Lpsn
 	movl	%eax, %r10d
 	movl	%ecx, %r9d
-.L798psn:
-	incl	%ecx
-	jmp	.L798ps
-.L798psd:
+.Lpsn:
+	incq	%rcx
+	jmp	.Lps
+.Lret:
 	movl	%r9d, %eax
 	popq	%r15
 	popq	%r14
@@ -84,6 +79,6 @@ bestRotation:
 	.size	bestRotation, .-bestRotation
 	.bss
 	.align	32
-df798:
-	.zero	400008
+brd:
+	.zero	400016
 	.section	.note.GNU-stack,"",@progbits

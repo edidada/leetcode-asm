@@ -8,82 +8,101 @@ profitableSchemes:
 	pushq	%r13
 	pushq	%r14
 	pushq	%r15
+	subq	$8, %rsp
 	movl	%edi, %r12d
 	movl	%esi, %r13d
 	movq	%rdx, %r14
-	movq	%rcx, %r15
-	movl	%r8d, %ebp
+	movl	%ecx, %r15d
+	movq	%r8, -8(%rsp)
 	leaq	dp879(%rip), %rbx
-	movl	$10201, %ecx
-	xorl	%eax, %eax
-.L879z:
-	movl	%eax, -4(%rbx,%rcx,4)
-	decl	%ecx
-	jne	.L879z
+	leal	1(%r13d), %eax
+	imull	%r12d, %eax
+	addl	%eax, %eax
+	# zero dp[0 .. (n+1)*(P+1)-1]
+	xorl	%ecx, %ecx
+.Lz:
+	cmpl	%eax, %ecx
+	jge	.Lzd
+	movl	$0, (%rbx,%rcx,4)
+	incl	%ecx
+	jmp	.Lz
+.Lzd:
 	movl	$1, (%rbx)
-	xorl	%esi, %esi
-.L879cl:
-	cmpl	%ebp, %esi
-	jge	.L879cld
-	movslq	%esi, %rax
+	xorl	%ebp, %ebp
+.Lit:
+	cmpl	%r15d, %ebp
+	jge	.Litd
+	movl	%r13d, %r8d
+	incl	%r8d
+	movslq	%ebp, %rax
 	movl	(%r14,%rax,4), %r9d
-	movl	(%r15,%rax,4), %r8d
-	movslq	%r9d, %rdx
-	imulq	$404, %rdx, %rdx
-	movl	%r12d, %r10d
-.L879jl:
-	cmpl	%r9d, %r10d
-	jl	.L879jn
-	movslq	%r10d, %rax
-	imulq	$404, %rax, %rax
-	leaq	(%rbx,%rax), %r11
-	movq	%r11, %rdi
-	subq	%rdx, %rdi
-	movl	%r13d, %ecx
-.L879kl:
-	testl	%ecx, %ecx
-	js	.L879kd
+	movq	-8(%rsp), %rax
+	movl	(%rax,%rbp,4), %r10d
+	movl	%r12d, %ecx
+.Lg:
+	cmpl	%r9d, %ecx
+	jl	.Lgd
+	# row pointers
 	movl	%ecx, %eax
-	subl	%r8d, %eax
-	jns	.L879kok
-	xorl	%eax, %eax
-.L879kok:
-	movslq	%eax, %rax
-	movl	(%rdi,%rax,4), %eax
-	addl	(%r11,%rcx,4), %eax
-	cmpl	$1000000007, %eax
-	jb	.L879nm
-	subl	$1000000007, %eax
-.L879nm:
-	movl	%eax, (%r11,%rcx,4)
+	imull	%r8d, %eax
+	movslq	%eax, %rsi
+	leaq	(%rbx,%rsi,4), %rsi
+	movl	%ecx, %eax
+	subl	%r9d, %eax
+	imull	%r8d, %eax
+	movslq	%eax, %rdi
+	leaq	(%rbx,%rdi,4), %rdi
+	xorl	%edx, %edx
+.Lp:
+	cmpl	%r13d, %edx
+	jg	.Lpd
+	movslq	%edx, %rax
+	movl	(%rdi,%rax,4), %r11d
+	testl	%r11d, %r11d
+	je	.Lpn
+	movl	%edx, %eax
+	addl	%r10d, %eax
+	cmpl	%r13d, %eax
+	jle	.Lcap
+	movl	%r13d, %eax
+.Lcap:
+	cltq
+	addl	%r11d, (%rsi,%rax,4)
+	cmpl	$1000000007, (%rsi,%rax,4)
+	jl	.Lpn
+	subl	$1000000007, (%rsi,%rax,4)
+.Lpn:
+	incl	%edx
+	jmp	.Lp
+.Lpd:
 	decl	%ecx
-	jmp	.L879kl
-.L879kd:
-	decl	%r10d
-	jmp	.L879jl
-.L879jn:
-	incl	%esi
-	jmp	.L879cl
-.L879cld:
-	xorl	%r8d, %r8d
+	jmp	.Lg
+.Lgd:
+	incl	%ebp
+	jmp	.Lit
+.Litd:
 	xorl	%r9d, %r9d
-.L879sl:
-	cmpl	%r12d, %r8d
-	jg	.L879sld
-	movslq	%r8d, %rax
-	imulq	$404, %rax, %rax
-	addq	%rbx, %rax
-	movslq	%r13d, %rcx
-	movl	(%rax,%rcx,4), %eax
+	xorl	%ecx, %ecx
+.Lsum:
+	cmpl	%r12d, %ecx
+	jg	.Lsumd2
+	movl	%r13d, %esi
+	incl	%esi
+	movl	%ecx, %eax
+	imull	%esi, %eax
+	addl	%r13d, %eax
+	movslq	%eax, %rax
+	movl	(%rbx,%rax,4), %eax
 	addl	%eax, %r9d
 	cmpl	$1000000007, %r9d
-	jb	.L879snm
+	jl	.Lsumn
 	subl	$1000000007, %r9d
-.L879snm:
-	incl	%r8d
-	jmp	.L879sl
-.L879sld:
+.Lsumn:
+	incl	%ecx
+	jmp	.Lsum
+.Lsumd2:
 	movl	%r9d, %eax
+	addq	$8, %rsp
 	popq	%r15
 	popq	%r14
 	popq	%r13
@@ -95,5 +114,5 @@ profitableSchemes:
 	.bss
 	.align	32
 dp879:
-	.zero	40804
+	.zero	65536
 	.section	.note.GNU-stack,"",@progbits

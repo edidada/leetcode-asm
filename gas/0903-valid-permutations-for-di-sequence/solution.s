@@ -8,65 +8,94 @@ numPermsDISequence:
 	pushq	%r13
 	pushq	%r14
 	pushq	%r15
+	subq	$8, %rsp
 	movq	%rdi, %r12
-	leaq	dp903(%rip), %rbx
-	leaq	nx903(%rip), %rbp
-	movl	$1, (%rbx)
-	xorl	%r13d, %r13d
-	movl	$1000000007, %r14d
-.L903lp:
-	movzbl	(%r12,%r13), %eax
-	testb	%al, %al
-	je	.L903d
-	xorl	%r9d, %r9d
 	xorl	%ecx, %ecx
-	cmpb	$73, %al
-	jne	.L903down
-.L903up:
-	movl	%r9d, (%rbp,%rcx,4)
-	addl	(%rbx,%rcx,4), %r9d
-	cmpl	%r14d, %r9d
-	jb	.L903upn
-	subl	%r14d, %r9d
-.L903upn:
+.Llen:
+	cmpb	$0, (%r12,%rcx)
+	je	.Llend
 	incl	%ecx
-	cmpl	%r13d, %ecx
-	jle	.L903up
-	movl	%r9d, (%rbp,%rcx,4)
-	jmp	.L903sw
-.L903down:
-	xorl	%r9d, %r9d
-	movl	%r13d, %ecx
-.L903dl:
-	addl	(%rbx,%rcx,4), %r9d
-	cmpl	%r14d, %r9d
-	jb	.L903dln
-	subl	%r14d, %r9d
-.L903dln:
-	movl	%r9d, (%rbp,%rcx,4)
+	jmp	.Llen
+.Llend:
+	leal	1(%ecx), %r13d
+	leaq	pv903(%rip), %r14
+	leaq	cv903(%rip), %r15
+	movl	$1, (%r14)
+	movl	$1, %ebx
+.Lrow:
+	cmpl	%r13d, %ebx
+	jge	.Lrowd
+	movl	%ebx, %eax
+	decl	%eax
+	movslq	%eax, %rax
+	movzbl	(%r12,%rax), %eax
+	cmpl	$73, %eax
+	jne	.Ldec
+	# increasing: cur[0]=0, cur[j]=cur[j-1]+prev[j-1]
+	xorl	%ecx, %ecx
+	movl	$0, (%r15)
+	movl	$1, %ecx
+.Linc:
+	cmpl	%ebx, %ecx
+	jg	.Lincd
+	movslq	%ecx, %rax
+	movl	-4(%r15,%rax,4), %edx
+	movl	-4(%r14,%rax,4), %esi
+	addl	%esi, %edx
+	cmpl	$1000000007, %edx
+	jl	.Lincn
+	subl	$1000000007, %edx
+.Lincn:
+	movl	%edx, (%r15,%rax,4)
+	incl	%ecx
+	jmp	.Linc
+.Lincd:
+	jmp	.Lswap
+.Ldec:
+	# decreasing: cur[i]=0, cur[j]=cur[j+1]+prev[j]
+	movslq	%ebx, %rax
+	movl	$0, (%r15,%rax,4)
+	movl	%ebx, %ecx
 	decl	%ecx
-	jns	.L903dl
-.L903sw:
-	movq	%rbx, %rax
-	movq	%rbp, %rbx
-	movq	%rax, %rbp
-	incl	%r13d
-	jmp	.L903lp
-.L903d:
-	xorl	%r9d, %r9d
+.Ldec2:
+	testl	%ecx, %ecx
+	js	.Lswap
+	movslq	%ecx, %rax
+	movl	4(%r15,%rax,4), %edx
+	movl	(%r14,%rax,4), %esi
+	addl	%esi, %edx
+	cmpl	$1000000007, %edx
+	jl	.Ldecn
+	subl	$1000000007, %edx
+.Ldecn:
+	movl	%edx, (%r15,%rax,4)
+	decl	%ecx
+	jmp	.Ldec2
+.Lswap:
+	movq	%r14, %rax
+	movq	%r15, %r14
+	movq	%rax, %r15
+	incl	%ebx
+	jmp	.Lrow
+.Lrowd:
+	# answer: sum prev[0..len]
+	xorl	%r8d, %r8d
 	xorl	%ecx, %ecx
-.L903sm:
+.Lsum:
 	cmpl	%r13d, %ecx
-	jg	.L903smd
-	addl	(%rbx,%rcx,4), %r9d
-	cmpl	%r14d, %r9d
-	jb	.L903smn
-	subl	%r14d, %r9d
-.L903smn:
+	jge	.Lsumd
+	movslq	%ecx, %rax
+	movl	(%r14,%rax,4), %eax
+	addl	%eax, %r8d
+	cmpl	$1000000007, %r8d
+	jl	.Lsumn
+	subl	$1000000007, %r8d
+.Lsumn:
 	incl	%ecx
-	jmp	.L903sm
-.L903smd:
-	movl	%r9d, %eax
+	jmp	.Lsum
+.Lsumd:
+	movl	%r8d, %eax
+	addq	$8, %rsp
 	popq	%r15
 	popq	%r14
 	popq	%r13
@@ -77,8 +106,8 @@ numPermsDISequence:
 	.size	numPermsDISequence, .-numPermsDISequence
 	.bss
 	.align	32
-dp903:
-	.zero	1208
-nx903:
-	.zero	1208
+pv903:
+	.zero	4096
+cv903:
+	.zero	4096
 	.section	.note.GNU-stack,"",@progbits

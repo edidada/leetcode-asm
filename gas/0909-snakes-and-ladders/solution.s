@@ -8,94 +8,88 @@ snakesAndLadders:
 	pushq	%r13
 	pushq	%r14
 	pushq	%r15
+	subq	$8, %rsp
 	movq	%rdi, %r12
 	movl	%esi, %r13d
-	leaq	nxt909(%rip), %rbx
 	movl	%r13d, %eax
 	imull	%r13d, %eax
 	movl	%eax, %r14d
-	movl	$1, %ecx
-.L909cp:
+	leaq	ds909(%rip), %rbx
+	leaq	q909(%rip), %rbp
+	xorl	%ecx, %ecx
+.Lz:
 	cmpl	%r14d, %ecx
-	jg	.L909cpd
-	movl	%ecx, %eax
+	jg	.Lzd
+	movl	$-1, (%rbx,%rcx,4)
+	incl	%ecx
+	jmp	.Lz
+.Lzd:
+	movl	$0, 4(%rbx)
+	movl	$1, (%rbp)
+	movq	$1, %r15
+	xorl	%r8d, %r8d
+.Lbfs:
+	cmpq	%r15, %r8
+	jge	.Lnone
+	movslq	%r8d, %rax
+	movl	(%rbp,%rax,4), %r9d
+	incl	%r8d
+	movslq	%r9d, %rax
+	movl	(%rbx,%rax,4), %r10d
+	leal	1(%r10d), %r11d
+	movl	$1, %ecx
+.Lnb:
+	cmpl	$6, %ecx
+	jg	.Lbfs
+	leal	(%r9d,%ecx), %edx
+	cmpl	%r14d, %edx
+	jg	.Lbfs
+	movslq	%edx, %rax
+	cmpl	$-1, (%rbx,%rax,4)
+	jne	.Lnb2
+	movl	%edx, %r9d
+	movl	%edx, %eax
 	decl	%eax
 	xorl	%edx, %edx
 	divl	%r13d
-	movl	%edx, %r8d
-	testl	$1, %eax
-	jz	.L909even
-	movl	%r13d, %r9d
-	decl	%r9d
-	subl	%r8d, %r9d
-	jmp	.L909havec
-.L909even:
-	movl	%r8d, %r9d
-.L909havec:
-	movl	%r13d, %r10d
-	decl	%r10d
-	subl	%eax, %r10d
-	movslq	%r10d, %r10
-	movq	(%r12,%r10,8), %r11
-	movslq	%r9d, %r9
-	movl	(%r11,%r9,4), %eax
+	movl	%eax, %edi
+	movl	%edx, %esi
+	testl	$1, %edi
+	je	.Leven
+	movl	%r13d, %eax
+	decl	%eax
+	subl	%esi, %eax
+	movl	%eax, %esi
+.Leven:
+	movl	%r13d, %eax
+	decl	%eax
+	subl	%edi, %eax
+	movslq	%eax, %rax
+	movq	(%r12,%rax,8), %rax
+	movslq	%esi, %rsi
+	movl	(%rax,%rsi,4), %eax
+	movl	%r9d, %edx
 	cmpl	$-1, %eax
-	jne	.L909hasval
-	movl	%ecx, %eax
-.L909hasval:
-	movslq	%ecx, %r8
-	movl	%eax, (%rbx,%r8,4)
-	incl	%ecx
-	jmp	.L909cp
-.L909cpd:
-	leaq	dist909(%rip), %rbp
-	leaq	q909(%rip), %r15
-	movl	%r14d, %ecx
-	incl	%ecx
-	movl	$-1, %eax
-.L909zd:
-	movl	%eax, -4(%rbp,%rcx,4)
-	decl	%ecx
-	jne	.L909zd
-	movl	$0, 4(%rbp)
-	movl	$1, (%r15)
-	xorl	%r8d, %r8d
-	movl	$1, %r9d
-.L909bf:
-	cmpl	%r9d, %r8d
-	jge	.L909bfd
-	movslq	%r8d, %rax
-	movl	(%r15,%rax,4), %r10d
-	incl	%r8d
-	cmpl	%r14d, %r10d
-	je	.L909bfd
-	movslq	%r10d, %rax
-	movl	(%rbp,%rax,4), %r11d
-	movl	$1, %ecx
-.L909st:
-	movl	%r10d, %esi
-	addl	%ecx, %esi
-	cmpl	%r14d, %esi
-	jg	.L909bf
-	movslq	%esi, %rax
-	movl	(%rbx,%rax,4), %esi
-	movslq	%esi, %rdx
-	cmpl	$-1, (%rbp,%rdx,4)
-	jne	.L909stn
+	je	.Lnb3
+	movl	%eax, %edx
+.Lnb3:
+	movslq	%edx, %rax
+	cmpl	$-1, (%rbx,%rax,4)
+	jne	.Lnb2
+	movl	%r11d, (%rbx,%rax,4)
+	movl	%edx, (%rbp,%r15,4)
+	incq	%r15
+	cmpl	%r14d, %edx
+	jne	.Lnb2
 	movl	%r11d, %eax
-	incl	%eax
-	movl	%eax, (%rbp,%rdx,4)
-	movslq	%r9d, %rax
-	movl	%esi, (%r15,%rax,4)
-	incl	%r9d
-.L909stn:
+	jmp	.Lret
+.Lnb2:
 	incl	%ecx
-	cmpl	$6, %ecx
-	jle	.L909st
-	jmp	.L909bf
-.L909bfd:
-	movslq	%r14d, %rax
-	movl	(%rbp,%rax,4), %eax
+	jmp	.Lnb
+.Lnone:
+	movl	$-1, %eax
+.Lret:
+	addq	$8, %rsp
 	popq	%r15
 	popq	%r14
 	popq	%r13
@@ -106,10 +100,8 @@ snakesAndLadders:
 	.size	snakesAndLadders, .-snakesAndLadders
 	.bss
 	.align	32
-nxt909:
-	.zero	1604
-dist909:
-	.zero	1604
+ds909:
+	.zero	8192
 q909:
-	.zero	1604
+	.zero	8192
 	.section	.note.GNU-stack,"",@progbits

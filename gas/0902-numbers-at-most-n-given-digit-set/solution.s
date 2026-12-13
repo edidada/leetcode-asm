@@ -11,96 +11,112 @@ atMostNGivenDigitSet:
 	movq	%rdi, %r12
 	movl	%esi, %r13d
 	movl	%edx, %r14d
+	# digits of n -> dg902[0..len-1] (most significant first)
 	leaq	dg902(%rip), %rbx
 	movl	%r14d, %eax
 	xorl	%ecx, %ecx
-.L902dv:
+.Ldv:
 	xorl	%edx, %edx
-	movl	$10, %r8d
-	divl	%r8d
+	movl	$10, %esi
+	divl	%esi
 	movl	%edx, (%rbx,%rcx,4)
 	incl	%ecx
 	testl	%eax, %eax
-	jne	.L902dv
+	jne	.Ldv
 	movl	%ecx, %r15d
-	leaq	pw902(%rip), %rbp
-	movq	$1, (%rbp)
-	movslq	%r13d, %rax
-	movl	$1, %ecx
-.L902pw:
-	cmpl	%r15d, %ecx
-	jg	.L902pwd
-	movq	-8(%rbp,%rcx,8), %rdx
-	imulq	%rax, %rdx
-	movq	%rdx, (%rbp,%rcx,8)
-	incl	%ecx
-	jmp	.L902pw
-.L902pwd:
-	xorl	%r8d, %r8d
-	movl	$1, %ecx
+	# reverse in place
+	xorl	%ecx, %ecx
 	movl	%r15d, %edx
 	decl	%edx
-.L902sm:
-	testl	%edx, %edx
-	jle	.L902smd
+.Lrv:
+	cmpl	%edx, %ecx
+	jge	.Lrvd
+	movl	(%rbx,%rcx,4), %eax
+	movl	(%rbx,%rdx,4), %esi
+	movl	%esi, (%rbx,%rcx,4)
+	movl	%eax, (%rbx,%rdx,4)
+	incl	%ecx
+	decl	%edx
+	jmp	.Lrv
+.Lrvd:
+	# pow[i] = m^i, i=0..len
+	leaq	pw902(%rip), %rbp
+	movq	$1, (%rbp)
+	movslq	%r13d, %rdi
+	movl	$1, %ecx
+.Lpw:
+	cmpl	%r15d, %ecx
+	jg	.Lpwd
+	movq	-8(%rbp,%rcx,8), %rax
+	imulq	%rdi, %rax
+	movq	%rax, (%rbp,%rcx,8)
+	incl	%ecx
+	jmp	.Lpw
+.Lpwd:
+	# sum_{k=1}^{len-1} m^k
+	xorl	%r8d, %r8d
+	movl	$1, %ecx
+.Lsum:
+	cmpl	%r15d, %ecx
+	jge	.Lsumd
 	movslq	%ecx, %rax
 	addq	(%rbp,%rax,8), %r8
 	incl	%ecx
-	decl	%edx
-	jmp	.L902sm
-.L902smd:
+	jmp	.Lsum
+.Lsumd:
+	# positions
 	xorl	%r9d, %r9d
-.L902po:
+.Lpos:
 	cmpl	%r15d, %r9d
-	jge	.L902plus
+	jge	.Lplus
 	movl	%r15d, %eax
 	decl	%eax
 	subl	%r9d, %eax
 	movslq	%eax, %rax
 	movl	(%rbx,%rax,4), %r10d
-	xorl	%ecx, %ecx
 	xorl	%r11d, %r11d
-.L902cn:
+	xorl	%ecx, %ecx
+.Lcnt:
 	cmpl	%r13d, %ecx
-	jge	.L902cnd
+	jge	.Lcntd
 	movslq	%ecx, %rdx
 	movq	(%r12,%rdx,8), %rdx
 	movzbl	(%rdx), %esi
+	subl	$48, %esi
 	cmpl	%r10d, %esi
-	jge	.L902cnx
+	jge	.Lcntn
 	incl	%r11d
-.L902cnx:
+.Lcntn:
 	incl	%ecx
-	jmp	.L902cn
-.L902cnd:
+	jmp	.Lcnt
+.Lcntd:
 	movslq	%r11d, %rdx
-	movslq	%r15d, %rax
-	decq	%rax
-	subq	%r9, %rax
+	movl	%r15d, %eax
+	decl	%eax
+	subl	%r9d, %eax
 	movslq	%eax, %rax
 	imulq	(%rbp,%rax,8), %rdx
 	addq	%rdx, %r8
+	# matched?
 	xorl	%ecx, %ecx
-.L902in:
+.Lin:
 	cmpl	%r13d, %ecx
-	jge	.L902inf
+	jge	.Lret
 	movslq	%ecx, %rdx
 	movq	(%r12,%rdx,8), %rdx
 	movzbl	(%rdx), %esi
+	subl	$48, %esi
 	cmpl	%r10d, %esi
-	je	.L902inx
+	je	.Linx
 	incl	%ecx
-	jmp	.L902in
-.L902inx:
+	jmp	.Lin
+.Linx:
 	incl	%r9d
-	jmp	.L902po
-.L902inf:
-	movq	%r8, %rax
-	jmp	.L902ret
-.L902plus:
+	jmp	.Lpos
+.Lplus:
 	incq	%r8
-	movq	%r8, %rax
-.L902ret:
+.Lret:
+	movl	%r8d, %eax
 	popq	%r15
 	popq	%r14
 	popq	%r13

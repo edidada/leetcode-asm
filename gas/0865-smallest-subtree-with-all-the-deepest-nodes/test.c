@@ -23,17 +23,17 @@ int main(void)
     n5->left = n6; n5->right = n2;
     n1->left = n0; n1->right = n8;
     n2->left = n7; n2->right = n4;
-    CHECK(subtreeWithAllDeepest(r3) == n2, "expect subtree 2");
+    CHECK(subtreeWithAllDeepest(r3) == n2);
 
     used = 0;
     struct TreeNode *x0 = mk(0), *x1 = mk(1), *x3 = mk(3), *x2 = mk(2);
     x0->left = x1; x0->right = x3;
     x1->right = x2;
-    CHECK(subtreeWithAllDeepest(x0) == x2, "expect node 2");
+    CHECK(subtreeWithAllDeepest(x0) == x2);
 
     used = 0;
     struct TreeNode *y1 = mk(1);
-    CHECK(subtreeWithAllDeepest(y1) == y1, "expect root 1");
+    CHECK(subtreeWithAllDeepest(y1) == y1);
 
     puts("865. Smallest Subtree with all the Deepest Nodes: OK");
     return 0;

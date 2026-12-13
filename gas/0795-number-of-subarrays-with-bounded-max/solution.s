@@ -6,22 +6,22 @@ numSubarrayBoundedMax:
 	pushq	%r12
 	pushq	%r13
 	pushq	%r14
-	subq	$8, %rsp
+	pushq	%r15
 	movq	%rdi, %r12
 	movl	%esi, %r13d
-	movl	%edx, %r14d
+	movl	%edx, %r15d
 	movl	%ecx, %ebx
 	movl	%ebx, %esi
 	call	cnt795
 	movl	%eax, %r14d
-	movl	%ebx, %eax
+	movl	%r15d, %eax
 	subl	$1, %eax
 	movl	%eax, %esi
 	call	cnt795
 	movl	%eax, %edx
 	movl	%r14d, %eax
 	subl	%edx, %eax
-	addq	$8, %rsp
+	popq	%r15
 	popq	%r14
 	popq	%r13
 	popq	%r12
