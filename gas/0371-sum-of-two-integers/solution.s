@@ -1,16 +1,16 @@
-# LeetCode 371. Sum of Two Integers
-# int getSum(int a, int b)
-# GAS (AT&T syntax) / System V AMD64 ABI
-# edi = a, esi = b, 返回值 eax
-# 32 位模 2^32 加法（题目禁止直接用 +，这里用等价的无符号加法指令）
-
-    .text
-    .globl  getSum
-    .type   getSum, @function
+# 371. Sum of Two Integers
+	.text
+	.globl	getSum
+	.type	getSum, @function
 getSum:
-    movl    %edi, %eax
-    addl    %esi, %eax
-    ret
-    .size   getSum, .-getSum
-
-    .section .note.GNU-stack,"",@progbits
+.L371loop:
+	movl	%edi, %eax
+	andl	%esi, %eax
+	shll	$1, %eax
+	xorl	%esi, %edi
+	movl	%eax, %esi
+	testl	%esi, %esi
+	jnz	.L371loop
+	movl	%edi, %eax
+	ret
+	.size	getSum, .-getSum
