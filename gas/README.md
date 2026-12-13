@@ -35,7 +35,7 @@ ctest --test-dir build-gas --output-on-failure --timeout 20 -j 8
 
 ## 当前进度
 
-共 **2217 道**题（截至 2026-12-13），与主线 NASM 题号/目录数完全对齐，全部由 `GAS CI` 的 `linux-x86_64-gas` 作业逐题汇编、链接并运行测试，`GAS problems: 2217, failures: 0`。
+共 **2223 道**题（截至 2026-12-13），与主线 NASM 题号/目录数完全对齐，全部由 `GAS CI` 的 `linux-x86_64-gas` 作业逐题汇编、链接并运行测试，`GAS problems: 2223, failures: 0`。
 
 | 题号 | 题目 | 实现要点 |
 |------|------|----------|
