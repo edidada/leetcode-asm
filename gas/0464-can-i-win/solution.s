@@ -37,7 +37,7 @@
 	movl	%r13d, %edx
 	call	.L464_dfs
 	testl	%eax, %eax
-	jz	.L464_next
+	jnz	.L464_next
 .L464_win:
 	movl	$1, %r14d
 	jmp	.L464_store
