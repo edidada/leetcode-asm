@@ -66,7 +66,7 @@ deleteNode450:
     mov     rdi, [rbx + 8]
     mov     esi, r12d
     call    deleteNode450
-    mov     [rbx], rax
+    mov     [rbx + 8], rax
     mov     rax, rbx
     jmp     .ep
 .right:
