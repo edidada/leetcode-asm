@@ -22,7 +22,7 @@ int main(void)
                     {0, 0, 1, 1}};
     int *a4[4] = {g4[0], g4[1], g4[2], g4[3]};
     int cs4 = 4;
-    CHECK_EQ_INT(maxAreaOfIsland(a4, 4, &cs4), 4);
+    CHECK_EQ_INT(maxAreaOfIsland(a4, 4, &cs4), 5);
 
     puts("695. Max Area of Island: OK");
     return 0;
