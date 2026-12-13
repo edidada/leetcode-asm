@@ -11,13 +11,13 @@ reshapeMatrix:
 	pushq	%r13
 	pushq	%r14
 	pushq	%r15
-	subq	$56, %rsp
+	subq	$64, %rsp
 
 	movq	%rcx, (%rsp)
 	movq	%rdi, 8(%rsp)
 	movq	%r8, 24(%rsp)
 	movq	%r9, 32(%rsp)
-	movq	104(%rsp), %rax
+	movq	112(%rsp), %rax
 	movq	%rax, 40(%rsp)
 	movl	(%rdx), %eax
 	movq	%rax, 48(%rsp)
@@ -97,7 +97,7 @@ reshapeMatrix:
 	movq	$0, (%rdi)
 	xorl	%eax, %eax
 .L566done:
-	addq	$56, %rsp
+	addq	$64, %rsp
 	popq	%r15
 	popq	%r14
 	popq	%r13
