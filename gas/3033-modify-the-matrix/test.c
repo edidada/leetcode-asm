@@ -33,7 +33,7 @@ int main(void)
     int cols3[] = {2};
     res = modifiedMatrix(mat3, 1, cols3, &size, &cs);
     CHECK_EQ_INT(res[0][0], 3);
-    CHECK_EQ_INT(res[0][1], 3);
+    CHECK_EQ_INT(res[0][1], -1);  /* 该列最大值就是 -1 本身 */
 
     puts("3033. Modify the Matrix: OK");
     return 0;

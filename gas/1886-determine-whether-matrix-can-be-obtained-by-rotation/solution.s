@@ -13,7 +13,7 @@ findRotation:
 	pushq	%r14
 	movq	%rdi, %r12
 	movl	%esi, %r13d
-	movq	%rdx, %r14
+	movq	%rcx, %r14
 	xorl	%ebp, %ebp
 .L1886_try:
 	movq	%r12, %rdi

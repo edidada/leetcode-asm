@@ -692,7 +692,6 @@ int pathSum437(struct TreeNode *root, int targetSum);
 struct TreeNode *deleteNode450(struct TreeNode *root, int key);
 int canIWin(int maxChoosableInteger, int desiredTotal);
 /* 第二十四批：0131 - 0637 */
-char ***partition(char *s, int *returnSize, int **returnColumnSizes);
 bool isAdditiveNumber(char *num);
 int longestSubstring(char *s, int k);
 bool makesquare(int *matchsticks, int matchsticksSize);
