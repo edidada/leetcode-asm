@@ -46,8 +46,6 @@ dfs491:
 	pushq	%r15
 	movl	%edi, %r14d
 	movl	%esi, %ebp
-	incl	stamp491(%rip)
-	movl	stamp491(%rip), %r15d
 	movl	%r14d, %ebx
 .L491loop:
 	movq	nptr491(%rip), %r12
@@ -55,12 +53,16 @@ dfs491:
 	jge	.L491done
 	movslq	%ebx, %rax
 	movl	(%r12,%rax,4), %ecx
-	leaq	used491(%rip), %rdx
-	movslq	%ecx, %r8
-	addq	$100, %r8
-	cmpl	%r15d, (%rdx,%r8,4)
+	movl	%r14d, %r8d
+.L491scan:
+	cmpl	%ebx, %r8d
+	jge	.L491scanok
+	movslq	%r8d, %r9
+	cmpl	%ecx, (%r12,%r9,4)
 	je	.L491next
-	movl	%r15d, (%rdx,%r8,4)
+	incl	%r8d
+	jmp	.L491scan
+.L491scanok:
 	testl	%ebp, %ebp
 	je	.L491ok
 	leaq	path491(%rip), %r9
