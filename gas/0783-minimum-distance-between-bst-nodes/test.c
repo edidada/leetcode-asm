@@ -15,7 +15,7 @@ int main(void)
     struct TreeNode b3 = {3, NULL, NULL};
     struct TreeNode b6 = {6, NULL, NULL};
     struct TreeNode b5 = {5, &b3, &b6};
-    CHECK_EQ_INT(minDiffInBST(&b5), 2);
+    CHECK_EQ_INT(minDiffInBST(&b5), 1);
 
     struct TreeNode c0 = {0, NULL, NULL};
     CHECK_EQ_INT(minDiffInBST(&c0), 0x7fffffff);

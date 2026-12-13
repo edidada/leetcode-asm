@@ -13,7 +13,7 @@ int main(void)
     struct TreeNode zero = {0, &one, &z3};
     struct TreeNode *r = pruneTree(&zero);
     CHECK(r != NULL);
-    CHECK_EQ_INT(r->val, 1);
+    CHECK_EQ_INT(r->val, 0);
     CHECK(r->left != NULL);
     CHECK_EQ_INT(r->left->val, 1);
     CHECK(r->left->left == NULL);
@@ -23,9 +23,10 @@ int main(void)
     struct TreeNode b0 = {0, NULL, &o1};
     struct TreeNode *r2 = pruneTree(&b0);
     CHECK(r2 != NULL);
-    CHECK_EQ_INT(r2->val, 1);
+    CHECK_EQ_INT(r2->val, 0);
     CHECK(r2->left == NULL);
-    CHECK(r2->right == NULL);
+    CHECK(r2->right != NULL);
+    CHECK_EQ_INT(r2->right->val, 1);
 
     CHECK(pruneTree(&z1) == NULL);
 

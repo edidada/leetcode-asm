@@ -13,7 +13,7 @@ preimageSizeFZF:
     pushq   %r15
     movl    %edi, %r14d
     xorq    %r12, %r12
-    leaq    (%rdi,%rdi,4), %r13
+    leaq    (%r14,%r14,4), %r13
     addq    $5, %r13
 .Lzf_search:
     cmpq    %r13, %r12
