@@ -44,7 +44,8 @@ binaryTreePaths:
     mov     rbx, rdi
     mov     eax, [dep257]
     mov     edx, [rbx]
-    mov     [stk257 + rax*4], edx
+    lea     r8, [stk257]
+    mov     [r8 + rax*4], edx
     inc     eax
     mov     [dep257], eax
     mov     rcx, [rbx + 8]
