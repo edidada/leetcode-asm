@@ -15,7 +15,7 @@ int main(void)
     CHECK_STR_EQ(licenseKeyFormatting(c, 3), "");
 
     char d[] = "a0001";
-    CHECK_STR_EQ(licenseKeyFormatting(d, 4), "a-0001");
+    CHECK_STR_EQ(licenseKeyFormatting(d, 4), "A-0001");
 
     char e[] = "a-a-a";
     CHECK_STR_EQ(licenseKeyFormatting(e, 1), "A-A-A");

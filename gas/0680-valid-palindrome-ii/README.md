@@ -1,17 +1,18 @@
-# 680. Valid Palindrome II（GAS 版）
+# 680. Valid Palindrome II
 
 [LeetCode](https://leetcode.com/problems/valid-palindrome-ii/)
 
 ## 思路
 
-双指针；首次不匹配时分别尝试跳过左字符或右字符。
-
-## GAS 要点
-
-- .Lpal_range 复用的区间回文判定例程。
-- 入口遵循 System V AMD64 ABI，.globl / .type / .size 导出符号，末尾用 .section .note.GNU-stack,"",@progbits 标记栈不可执行。
+双指针向中间收缩，第一次遇到不等时，分别尝试删掉左字符或右字符，再判断剩余串是否回文。
 
 ## 复杂度
 
-- 时间：O(n)
-- 空间：O(1)
+- 时间 O(n)，空间 O(1)
+
+## 文件
+
+- `solution.asm` / `solution.s`：NASM / GAS 实现
+- `test.c`：C 测试驱动（固定用例）
+
+> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。

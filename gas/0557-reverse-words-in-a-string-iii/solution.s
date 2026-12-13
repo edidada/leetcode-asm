@@ -1,47 +1,46 @@
 # LeetCode 557. Reverse Words in a String III
 # char *reverseWords(char *s)
 # GAS (AT&T syntax) / System V AMD64 ABI
-# rdi = s, 返回值 rax = s
-# 原地逐词反转，单词之间保留空格
+#
+# 原地逐词双指针翻转，单词之间保持单个空格。
 
     .text
     .globl  reverseWords
     .type   reverseWords, @function
 reverseWords:
-    movq    %rdi, %rax
-    xorl    %ecx, %ecx              # 下标
-.Lrw_outer:
-    cmpb    $0, (%rdi,%rcx)
+    movq    %rdi, %r8
+    xorl    %ecx, %ecx
+.Lrw_loop:
+.Lrw_sp:
+    cmpb    $32, (%r8,%rcx)
+    jne     .Lrw_spd
+    incl    %ecx
+    jmp     .Lrw_sp
+.Lrw_spd:
+    cmpb    $0, (%r8,%rcx)
     je      .Lrw_done
-    cmpb    $32, (%rdi,%rcx)
-    jne     .Lrw_word_start
+    movl    %ecx, %r9d
+.Lrw_w:
+    cmpb    $0, (%r8,%rcx)
+    je      .Lrw_wd
+    cmpb    $32, (%r8,%rcx)
+    je      .Lrw_wd
     incl    %ecx
-    jmp     .Lrw_outer
-.Lrw_word_start:
-    movl    %ecx, %edx              # 单词起点
-.Lrw_find_end:
-    cmpb    $0, (%rdi,%rdx)
-    je      .Lrw_reverse
-    cmpb    $32, (%rdi,%rdx)
-    je      .Lrw_reverse
-    incl    %edx
-    jmp     .Lrw_find_end
-.Lrw_reverse:
-    leal    -1(%rdx), %r8d          # 单词末字符
-.Lrw_rev_loop:
-    cmpl    %r8d, %ecx
-    jge     .Lrw_next_word
-    movb    (%rdi,%rcx), %r9b
-    movb    (%rdi,%r8), %r10b
-    movb    %r10b, (%rdi,%rcx)
-    movb    %r9b, (%rdi,%r8)
-    incl    %ecx
-    decl    %r8d
-    jmp     .Lrw_rev_loop
-.Lrw_next_word:
-    movl    %edx, %ecx
-    jmp     .Lrw_outer
+    jmp     .Lrw_w
+.Lrw_wd:
+    leal    -1(%rcx), %r10d
+.Lrw_rev:
+    cmpl    %r10d, %r9d
+    jge     .Lrw_loop
+    movb    (%r8,%r9), %al
+    movb    (%r8,%r10), %dl
+    movb    %dl, (%r8,%r9)
+    movb    %al, (%r8,%r10)
+    incl    %r9d
+    decl    %r10d
+    jmp     .Lrw_rev
 .Lrw_done:
+    movq    %rdi, %rax
     ret
     .size   reverseWords, .-reverseWords
 

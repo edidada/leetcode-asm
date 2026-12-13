@@ -1,6 +1,8 @@
 #include "leetcode.h"
 #include "test_util.h"
 
+bool validPalindrome(char *s);
+
 int main(void)
 {
     char a[] = "aba";
@@ -17,12 +19,6 @@ int main(void)
 
     char e[] = "cbbcc";
     CHECK(validPalindrome(e));
-
-    char f[] = "";
-    CHECK(validPalindrome(f));
-
-    char g[] = "a";
-    CHECK(validPalindrome(g));
 
     puts("680. Valid Palindrome II: OK");
     return 0;

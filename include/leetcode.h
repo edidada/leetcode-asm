@@ -489,5 +489,19 @@ int **combinationSum3(int k, int n, int *returnSize, int **returnColumnSizes);
 bool containsNearbyAlmostDuplicate(int *nums, int numsSize, int indexDiff, int valueDiff);
 int calculateII(char *s);
 
+/* ---- 早期遗留题补齐（第十批：0224 - 0700） ---- */
+int calculate(char *s);
+char **summaryRanges(int *nums, int numsSize, int *returnSize);
+char **binaryTreePaths(struct TreeNode *root, int *returnSize);
+void gameOfLife(int **board, int boardSize, int *boardColSize);
+char *getHint(char *secret, char *guess);
+char **fizzBuzz(int n, int *returnSize);
+int findContentChildren(int *g, int gSize, int *s, int sSize);
+bool repeatedSubstringPattern(char *s);
+char *licenseKeyFormatting(char *s, int k);
+int findPoisonedDuration(int *timeSeries, int timeSeriesSize, int duration);
+char **findWords(char **words, int wordsSize, int *returnSize);
+char **findRelativeRanks(int *score, int scoreSize, int *returnSize);
+
 #endif
 

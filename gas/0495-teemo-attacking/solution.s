@@ -1,36 +1,39 @@
 # LeetCode 495. Teemo Attacking
 # int findPoisonedDuration(int *timeSeries, int timeSeriesSize, int duration)
 # GAS (AT&T syntax) / System V AMD64 ABI
-# rdi = timeSeries, esi = size, edx = duration
-# 相邻两次攻击的覆盖取 min(duration, 间隔)，末尾补一个完整 duration
+#
+# 相邻两次攻击间隔小于 duration 时只累加间隔，否则累加完整 duration。
 
     .text
     .globl  findPoisonedDuration
     .type   findPoisonedDuration, @function
 findPoisonedDuration:
     testl   %esi, %esi
-    jz      .Lpd_zero
-    xorl    %r8d, %r8d              # 总时长
+    jz      .Lta_zero
+    movl    %edx, %r9d
+    xorl    %eax, %eax
     xorl    %ecx, %ecx
-.Lpd_loop:
-    movl    %ecx, %r9d
-    incl    %r9d
-    cmpl    %esi, %r9d
-    jge     .Lpd_tail
-    movl    (%rdi,%r9,4), %r10d
-    subl    (%rdi,%rcx,4), %r10d    # 攻击间隔
-    cmpl    %edx, %r10d
-    jle     .Lpd_add
-    movl    %edx, %r10d
-.Lpd_add:
-    addl    %r10d, %r8d
+.Lta_loop:
+    leal    1(%rcx), %r8d
+    cmpl    %esi, %r8d
+    jge     .Lta_last
+    movl    4(%rdi,%rcx,4), %r10d
+    subl    (%rdi,%rcx,4), %r10d
+    cmpl    %r9d, %r10d
+    jge     .Lta_full
+    addl    %r10d, %eax
+    jmp     .Lta_next
+.Lta_full:
+    addl    %r9d, %eax
+    jmp     .Lta_next
+.Lta_last:
+    addl    %r9d, %eax
+.Lta_next:
     incl    %ecx
-    jmp     .Lpd_loop
-.Lpd_tail:
-    addl    %edx, %r8d
-    movl    %r8d, %eax
+    cmpl    %esi, %ecx
+    jl      .Lta_loop
     ret
-.Lpd_zero:
+.Lta_zero:
     xorl    %eax, %eax
     ret
     .size   findPoisonedDuration, .-findPoisonedDuration

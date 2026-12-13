@@ -1,17 +1,18 @@
-# 521. Longest Uncommon Subsequence I（GAS 版）
+# 521. Longest Uncommon Subsequence I
 
 [LeetCode](https://leetcode.com/problems/longest-uncommon-subsequence-i/)
 
 ## 思路
 
-两串不同则较长者本身即答案，相同则返回 -1。
-
-## GAS 要点
-
-- 逐字节比较两串，不同时再分别求长度取较大者。
-- 入口遵循 System V AMD64 ABI，.globl / .type / .size 导出符号，末尾用 .section .note.GNU-stack,"",@progbits 标记栈不可执行。
+两串完全相同时不存在非常见子序列返回 -1；否则较长的那一整串本身就是一个非常见子序列。
 
 ## 复杂度
 
-- 时间：O(n+m)
-- 空间：O(1)
+- 时间 O(min(len))，空间 O(1)
+
+## 文件
+
+- `solution.asm` / `solution.s`：NASM / GAS 实现
+- `test.c`：C 测试驱动（固定用例）
+
+> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。

@@ -35,7 +35,7 @@ islandPerimeter:
     movq    -8(%r12,%rbx,8), %rax
     cmpl    $0, (%rax,%rbp,4)
     je      .Lip_nu
-    subl    $2, %r15d
+    subl    $1, %r15d
 .Lip_nu:
     leal    1(%rbx), %eax
     cmpl    %r13d, %eax
@@ -43,14 +43,14 @@ islandPerimeter:
     movq    8(%r12,%rbx,8), %rax
     cmpl    $0, (%rax,%rbp,4)
     je      .Lip_nd
-    subl    $2, %r15d
+    subl    $1, %r15d
 .Lip_nd:
     testl   %ebp, %ebp
     jz      .Lip_nl
     movq    (%r12,%rbx,8), %rax
     cmpl    $0, -4(%rax,%rbp,4)
     je      .Lip_nl
-    subl    $2, %r15d
+    subl    $1, %r15d
 .Lip_nl:
     leal    1(%rbp), %eax
     cmpl    %r14d, %eax
@@ -58,7 +58,7 @@ islandPerimeter:
     movq    (%r12,%rbx,8), %rax
     cmpl    $0, 4(%rax,%rbp,4)
     je      .Lip_next
-    subl    $2, %r15d
+    subl    $1, %r15d
 .Lip_next:
     incl    %ebp
     jmp     .Lip_col

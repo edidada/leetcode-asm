@@ -8,15 +8,15 @@
 
 ## 当前进度
 
-截至 **2026-12-12**，已完成 **2044 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-13**，已完成 **2052 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
-> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1914 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
+> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1922 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
 
 ### GAS（AT&T 语法）分支进度
 
 `linux_gas` 分支额外维护 `gas/` 目录，用 GNU `as` 的 **AT&T 语法**实现同一批题目，由 `.github/workflows/gas-ci.yml` 在 Linux x86-64 上逐题汇编、链接并运行测试。
 
-截至 **2026-12-12**，`gas/` 已完成 **2044 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
+截至 **2026-12-13**，`gas/` 已完成 **2052 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
 
 | 批次 | 题号范围 | 题数 | CI |
 |------|----------|------|----|
@@ -56,7 +56,8 @@
 | 早期遗留补齐（NASM + GAS 同步·十一） | 0095 | 1 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步·十二） | 0124–0154 | 14 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步·十三） | 0149–0227 | 9 | 通过 |
-| **合计** |  | **2044** |  |
+| 早期遗留补齐（NASM + GAS 同步·十四） | 0224–0700 缺口 | 8 | 通过 |
+| **合计** |  | **2052** |  |
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -193,7 +194,7 @@
 
 ### 早期遗留题补齐（NASM + GAS 同步）
 
-下面 85 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
+下面 93 道是回填的低题号免费题，NASM 与 GAS 两侧实现与测试一一对应：
 
 | # | 题目 | 汇编实现要点 | 时间 | 空间 |
 |---|------|--------------|------|------|
@@ -263,6 +264,14 @@
 | 216 | [Combination Sum III](https://leetcode.com/problems/combination-sum-iii/) | 枚举 1..9 的 512 个子集筛选 | O(2^9) | O(1) |
 | 220 | [Contains Duplicate III](https://leetcode.com/problems/contains-duplicate-iii/) | 滑窗暴力，64 位差值绝对值 | O(n*k) | O(1) |
 | 227 | [Basic Calculator II](https://leetcode.com/problems/basic-calculator-ii/) | term 累积乘除、result 累积加减 | O(n) | O(1) |
+| 224 | [Basic Calculator](https://leetcode.com/problems/basic-calculator/) | 递归下降：表达式/项/括号/一元负号 | O(n) | O(n) |
+| 228 | [Summary Ranges](https://leetcode.com/problems/summary-ranges/) | 扫描连续段，单点写数字、区间写 a->b | O(n) | O(n) |
+| 257 | [Binary Tree Paths](https://leetcode.com/problems/binary-tree-paths/) | DFS 路径栈，叶子处格式化 a->b->c | O(n) | O(n) |
+| 289 | [Game of Life](https://leetcode.com/problems/game-of-life/) | bit0 存原状态、bit1 存新状态，最后整体右移 | O(m·n) | O(1) |
+| 299 | [Bulls and Cows](https://leetcode.com/problems/bulls-and-cows/) | 一次遍历统计 bulls，非 bull 位用 2×10 频次表求 cows | O(n) | O(1) |
+| 412 | [Fizz Buzz](https://leetcode.com/problems/fizz-buzz/) | 15/3/5 整除判断，数字写静态缓冲 | O(n) | O(n) |
+| 500 | [Keyboard Row](https://leetcode.com/problems/keyboard-row/) | 26 字母行号表，逐词校验同行 | O(总字符数) | O(n) |
+| 506 | [Relative Ranks](https://leetcode.com/problems/relative-ranks/) | O(n²) 名次统计 + 奖牌串 | O(n²) | O(n) |
 
 每道题的目录中包含：
 

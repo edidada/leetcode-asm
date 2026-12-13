@@ -1,22 +1,26 @@
 # LeetCode 693. Binary Number with Alternating Bits
 # bool hasAlternatingBits(int n)
 # GAS (AT&T syntax) / System V AMD64 ABI
-# edi = n, 返回值 al
-# x = n ^ (n >> 1)，若 x 的二进制位全为 1 则相邻位交替
+#
+# n 与 n>>1 异或后应全为 1，等价于 x & (x+1) == 0。
 
     .text
     .globl  hasAlternatingBits
     .type   hasAlternatingBits, @function
 hasAlternatingBits:
     movl    %edi, %eax
-    movl    %edi, %edx
-    shrl    $1, %edx
-    xorl    %edx, %eax
+    movl    %edi, %ecx
+    shrl    $1, %ecx
+    xorl    %ecx, %eax
     movl    %eax, %edx
     incl    %edx
-    andl    %edx, %eax              # 全 1 时 x & (x+1) == 0
-    sete    %al
-    movzbl  %al, %eax
+    andl    %edx, %eax
+    testl   %eax, %eax
+    jz      .Lab_yes
+    xorl    %eax, %eax
+    ret
+.Lab_yes:
+    movl    $1, %eax
     ret
     .size   hasAlternatingBits, .-hasAlternatingBits
 
