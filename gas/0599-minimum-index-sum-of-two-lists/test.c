@@ -13,7 +13,7 @@ int main(void)
 
     char *b2[] = {"KFC", "Shogun", "Burger King"};
     r = findRestaurant(a1, 4, b2, 3, &rs);
-    int e2[] = {3};
+    int e2[] = {0};
     CHECK_EQ_INT(rs, 1);
     CHECK_INT_ARRAY(r, e2, 1);
 
