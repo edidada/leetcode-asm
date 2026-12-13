@@ -1,47 +1,46 @@
 # LeetCode 521. Longest Uncommon Subsequence I
 # int findLUSlength(char *a, char *b)
-# GAS (AT&T syntax) / System V AMD64 ABI
-#
-# 两串不同则答案是较长串的长度，相同则返回 -1。
 
-    .text
-    .globl  findLUSlength
-    .type   findLUSlength, @function
+	.text
+	.globl	findLUSlength
+	.type	findLUSlength, @function
 findLUSlength:
-    xorl    %ecx, %ecx
-.Llu_cmp:
-    movzbl  (%rdi,%rcx), %eax
-    movzbl  (%rsi,%rcx), %edx
-    cmpl    %edx, %eax
-    jne     .Llu_diff
-    testl   %eax, %eax
-    jz      .Llu_same
-    incl    %ecx
-    jmp     .Llu_cmp
-.Llu_diff:
-    xorl    %ecx, %ecx
-.Llu_l1:
-    cmpb    $0, (%rdi,%rcx)
-    je      .Llu_l1d
-    incl    %ecx
-    jmp     .Llu_l1
-.Llu_l1d:
-    movl    %ecx, %eax
-    xorl    %ecx, %ecx
-.Llu_l2:
-    cmpb    $0, (%rsi,%rcx)
-    je      .Llu_l2d
-    incl    %ecx
-    jmp     .Llu_l2
-.Llu_l2d:
-    cmpl    %ecx, %eax
-    jge     .Llu_ret
-    movl    %ecx, %eax
-.Llu_ret:
-    ret
-.Llu_same:
-    movl    $-1, %eax
-    ret
-    .size   findLUSlength, .-findLUSlength
-
-    .section .note.GNU-stack,"",@progbits
+	pushq	%rbx
+	movq	%rsi, %rbx
+	xorl	%ecx, %ecx
+.L521cmp:
+	movsbl	(%rdi,%rcx), %eax
+	movsbl	(%rbx,%rcx), %edx
+	cmpl	%edx, %eax
+	jne	.L521diff
+	testl	%eax, %eax
+	jz	.L521same
+	incl	%ecx
+	jmp	.L521cmp
+.L521diff:
+	xorl	%ecx, %ecx
+.L521la:
+	cmpb	$0, (%rdi,%rcx)
+	je	.L521lad
+	incl	%ecx
+	jmp	.L521la
+.L521lad:
+	xorl	%edx, %edx
+.L521lb:
+	cmpb	$0, (%rbx,%rdx)
+	je	.L521lbd
+	incl	%edx
+	jmp	.L521lb
+.L521lbd:
+	movl	%ecx, %eax
+	cmpl	%edx, %eax
+	jge	.L521ret
+	movl	%edx, %eax
+.L521ret:
+	popq	%rbx
+	ret
+.L521same:
+	movl	$-1, %eax
+	popq	%rbx
+	ret
+	.size	findLUSlength, .-findLUSlength
