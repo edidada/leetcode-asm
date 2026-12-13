@@ -760,4 +760,5 @@ double minAreaFreeRect(int **points, int pointsSize, int *pointsColSize);
 char **spellchecker(char **wordlist, int wordlistSize, char **queries, int queriesSize, int *returnSize);
 int minCameraCover(struct TreeNode *root);
 int *flipMatchVoyage(struct TreeNode *root, int *voyage, int voyageSize, int *returnSize);
-bool isRationalEqual(char *s, char *t);#endif
+bool isRationalEqual(char *s, char *t);
+#endif
