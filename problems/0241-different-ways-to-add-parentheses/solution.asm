@@ -60,29 +60,29 @@ rec241:
     mov     r10, [rsp + 24]
     movsxd  rax, r8d
     mov     eax, [r10 + rax*4]
-    mov     ecx, eax
     xor     r9d, r9d
 .lb:
     cmp     r9d, [rsp + 16]
     jge     .lbn
     mov     r11, [rsp + 32]
     movsxd  rdx, r9d
-    mov     edx, [r11 + rdx*4]
+    mov     edi, [r11 + rdx*4]
+    mov     edx, eax
     mov     rsi, [rsp + 40]
     cmp     sil, '+'
     je      .addv
     cmp     sil, '-'
     je      .subv
-    imul    ecx, edx
+    imul    edx, edi
     jmp     .st
 .addv:
-    add     ecx, edx
+    add     edx, edi
     jmp     .st
 .subv:
-    sub     ecx, edx
+    sub     edx, edi
 .st:
-    movsxd  rdi, ebp
-    mov     [rbx + rdi*4], ecx
+    movsxd  rsi, ebp
+    mov     [rbx + rsi*4], edx
     inc     ebp
     inc     r9d
     jmp     .lb
