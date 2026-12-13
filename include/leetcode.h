@@ -659,4 +659,29 @@ int largestOverlap(int **img1, int img1Size, int *img1ColSize,
                    int **img2, int img2Size, int *img2ColSize);
 int carFleet(int target, int *position, int positionSize, int *speed, int speedSize);
 int primePalindrome(int n);
+
+/* 第十八批：0878 - 0947 */
+int nthMagicalNumber(int n, int a, int b);
+int profitableSchemes(int n, int minProfit, int *group, int groupSize, int *profit, int profitSize);
+int sumSubseqWidths(int *nums, int numsSize);
+int numMusicPlaylists(int n, int goal, int k);
+int distinctSubseqII(char *s);
+int shortestSubarray(int *nums, int numsSize, int k);
+int minRefuelStops(int target, int startFuel, int **stations, int stationsSize, int *stationsColSize);
+int atMostNGivenDigitSet(char **digits, int digitsSize, int n);
+int numPermsDISequence(char *s);
+int snakesAndLadders(int **board, int boardSize, int *boardColSize);
+int minimizeMalwareSpread(int **graph, int graphSize, int *graphColSize, int *initial, int initialSize);
+int minimizeMalwareSpreadII(int **graph, int graphSize, int *graphColSize, int *initial, int initialSize);
+int *movesToStamp(char *stamp, char *target, int *returnSize);
+int removeStones(int **stones, int stonesSize, int *stonesColSize);
+int *distanceK(struct TreeNode *root, struct TreeNode *target, int k, int *returnSize);
+struct TreeNode *subtreeWithAllDeepest(struct TreeNode *root);
+int superEggDrop(int k, int n);
+char *longestWord(char **words, int wordsSize);
+int networkDelayTime(int **times, int timesSize, int *timesColSize, int n, int k);
+int *kthSmallestPrimeFraction(int *arr, int arrSize, int k, int *returnSize);
+int bestRotation(int *nums, int numsSize);
+int numSimilarGroups(char **strs, int strsSize);
+int numSubarrayBoundedMax(int *nums, int numsSize, int left, int right);
 #endif
