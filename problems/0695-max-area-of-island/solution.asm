@@ -59,6 +59,7 @@ maxAreaOfIsland:
     mov     ecx, r9d
     imul    ecx, r12d
     add     ecx, r11d
+    sub     ecx, r12d
     movsxd  rax, r14d
     mov     [r15 + rax*4], ecx
     inc     r14d
@@ -76,6 +77,7 @@ maxAreaOfIsland:
     mov     ecx, r9d
     imul    ecx, r12d
     add     ecx, r11d
+    add     ecx, r12d
     movsxd  rax, r14d
     mov     [r15 + rax*4], ecx
     inc     r14d
