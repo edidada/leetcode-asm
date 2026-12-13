@@ -66,10 +66,10 @@ nextGreaterElement3:
     jmp     .findj
 .swap:
     movsxd  r8, ebp
-    mov     al, [r13 + r8]
+    mov     r9b, [r13 + r8]
     mov     [r13 + r8], dl
     movsxd  rax, ecx
-    mov     [r13 + rax], al
+    mov     [r13 + rax], r9b
     lea     ebx, [rbp + 1]
     lea     ecx, [r14d - 1]
 .rev2:
