@@ -13,9 +13,9 @@ reshapeMatrix:
 	pushq	%r15
 	subq	$56, %rsp
 
-	movq	%r8, (%rsp)
+	movq	%rcx, (%rsp)
 	movq	%rdi, 8(%rsp)
-	movq	%rcx, 24(%rsp)
+	movq	%r8, 24(%rsp)
 	movq	%r9, 32(%rsp)
 	movq	104(%rsp), %rax
 	movq	%rax, 40(%rsp)
@@ -26,7 +26,7 @@ reshapeMatrix:
 	movl	48(%rsp), %ecx
 	imull	%ecx, %eax
 	movq	%rax, 16(%rsp)
-	movl	%r8d, %ecx
+	movl	(%rsp), %ecx
 	movl	24(%rsp), %edx
 	imull	%edx, %ecx
 
