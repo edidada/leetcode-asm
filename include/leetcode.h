@@ -28,6 +28,13 @@ struct Node {
     struct Node *next;
 };
 
+struct Employee {
+    int id;
+    int importance;
+    int *subordinates;
+    int numSubordinates;
+};
+
 /* 1. Two Sum */
 int *twoSum(int *nums, int numsSize, int target, int *returnSize);
 
@@ -761,4 +768,92 @@ char **spellchecker(char **wordlist, int wordlistSize, char **queries, int queri
 int minCameraCover(struct TreeNode *root);
 int *flipMatchVoyage(struct TreeNode *root, int *voyage, int voyageSize, int *returnSize);
 bool isRationalEqual(char *s, char *t);
+
+/* 273. Integer to English Words */
+char *numberToWords(int num);
+
+/* 282. Expression Add Operators */
+char **addOperators(char *num, int target, int *returnSize);
+
+/* 301. Remove Invalid Parentheses */
+char **removeInvalidParentheses(char *s, int *returnSize);
+
+/* 315. Count of Smaller Numbers After Self */
+int *countSmaller(int *nums, int numsSize, int *returnSize);
+
+/* 321. Create Maximum Number */
+int *maxNumber(int *nums1, int nums1Size, int *nums2, int nums2Size, int k, int *returnSize);
+
+/* 327. Count of Range Sum */
+int countRangeSum(int *nums, int numsSize, int lower, int upper);
+
+/* 332. Reconstruct Itinerary */
+char **findItinerary(char ***tickets, int ticketsSize, int *ticketsColSize, int *returnSize);
+
+/* 363. Max Sum of Rectangle No Larger Than K */
+int maxSumSubmatrix(int **matrix, int matrixSize, int *matrixColSize, int k);
+
+/* 373. Find K Pairs with Smallest Sums */
+int **kSmallestPairs(int *nums1, int nums1Size, int *nums2, int nums2Size, int k, int *returnSize, int **returnColumnSizes);
+
+/* 399. Evaluate Division */
+double *calcEquation(char ***equations, int equationsSize, int *equationsColSize, double *values, int valuesSize, char ***queries, int queriesSize, int *queriesColSize, int *returnSize);
+
+/* 407. Trapping Rain Water II */
+int trapRainWater(int **heightMap, int heightMapSize, int *heightMapColSize);
+
+/* 420. Strong Password Checker */
+int strongPasswordChecker(char *password);
+
+/* 466. Count The Repetitions */
+int getMaxRepetitions(char *s1, int n1, char *s2, int n2);
+
+/* 472. Concatenated Words */
+char **findAllConcatenatedWordsInADict(char **words, int wordsSize, int *returnSize);
+
+/* 479. Largest Palindrome Product */
+int largestPalindrome(int n);
+
+/* 480. Sliding Window Median */
+double *medianSlidingWindow(int *nums, int numsSize, int k, int *returnSize);
+
+/* 493. Reverse Pairs */
+int reversePairs(int *nums, int numsSize);
+
+/* 502. IPO */
+int findMaximizedCapital(int k, int w, int *profits, int profitsSize, int *capital, int capitalSize);
+
+/* 514. Freedom Trail */
+int findRotateSteps(char *ring, char *key);
+
+/* 546. Remove Boxes */
+int removeBoxes(int *boxes, int boxesSize);
+
+/* 552. Student Attendance Record II */
+int checkRecordII(int n);
+
+/* 564. Find the Closest Palindrome */
+char *nearestPalindromic(char *n);
+
+/* 638. Shopping Offers */
+int shoppingOffers(int *price, int priceSize, int **special, int specialSize, int *specialColSize, int *needs, int needsSize);
+
+/* 652. Find Duplicate Subtrees */
+struct TreeNode **findDuplicateSubtrees(struct TreeNode *root, int *returnSize);
+
+/* 655. Print Binary Tree */
+char ***printTree(struct TreeNode *root, int *returnSize, int **returnColumnSizes);
+
+/* 659. Split Array into Consecutive Subsequences */
+bool isPossible(int *nums, int numsSize);
+
+/* 690. Employee Importance */
+int getImportance(struct Employee **employees, int employeesSize, int id);
+
+/* 692. Top K Frequent Words */
+char **topKFrequent(char **words, int wordsSize, int k, int *returnSize);
+
+/* 698. Partition to K Equal Sum Subsets */
+bool canPartitionKSubsets(int *nums, int numsSize, int k);
+
 #endif
