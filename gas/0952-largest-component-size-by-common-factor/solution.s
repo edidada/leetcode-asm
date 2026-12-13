@@ -1,168 +1,187 @@
+.intel_syntax noprefix
 # LeetCode 952. Largest Component Size by Common Factor
-	.text
-	.globl largestComponentSize
+
+.bss
+.balign 8
+spf952: .zero 400004  # 最小质因子表（0 表示未建）
+.balign 8
+rep952: .zero 400004  # 每个质因子首次出现的下标
+.balign 8
+par952: .zero 80004  # 并查集父指针
+.balign 8
+sz952: .zero 80004  # 并查集大小
+.text
+.globl largestComponentSize
+
+# int largestComponentSize(int *nums, int numsSize)
 largestComponentSize:
-	pushq %rbx
-	pushq %r12
-	pushq %r13
-	pushq %r14
-	pushq %r15
-	subq $24, %rsp
-	movq %rdi, %r12
-	movl %esi, %r13d
-	cmpl $0, init952(%rip)
-	jne 3f
-	movl $1, init952(%rip)
-	# 最小质因子筛
-	movl $2, %eax
-1:	cmpl $100000, %eax
-	jg 2f
-	leaq spf952(%rip), %rdx
-	movslq %eax, %rcx
-	cmpl $0, (%rdx,%rcx,4)
-	jne 12f
-	movl %eax, %ecx
-11:	cmpl $100000, %ecx
-	jg 12f
-	movslq %ecx, %rsi
-	cmpl $0, (%rdx,%rsi,4)
-	jne 111f
-	movl %eax, (%rdx,%rsi,4)
-111:	addl %eax, %ecx
-	jmp 11b
-12:	incl %eax
-	jmp 1b
-2:	# 并查集初始化
-	movl $1, %eax
-21:	cmpl $100000, %eax
-	jg 3f
-	leaq par952(%rip), %rdx
-	movl %eax, (%rdx,%rax,4)
-	leaq sz952(%rip), %rdx
-	movl $1, (%rdx,%rax,4)
-	incl %eax
-	jmp 21b
-3:	xorl %r14d, %r14d
-4:	cmpl %r13d, %r14d
-	jge 7f
-	movslq %r14d, %rcx
-	movl (%r12,%rcx,4), %r15d
-	movl %r15d, %ebx
-	xorl %eax, %eax
-	movl %eax, (%rsp)
-41:	cmpl $1, %ebx
-	jle 45f
-	leaq spf952(%rip), %rdx
-	movslq %ebx, %rcx
-	movl (%rdx,%rcx,4), %ecx
-	testl %ecx, %ecx
-	jnz 42f
-	movl %ebx, %ecx
-42:	movl %ecx, 8(%rsp)
-43:	movl %ebx, %eax
-	xorl %edx, %edx
-	divl %ecx
-	testl %edx, %edx
-	jnz 44f
-	movl %eax, %ebx
-	jmp 43b
-44:	movl (%rsp), %eax
-	testl %eax, %eax
-	jnz 441f
-	movl %ecx, (%rsp)
-	jmp 41b
-441:	movl %eax, %edi
-	movl %ecx, %esi
-	call union952
-	jmp 41b
-45:	movl (%rsp), %eax
-	testl %eax, %eax
-	jz 6f
-	movl %r15d, %edi
-	movl %eax, %esi
-	call union952
-6:	incl %r14d
-	jmp 4b
-7:	# 统计
-	xorl %r14d, %r14d
-	xorl %ebx, %ebx
-71:	cmpl %r13d, %r14d
-	jge 8f
-	movslq %r14d, %rcx
-	movl (%r12,%rcx,4), %edi
-	call find952
-	movslq %eax, %rcx
-	leaq cnt952(%rip), %rdx
-	addl $1, (%rdx,%rcx,4)
-	movl (%rdx,%rcx,4), %eax
-	cmpl %ebx, %eax
-	jle 72f
-	movl %eax, %ebx
-72:	incl %r14d
-	jmp 71b
-8:	movl %ebx, %eax
-	addq $24, %rsp
-	popq %r15
-	popq %r14
-	popq %r13
-	popq %r12
-	popq %rbx
-	ret
+push rbx
+push rbp
+push r12
+push r13
+push r14
+push r15
+sub rsp, 40
+mov r12, rdi  # nums
+mov r13d, esi  # n
+lea r14, [rip+spf952]
+cmp dword ptr [r14+8], 0  # spf[2] 已建则跳过筛
+jne L_largestComponentSize__nosieve
+mov ebx, 2
+L_largestComponentSize__si:
+cmp ebx, 100000
+ja L_largestComponentSize__sd
+mov eax, [r14+rbx*4]
+test eax, eax
+jnz L_largestComponentSize__snext
+mov [r14+rbx*4], ebx
+mov eax, ebx
+imul eax, ebx
+cmp eax, 100000
+ja L_largestComponentSize__snext
+mov r15d, eax
+L_largestComponentSize__sm:
+cmp r15d, 100000
+ja L_largestComponentSize__snext
+cmp dword ptr [r14+r15*4], 0
+jne L_largestComponentSize__smc
+mov [r14+r15*4], ebx
+L_largestComponentSize__smc:
+add r15d, ebx
+jmp L_largestComponentSize__sm
+L_largestComponentSize__snext:
+inc ebx
+jmp L_largestComponentSize__si
+L_largestComponentSize__sd:
+L_largestComponentSize__nosieve:
+lea r15, [rip+rep952]
+xor ecx, ecx
+L_largestComponentSize__r1:
+cmp ecx, 100001
+jge L_largestComponentSize__rd
+mov dword ptr [r15+rcx*4], -1
+inc ecx
+jmp L_largestComponentSize__r1
+L_largestComponentSize__rd:
+lea rbx, [rip+par952]
+lea rbp, [rip+sz952]
+xor ecx, ecx
+L_largestComponentSize__p1:
+cmp ecx, r13d
+jge L_largestComponentSize__pd
+mov [rbx+rcx*4], ecx
+mov dword ptr [rbp+rcx*4], 1
+inc ecx
+jmp L_largestComponentSize__p1
+L_largestComponentSize__pd:
+mov [rsp], r15  # rep base
+mov [rsp+8], r14  # spf base
+xor r15d, r15d
+L_largestComponentSize__ml:
+cmp r15d, r13d
+jge L_largestComponentSize__md
+mov eax, [r12 + r15*4]
+mov [rsp+16], eax  # v
+L_largestComponentSize__w:
+mov eax, [rsp+16]
+cmp eax, 1
+jbe L_largestComponentSize__mn
+mov rcx, [rsp+8]
+mov ecx, [rcx + rax*4]  # p = spf[v]
+L_largestComponentSize__dv:
+mov eax, [rsp+16]
+xor edx, edx
+div ecx
+test edx, edx
+jnz L_largestComponentSize__dvd
+mov [rsp+16], eax
+jmp L_largestComponentSize__dv
+L_largestComponentSize__dvd:
+mov rdi, [rsp]
+mov edx, [rdi + rcx*4]  # 该质因子首次出现的下标
+cmp edx, -1
+jne L_largestComponentSize__u
+mov [rdi + rcx*4], r15d
+jmp L_largestComponentSize__w
+L_largestComponentSize__u:
+mov edi, r15d
+mov esi, edx
+call union952
+jmp L_largestComponentSize__w
+L_largestComponentSize__mn:
+inc r15d
+jmp L_largestComponentSize__ml
+L_largestComponentSize__md:
+mov dword ptr [rsp+24], 0  # best
+xor r15d, r15d
+L_largestComponentSize__f:
+cmp r15d, r13d
+jge L_largestComponentSize__fdone
+mov edi, r15d
+call find952
+lea rdx, [rip+sz952]
+mov eax, [rdx+rax*4]
+cmp eax, [rsp+24]
+jle L_largestComponentSize__fn
+mov [rsp+24], eax
+L_largestComponentSize__fn:
+inc r15d
+jmp L_largestComponentSize__f
+L_largestComponentSize__fdone:
+mov eax, [rsp+24]
+add rsp, 40
+pop r15
+pop r14
+pop r13
+pop r12
+pop rbp
+pop rbx
+ret
 
+# find952(x) -> 根下标
 find952:
-1:	leaq par952(%rip), %rdx
-	movslq %edi, %rcx
-	movl (%rdx,%rcx,4), %eax
-	cmpl %edi, %eax
-	je 2f
-	movl %eax, %edi
-	jmp 1b
-2:	ret
+lea rcx, [rip+par952]
+L_find952__fl:
+mov edx, [rcx+rax*4]
+cmp edx, eax
+je L_find952__fd
+mov r8d, [rcx+rdx*4]  # 路径折半
+mov [rcx+rax*4], r8d
+mov eax, r8d
+jmp L_find952__fl
+L_find952__fd:
+ret
 
+# union952(a, b)：按大小合并
 union952:
-	pushq %rbx
-	pushq %r12
-	subq $8, %rsp
-	movl %edi, %r12d
-	movl %esi, %ebx
-	movl %r12d, %edi
-	call find952
-	movl %eax, %r12d
-	movl %ebx, %edi
-	call find952
-	movl %eax, %ebx
-	cmpl %ebx, %r12d
-	je 9f
-	leaq sz952(%rip), %rdx
-	movslq %r12d, %rcx
-	movl (%rdx,%rcx,4), %eax
-	movslq %ebx, %rsi
-	movl (%rdx,%rsi,4), %r8d
-	cmpl %r8d, %eax
-	jge 1f
-	# swap: 让 r12 为大树
-	movl %r12d, %r9d
-	movl %ebx, %r12d
-	movl %r9d, %ebx
-	movl %eax, %r9d
-	movl %r8d, %eax
-	movl %r9d, %r8d
-1:	leaq par952(%rip), %rdi
-	movslq %ebx, %rcx
-	movl %r12d, (%rdi,%rcx,4)
-	addl %r8d, %eax
-	movslq %r12d, %rcx
-	movl %eax, (%rdx,%rcx,4)
-9:	addq $8, %rsp
-	popq %r12
-	popq %rbx
-	ret
-	.bss
-	.align 16
-spf952:	.space 400004
-par952:	.space 400004
-sz952:	.space 400004
-cnt952:	.space 400004
-	.align 4
-init952:	.space 4
-	.section .note.GNU-stack,"",@progbits
+push rbx
+push rbp
+sub rsp, 8
+mov ebx, edi
+mov ebp, esi
+mov eax, ebx
+call find952
+mov ebx, eax
+mov eax, ebp
+call find952
+cmp ebx, eax
+je L_union952__ud
+lea rcx, [rip+sz952]
+lea rdx, [rip+par952]
+mov r8d, [rcx+rax*4]
+mov r9d, [rcx+rbx*4]
+cmp r9d, r8d
+jge L_union952__ua
+mov [rdx+rbx*4], eax
+add [rcx+rax*4], r9d
+jmp L_union952__ud
+L_union952__ua:
+mov [rdx+rax*4], ebx
+add [rcx+rbx*4], r8d
+L_union952__ud:
+add rsp, 8
+pop rbp
+pop rbx
+ret
+
+.section .note.GNU-stack,"",@progbits

@@ -1,207 +1,217 @@
+.intel_syntax noprefix
 # LeetCode 609. Find Duplicate File in System
-	.text
-	.globl findDuplicate
+
+.text
+.extern malloc
+.extern strcmp
+.globl findDuplicate
+
+# char ***findDuplicate(char **paths, int pathsSize, int *returnSize)
+# 两遍扫描：先数文件个数，再切出目录/文件名/内容，最后按内容分组输出重复路径。
 findDuplicate:
-	pushq %rbx
-	pushq %r12
-	pushq %r13
-	pushq %r14
-	pushq %r15
-	subq $56, %rsp
-	movq %rdi, 0(%rsp)
-	movl %esi, 8(%rsp)
-	movq %rdx, 16(%rsp)
-	movl $0, ng609(%rip)
-	xorl %r12d, %r12d
-1:	cmpl 8(%rsp), %r12d
-	jge 8f
-	movq 0(%rsp), %rax
-	movslq %r12d, %rcx
-	movq (%rax,%rcx,8), %r13
-	# 目录名 -> dir609（到空格/0）
-	leaq dir609(%rip), %rdi
-	xorl %ebx, %ebx
-2:	movzbl (%r13), %eax
-	testl %eax, %eax
-	jz 3f
-	cmpl $32, %eax
-	je 3f
-	movb %al, (%rdi,%rbx)
-	incl %ebx
-	incq %r13
-	jmp 2b
-3:	movb $0, (%rdi,%rbx)
-	incq %r13
-	# 逐个内容 token
-4:	movzbl (%r13), %eax
-	testl %eax, %eax
-	jz 7f
-	# token -> tok609
-	leaq tok609(%rip), %rdi
-	xorl %r14d, %r14d
-5:	movzbl (%r13), %eax
-	testl %eax, %eax
-	jz 51f
-	cmpl $32, %eax
-	je 51f
-	movb %al, (%rdi,%r14)
-	incl %r14d
-	incq %r13
-	jmp 5b
-51:	movb $0, (%rdi,%r14)
-	cmpl $0, (%r13)
-	je 52f
-	incq %r13
-52:	# entry = dir/tok -> ent609
-	leaq ent609(%rip), %rdi
-	leaq dir609(%rip), %rsi
-	xorl %ebx, %ebx
-53:	movzbl (%rsi), %eax
-	testl %eax, %eax
-	jz 54f
-	movb %al, (%rdi,%rbx)
-	incl %ebx
-	incq %rsi
-	jmp 53b
-54:	movb $47, (%rdi,%rbx)
-	incl %ebx
-	leaq tok609(%rip), %rsi
-55:	movzbl (%rsi), %eax
-	testl %eax, %eax
-	jz 56f
-	movb %al, (%rdi,%rbx)
-	incl %ebx
-	incq %rsi
-	jmp 55b
-56:	movb $0, (%rdi,%rbx)
-	# 查找分组
-	xorl %r15d, %r15d
-57:	cmpl ng609(%rip), %r15d
-	jge 59f
-	leaq key609(%rip), %rax
-	movslq %r15d, %rcx
-	imulq $128, %rcx, %rcx
-	addq %rcx, %rax
-	leaq tok609(%rip), %rsi
-	movq %rax, %rdi
-	call strcmp@PLT
-	testl %eax, %eax
-	jz 58f
-	incl %r15d
-	jmp 57b
-58:	# 追加 " entry"
-	movl ng609(%rip), %eax
-	movslq %r15d, %rcx
-	imulq $4096, %rcx, %rcx
-	leaq val609(%rip), %rdi
-	addq %rcx, %rdi
-	call strlen@PLT
-	movq %rax, %rbx
-	movq %rbx, %rax
-	cmpl $0, cnt609(%rip)
-	# 长度>0 时先加空格
-	testq %rbx, %rbx
-	jz 581f
-	leaq val609(%rip), %rdi
-	movslq %r15d, %rcx
-	imulq $4096, %rcx, %rcx
-	addq %rcx, %rdi
-	movb $32, (%rdi,%rbx)
-	incq %rbx
-581:	leaq val609(%rip), %rdi
-	movslq %r15d, %rcx
-	imulq $4096, %rcx, %rcx
-	addq %rcx, %rdi
-	addq %rbx, %rdi
-	leaq ent609(%rip), %rsi
-	call strcpy@PLT
-	movslq %r15d, %rcx
-	leaq cnt609(%rip), %rdx
-	incl (%rdx,%rcx,4)
-	jmp 4b
-59:	# 新建分组
-	cmpl $200, ng609(%rip)
-	jge 4b
-	movslq ng609(%rip), %rcx
-	imulq $128, %rcx, %rcx
-	leaq key609(%rip), %rdi
-	addq %rcx, %rdi
-	leaq tok609(%rip), %rsi
-	call strcpy@PLT
-	movslq ng609(%rip), %rcx
-	imulq $4096, %rcx, %rcx
-	leaq val609(%rip), %rdi
-	addq %rcx, %rdi
-	leaq ent609(%rip), %rsi
-	call strcpy@PLT
-	movslq ng609(%rip), %rcx
-	leaq cnt609(%rip), %rdx
-	movl $1, (%rdx,%rcx,4)
-	incl ng609(%rip)
-	jmp 4b
-7:	incl %r12d
-	jmp 1b
-8:	# 输出
-	movl $0, nout609(%rip)
-	movl ng609(%rip), %eax
-	movslq %eax, %rdi
-	testq %rdi, %rdi
-	jnz 81f
-	movl $1, %edi
-81:	shlq $3, %rdi
-	call malloc@PLT
-	movq %rax, out609(%rip)
-	xorl %r15d, %r15d
-82:	cmpl ng609(%rip), %r15d
-	jge 85f
-	movslq %r15d, %rcx
-	leaq cnt609(%rip), %rdx
-	cmpl $1, (%rdx,%rcx,4)
-	jle 84f
-	movslq %r15d, %rcx
-	imulq $4096, %rcx, %rcx
-	leaq val609(%rip), %rdi
-	addq %rcx, %rdi
-	call strlen@PLT
-	incq %rax
-	movq %rax, %rdi
-	call malloc@PLT
-	movq %rax, %rbx
-	movq %rax, %rdi
-	movslq %r15d, %rcx
-	imulq $4096, %rcx, %rcx
-	leaq val609(%rip), %rsi
-	addq %rcx, %rsi
-	call strcpy@PLT
-	movq out609(%rip), %rax
-	movl nout609(%rip), %ecx
-	movslq %ecx, %rcx
-	movq %rbx, (%rax,%rcx,8)
-	incl nout609(%rip)
-84:	incl %r15d
-	jmp 82b
-85:	movq 16(%rsp), %rax
-	movl nout609(%rip), %edx
-	movl %edx, (%rax)
-	movq out609(%rip), %rax
-	addq $56, %rsp
-	popq %r15
-	popq %r14
-	popq %r13
-	popq %r12
-	popq %rbx
-	ret
-	.bss
-	.align 16
-dir609:	.space 512
-tok609:	.space 512
-ent609:	.space 1024
-key609:	.space 25600
-val609:	.space 819200
-cnt609:	.space 800
-	.align 8
-out609:	.space 8
-	.align 4
-ng609:	.space 4
-nout609:	.space 4
-	.section .note.GNU-stack,"",@progbits
+push rbp
+push rbx
+push r12
+push r13
+push r14
+push r15
+sub rsp, 72
+# [rsp+0]=fulls [rsp+8]=keys [rsp+16]=n [rsp+24]=i
+# [rsp+32]=p [rsp+40]=scratch [rsp+48]=scratch [rsp+56]=res [rsp+64]=cnt
+mov r12, rdi
+mov r13d, esi
+mov r14, rdx
+xor ebx, ebx
+xor ecx, ecx
+L_findDuplicate__cnt_i:
+cmp ecx, r13d
+jge L_findDuplicate__cnt_done
+mov rdx, [r12 + rcx*8]
+L_findDuplicate__cnt_s:
+mov al, [rdx]
+test al, al
+jz L_findDuplicate__cnt_s_done
+cmp al, '('
+jne L_findDuplicate__cnt_s_next
+inc ebx
+L_findDuplicate__cnt_s_next:
+inc rdx
+jmp L_findDuplicate__cnt_s
+L_findDuplicate__cnt_s_done:
+inc ecx
+jmp L_findDuplicate__cnt_i
+L_findDuplicate__cnt_done:
+mov [rsp+16], ebx
+mov edi, ebx
+shl edi, 3
+call malloc@PLT
+mov [rsp+0], rax
+mov ecx, [rsp+16]
+mov edi, ecx
+shl edi, 3
+call malloc@PLT
+mov [rsp+8], rax
+mov dword ptr [rsp+64], 0
+mov dword ptr [rsp+24], 0
+L_findDuplicate__fill_i:
+mov eax, [rsp+24]
+cmp eax, r13d
+jge L_findDuplicate__fill_done
+mov rdx, [r12 + rax*8]
+mov [rsp+32], rdx
+mov rcx, rdx
+L_findDuplicate__fs:
+mov al, [rcx]
+test al, al
+jz L_findDuplicate__fill_next_i
+cmp al, ' '
+je L_findDuplicate__fs_done
+inc rcx
+jmp L_findDuplicate__fs
+L_findDuplicate__fs_done:
+mov rax, rcx
+sub rax, [rsp+32]
+mov [rsp+40], rax
+inc rcx
+mov [rsp+48], rcx
+L_findDuplicate__tok:
+mov rdx, [rsp+48]
+mov al, [rdx]
+test al, al
+jz L_findDuplicate__fill_next_i
+cmp al, ' '
+jne L_findDuplicate__tok_body
+inc rdx
+mov [rsp+48], rdx
+jmp L_findDuplicate__tok
+L_findDuplicate__tok_body:
+mov rbx, rdx
+L_findDuplicate__op:
+mov al, [rdx]
+test al, al
+jz L_findDuplicate__fill_next_i
+cmp al, '('
+je L_findDuplicate__op_done
+inc rdx
+jmp L_findDuplicate__op
+L_findDuplicate__op_done:
+mov r15, rdx
+sub r15, rbx
+inc rdx
+mov rsi, rdx
+L_findDuplicate__cl:
+mov al, [rdx]
+test al, al
+jz L_findDuplicate__fill_next_i
+cmp al, ')'
+je L_findDuplicate__cl_done
+inc rdx
+jmp L_findDuplicate__cl
+L_findDuplicate__cl_done:
+mov byte ptr [rdx], 0
+mov rbp, rdx
+mov rdi, [rsp+40]
+add rdi, r15
+add rdi, 2
+mov [rsp+56], rsi
+call malloc@PLT
+mov rdx, [rsp+32]
+mov rcx, [rsp+40]
+xor r8d, r8d
+L_findDuplicate__cp_dir:
+cmp r8, rcx
+jge L_findDuplicate__cp_dir_done
+mov r9b, [rdx + r8]
+mov [rax + r8], r9b
+inc r8
+jmp L_findDuplicate__cp_dir
+L_findDuplicate__cp_dir_done:
+mov byte ptr [rax + r8], '/'
+inc r8
+xor r9d, r9d
+L_findDuplicate__cp_name:
+cmp r9, r15
+jge L_findDuplicate__cp_name_done
+mov r10b, [rbx + r9]
+mov [rax + r8], r10b
+inc r8
+inc r9
+jmp L_findDuplicate__cp_name
+L_findDuplicate__cp_name_done:
+mov byte ptr [rax + r8], 0
+mov ecx, [rsp+64]
+mov rdx, [rsp+0]
+mov [rdx + rcx*8], rax
+mov rdx, [rsp+8]
+mov rsi, [rsp+56]
+mov [rdx + rcx*8], rsi
+inc ecx
+mov [rsp+64], ecx
+lea rdx, [rbp + 1]
+mov [rsp+48], rdx
+jmp L_findDuplicate__tok
+L_findDuplicate__fill_next_i:
+inc dword ptr [rsp+24]
+jmp L_findDuplicate__fill_i
+L_findDuplicate__fill_done:
+mov ecx, [rsp+16]
+mov edi, ecx
+shl edi, 3
+call malloc@PLT
+mov [rsp+56], rax
+mov dword ptr [rsp+64], 0
+mov dword ptr [rsp+24], 0
+L_findDuplicate__dup_i:
+mov eax, [rsp+24]
+cmp eax, [rsp+16]
+jge L_findDuplicate__dup_done
+xor ecx, ecx
+xor r15d, r15d
+L_findDuplicate__dup_j:
+cmp ecx, [rsp+16]
+jge L_findDuplicate__dup_j_done
+cmp ecx, eax
+je L_findDuplicate__dup_j_next
+mov rdx, [rsp+8]
+mov rdi, [rdx + rax*8]
+mov rsi, [rdx + rcx*8]
+mov [rsp+40], rax
+mov [rsp+48], rcx
+call strcmp@PLT
+mov r8d, eax
+mov rcx, [rsp+48]
+mov rax, [rsp+40]
+test r8d, r8d
+jne L_findDuplicate__dup_j_next
+mov r15d, 1
+jmp L_findDuplicate__dup_j_done
+L_findDuplicate__dup_j_next:
+inc ecx
+jmp L_findDuplicate__dup_j
+L_findDuplicate__dup_j_done:
+test r15d, r15d
+jz L_findDuplicate__dup_next_i
+mov rdx, [rsp+0]
+mov rdi, [rdx + rax*8]
+mov ecx, [rsp+64]
+mov rdx, [rsp+56]
+mov [rdx + rcx*8], rdi
+inc ecx
+mov [rsp+64], ecx
+L_findDuplicate__dup_next_i:
+inc dword ptr [rsp+24]
+jmp L_findDuplicate__dup_i
+L_findDuplicate__dup_done:
+mov eax, [rsp+64]
+mov [r14], eax
+mov rax, [rsp+56]
+add rsp, 72
+pop r15
+pop r14
+pop r13
+pop r12
+pop rbx
+pop rbp
+ret
+
+.section .note.GNU-stack,"",@progbits

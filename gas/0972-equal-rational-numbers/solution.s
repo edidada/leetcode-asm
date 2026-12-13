@@ -1,166 +1,119 @@
+.intel_syntax noprefix
 # LeetCode 972. Equal Rational Numbers
-	.text
-	.globl isRationalEqual
-isRationalEqual:
-	pushq %rbx
-	pushq %r12
-	pushq %r13
-	pushq %r14
-	pushq %r15
-	subq $56, %rsp
-	movq %rdi, %r12
-	movq %rsi, %r13
-	movq %r12, %rdi
-	leaq 0(%rsp), %rsi
-	leaq 8(%rsp), %rdx
-	call parse972
-	movq %r13, %rdi
-	leaq 16(%rsp), %rsi
-	leaq 24(%rsp), %rdx
-	call parse972
-	movq 0(%rsp), %rax
-	imulq 24(%rsp), %rax
-	movq 16(%rsp), %rdx
-	imulq 8(%rsp), %rdx
-	cmpq %rdx, %rax
-	sete %al
-	movzbl %al, %eax
-	addq $56, %rsp
-	popq %r15
-	popq %r14
-	popq %r13
-	popq %r12
-	popq %rbx
-	ret
 
-# parse972(rdi=str, rsi=numOut, rdx=denOut)
+.text
+.globl isRationalEqual
+
+# double parse972(const char *s) -> xmm0
 parse972:
-	pushq %rbx
-	pushq %r12
-	pushq %r13
-	pushq %r14
-	pushq %r15
-	subq $40, %rsp
-	movq %rsi, 0(%rsp)
-	movq %rdx, 8(%rsp)
-	movq %rdi, %r12
-	xorl %r13d, %r13d
-	xorl %r14d, %r14d
-	xorl %ebx, %ebx
-	xorl %r15d, %r15d
-	movl $0, 16(%rsp)
-1:	movzbl (%r12), %eax
-	cmpl $48, %eax
-	jl 2f
-	cmpl $57, %eax
-	jg 2f
-	leaq (%r13,%r13,4), %r13
-	leaq (%rax,%r13,2), %r13
-	subq $48, %r13
-	incq %r12
-	jmp 1b
-2:	cmpb $46, (%r12)
-	jne 6f
-	incq %r12
-3:	movzbl (%r12), %eax
-	cmpl $48, %eax
-	jl 4f
-	cmpl $57, %eax
-	jg 4f
-	leaq (%r14,%r14,4), %r14
-	leaq (%rax,%r14,2), %r14
-	subq $48, %r14
-	incl %ebx
-	incq %r12
-	jmp 3b
-4:	cmpb $40, (%r12)
-	jne 6f
-	incq %r12
-5:	movzbl (%r12), %eax
-	cmpl $48, %eax
-	jl 51f
-	cmpl $57, %eax
-	jg 51f
-	leaq (%r15,%r15,4), %r15
-	leaq (%rax,%r15,2), %r15
-	subq $48, %r15
-	incl 16(%rsp)
-	incq %r12
-	jmp 5b
-51:	incq %r12
-6:	leaq pow972(%rip), %rdx
-	movslq %ebx, %rcx
-	movq (%rdx,%rcx,8), %r8
-	movslq 16(%rsp), %rcx
-	testq %rcx, %rcx
-	jnz 8f
-	movq %r8, %r9
-	movq %r13, %rax
-	imulq %r8, %rax
-	addq %r14, %rax
-	jmp 9f
-8:	movq (%rdx,%rcx,8), %r10
-	decq %r10
-	movq %r8, %r9
-	imulq %r10, %r9
-	movq %r13, %rax
-	imulq %r9, %rax
-	movq %r14, %rcx
-	imulq %r10, %rcx
-	addq %rcx, %rax
-	addq %r15, %rax
-9:	movq %rax, %r12
-	movq %r9, %r13
-	testq %r13, %r13
-	jz 10f
-	movq %r12, %rdi
-	movq %r13, %rsi
-	call gcd972
-	movq %rax, %rcx
-	movq %r12, %rax
-	cqto
-	idivq %rcx
-	movq %rax, %r12
-	movq %r13, %rax
-	cqto
-	idivq %rcx
-	movq %rax, %r13
-10:	movq 0(%rsp), %rax
-	movq %r12, (%rax)
-	movq 8(%rsp), %rax
-	movq %r13, (%rax)
-	addq $40, %rsp
-	popq %r15
-	popq %r14
-	popq %r13
-	popq %r12
-	popq %rbx
-	ret
+xor eax, eax  # i
+xorpd xmm0, xmm0  # ipart
+# 整数部分
+L_parse972__ip:
+movzx ecx, byte ptr [rdi + rax]
+cmp cl, '0'
+jb L_parse972__dot
+cmp cl, '9'
+ja L_parse972__dot
+mulsd xmm0, [rip+ten972]
+sub ecx, '0'
+cvtsi2sd xmm1, ecx
+addsd xmm0, xmm1
+inc eax
+jmp L_parse972__ip
+L_parse972__dot:
+xorpd xmm2, xmm2  # frac
+xor r8d, r8d  # p
+cmp cl, '.'
+jne L_parse972__paren
+inc eax
+L_parse972__fr:
+movzx ecx, byte ptr [rdi + rax]
+cmp cl, '0'
+jb L_parse972__paren
+cmp cl, '9'
+ja L_parse972__paren
+mulsd xmm2, [rip+ten972]
+sub ecx, '0'
+cvtsi2sd xmm1, ecx
+addsd xmm2, xmm1
+inc r8d
+inc eax
+jmp L_parse972__fr
+L_parse972__paren:
+# 10^p
+movsd xmm3, [rip+one972]
+L_parse972__pk:
+test r8d, r8d
+jz L_parse972__pked
+mulsd xmm3, [rip+ten972]
+dec r8d
+jmp L_parse972__pk
+L_parse972__pked:
+divsd xmm2, xmm3  # frac / 10^p
+addsd xmm0, xmm2
+movzx ecx, byte ptr [rdi + rax]
+cmp cl, '('
+jne L_parse972__out
+inc eax
+xorpd xmm4, xmm4  # rep
+xor r9d, r9d  # r
+L_parse972__rp:
+movzx ecx, byte ptr [rdi + rax]
+cmp cl, '0'
+jb L_parse972__rped
+cmp cl, '9'
+ja L_parse972__rped
+mulsd xmm4, [rip+ten972]
+sub ecx, '0'
+cvtsi2sd xmm1, ecx
+addsd xmm4, xmm1
+inc r9d
+inc eax
+jmp L_parse972__rp
+L_parse972__rped:
+# 10^r
+movsd xmm5, [rip+one972]
+L_parse972__rk:
+test r9d, r9d
+jz L_parse972__rked
+mulsd xmm5, [rip+ten972]
+dec r9d
+jmp L_parse972__rk
+L_parse972__rked:
+subsd xmm5, [rip+one972]  # 10^r - 1
+mulsd xmm5, xmm3  # 10^p * (10^r - 1)
+divsd xmm4, xmm5
+addsd xmm0, xmm4
+L_parse972__out:
+ret
 
-gcd972:
-	movq %rdi, %rax
-	movq %rsi, %rcx
-1:	testq %rcx, %rcx
-	jz 2f
-	xorl %edx, %edx
-	divq %rcx
-	movq %rcx, %rax
-	movq %rdx, %rcx
-	jmp 1b
-2:	ret
-	.section .rodata
-	.align 8
-pow972:	.quad 1
-	.quad 10
-	.quad 100
-	.quad 1000
-	.quad 10000
-	.quad 100000
-	.quad 1000000
-	.quad 10000000
-	.quad 100000000
-	.quad 1000000000
-	.quad 10000000000
-	.quad 100000000000
-	.quad 1000000000000
-	.section .note.GNU-stack,"",@progbits
+# bool isRationalEqual(char *s, char *t)
+isRationalEqual:
+push rbx
+sub rsp, 16
+mov rbx, rsi
+call parse972
+movsd [rsp], xmm0
+mov rdi, rbx
+call parse972
+movsd xmm1, [rsp]
+subsd xmm1, xmm0
+andpd xmm1, [rip+abs972]
+comisd xmm1, [rip+eps972]
+setbe al
+movzx eax, al
+add rsp, 16
+pop rbx
+ret
+
+.section .rodata
+.balign 8
+ten972: .quad 0x4024000000000000
+one972: .quad 0x3FF0000000000000
+eps972: .quad 0x3E112E0BE826D695
+.balign 16
+abs972: .quad 0x7FFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF
+
+.section .note.GNU-stack,"",@progbits
+

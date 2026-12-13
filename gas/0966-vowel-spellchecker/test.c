@@ -7,7 +7,7 @@ int main(void) {
     char *q1[] = {"kite", "Kite", "KiTe", "Hare", "HARE", "Hear", "hear",
                   "keti", "keet", "keto"};
     char *e1[] = {"kite", "KiTe", "KiTe", "Hare", "hare", "", "", "KiTe",
-                  "", ""};
+                  "", "KiTe"};
     int rs = 0;
     char **r1 = spellchecker(w1, 4, q1, 10, &rs);
     CHECK_EQ_INT(rs, 10);

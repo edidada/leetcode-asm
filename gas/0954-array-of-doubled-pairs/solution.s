@@ -1,62 +1,115 @@
+.intel_syntax noprefix
 # LeetCode 954. Array of Doubled Pairs
-	.text
-	.globl canReorderDoubled
+# 计数法：正数按绝对值升序与 2x 配对，负数按绝对值升序与 2x 配对，0 的个数须为偶数
+
+.bss
+.balign 8
+pos954: .zero 400020
+.balign 8
+neg954: .zero 400020
+.balign 8
+zero954: .zero 4
+.text
+.globl canReorderDoubled
+
+# bool canReorderDoubled(int *arr, int arrSize)
 canReorderDoubled:
-	pushq %rbx
-	pushq %r12
-	pushq %r13
-	pushq %r14
-	pushq %r15
-	movq %rdi, %r12
-	movl %esi, %r13d
-	testl $1, %r13d
-	jnz 9f
-	leaq cnt954(%rip), %rbx
-	xorl %ecx, %ecx
-1:	cmpl $100001, %ecx
-	jge 2f
-	movl $0, (%rbx,%rcx,4)
-	incl %ecx
-	jmp 1b
-2:	xorl %ecx, %ecx
-3:	cmpl %r13d, %ecx
-	jge 4f
-	movl (%r12,%rcx,4), %eax
-	testl %eax, %eax
-	jns 31f
-	negl %eax
-31:	incl (%rbx,%rax,4)
-	incl %ecx
-	jmp 3b
-4:	movl (%rbx), %eax
-	testl $1, %eax
-	jnz 9f
-	movl $1, %r14d
-5:	cmpl $100000, %r14d
-	jg 8f
-	movl (%rbx,%r14,4), %r15d
-	testl %r15d, %r15d
-	jz 7f
-	leal (%r14,%r14), %eax
-	cmpl $100000, %eax
-	jg 9f
-	movl (%rbx,%rax,4), %edx
-	cmpl %r15d, %edx
-	jl 9f
-	subl %r15d, %edx
-	movl %edx, (%rbx,%rax,4)
-7:	incl %r14d
-	jmp 5b
-8:	movl $1, %eax
-	jmp 10f
-9:	xorl %eax, %eax
-10:	popq %r15
-	popq %r14
-	popq %r13
-	popq %r12
-	popq %rbx
-	ret
-	.bss
-	.align 16
-cnt954:	.space 400004
-	.section .note.GNU-stack,"",@progbits
+push rbx
+push rbp
+push r12
+push r13
+push r14
+push r15
+sub rsp, 8
+mov r12, rdi
+mov r13d, esi
+# 清零计数表
+lea rdi, [rip+pos954]
+xor eax, eax
+mov ecx, 100005
+rep stosd
+lea rdi, [rip+neg954]
+mov ecx, 100005
+rep stosd
+mov dword ptr [rip+zero954], 0
+# 统计
+xor ecx, ecx
+L_canReorderDoubled__cnt:
+cmp ecx, r13d
+jge L_canReorderDoubled__pos
+movsxd rax, dword ptr [r12 + rcx*4]
+test rax, rax
+jz L_canReorderDoubled__z
+js L_canReorderDoubled__neg
+lea rdx, [rip+pos954]
+inc dword ptr [rdx + rax*4]
+jmp L_canReorderDoubled__cnext
+L_canReorderDoubled__neg:
+neg rax
+lea rdx, [rip+neg954]
+inc dword ptr [rdx + rax*4]
+jmp L_canReorderDoubled__cnext
+L_canReorderDoubled__z:
+inc dword ptr [rip+zero954]
+L_canReorderDoubled__cnext:
+inc ecx
+jmp L_canReorderDoubled__cnt
+L_canReorderDoubled__pos:
+# 0 的个数必须为偶数
+test dword ptr [rip+zero954], 1
+jz L_canReorderDoubled__p2
+xor eax, eax
+jmp L_canReorderDoubled__out
+L_canReorderDoubled__p2:
+lea r14, [rip+pos954]
+mov ebp, 1
+L_canReorderDoubled__ploop:
+cmp ebp, 100000
+jg L_canReorderDoubled__n2
+mov eax, [r14 + rbp*4]
+test eax, eax
+jz L_canReorderDoubled__pnext
+lea edx, [rbp + rbp]
+cmp edx, 100000
+jg L_canReorderDoubled__false
+cmp [r14 + rdx*4], eax
+jl L_canReorderDoubled__false
+sub [r14 + rdx*4], eax
+L_canReorderDoubled__pnext:
+inc ebp
+jmp L_canReorderDoubled__ploop
+L_canReorderDoubled__n2:
+lea r14, [rip+neg954]
+mov ebp, 1
+L_canReorderDoubled__nloop:
+cmp ebp, 100000
+jg L_canReorderDoubled__true
+mov eax, [r14 + rbp*4]
+test eax, eax
+jz L_canReorderDoubled__nnext
+lea edx, [rbp + rbp]
+cmp edx, 100000
+jg L_canReorderDoubled__false
+cmp [r14 + rdx*4], eax
+jl L_canReorderDoubled__false
+sub [r14 + rdx*4], eax
+L_canReorderDoubled__nnext:
+inc ebp
+jmp L_canReorderDoubled__nloop
+L_canReorderDoubled__true:
+mov eax, 1
+jmp L_canReorderDoubled__out
+L_canReorderDoubled__false:
+xor eax, eax
+L_canReorderDoubled__out:
+add rsp, 8
+pop r15
+pop r14
+pop r13
+pop r12
+pop rbp
+pop rbx
+ret
+
+.section .note.GNU-stack,"",@progbits
+

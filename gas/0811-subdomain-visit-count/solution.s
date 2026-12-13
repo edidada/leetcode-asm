@@ -1,136 +1,166 @@
+.intel_syntax noprefix
 # LeetCode 811. Subdomain Visit Count
-	.text
-	.globl subdomainVisits
-subdomainVisits:
-	pushq %rbx
-	pushq %r12
-	pushq %r13
-	pushq %r14
-	pushq %r15
-	subq $40, %rsp
-	movq %rdi, 0(%rsp)
-	movl %esi, 8(%rsp)
-	movq %rdx, 16(%rsp)
-	movl $0, n811(%rip)
-	xorl %r12d, %r12d
-1:	cmpl 8(%rsp), %r12d
-	jge 6f
-	movq 0(%rsp), %rax
-	movslq %r12d, %rcx
-	movq (%rax,%rcx,8), %r13
-	# 计数
-	xorl %r14d, %r14d
-2:	movzbl (%r13), %eax
-	cmpl $48, %eax
-	jl 3f
-	cmpl $57, %eax
-	jg 3f
-	leal (%r14,%r14,4), %r14d
-	leal (%rax,%r14,2), %r14d
-	subl $48, %r14d
-	incq %r13
-	jmp 2b
-3:	incq %r13
-	# 逐级后缀
-31:	movq %r13, %r15
-	call reg811
-32:	movzbl (%r13), %eax
-	testl %eax, %eax
-	jz 35f
-	cmpl $46, %eax
-	jne 34f
-	# 跳过点后作为下一后缀
-	leaq 1(%r13), %r13
-	jmp 31b
-34:	incq %r13
-	jmp 32b
-35:	incl %r12d
-	jmp 1b
-6:	# 输出
-	movl n811(%rip), %eax
-	movslq %eax, %rdi
-	testq %rdi, %rdi
-	jnz 61f
-	movl $1, %edi
-61:	shlq $3, %rdi
-	call malloc@PLT
-	movq %rax, %rbx
-	xorl %r12d, %r12d
-62:	cmpl n811(%rip), %r12d
-	jge 66f
-	movl $32, %edi
-	call malloc@PLT
-	movq %rax, %r15
-	movq %rax, %rdi
-	leaq fmt811(%rip), %rsi
-	movslq %r12d, %rcx
-	leaq cnt811(%rip), %rdx
-	movl (%rdx,%rcx,4), %edx
-	movslq %r12d, %rcx
-	imulq $96, %rcx, %rcx
-	leaq name811(%rip), %r8
-	addq %rcx, %r8
-	call sprintf@PLT
-	movslq %r12d, %rcx
-	movq %r15, (%rbx,%rcx,8)
-	incl %r12d
-	jmp 62b
-66:	movq 16(%rsp), %rax
-	movl n811(%rip), %edx
-	movl %edx, (%rax)
-	movq %rbx, %rax
-	addq $40, %rsp
-	popq %r15
-	popq %r14
-	popq %r13
-	popq %r12
-	popq %rbx
-	ret
 
+.bss
+.balign 8
+name811: .zero 38400
+.balign 8
+cnt811: .zero 1600
+.balign 8
+n811: .zero 4
+.section .rodata
+fmt811:
+  .ascii "%d %s"
+  .byte 0
+.text
+.globl subdomainVisits
+.extern malloc
+.extern sprintf
+
+# char **subdomainVisits(char **cpdomains, int cpdomainsSize, int *returnSize)
+subdomainVisits:
+push rbx
+push rbp
+push r12
+push r13
+push r14
+push r15
+sub rsp, 40
+mov r12, rdi  # cpdomains
+mov r13d, esi  # size
+mov r14, rdx  # returnSize
+mov dword ptr [rip+n811], 0
+xor r15d, r15d
+L_subdomainVisits__loop:
+cmp r15d, r13d
+jge L_subdomainVisits__done
+mov rbx, [r12 + r15*8]
+xor esi, esi
+L_subdomainVisits__pc:
+movzx eax, byte ptr [rbx]
+cmp al, '0'
+jb L_subdomainVisits__pcd
+cmp al, '9'
+ja L_subdomainVisits__pcd
+imul esi, esi, 10
+sub eax, '0'
+add esi, eax
+inc rbx
+jmp L_subdomainVisits__pc
+L_subdomainVisits__pcd:
+inc rbx  # 跳过空格，rbx = 域名起点
+mov ebp, esi  # 计数
+L_subdomainVisits__sfx:
+mov rdi, rbx
+mov esi, ebp
+call reg811
+L_subdomainVisits__scan:
+movzx eax, byte ptr [rbx]
+test al, al
+jz L_subdomainVisits__nexti
+cmp al, '.'
+je L_subdomainVisits__dot
+inc rbx
+jmp L_subdomainVisits__scan
+L_subdomainVisits__dot:
+inc rbx
+jmp L_subdomainVisits__sfx
+L_subdomainVisits__nexti:
+inc r15d
+jmp L_subdomainVisits__loop
+L_subdomainVisits__done:
+mov edi, [rip+n811]
+shl rdi, 3
+call malloc@PLT
+mov [rsp+8], rax  # out
+xor r15d, r15d
+L_subdomainVisits__ol:
+cmp r15d, [rip+n811]
+jge L_subdomainVisits__odone
+mov edi, 32
+call malloc@PLT
+mov rcx, [rsp+8]
+mov [rcx + r15*8], rax
+mov rdi, rax
+lea rsi, [rip+fmt811]
+lea rbp, [rip+cnt811]
+mov edx, [rbp + r15*4]
+imul rcx, r15, 96
+lea r8, [rip+name811]
+add rcx, r8
+xor eax, eax
+call sprintf@PLT
+inc r15d
+jmp L_subdomainVisits__ol
+L_subdomainVisits__odone:
+mov eax, [rip+n811]
+mov [r14], eax
+mov rax, [rsp+8]
+add rsp, 40
+pop r15
+pop r14
+pop r13
+pop r12
+pop rbp
+pop rbx
+ret
+
+# reg811(name, count)：线性表里累加或登记
 reg811:
-	pushq %rbx
-	pushq %r12
-	subq $8, %rsp
-	movq %r15, %r12
-	xorl %ebx, %ebx
-1:	cmpl n811(%rip), %ebx
-	jge 3f
-	movslq %ebx, %rcx
-	imulq $96, %rcx, %rcx
-	leaq name811(%rip), %rdi
-	addq %rcx, %rdi
-	movq %r12, %rsi
-	call strcmp@PLT
-	testl %eax, %eax
-	jz 2f
-	incl %ebx
-	jmp 1b
-2:	movslq %ebx, %rcx
-	leaq cnt811(%rip), %rdx
-	addl %r14d, (%rdx,%rcx,4)
-	jmp 4f
-3:	cmpl $400, n811(%rip)
-	jge 4f
-	movslq n811(%rip), %rcx
-	imulq $96, %rcx, %rcx
-	leaq name811(%rip), %rdi
-	addq %rcx, %rdi
-	movq %r12, %rsi
-	call strcpy@PLT
-	movslq n811(%rip), %rcx
-	leaq cnt811(%rip), %rdx
-	movl %r14d, (%rdx,%rcx,4)
-	incl n811(%rip)
-4:	addq $8, %rsp
-	popq %r12
-	popq %rbx
-	ret
-	.section .rodata
-fmt811:	.string "%d %s"
-	.bss
-	.align 16
-name811:	.space 38400
-cnt811:	.space 1600
-	.align 4
-n811:	.space 4
-	.section .note.GNU-stack,"",@progbits
+push rbx
+push rbp
+push r12
+push r13
+sub rsp, 8
+mov rbx, rdi
+mov r12d, esi
+xor r13d, r13d
+L_reg811__sl:
+cmp r13d, [rip+n811]
+jge L_reg811__add
+imul rax, r13, 96
+lea rdx, [rip+name811]
+add rdx, rax
+xor ecx, ecx
+L_reg811__cmp:
+mov al, [rbx+rcx]
+cmp al, [rdx+rcx]
+jne L_reg811__nosame
+test al, al
+jz L_reg811__hit
+inc ecx
+jmp L_reg811__cmp
+L_reg811__hit:
+lea rdx, [rip+cnt811]
+add dword ptr [rdx + r13*4], r12d
+jmp L_reg811__done
+L_reg811__nosame:
+inc r13d
+jmp L_reg811__sl
+L_reg811__add:
+mov eax, [rip+n811]
+imul rax, rax, 96
+lea rdx, [rip+name811]
+add rdx, rax
+xor ecx, ecx
+L_reg811__cp:
+mov al, [rbx+rcx]
+mov [rdx+rcx], al
+test al, al
+jz L_reg811__cpd
+inc ecx
+jmp L_reg811__cp
+L_reg811__cpd:
+mov eax, [rip+n811]
+lea rdx, [rip+cnt811]
+mov [rdx+rax*4], r12d
+inc dword ptr [rip+n811]
+L_reg811__done:
+add rsp, 8
+pop r13
+pop r12
+pop rbp
+pop rbx
+ret
+
+.section .note.GNU-stack,"",@progbits

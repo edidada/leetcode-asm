@@ -1,68 +1,93 @@
+.intel_syntax noprefix
 # LeetCode 955. Delete Columns to Make Sorted II
-	.text
-	.globl minDeletionSize
+
+.bss
+.balign 8
+sep955: .zero 1005
+.text
+.globl minDeletionSize
+.extern strlen
+
+# int minDeletionSize(char **strs, int strsSize)
 minDeletionSize:
-	pushq %rbx
-	pushq %r12
-	pushq %r13
-	pushq %r14
-	pushq %r15
-	subq $112, %rsp
-	movq %rdi, %r12
-	movl %esi, %r13d
-	movq (%r12), %rdi
-	call strlen@PLT
-	movq %rax, %r14
-	xorl %ecx, %ecx
-1:	cmpl %r13d, %ecx
-	jge 2f
-	movl $0, (%rsp,%rcx,4)
-	incl %ecx
-	jmp 1b
-2:	xorl %ebx, %ebx
-	xorl %r15d, %r15d
-3:	cmpq %r14, %r15
-	jge 9f
-	movl $0, 100(%rsp)
-	xorl %ecx, %ecx
-4:	cmpl %r13d, %ecx
-	jge 6f
-	cmpl $0, (%rsp,%rcx,4)
-	jne 5f
-	movq (%r12,%rcx,8), %rax
-	movzbl (%rax,%r15), %edx
-	movzbl -1(%rax,%r15), %r8d
-	cmpl %r8d, %edx
-	jge 5f
-	movl $1, 100(%rsp)
-	jmp 6f
-5:	incl %ecx
-	jmp 4b
-6:	cmpl $0, 100(%rsp)
-	je 61f
-	incl %ebx
-	jmp 8f
-61:	xorl %ecx, %ecx
-62:	cmpl %r13d, %ecx
-	jge 8f
-	cmpl $0, (%rsp,%rcx,4)
-	jne 7f
-	movq (%r12,%rcx,8), %rax
-	movzbl (%rax,%r15), %edx
-	movzbl -1(%rax,%r15), %r8d
-	cmpl %r8d, %edx
-	jle 7f
-	movl $1, (%rsp,%rcx,4)
-7:	incl %ecx
-	jmp 62b
-8:	incl %r15d
-	jmp 3b
-9:	movl %ebx, %eax
-	addq $112, %rsp
-	popq %r15
-	popq %r14
-	popq %r13
-	popq %r12
-	popq %rbx
-	ret
-	.section .note.GNU-stack,"",@progbits
+push rbx
+push rbp
+push r12
+push r13
+push r14
+push r15
+sub rsp, 8
+mov r12, rdi
+mov r13d, esi  # n
+mov rdi, [r12]
+call strlen@PLT
+mov r14, rax  # m
+lea r15, [rip+sep955]
+xor ecx, ecx
+xor eax, eax
+L_minDeletionSize__clr:
+cmp ecx, r13d
+jge L_minDeletionSize__col
+mov [r15 + rcx], al
+inc ecx
+jmp L_minDeletionSize__clr
+L_minDeletionSize__col:
+xor ebx, ebx  # 列
+xor ebp, ebp  # 答案
+L_minDeletionSize__colloop:
+cmp rbx, r14
+jge L_minDeletionSize__done
+# 先判断该列是否必须删除
+xor ecx, ecx
+L_minDeletionSize__need:
+lea eax, [rcx+1]
+cmp eax, r13d
+jge L_minDeletionSize__mark
+cmp byte ptr [r15 + rcx], 0
+jne L_minDeletionSize__nx1
+mov rdi, [r12 + rcx*8]
+movzx eax, byte ptr [rdi + rbx]
+mov rdi, [r12 + rcx*8 + 8]
+movzx edx, byte ptr [rdi + rbx]
+cmp eax, edx
+jg L_minDeletionSize__del
+L_minDeletionSize__nx1:
+inc ecx
+jmp L_minDeletionSize__need
+L_minDeletionSize__del:
+inc ebp
+jmp L_minDeletionSize__nextcol
+L_minDeletionSize__mark:
+xor ecx, ecx
+L_minDeletionSize__m2:
+lea eax, [rcx+1]
+cmp eax, r13d
+jge L_minDeletionSize__nextcol
+cmp byte ptr [r15 + rcx], 0
+jne L_minDeletionSize__nx2
+mov rdi, [r12 + rcx*8]
+movzx eax, byte ptr [rdi + rbx]
+mov rdi, [r12 + rcx*8 + 8]
+movzx edx, byte ptr [rdi + rbx]
+cmp eax, edx
+jge L_minDeletionSize__nx2
+mov byte ptr [r15 + rcx], 1
+L_minDeletionSize__nx2:
+inc ecx
+jmp L_minDeletionSize__m2
+L_minDeletionSize__nextcol:
+inc rbx
+jmp L_minDeletionSize__colloop
+L_minDeletionSize__done:
+mov eax, ebp
+add rsp, 8
+pop r15
+pop r14
+pop r13
+pop r12
+pop rbp
+pop rbx
+ret
+
+.section .note.GNU-stack,"",@progbits
+

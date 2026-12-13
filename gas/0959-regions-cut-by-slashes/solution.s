@@ -1,188 +1,177 @@
+.intel_syntax noprefix
 # LeetCode 959. Regions Cut By Slashes
-	.text
-	.globl regionsBySlashes
-regionsBySlashes:
-	pushq %rbx
-	pushq %r12
-	pushq %r13
-	pushq %r14
-	pushq %r15
-	subq $16, %rsp
-	movq %rdi, %r12
-	movl %esi, %r13d
-	movl %r13d, %r14d
-	imull $3, %r14d
-	movl %r14d, %eax
-	imull %r14d, %eax
-	movl %eax, 8(%rsp)
-	leaq mark959(%rip), %rdi
-	movl %eax, %esi
-	call zero959
-	xorl %r15d, %r15d
-1:	cmpl %r13d, %r15d
-	jge 4f
-	movq (%r12,%r15,8), %rax
-	movq %rax, (%rsp)
-	xorl %ebx, %ebx
-2:	cmpl %r13d, %ebx
-	jge 3f
-	movq (%rsp), %rax
-	movzbl (%rax,%rbx), %eax
-	cmpl $47, %eax
-	jne 21f
-	# '/'
-	leal (%r15,%r15,2), %edx
-	imull $3, %ebx, %ecx
-	leaq mark959(%rip), %rdi
-	movl %r14d, %esi
-	movl %edx, %eax
-	imull %r14d, %eax
-	addl %ecx, %eax
-	addl $2, %eax
-	movl $1, (%rdi,%rax)
-	movl %edx, %eax
-	incl %eax
-	imull %r14d, %eax
-	addl %ecx, %eax
-	incl %eax
-	movl $1, (%rdi,%rax)
-	movl %edx, %eax
-	addl $2, %eax
-	imull %r14d, %eax
-	addl %ecx, %eax
-	movl $1, (%rdi,%rax)
-	jmp 22f
-21:	cmpl $92, %eax
-	jne 22f
-	leal (%r15,%r15,2), %edx
-	imull $3, %ebx, %ecx
-	leaq mark959(%rip), %rdi
-	movl %edx, %eax
-	imull %r14d, %eax
-	addl %ecx, %eax
-	movl $1, (%rdi,%rax)
-	movl %edx, %eax
-	incl %eax
-	imull %r14d, %eax
-	addl %ecx, %eax
-	incl %eax
-	movl $1, (%rdi,%rax)
-	movl %edx, %eax
-	addl $2, %eax
-	imull %r14d, %eax
-	addl %ecx, %eax
-	addl $2, %eax
-	movl $1, (%rdi,%rax)
-22:	incl %ebx
-	jmp 2b
-3:	incl %r15d
-	jmp 1b
-4:	xorl %r15d, %r15d
-	xorl %ebx, %ebx
-5:	cmpl 8(%rsp), %r15d
-	jge 8f
-	leaq mark959(%rip), %rdi
-	movslq %r15d, %rax
-	cmpl $0, (%rdi,%rax,4)
-	jne 7f
-	incl %ebx
-	leaq stack959(%rip), %rsi
-	xorl %eax, %eax
-	movl %r15d, (%rsi)
-	movl $1, %ecx
-	movl $1, (%rdi,%r15,4)
-6:	testl %ecx, %ecx
-	jz 7f
-	decl %ecx
-	movslq %ecx, %rax
-	movl (%rsi,%rax,4), %edx
-	movl $0, %r12d
-	# 四个邻居
-	jmp 61f
-61:	movl %edx, %eax
-	xorl %r8d, %r8d
-	movl %r14d, %r9d
-	cltd
-	idivl %r9d
-	movl %eax, %r10d
-	movl %edx, %r11d
-	# 上
-	movl %r10d, %eax
-	decl %eax
-	js 62f
-	movl %eax, %edx
-	imull %r14d, %edx
-	addl %r11d, %edx
-	cmpl $0, (%rdi,%rdx,4)
-	jne 62f
-	movl $1, (%rdi,%rdx,4)
-	movslq %ecx, %rax
-	movl %edx, (%rsi,%rax,4)
-	incl %ecx
-62:	movl %edx, %eax
-	jmp 63f
-63:	movl %r10d, %eax
-	incl %eax
-	cmpl %r14d, %eax
-	jge 64f
-	movl %eax, %edx
-	imull %r14d, %edx
-	addl %r11d, %edx
-	cmpl $0, (%rdi,%rdx,4)
-	jne 64f
-	movl $1, (%rdi,%rdx,4)
-	movslq %ecx, %rax
-	movl %edx, (%rsi,%rax,4)
-	incl %ecx
-64:	movl %r10d, %eax
-	imull %r14d, %eax
-	movl %r11d, %edx
-	decl %edx
-	js 65f
-	addl %edx, %eax
-	cmpl $0, (%rdi,%rax,4)
-	jne 65f
-	movl $1, (%rdi,%rax,4)
-	movslq %ecx, %r9
-	movl %eax, (%rsi,%r9,4)
-	incl %ecx
-65:	movl %r10d, %eax
-	imull %r14d, %eax
-	addl %r11d, %eax
-	incl %eax
-	movl %r11d, %edx
-	incl %edx
-	cmpl %r14d, %edx
-	jge 66f
-	cmpl $0, (%rdi,%rax,4)
-	jne 66f
-	movl $1, (%rdi,%rax,4)
-	movslq %ecx, %r9
-	movl %eax, (%rsi,%r9,4)
-	incl %ecx
-66:	jmp 6b
-7:	incl %r15d
-	jmp 5b
-8:	movl %ebx, %eax
-	addq $16, %rsp
-	popq %r15
-	popq %r14
-	popq %r13
-	popq %r12
-	popq %rbx
-	ret
+# 2n x 2n 像素网格 + 4 邻域 BFS 统计连通块
 
-zero959:
-	movslq %esi, %rcx
-	xorl %eax, %eax
-1:	cmpq %rcx, %rax
-	jge 2f
-	movl $0, (%rdi,%rax,4)
-	incq %rax
-	jmp 1b
-2:	ret
-	.bss
-	.align 16
-mark959:	.space 32768
-stack959:	.space 32768
-	.section .note.GNU-stack,"",@progbits
+.bss
+.balign 8
+blk959: .zero 3700
+.balign 8
+seen959: .zero 3700
+.balign 8
+stk959: .zero 60000
+.text
+.globl regionsBySlashes
+
+# int regionsBySlashes(char **grid, int gridSize)
+regionsBySlashes:
+push rbx
+push rbp
+push r12
+push r13
+push r14
+push r15
+sub rsp, 8
+mov r12, rdi
+mov r13d, esi  # n
+lea eax, [r13 + r13]  # W = 2n
+mov r14d, eax
+imul eax, eax  # W*W
+mov r15d, eax  # 像素总数
+# 清零 blk/seen
+lea rdi, [rip+blk959]
+xor eax, eax
+mov ecx, 3700
+rep stosb
+lea rdi, [rip+seen959]
+mov ecx, 3700
+rep stosb
+# 标记阻挡
+xor ebx, ebx  # r
+L_regionsBySlashes__row:
+cmp ebx, r13d
+jge L_regionsBySlashes__bfs
+xor ebp, ebp  # c
+L_regionsBySlashes__col:
+cmp ebp, r13d
+jge L_regionsBySlashes__rownext
+mov rdi, [r12 + rbx*8]
+movzx eax, byte ptr [rdi + rbp]
+cmp al, '/'
+je L_regionsBySlashes__slash
+cmp al, 92  # '\\'
+je L_regionsBySlashes__bslash
+jmp L_regionsBySlashes__cnext
+L_regionsBySlashes__slash:
+# '/' 阻挡 右上(2r,2c+1) 与 左下(2r+1,2c)
+lea ecx, [rbx + rbx]
+imul ecx, r14d
+lea edx, [rbp + rbp]
+add ecx, edx  # 2r*W+2c
+lea r8, [rip+blk959]
+inc ecx
+mov byte ptr [r8 + rcx], 1
+add ecx, r14d
+dec ecx
+mov byte ptr [r8 + rcx], 1
+jmp L_regionsBySlashes__cnext
+L_regionsBySlashes__bslash:
+lea ecx, [rbx + rbx]
+imul ecx, r14d
+lea edx, [rbp + rbp]
+add ecx, edx
+lea r8, [rip+blk959]
+mov byte ptr [r8 + rcx], 1
+add ecx, r14d
+inc ecx
+mov byte ptr [r8 + rcx], 1
+L_regionsBySlashes__cnext:
+inc ebp
+jmp L_regionsBySlashes__col
+L_regionsBySlashes__rownext:
+inc ebx
+jmp L_regionsBySlashes__row
+L_regionsBySlashes__bfs:
+xor r9d, r9d  # 连通块数
+xor ebx, ebx  # 起点扫描
+L_regionsBySlashes__scan:
+cmp ebx, r15d
+jge L_regionsBySlashes__done
+lea r8, [rip+seen959]
+cmp byte ptr [r8 + rbx], 0
+jne L_regionsBySlashes__snext
+lea r8, [rip+blk959]
+cmp byte ptr [r8 + rbx], 0
+jne L_regionsBySlashes__snext
+inc r9d
+# 入栈
+lea r8, [rip+stk959]
+mov [r8], ebx
+mov ecx, 1  # top
+L_regionsBySlashes__pop:
+test ecx, ecx
+jz L_regionsBySlashes__snext
+dec ecx
+lea r8, [rip+stk959]
+mov ebp, [r8 + rcx*4]  # 当前像素
+lea r10, [rip+seen959]
+cmp byte ptr [r10 + rbp], 0
+jne L_regionsBySlashes__pop
+mov byte ptr [r10 + rbp], 1
+# 四邻居：上 -W、下 +W、左 -1、右 +1（需同列/行边界）
+# 左
+mov eax, ebp
+mov edi, eax
+xor edx, edx
+div r14d  # eax=行, edx=列
+mov r11d, eax  # 行
+# 上
+test r11d, r11d
+jz L_regionsBySlashes__no_up
+mov eax, ebp
+sub eax, r14d
+call push959
+L_regionsBySlashes__no_up:
+# 下
+lea eax, [r11 + 1]
+cmp eax, r14d
+jge L_regionsBySlashes__no_dn
+mov eax, ebp
+add eax, r14d
+call push959
+L_regionsBySlashes__no_dn:
+# 左
+test edx, edx
+jz L_regionsBySlashes__no_lf
+mov eax, ebp
+dec eax
+call push959
+L_regionsBySlashes__no_lf:
+# 右
+lea eax, [rdx + 1]
+cmp eax, r14d
+jge L_regionsBySlashes__no_rt
+mov eax, ebp
+inc eax
+call push959
+L_regionsBySlashes__no_rt:
+jmp L_regionsBySlashes__pop
+L_regionsBySlashes__snext:
+inc ebx
+jmp L_regionsBySlashes__scan
+L_regionsBySlashes__done:
+mov eax, r9d
+add rsp, 8
+pop r15
+pop r14
+pop r13
+pop r12
+pop rbp
+pop rbx
+ret
+
+# 把 eax 像素入栈（若未访问且未阻挡），ecx 为栈顶计数
+push959:
+lea r8, [rip+seen959]
+cmp byte ptr [r8 + rax], 0
+jne L_push959__ret
+lea r8, [rip+blk959]
+cmp byte ptr [r8 + rax], 0
+jne L_push959__ret
+lea r8, [rip+stk959]
+mov [r8 + rcx*4], eax
+inc ecx
+L_push959__ret:
+ret
+
+.section .note.GNU-stack,"",@progbits
+
