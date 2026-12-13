@@ -627,5 +627,9 @@ char *decodeString(char *s);int *findRightInterval(int **intervals, int interval
 bool circularArrayLoop(int *nums, int numsSize);
 int poorPigs(int buckets, int minutesToDie, int minutesToTest);
 int findUnsortedSubarray(int *nums, int numsSize);
-int minDistance583(char *word1, char *word2);
+int minDistance583(char *word1, char *word2);int *findRestaurant(char **list1, int list1Size, char **list2, int list2Size, int *returnSize);
+char *tree2str(struct TreeNode *root);
+int findMinArrowShots(int **points, int pointsSize, int *pointsColSize);
+int fourSumCount(int *nums1, int *nums2, int *nums3, int *nums4, int n);
+int **findSubsequences(int *nums, int numsSize, int *returnSize, int **returnColumnSizes);
 #endif
