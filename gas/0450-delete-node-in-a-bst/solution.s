@@ -57,10 +57,10 @@ deleteNode450:
 	movq	16(%rbx), %rax
 	jmp	.L450_ep
 .L450_left:
-	movq	(%rbx), %rdi
+	movq	8(%rbx), %rdi
 	movl	%r12d, %esi
 	call	deleteNode450
-	movq	%rax, (%rbx)
+	movq	%rax, 8(%rbx)
 	movq	%rbx, %rax
 	jmp	.L450_ep
 .L450_right:
