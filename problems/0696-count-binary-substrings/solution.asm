@@ -1,37 +1,51 @@
 ; LeetCode 696. Count Binary Substrings
 ; int countBinarySubstrings(char *s)
+; 统计连续相同字符的每一段长度，相邻两段贡献 min(前一段, 当前段) 个合法子串。
 ;
-; 扫描连续相同字符的分组长度；只要当前组长度不超过上一组长度，
-; 就说明多了一个以该位置结尾的合法子串，答案加一。
+; System V AMD64 ABI: rdi = s, 返回值 eax
 
 default rel
 
 section .text
-
 global countBinarySubstrings
 countBinarySubstrings:
     xor     eax, eax
-    xor     ecx, ecx
-    mov     edx, 1
-    mov     r8d, 1
-.loop:
-    movzx   r9d, byte [rdi + r8]
-    test    r9d, r9d
+    xor     r8d, r8d
+    xor     r9d, r9d
+    movsx   r10d, byte [rdi]
+    test    r10d, r10d
     jz      .done
-    movzx   r10d, byte [rdi + r8 - 1]
-    cmp     r9d, r10d
-    jne     .change
-    inc     edx
-    jmp     .cmp
-.change:
-    mov     ecx, edx
-    mov     edx, 1
-.cmp:
-    cmp     edx, ecx
-    jg      .next
-    inc     eax
+    mov     r9d, 1
+    mov     ecx, 1
+.loop:
+    movsx   edx, byte [rdi + rcx]
+    test    edx, edx
+    jz      .end
+    cmp     edx, r10d
+    jne     .newrun
+    inc     r9d
+    jmp     .next
+.newrun:
+    mov     r11d, r8d
+    cmp     r11d, r9d
+    jle     .a1
+    mov     r11d, r9d
+.a1:
+    add     eax, r11d
+    mov     r8d, r9d
+    mov     r9d, 1
+    mov     r10d, edx
 .next:
-    inc     r8d
+    inc     ecx
     jmp     .loop
+.end:
+    mov     r11d, r8d
+    cmp     r11d, r9d
+    jle     .a2
+    mov     r11d, r9d
+.a2:
+    add     eax, r11d
 .done:
     ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits

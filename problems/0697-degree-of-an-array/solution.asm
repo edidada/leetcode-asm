@@ -1,71 +1,80 @@
 ; LeetCode 697. Degree of an Array
 ; int findShortestSubArray(int *nums, int numsSize)
-; 记录每个值的出现次数、首次和最后位置，找度数最大的最短子数组。
+; 统计每个值的出现次数、首次与末次下标；取次数最大（degree）的值里跨度最短的。
 ;
 ; System V AMD64 ABI: rdi = nums, esi = numsSize, 返回值 eax
 
 default rel
 
-section .bss
-align 4
-degree_first:
-    resd 50000
-degree_count:
-    resd 50000
-degree_last:
-    resd 50000
-
 section .text
 global findShortestSubArray
 findShortestSubArray:
-    lea     r8, [rel degree_first]
-    lea     r9, [rel degree_count]
-    lea     r10, [rel degree_last]
-
-    xor     ecx, ecx
+    push    rbx
+    push    r12
+    push    r13
+    lea     rbx, [rel first697]
+    lea     r12, [rel cnt697]
+    lea     r13, [rel last697]
+    mov     ecx, 50000
 .init:
-    mov     dword [r8 + rcx*4], -1
-    mov     dword [r9 + rcx*4], 0
-    inc     ecx
-    cmp     ecx, 50000
-    jl      .init
-
+    dec     ecx
+    mov     dword [rbx + rcx*4], -1
+    jns     .init
     xor     ecx, ecx
-    xor     r11d, r11d              ; max degree
 .scan:
     cmp     ecx, esi
-    jge     .find
-    mov     eax, dword [rdi + rcx*4]
-    inc     dword [r9 + rax*4]
-    cmp     dword [r8 + rax*4], -1
-    jne     .have_first
-    mov     dword [r8 + rax*4], ecx
-.have_first:
-    mov     dword [r10 + rax*4], ecx
-    mov     edx, dword [r9 + rax*4]
-    cmp     edx, r11d
-    cmovg   r11d, edx
+    jge     .agg
+    movsxd  rax, ecx
+    mov     edx, [rdi + rax*4]
+    movsxd  rdx, edx
+    cmp     dword [rbx + rdx*4], -1
+    jne     .seen
+    mov     [rbx + rdx*4], ecx
+.seen:
+    inc     dword [r12 + rdx*4]
+    mov     [r13 + rdx*4], ecx
     inc     ecx
     jmp     .scan
-
-.find:
+.agg:
+    xor     r8d, r8d
     xor     ecx, ecx
-    mov     eax, 0x7FFFFFFF
-.find_loop:
+.m1:
+    cmp     ecx, 50000
+    jge     .m2s
+    mov     eax, [r12 + rcx*4]
+    cmp     eax, r8d
+    jle     .m1n
+    mov     r8d, eax
+.m1n:
+    inc     ecx
+    jmp     .m1
+.m2s:
+    mov     r9d, 0x7fffffff
+    xor     ecx, ecx
+.m2:
     cmp     ecx, 50000
     jge     .done
-    cmp     dword [r9 + rcx*4], r11d
-    jne     .next
-    mov     edx, dword [r10 + rcx*4]
-    sub     edx, dword [r8 + rcx*4]
-    inc     edx
-    cmp     edx, eax
-    cmovl   eax, edx
-.next:
+    cmp     [r12 + rcx*4], r8d
+    jne     .m2n
+    mov     eax, [r13 + rcx*4]
+    sub     eax, [rbx + rcx*4]
+    inc     eax
+    cmp     eax, r9d
+    jge     .m2n
+    mov     r9d, eax
+.m2n:
     inc     ecx
-    jmp     .find_loop
-
+    jmp     .m2
 .done:
+    mov     eax, r9d
+    pop     r13
+    pop     r12
+    pop     rbx
     ret
+
+section .bss
+first697: resd 50000
+cnt697:   resd 50000
+last697:  resd 50000
 
 section .note.GNU-stack noalloc noexec nowrite progbits
