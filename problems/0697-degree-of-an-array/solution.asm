@@ -18,6 +18,7 @@ findShortestSubArray:
     mov     ecx, 49999
 .init:
     mov     dword [rbx + rcx*4], -1
+    mov     dword [r12 + rcx*4], 0
     dec     ecx
     jns     .init
     xor     ecx, ecx
