@@ -22,7 +22,7 @@ int main(void)
         CHECK(checkRecord(s) == false);
     }
     {
-        char s[] = "ALLAPPL";
+        char s[] = "LALLP";
         CHECK(checkRecord(s) == true);
     }
 

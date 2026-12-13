@@ -37,11 +37,6 @@ reverseWords557:
 	incl	%r13d
 	jmp	.L557slen
 .L557slend:
-	movq	%r12, %rdi
-	xorl	%esi, %esi
-	movl	%r13d, %edx
-	decl	%edx
-	call	rev557
 
 	xorl	%ebp, %ebp
 .L557outer:

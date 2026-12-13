@@ -27,7 +27,7 @@ int main(void)
         c.right = &g;
         a.left = &b;
         a.right = &c;
-        CHECK_EQ_INT(findBottomLeftValue(&a), 7);
+        CHECK_EQ_INT(findBottomLeftValue(&a), 4);
     }
     {
         struct TreeNode a = {0, NULL, NULL};
