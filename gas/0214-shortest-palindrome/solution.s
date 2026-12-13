@@ -62,12 +62,11 @@ shortestPalindrome:
 	jmp	.L214pre
 .L214pred:
 	movl	%eax, %r10d
-	movl	%ebx, %ecx
+	xorl	%ecx, %ecx
 .L214suf:
 	cmpl	%r13d, %ecx
 	jge	.L214sufd
 	movl	%ecx, %edx
-	subl	%ebx, %edx
 	addl	%r10d, %edx
 	movslq	%ecx, %rax
 	movb	(%r12,%rax), %r8b
