@@ -10,7 +10,7 @@ int main(void) {
     static int c[] = {0, -3, -3, 1, 1, 2};
     CHECK_EQ_INT(countRangeSum(c, 6, 3, 5), 2);
     static int d[] = {1, 2, 3};
-    CHECK_EQ_INT(countRangeSum(d, 3, 0, 3), 3);
+    CHECK_EQ_INT(countRangeSum(d, 3, 0, 3), 4);
     static int e[] = {-1, -1};
     CHECK_EQ_INT(countRangeSum(e, 2, 0, 0), 0);
     puts("327. Count of Range Sum: OK");

@@ -10,7 +10,7 @@ int main(void) {
     CHECK_EQ_INT(removeBoxes(b1, 9), 23);
     CHECK_EQ_INT(removeBoxes(b2, 3), 9);
     CHECK_EQ_INT(removeBoxes(b3, 1), 1);
-    CHECK_EQ_INT(removeBoxes(b4, 5), 9);
+    CHECK_EQ_INT(removeBoxes(b4, 5), 11);
     puts("546. Remove Boxes: OK");
     return 0;
 }

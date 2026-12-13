@@ -104,7 +104,7 @@ cmp edx, 1
 jne L_strongPasswordChecker__rnext
 inc dword ptr [rsp+24]
 L_strongPasswordChecker__rnext:
-mov ecx, r8d
+add ecx, r8d
 jmp L_strongPasswordChecker__run
 
 L_strongPasswordChecker__rund:

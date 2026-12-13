@@ -194,36 +194,37 @@ push r12
 push r13
 push r14
 push r15
-sub rsp, 56
-mov [rsp], rdi
-mov [rsp+8], rsi
-mov [rsp+16], rdx
-mov [rsp+24], rcx
-mov [rsp+32], r8
-mov qword ptr [rsp+40], 0
-mov eax, [rsp+8]
-add eax, [rsp+24]
-mov [rsp+48], rax
+sub rsp, 72
+mov [rsp], rdi  # nums1
+mov [rsp+8], rsi  # m
+mov [rsp+16], rdx  # nums2
+mov [rsp+24], rcx  # n
+mov [rsp+32], r8  # k
+mov [rsp+40], r9  # returnSize
+mov qword ptr [rsp+48], 0  # best valid flag
+mov dword ptr [rsp+68], -1  # best length
+mov eax, r8d
+mov [rsp+56], eax  # total length = k
 xor r14d, r14d
 L_maxNumber__kl:
 mov eax, r14d
-cmp eax, [rsp+48]
+cmp eax, [rsp+56]
 jg L_maxNumber__kd
 mov eax, r14d
 sub eax, [rsp+24]
 jge L_maxNumber__lo
 xor eax, eax
 L_maxNumber__lo:
-mov [rsp+52], eax
+mov [rsp+60], eax  # lo bound
 mov eax, r14d
 cmp eax, [rsp+8]
 jle L_maxNumber__hi
 mov eax, [rsp+8]
 L_maxNumber__hi:
-mov [rsp+36], eax
-mov r13d, [rsp+52]
+mov [rsp+64], eax  # hi bound
+mov r13d, [rsp+60]
 L_maxNumber__k1l:
-cmp r13d, [rsp+36]
+cmp r13d, [rsp+64]
 jg L_maxNumber__k1d
 mov rdi, [rsp]
 mov esi, [rsp+8]
@@ -243,18 +244,19 @@ mov ecx, r14d
 sub ecx, r13d
 lea r8, [rip+cur321]
 call merge321
-cmp qword ptr [rsp+40], 0
-je L_maxNumber__copy
+mov eax, [rsp+68]
+cmp eax, r14d
+jne L_maxNumber__copy
 lea rdi, [rip+cur321]
 lea rsi, [rip+best321]
-mov edx, [rsp+48]
+mov edx, r14d
 call cmpbest321
 test eax, eax
 jle L_maxNumber__nextk
 L_maxNumber__copy:
 lea rsi, [rip+cur321]
 lea rdi, [rip+best321]
-mov ecx, [rsp+48]
+mov ecx, r14d
 L_maxNumber__cp:
 test ecx, ecx
 jz L_maxNumber__cpd
@@ -265,7 +267,8 @@ add rdi, 4
 dec ecx
 jmp L_maxNumber__cp
 L_maxNumber__cpd:
-mov qword ptr [rsp+40], 1
+mov [rsp+68], r14d
+mov qword ptr [rsp+48], 1
 L_maxNumber__nextk:
 inc r13d
 jmp L_maxNumber__k1l
@@ -273,11 +276,11 @@ L_maxNumber__k1d:
 inc r14d
 jmp L_maxNumber__kl
 L_maxNumber__kd:
-mov rax, [rsp+32]
-mov ecx, [rsp+48]
+mov rax, [rsp+40]
+mov ecx, [rsp+56]
 mov [rax], ecx
 lea rax, [rip+best321]
-add rsp, 56
+add rsp, 72
 pop r15
 pop r14
 pop r13

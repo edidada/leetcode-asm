@@ -6,7 +6,7 @@ int main(void) {
     int r1[2][2] = {{1, 0}, {0, 1}};
     int *m1[2] = {r1[0], r1[1]};
     int c1[2] = {2, 2};
-    CHECK_EQ_INT(maxSumSubmatrix(m1, 2, c1, 0), 1);
+    CHECK_EQ_INT(maxSumSubmatrix(m1, 2, c1, 0), 0);
 
     int r2[1][3] = {{2, 2, -1}};
     int *m2[1] = {r2[0]};

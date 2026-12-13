@@ -45,7 +45,8 @@ je L_trapRainWater__bnd
 mov ecx, 1000000000
 jmp L_trapRainWater__st
 L_trapRainWater__bnd:
-mov ecx, [r12+rbx*4]
+mov rdx, [r12+r9*8]
+mov ecx, [rdx+r8*4]
 L_trapRainWater__st:
 lea rax, [rip+lv407]
 mov [rax+rbx*4], ecx
@@ -100,7 +101,8 @@ cmp eax, ecx
 jle L_trapRainWater__m3
 mov eax, ecx
 L_trapRainWater__m3:
-mov ecx, [r12+rbx*4]
+mov rdx, [r12+r9*8]
+mov ecx, [rdx+r8*4]
 cmp eax, ecx
 jge L_trapRainWater__nw
 mov eax, ecx
@@ -121,11 +123,16 @@ xor r14d, r14d
 L_trapRainWater__sum:
 cmp ebx, [rsp+8]
 jge L_trapRainWater__sumd
+mov eax, ebx
+xor edx, edx
+div r15d
+mov r11d, edx
 lea r10, [rip+lv407]
-mov eax, [r10+rbx*4]
-mov ecx, [r12+rbx*4]
-sub eax, ecx
-add r14d, eax
+mov ecx, [r10+rbx*4]
+mov rdx, [r12+rax*8]
+mov eax, [rdx+r11*4]
+sub ecx, eax
+add r14d, ecx
 inc ebx
 jmp L_trapRainWater__sum
 L_trapRainWater__sumd:

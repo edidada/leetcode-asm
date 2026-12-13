@@ -142,20 +142,12 @@ mov esi, ebp
 mov edx, r14d
 call lb315
 mov r15d, eax
-lea rdi, [rip+sorted315]
-mov esi, ebp
-mov edx, r14d
-call ub315
-mov edi, eax
-call bq315
-mov [rsp], eax
 mov edi, r15d
 call bq315
-mov ecx, [rsp]
-sub ecx, eax
 lea rdx, [rip+res315]
-mov [rdx+r13*4], ecx
-lea edi, [r15+1]
+mov [rdx+r13*4], eax
+mov edi, r15d
+inc edi
 mov esi, 1
 call badd315
 dec r13d

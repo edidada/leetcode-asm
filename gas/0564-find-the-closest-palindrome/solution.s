@@ -75,8 +75,11 @@ L_dec564__set9:
 mov byte ptr [rdx+rcx], '9'
 jmp L_dec564__dec1
 L_dec564__ok:
+cmp esi, 1
+je L_dec564__rok
 cmp byte ptr [rdx], '0'
 je L_dec564__bad
+L_dec564__rok:
 mov eax, esi
 ret
 L_dec564__bad:
