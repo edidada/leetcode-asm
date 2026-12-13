@@ -40,7 +40,7 @@ int main(void)
     c->right = mk(1);
     c->left->left = mk(1);
     c->left->right = mk(1);
-    CHECK_EQ_INT(longestUnivaluePath(c), 2);
+    CHECK_EQ_INT(longestUnivaluePath(c), 3);
 
     puts("687. Longest Univalue Path: OK");
     return 0;
