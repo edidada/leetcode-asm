@@ -19,8 +19,8 @@ validSquare:
 
     mov     r12, rdi
     mov     r13, rdx
-    mov     r14, rcx
-    mov     r15, r8
+    mov     r14, r8
+    mov     r15, [rsp + 112]
 
     ; {p1p2, p1p3, p1p4, p2p3, p2p4, p3p4}
     mov     rdi, r12

@@ -30,11 +30,11 @@ averageOfLevels:
 .level:
     cmp     r13d, r14d
     jge     .done
-    mov     ebx, r13d             ; 本层起点
+    mov     ebx, r14d             ; 本层末尾快照
     xor     r8d, r8d              ; sum
     xor     r9d, r9d              ; cnt
 .sumb:
-    cmp     r13d, r14d
+    cmp     r13d, ebx
     jge     .sumd
     mov     rax, [q637 + r13*8]
     inc     r13d

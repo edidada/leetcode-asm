@@ -60,6 +60,8 @@ isAdditiveNumber:
     mov     [rsp + 24], r15d
     lea     eax, [r14 + r15]
     mov     [rsp + 32], eax
+    cmp     eax, r13d
+    jge     .n2
 .chain:
     mov     eax, [rsp + 32]
     cmp     eax, r13d
