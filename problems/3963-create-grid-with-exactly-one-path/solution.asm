@@ -26,6 +26,7 @@ createGrid:
     push    r13
     push    r14
     push    r15
+    sub     rsp, 8
 
     mov     r12d, edi               ; m
     mov     r13d, esi               ; n
@@ -84,6 +85,7 @@ createGrid:
     jmp     .loop
 .done:
     lea     rax, [rel cg_rows]
+    add     rsp, 8
     pop     r15
     pop     r14
     pop     r13

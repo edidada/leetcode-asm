@@ -61,12 +61,14 @@ predictPartyVictory:
     mov [rbx + r14*4], eax
     inc r14d
     inc r9d
+    inc r8d
     jmp .loop
 .d_win:
     add edx, r13d
     mov [rbp + r15*4], edx
     inc r15d
     inc r8d
+    inc r9d
     jmp .loop
 .end:
     cmp r8d, r14d

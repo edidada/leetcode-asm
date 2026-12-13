@@ -4,10 +4,8 @@ section .text
 global constructFromPrePost
 extern malloc
 
-; struct TreeNode *constructFromPrePost(int *preorder, int preorderSize,
-;                                       int *postorder, int postorderSize)
-constructFromPrePost:
-    ; rdi = 前序起点, rsi = 后序起点, edx = 段长
+; struct TreeNode *build889(int *pre, int preN, int *post, int postN)
+build889:
     push rbx
     push rbp
     push r12
@@ -16,48 +14,52 @@ constructFromPrePost:
     push r15
     sub rsp, 8
     mov r12, rdi               ; pre
-    mov r13, rsi               ; post
-    mov r14d, edx              ; len
-    test r14d, r14d
-    jz .null
+    mov r13d, esi              ; preN
+    mov r14, rdx               ; post
+    mov r15d, ecx              ; postN
     mov edi, 24
     call malloc wrt ..plt
-    mov r15, rax
+    mov rbx, rax
     mov eax, [r12]
-    mov [r15], eax             ; val
-    mov qword [r15+8], 0
-    mov qword [r15+16], 0
-    cmp r14d, 1
-    je .ret
-    ; 在后序段里找 pre[1] 的位置，得到左子树结点数
-    xor ebx, ebx
-.scan:
-    mov eax, [r13 + rbx*4]
-    cmp eax, [r12+4]
+    mov [rbx], eax
+    mov qword [rbx+8], 0
+    mov qword [rbx+16], 0
+    cmp r13d, 1
+    jle .done
+    ; 左子树根 = pre[1]，在 post 中定位
+    mov ebp, [r12+4]
+    xor ecx, ecx
+.find:
+    cmp ecx, r15d
+    jge .done
+    cmp [r14 + rcx*4], ebp
     je .found
-    inc ebx
-    jmp .scan
+    inc ecx
+    jmp .find
 .found:
-    inc ebx                    ; leftLen = 下标 + 1
-    ; left = build(pre+4, post, leftLen)
+    lea eax, [rcx+1]           ; 左子树结点数
+    mov [rsp], eax
     lea rdi, [r12+4]
-    mov rsi, r13
-    mov edx, ebx
-    call constructFromPrePost
-    mov [r15+8], rax
-    ; right 段长
-    mov ebp, r14d
-    sub ebp, 1
-    sub ebp, ebx               ; len-1-leftLen
-    test ebp, ebp
-    jle .ret
-    lea rdi, [r12 + rbx*4 + 4]
-    lea rsi, [r13 + rbx*4]
-    mov edx, ebp
-    call constructFromPrePost
-    mov [r15+16], rax
-.ret:
-    mov rax, r15
+    mov esi, eax
+    mov rdx, r14
+    mov ecx, eax
+    call build889
+    mov [rbx+8], rax
+    mov eax, [rsp]
+    mov ecx, r13d
+    dec ecx
+    sub ecx, eax               ; 右子树结点数
+    jle .done
+    mov esi, ecx
+    movsxd rdx, eax
+    lea rdi, [r12 + rdx*4 + 4]
+    lea r8, [r14 + rdx*4]
+    mov rdx, r8
+    mov ecx, esi
+    call build889
+    mov [rbx+16], rax
+.done:
+    mov rax, rbx
     add rsp, 8
     pop r15
     pop r14
@@ -66,15 +68,10 @@ constructFromPrePost:
     pop rbp
     pop rbx
     ret
-.null:
-    xor eax, eax
-    add rsp, 8
-    pop r15
-    pop r14
-    pop r13
-    pop r12
-    pop rbp
-    pop rbx
-    ret
+
+; struct TreeNode *constructFromPrePost(int *preorder, int preorderSize,
+;                                       int *postorder, int postorderSize)
+constructFromPrePost:
+    jmp build889
 
 section .note.GNU-stack noalloc noexec nowrite progbits

@@ -1,14 +1,17 @@
 ; LeetCode 954. Array of Doubled Pairs
+; 计数法：正数按绝对值升序与 2x 配对，负数按绝对值升序与 2x 配对，0 的个数须为偶数
 default rel
 section .bss
-cnt954: resd 100001
+pos954: resd 100005
+neg954: resd 100005
+zero954: resd 1
 section .text
 global canReorderDoubled
 
 ; bool canReorderDoubled(int *arr, int arrSize)
-; 按绝对值计数后从小到大配对：每个 v 需要同样多的 2v，0 必须出现偶数次。
 canReorderDoubled:
     push rbx
+    push rbp
     push r12
     push r13
     push r14
@@ -16,53 +19,79 @@ canReorderDoubled:
     sub rsp, 8
     mov r12, rdi
     mov r13d, esi
-    lea r15, [rel cnt954]
-    test r13d, 1
-    jnz .false
+    ; 清零计数表
+    lea rdi, [rel pos954]
+    xor eax, eax
+    mov ecx, 100005
+    rep stosd
+    lea rdi, [rel neg954]
+    mov ecx, 100005
+    rep stosd
+    mov dword [rel zero954], 0
+    ; 统计
     xor ecx, ecx
-.clr:
-    cmp ecx, 100001
-    jge .clr_done
-    mov dword [r15 + rcx*4], 0
+.cnt:
+    cmp ecx, r13d
+    jge .pos
+    movsxd rax, dword [r12 + rcx*4]
+    test rax, rax
+    jz .z
+    js .neg
+    lea rdx, [rel pos954]
+    inc dword [rdx + rax*4]
+    jmp .cnext
+.neg:
+    neg rax
+    lea rdx, [rel neg954]
+    inc dword [rdx + rax*4]
+    jmp .cnext
+.z:
+    inc dword [rel zero954]
+.cnext:
     inc ecx
-    jmp .clr
-.clr_done:
-    xor ebx, ebx
-.fill:
-    cmp ebx, r13d
-    jge .scan_start
-    mov eax, [r12 + rbx*4]
-    test eax, eax
-    jns .pos
-    neg eax
+    jmp .cnt
 .pos:
-    inc dword [r15 + rax*4]
-    inc ebx
-    jmp .fill
-.scan_start:
-    mov eax, [r15]
-    test eax, 1
-    jnz .false
-    mov ebx, 1
-.scan:
-    cmp ebx, 100001
-    jge .true
-    mov eax, [r15 + rbx*4]
+    ; 0 的个数必须为偶数
+    test dword [rel zero954], 1
+    jz .p2
+    xor eax, eax
+    jmp .out
+.p2:
+    lea r14, [rel pos954]
+    mov ebp, 1
+.ploop:
+    cmp ebp, 100000
+    jg .n2
+    mov eax, [r14 + rbp*4]
     test eax, eax
-    jz .scan_next
-    mov ecx, ebx
-    add ecx, ecx
-    cmp ecx, 100000
+    jz .pnext
+    lea edx, [rbp + rbp]
+    cmp edx, 100000
     jg .false
-    mov edx, [r15 + rcx*4]
-    cmp edx, eax
+    cmp [r14 + rdx*4], eax
     jl .false
-    sub edx, eax
-    mov [r15 + rcx*4], edx
-    mov dword [r15 + rbx*4], 0
-.scan_next:
-    inc ebx
-    jmp .scan
+    sub [r14 + rdx*4], eax
+.pnext:
+    inc ebp
+    jmp .ploop
+.n2:
+    lea r14, [rel neg954]
+    mov ebp, 1
+.nloop:
+    cmp ebp, 100000
+    jg .true
+    mov eax, [r14 + rbp*4]
+    test eax, eax
+    jz .nnext
+    lea edx, [rbp + rbp]
+    cmp edx, 100000
+    jg .false
+    cmp [r14 + rdx*4], eax
+    jl .false
+    sub [r14 + rdx*4], eax
+.nnext:
+    inc ebp
+    jmp .nloop
 .true:
     mov eax, 1
     jmp .out
@@ -74,6 +103,7 @@ canReorderDoubled:
     pop r14
     pop r13
     pop r12
+    pop rbp
     pop rbx
     ret
 

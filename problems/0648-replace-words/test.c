@@ -12,7 +12,7 @@ int main(void)
                  "a a b c");
 
     char *d3[] = {"ac", "ab"};
-    CHECK_STR_EQ(replaceWords(d3, 2, "abc"), "ac");
+    CHECK_STR_EQ(replaceWords(d3, 2, "abc"), "ab");
 
     puts("648. Replace Words: OK");
     return 0;

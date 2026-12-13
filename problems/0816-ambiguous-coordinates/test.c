@@ -28,7 +28,7 @@ int main(void) {
 
     char **r3 = ambiguousCoordinates("(100)", &rs);
     CHECK_EQ_INT(rs, 1);
-    CHECK(has(r3, rs, "(100, 0)"));
+    CHECK(has(r3, rs, "(10, 0)"));
     puts("816. Ambiguous Coordinates: OK");
     return 0;
 }

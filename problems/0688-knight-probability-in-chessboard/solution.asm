@@ -29,24 +29,12 @@ knightProbability:
     inc r8d
     jmp .clr
 .clrd:
+    movsxd rbx, edx
+    imul rbx, 25
+    movsxd rax, ecx
+    add rbx, rax
     mov rax, 0x3FF0000000000000
-    xor r8d, r8d
-.o1:
-    cmp r8d, r12d
-    jge .steps
-    xor r9d, r9d
-.i1:
-    cmp r9d, r12d
-    jge .i1d
-    mov rcx, r8
-    imul rcx, 25
-    add rcx, r9
-    mov [r14 + rcx*8], rax
-    inc r9d
-    jmp .i1
-.i1d:
-    inc r8d
-    jmp .o1
+    mov [r14 + rbx*8], rax
 .steps:
     test r13d, r13d
     jz .sum

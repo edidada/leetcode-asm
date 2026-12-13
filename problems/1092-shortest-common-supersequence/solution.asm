@@ -21,7 +21,7 @@ shortestCommonSupersequence:
     push    r13
     push    r14
     push    r15
-    sub     rsp, 9
+    sub     rsp, 8
 
     mov     rbx, rdi
     mov     r12, rsi
@@ -213,7 +213,7 @@ shortestCommonSupersequence:
     movsxd  rax, r10d
     mov     byte [rbx + rax], 0
     mov     rax, rbx
-    add     rsp, 9
+    add     rsp, 8
     pop     r15
     pop     r14
     pop     r13

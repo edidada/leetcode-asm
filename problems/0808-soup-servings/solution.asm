@@ -2,32 +2,31 @@
 default rel
 section .bss
 memo808: resq 40401
+section .rodata
+align 8
+negone808: dq 0xBFF0000000000000
+quarter808: dd 4,0, 3,1, 2,2, 1,3
 section .text
 global soupServings
 
 ; double soupServings(int n)
-; 以 25ml 为单位做记忆化搜索；n 很大时概率收敛到 1。
+; 以 25ml 为一个单位做记忆化搜索；n 足够大时概率与 1 的差小于 1e-5，直接返回 1。
 soupServings:
     push rbx
+    push rbp
     push r12
     push r13
     push r14
     push r15
-    sub rsp, 8
+    sub rsp, 24
     mov eax, edi
     cmp eax, 4800
-    jl .small
-    mov rax, 0x3FF0000000000000
-    movq xmm0, rax
-    jmp .out
-.small:
+    jge .one
     add eax, 24
     xor edx, edx
     mov ecx, 25
     div ecx
-    mov r12d, eax              ; a = (n+24)/25
-    mov r13d, eax              ; b
-    ; memo 全部置 -1.0
+    mov ebp, eax
     lea r15, [rel memo808]
     mov rax, 0xBFF0000000000000
     xor ecx, ecx
@@ -38,26 +37,32 @@ soupServings:
     inc ecx
     jmp .fill
 .go:
-    mov edi, r12d
-    mov esi, r13d
+    mov edi, ebp
+    mov esi, ebp
     call soup808
+    jmp .out
+.one:
+    mov rax, 0x3FF0000000000000
+    movq xmm0, rax
 .out:
-    add rsp, 8
+    add rsp, 24
     pop r15
     pop r14
     pop r13
     pop r12
+    pop rbp
     pop rbx
     ret
 
 ; double soup808(int a, int b)
 soup808:
     push rbx
+    push rbp
     push r12
     push r13
     push r14
     push r15
-    sub rsp, 8
+    sub rsp, 24
     mov r12d, edi
     mov r13d, esi
     test r12d, r12d
@@ -65,10 +70,10 @@ soup808:
     test r13d, r13d
     jg .ret_one
     mov rax, 0x3FE0000000000000
-    movq xmm0, rax
-    jmp .out
+    jmp .ret_x
 .ret_one:
     mov rax, 0x3FF0000000000000
+.ret_x:
     movq xmm0, rax
     jmp .out
 .check_b:
@@ -81,75 +86,43 @@ soup808:
     mov eax, r12d
     imul eax, 201
     add eax, r13d
+    mov r14d, eax
     movsd xmm0, [r15 + rax*8]
-    comisd xmm0, [rel half808]
-    ja .out                     ; > -0.5 即为已计算
-    ; 四个分支求和
-    xorpd xmm6, xmm6
+    ucomisd xmm0, [rel negone808]
+    jne .out
+    mov qword [rsp], 0
+    lea rbx, [rel quarter808]
+    mov ebp, 4
+.term:
     mov edi, r12d
-    sub edi, 4
-    jns .p1
+    sub edi, [rbx]
+    jns .t1
     xor edi, edi
-.p1:
+.t1:
     mov esi, r13d
-    call soup808
-    addsd xmm6, xmm0
-    mov edi, r12d
-    sub edi, 3
-    jns .p2
-    xor edi, edi
-.p2:
-    mov esi, r13d
-    sub esi, 1
-    jns .p2b
+    sub esi, [rbx + 4]
+    jns .t2
     xor esi, esi
-.p2b:
+.t2:
     call soup808
-    addsd xmm6, xmm0
-    mov edi, r12d
-    sub edi, 2
-    jns .p3
-    xor edi, edi
-.p3:
-    mov esi, r13d
-    sub esi, 2
-    jns .p3b
-    xor esi, esi
-.p3b:
-    call soup808
-    addsd xmm6, xmm0
-    mov edi, r12d
-    sub edi, 1
-    jns .p4
-    xor edi, edi
-.p4:
-    mov esi, r13d
-    sub esi, 3
-    jns .p4b
-    xor esi, esi
-.p4b:
-    call soup808
-    addsd xmm6, xmm0
+    addsd xmm0, [rsp]
+    movsd [rsp], xmm0
+    add rbx, 8
+    dec ebp
+    jnz .term
     mov rax, 0x3FD0000000000000
     movq xmm1, rax
-    mulsd xmm6, xmm1
-    lea r15, [rel memo808]
-    mov eax, r12d
-    imul eax, 201
-    add eax, r13d
-    movsd [r15 + rax*8], xmm6
-    movapd xmm0, xmm6
+    movsd xmm0, [rsp]
+    mulsd xmm0, xmm1
+    movsd [r15 + r14*8], xmm0
 .out:
-    add rsp, 8
+    add rsp, 24
     pop r15
     pop r14
     pop r13
     pop r12
+    pop rbp
     pop rbx
     ret
-
-section .rodata
-align 8
-half808: dq 0xBFF0000000000000
 
 section .note.GNU-stack noalloc noexec nowrite progbits

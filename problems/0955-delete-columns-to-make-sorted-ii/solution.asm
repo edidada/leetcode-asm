@@ -1,87 +1,89 @@
 ; LeetCode 955. Delete Columns to Make Sorted II
 default rel
+section .bss
+sep955: resb 1005
 section .text
 global minDeletionSize
+extern strlen
 
 ; int minDeletionSize(char **strs, int strsSize)
-; sorted[i] 表示第 i 行在已保留列上已严格大于第 i-1 行。逐列判断：若存在还未严格有序
-; 的相邻行在该列降序，则整列必须删除；否则保留该列并更新 sorted 标记。
 minDeletionSize:
     push rbx
+    push rbp
     push r12
     push r13
     push r14
     push r15
-    sub rsp, 112              ; 100 字节 sorted 标记
+    sub rsp, 8
     mov r12, rdi
-    mov r13d, esi
-    xor eax, eax
-    cmp r13d, 1
-    jle .done
+    mov r13d, esi              ; n
+    mov rdi, [r12]
+    call strlen wrt ..plt
+    mov r14, rax               ; m
+    lea r15, [rel sep955]
     xor ecx, ecx
-.zs:
+    xor eax, eax
+.clr:
     cmp ecx, r13d
-    jge .zs_done
-    mov byte [rsp + rcx], 0
+    jge .col
+    mov [r15 + rcx], al
     inc ecx
-    jmp .zs
-.zs_done:
-    movzx r14d, byte [r12]     ; 第 0 行指针
-    ; 列数
-    xor ebx, ebx
-.cl:
-    mov rax, [r12]
-    movzx edx, byte [rax + rbx]
-    test dl, dl
-    jz .cl_done
-    ; 检查该列是否必须删除
-    mov ecx, 1
-.chk:
-    cmp ecx, r13d
-    jge .keep
-    cmp byte [rsp + rcx], 0
-    jne .chk_next
-    mov rax, [r12 + rcx*8]
-    movzx r8d, byte [rax + rbx]
-    mov r9, [r12 + rcx*8 - 8]
-    movzx r10d, byte [r9 + rbx]
-    cmp r8d, r10d
-    jl .del
-.chk_next:
+    jmp .clr
+.col:
+    xor ebx, ebx               ; 列
+    xor ebp, ebp               ; 答案
+.colloop:
+    cmp rbx, r14
+    jge .done
+    ; 先判断该列是否必须删除
+    xor ecx, ecx
+.need:
+    lea eax, [rcx+1]
+    cmp eax, r13d
+    jge .mark
+    cmp byte [r15 + rcx], 0
+    jne .nx1
+    mov rdi, [r12 + rcx*8]
+    movzx eax, byte [rdi + rbx]
+    mov rdi, [r12 + rcx*8 + 8]
+    movzx edx, byte [rdi + rbx]
+    cmp eax, edx
+    jg .del
+.nx1:
     inc ecx
-    jmp .chk
+    jmp .need
 .del:
-    inc r15d
-    inc rbx
-    jmp .cl
-.keep:
-    mov ecx, 1
-.upd:
-    cmp ecx, r13d
-    jge .upd_done
-    cmp byte [rsp + rcx], 0
-    jne .upd_next
-    mov rax, [r12 + rcx*8]
-    movzx r8d, byte [rax + rbx]
-    mov r9, [r12 + rcx*8 - 8]
-    movzx r10d, byte [r9 + rbx]
-    cmp r8d, r10d
-    jle .upd_next
-    mov byte [rsp + rcx], 1
-.upd_next:
+    inc ebp
+    jmp .nextcol
+.mark:
+    xor ecx, ecx
+.m2:
+    lea eax, [rcx+1]
+    cmp eax, r13d
+    jge .nextcol
+    cmp byte [r15 + rcx], 0
+    jne .nx2
+    mov rdi, [r12 + rcx*8]
+    movzx eax, byte [rdi + rbx]
+    mov rdi, [r12 + rcx*8 + 8]
+    movzx edx, byte [rdi + rbx]
+    cmp eax, edx
+    jge .nx2
+    mov byte [r15 + rcx], 1
+.nx2:
     inc ecx
-    jmp .upd
-.upd_done:
+    jmp .m2
+.nextcol:
     inc rbx
-    jmp .cl
-.cl_done:
-    mov eax, r15d
+    jmp .colloop
 .done:
-    add rsp, 112
+    mov eax, ebp
+    add rsp, 8
     pop r15
     pop r14
     pop r13
     pop r12
+    pop rbp
     pop rbx
     ret
 
