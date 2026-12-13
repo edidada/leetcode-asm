@@ -52,8 +52,6 @@ dfs491:
     push    r15
     mov     r14d, edi
     mov     ebp, esi
-    inc     dword [rel stamp491]
-    mov     r15d, [rel stamp491]
     mov     ebx, r14d
 .loop:
     mov     r12, [rel nptr491]
@@ -61,12 +59,16 @@ dfs491:
     jge     .done
     movsxd  rax, ebx
     mov     ecx, [r12 + rax*4]
-    lea     rdx, [rel used491]
-    movsxd  r8, ecx
-    add     r8, 100
-    cmp     [rdx + r8*4], r15d
+    mov     r8d, r14d
+.scan:
+    cmp     r8d, ebx
+    jge     .scanok
+    movsxd  r9, r8d
+    cmp     [r12 + r9*4], ecx
     je      .next
-    mov     [rdx + r8*4], r15d
+    inc     r8d
+    jmp     .scan
+.scanok:
     test    ebp, ebp
     jz      .ok
     lea     r9, [rel path491]

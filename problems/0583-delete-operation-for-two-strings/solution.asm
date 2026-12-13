@@ -51,7 +51,7 @@ minDistance583:
     cmp     ebp, r15d
     jg      .cold
     movsxd  rax, ebx
-    movzx   ecx, byte [r12 + rax - 1]
+    movzx   ecx, byte [r12 + rax]
     movsxd  rax, ebp
     movzx   edx, byte [r13 + rax - 1]
     cmp     ecx, edx
