@@ -1,23 +1,18 @@
 ; LeetCode 764. Largest Plus Sign
 ; int orderOfLargestPlusSign(int n, int **mines, int minesSize, int *minesColSize)
 ;
-; 单数组做法：val 初始为 1，雷格置 0。
-; 1) 逐行从左累加连续空格长度 -> val = 左侧臂长
-; 2) 逐行从右扫，维护当前连续空格计数 r，val = min(val, r) -> 水平臂长
-; 3) 逐列从上扫，维护计数，val = min(val, c)
-; 4) 逐列从下扫，val = min(val, b)
-; 因为 min 不会把空格变成 0，后续扫描的"是否雷"判断始终成立。全局最大即答案。
-;
-; System V AMD64 ABI: rdi = n, rsi = mines, edx = minesSize, rcx = minesColSize
+; 先建 0/1 网格，再分别求行方向与列方向的连续 1 长度（各自取两端的较小值），
+; 最后对所有格子取 min(行, 列) 的最大值，即为最大加号阶数。
 
 default rel
-%define NMAX 500
 
 section .bss
-align 4
-ps_val: resd NMAX*NMAX
+g764: resb 250000
+h764: resd 250000
+v764: resd 250000
 
 section .text
+
 global orderOfLargestPlusSign
 orderOfLargestPlusSign:
     push    rbx
@@ -26,170 +21,150 @@ orderOfLargestPlusSign:
     push    r13
     push    r14
     push    r15
-
-    mov     r12d, edi               ; n
-    mov     r13d, edx               ; 雷数
-    mov     r14, rsi                ; mines
-    lea     rbx, [rel ps_val]
-    mov     eax, r12d
-    imul    eax, r12d
-    mov     r15d, eax               ; n*n
-
-    mov     rdi, rbx
-    mov     eax, 1
-    mov     ecx, r15d
-    rep     stosd
-
+    mov     r12d, edi
+    mov     rbx, rsi
+    mov     ebp, edx
+    lea     r13, [g764]
+    lea     r14, [h764]
+    lea     r15, [v764]
+    mov     ecx, r12d
+    imul    ecx, ecx
+    mov     rdi, r13
+    mov     al, 1
+    rep     stosb
     xor     ecx, ecx
-.mines:
-    cmp     ecx, r13d
-    jge     .pass_a
-    movsxd  rax, ecx
-    mov     rsi, [r14 + rax*8]
-    mov     eax, [rsi]
-    imul    eax, r12d
-    add     eax, [rsi + 4]
-    mov     dword [rbx + rax*4], 0
+.mine:
+    cmp     ecx, ebp
+    jge     .mined
+    mov     rax, [rbx + rcx*8]
+    mov     edx, [rax]
+    mov     esi, [rax + 4]
+    imul    edx, r12d
+    add     edx, esi
+    mov     byte [r13 + rdx], 0
     inc     ecx
-    jmp     .mines
-
-; ---------- A: 行内从左累加 ----------
-.pass_a:
+    jmp     .mine
+.mined:
     xor     r8d, r8d
-.pa_row:
+.row:
     cmp     r8d, r12d
-    jge     .pass_b
+    jge     .rowd
+    mov     r9d, r8d
+    imul    r9d, r12d
+    xor     edx, edx
+    xor     ecx, ecx
+.rl:
+    cmp     ecx, r12d
+    jge     .rld
+    mov     eax, r9d
+    add     eax, ecx
+    cmp     byte [r13 + rax], 0
+    je      .rz
+    inc     edx
+    jmp     .rs
+.rz:
+    xor     edx, edx
+.rs:
+    mov     [r14 + rax*4], edx
+    inc     ecx
+    jmp     .rl
+.rld:
+    xor     edx, edx
+    mov     ecx, r12d
+    dec     ecx
+.rr:
+    test    ecx, ecx
+    js      .rrd
+    mov     eax, r9d
+    add     eax, ecx
+    cmp     byte [r13 + rax], 0
+    je      .rz2
+    inc     edx
+    jmp     .rs2
+.rz2:
+    xor     edx, edx
+.rs2:
+    mov     esi, [r14 + rax*4]
+    cmp     edx, esi
+    jge     .rs3
+    mov     [r14 + rax*4], edx
+.rs3:
+    dec     ecx
+    jmp     .rr
+.rrd:
+    inc     r8d
+    jmp     .row
+.rowd:
+    xor     ecx, ecx
+.col:
+    cmp     ecx, r12d
+    jge     .cold
+    xor     edx, edx
+    xor     r8d, r8d
+.cu:
+    cmp     r8d, r12d
+    jge     .cud
     mov     eax, r8d
     imul    eax, r12d
-    inc     eax
-    mov     ecx, 1
-.pa_col:
-    cmp     ecx, r12d
-    jge     .pa_next
-    movsxd  rdx, eax
-    cmp     dword [rbx + rdx*4], 0
-    je      .pa_skip
-    mov     esi, [rbx + rdx*4 - 4]
-    inc     esi
-    mov     [rbx + rdx*4], esi
-.pa_skip:
-    inc     eax
-    inc     ecx
-    jmp     .pa_col
-.pa_next:
+    add     eax, ecx
+    cmp     byte [r13 + rax], 0
+    je      .cz
+    inc     edx
+    jmp     .cs
+.cz:
+    xor     edx, edx
+.cs:
+    mov     [r15 + rax*4], edx
     inc     r8d
-    jmp     .pa_row
-
-; ---------- B: 行内从右扫，取 min ----------
-.pass_b:
-    xor     r8d, r8d
-.pb_row:
-    cmp     r8d, r12d
-    jge     .pass_c
+    jmp     .cu
+.cud:
+    xor     edx, edx
+    mov     r8d, r12d
+    dec     r8d
+.cd2:
+    test    r8d, r8d
+    js      .cdd
     mov     eax, r8d
     imul    eax, r12d
-    add     eax, r12d
-    dec     eax
-    xor     ebp, ebp                ; 右侧连续空格计数
-    xor     ecx, ecx
-.pb_col:
-    cmp     ecx, r12d
-    jge     .pb_next
-    movsxd  rdx, eax
-    cmp     dword [rbx + rdx*4], 0
-    jne     .pb_free
-    xor     ebp, ebp
-    jmp     .pb_skip
-.pb_free:
-    inc     ebp
-    cmp     ebp, [rbx + rdx*4]
-    jge     .pb_skip
-    mov     [rbx + rdx*4], ebp
-.pb_skip:
-    dec     eax
+    add     eax, ecx
+    cmp     byte [r13 + rax], 0
+    je      .cz2
+    inc     edx
+    jmp     .cs2
+.cz2:
+    xor     edx, edx
+.cs2:
+    mov     esi, [r15 + rax*4]
+    cmp     edx, esi
+    jge     .cs3
+    mov     [r15 + rax*4], edx
+.cs3:
+    dec     r8d
+    jmp     .cd2
+.cdd:
     inc     ecx
-    jmp     .pb_col
-.pb_next:
-    inc     r8d
-    jmp     .pb_row
-
-; ---------- C: 列内从上扫 ----------
-.pass_c:
-    xor     r8d, r8d                ; 列号
-.pc_col:
-    cmp     r8d, r12d
-    jge     .pass_d
-    mov     eax, r8d                ; idx = 0*n + j
-    xor     ebp, ebp
-    xor     ecx, ecx
-.pc_row:
-    cmp     ecx, r12d
-    jge     .pc_next
-    movsxd  rdx, eax
-    cmp     dword [rbx + rdx*4], 0
-    jne     .pc_free
-    xor     ebp, ebp
-    jmp     .pc_skip
-.pc_free:
-    inc     ebp
-    cmp     ebp, [rbx + rdx*4]
-    jge     .pc_skip
-    mov     [rbx + rdx*4], ebp
-.pc_skip:
-    add     eax, r12d
-    inc     ecx
-    jmp     .pc_row
-.pc_next:
-    inc     r8d
-    jmp     .pc_col
-
-; ---------- D: 列内从下扫 ----------
-.pass_d:
-    xor     r8d, r8d
-.pd_col:
-    cmp     r8d, r12d
-    jge     .max
-    mov     eax, r12d
-    sub     eax, 1
-    imul    eax, r12d
-    add     eax, r8d
-    xor     ebp, ebp
-    xor     ecx, ecx
-.pd_row:
-    cmp     ecx, r12d
-    jge     .pd_next
-    movsxd  rdx, eax
-    cmp     dword [rbx + rdx*4], 0
-    jne     .pd_free
-    xor     ebp, ebp
-    jmp     .pd_skip
-.pd_free:
-    inc     ebp
-    cmp     ebp, [rbx + rdx*4]
-    jge     .pd_skip
-    mov     [rbx + rdx*4], ebp
-.pd_skip:
-    sub     eax, r12d
-    inc     ecx
-    jmp     .pd_row
-.pd_next:
-    inc     r8d
-    jmp     .pd_col
-
-.max:
+    jmp     .col
+.cold:
     xor     eax, eax
-    xor     ecx, ecx
-.mloop:
-    cmp     ecx, r15d
-    jge     .done
-    mov     edx, [rbx + rcx*4]
-    cmp     edx, eax
-    jle     .mnext
-    mov     eax, edx
-.mnext:
-    inc     ecx
-    jmp     .mloop
-.done:
+    mov     ecx, r12d
+    imul    ecx, r12d
+    xor     edx, edx
+.best:
+    cmp     edx, ecx
+    jge     .bestd
+    mov     r8d, [r14 + rdx*4]
+    mov     r9d, [r15 + rdx*4]
+    cmp     r9d, r8d
+    jge     .bm
+    mov     r8d, r9d
+.bm:
+    cmp     r8d, eax
+    jle     .bn
+    mov     eax, r8d
+.bn:
+    inc     edx
+    jmp     .best
+.bestd:
     pop     r15
     pop     r14
     pop     r13
@@ -197,5 +172,3 @@ orderOfLargestPlusSign:
     pop     rbp
     pop     rbx
     ret
-
-section .note.GNU-stack noalloc noexec nowrite progbits

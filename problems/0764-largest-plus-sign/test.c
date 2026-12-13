@@ -1,27 +1,26 @@
-#include <stdbool.h>
+#include "leetcode.h"
 #include "test_util.h"
 
 int orderOfLargestPlusSign(int n, int **mines, int minesSize, int *minesColSize);
 
 int main(void)
 {
-    int m0[2] = {4, 2};
-    int *m1[1] = {m0};
-    int cs[1] = {2};
-    CHECK_EQ_INT(orderOfLargestPlusSign(5, m1, 1, cs), 2);
+    int cols[] = {2};
+    int **no = NULL;
+    CHECK_EQ_INT(orderOfLargestPlusSign(1, no, 0, cols), 1);
+    CHECK_EQ_INT(orderOfLargestPlusSign(2, no, 0, cols), 1);
+    CHECK_EQ_INT(orderOfLargestPlusSign(3, no, 0, cols), 2);
+    CHECK_EQ_INT(orderOfLargestPlusSign(5, no, 0, cols), 3);
 
-    int p0[2] = {0, 0};
-    int *m2[1] = {p0};
-    CHECK_EQ_INT(orderOfLargestPlusSign(1, m2, 1, cs), 0);
+    int c0[] = {1, 1};
+    int *mc[] = {c0};
+    int cols1[] = {2};
+    CHECK_EQ_INT(orderOfLargestPlusSign(3, mc, 1, cols1), 1);
 
-    int q0[2] = {0, 0};
-    int *m3[1] = {q0};
-    CHECK_EQ_INT(orderOfLargestPlusSign(3, m3, 1, cs), 2);
-
-    int r0[2] = {0, 1};
-    int r1[2] = {1, 0};
-    int *m4[2] = {r0, r1};
-    CHECK_EQ_INT(orderOfLargestPlusSign(2, m4, 2, cs), 1);
+    int k0[] = {4, 2};
+    int *mines3[] = {k0};
+    int cols3[] = {2};
+    CHECK_EQ_INT(orderOfLargestPlusSign(5, mines3, 1, cols3), 2);
 
     puts("764. Largest Plus Sign: OK");
     return 0;
