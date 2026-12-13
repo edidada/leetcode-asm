@@ -23,12 +23,12 @@ similarRGB:
 .Lrgb_loop:
     testl   %r10d, %r10d
     jz      .Lrgb_done
-    movb    (%r12,%rcx), %al
-    call    .Lrgb_hv
+    movzbl  (%r12,%rcx), %edi
+    call    .Lrgb_hexv
     shll    $4, %eax
     movl    %eax, %esi
-    movzbl  1(%r12,%rcx), %eax
-    call    .Lrgb_hv
+    movzbl  1(%r12,%rcx), %edi
+    call    .Lrgb_hexv
     addl    %eax, %esi
     addl    $8, %esi
     movl    %esi, %eax
@@ -54,11 +54,12 @@ similarRGB:
     popq    %rbx
     popq    %rbp
     ret
-.Lrgb_hv:
-    movzbl  %al, %eax
+.Lrgb_hexv:
+    movl    %edi, %eax
     subl    $48, %eax
     cmpl    $9, %eax
     jbe     .Lrgb_hv_r
+    movl    %edi, %eax
     orl     $0x20, %eax
     subl    $87, %eax
 .Lrgb_hv_r:

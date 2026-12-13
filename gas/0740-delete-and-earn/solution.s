@@ -58,7 +58,7 @@ deleteAndEarn:
     movl    (%r8,%rcx,4), %edx
     imulq   %rcx, %rdx
     leaq    (%r10,%rdx), %r11
-    cmpq    %r10, %r9
+    cmpq    %r9, %r10
     jge     .Lde_s1
     movq    %r9, %r10
 .Lde_s1:
@@ -79,3 +79,4 @@ deleteAndEarn:
     .size   deleteAndEarn, .-deleteAndEarn
 
     .section .note.GNU-stack,"",@progbits
+

@@ -15,7 +15,7 @@ int main(void)
     CHECK_EQ_INT(minSwapsCouples(c, 6), 2);
 
     int d[] = {5, 4, 2, 6, 3, 1, 0, 7};
-    CHECK_EQ_INT(minSwapsCouples(d, 8), 3);
+    CHECK_EQ_INT(minSwapsCouples(d, 8), 2);
 
     puts("765. Couples Holding Hands: OK");
     return 0;
