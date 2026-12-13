@@ -94,16 +94,6 @@ fractionToDecimal:
     cmpl    $4096, %ecx
     jl      .Lfd_hc
 .Lfd_frac:
-    imulq   $10, %rbp, %rbp
-    movq    %rbp, %rax
-    xorl    %edx, %edx
-    divq    %r13
-    movq    %rdx, %rbp
-    addb    $48, %al
-    movb    %al, (%r14,%rbx)
-    incl    %ebx
-    testq   %rbp, %rbp
-    jz      .Lfd_end
     movq    %rbp, %rax
     andl    $4095, %eax
 .Lfd_lk:
@@ -119,7 +109,17 @@ fractionToDecimal:
     movq    %rbp, (%r8,%rax,8)
     leaq    vals166(%rip), %r9
     movl    %ebx, (%r9,%rax,4)
-    jmp     .Lfd_frac
+    imulq   $10, %rbp, %rbp
+    movq    %rbp, %rax
+    xorl    %edx, %edx
+    divq    %r13
+    movq    %rdx, %rbp
+    addb    $48, %al
+    movb    %al, (%r14,%rbx)
+    incl    %ebx
+    testq   %rbp, %rbp
+    jnz     .Lfd_frac
+    jmp     .Lfd_end
 .Lfd_found:
     leaq    vals166(%rip), %r9
     movl    (%r9,%rax,4), %ecx

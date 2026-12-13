@@ -10,6 +10,8 @@ comb216:
     .zero   20*9*4
 sizes216:
     .zero   20*4
+rowp216:
+    .zero   20*8
 
     .text
     .globl  combinationSum3
@@ -70,6 +72,8 @@ combinationSum3:
 .Lcs_outd:
     leaq    sizes216(%rip), %rax
     movl    %r11d, (%rax,%rbp,4)
+    leaq    rowp216(%rip), %rax
+    movq    %rdi, (%rax,%rbp,8)
     incl    %ebp
 .Lcs_maskn:
     incl    %ebx
