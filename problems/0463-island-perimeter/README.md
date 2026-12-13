@@ -1,18 +1,9 @@
 # 463. Island Perimeter
 
-[LeetCode](https://leetcode.com/problems/island-perimeter/)
+- 语言：NASM / GAS（AT&T），System V AMD64 ABI
+- 思路：逐格统计，陆地格先加 4；若上方、左方也是陆地，各减 2（相邻边共享）。
+- 复杂度：时间 O(m·n)，空间 O(1)。
 
-## 思路
+## 测试
 
-每块陆地贡献 4 条边，每有一条相邻的陆地就扣掉 1 条共享边，遍历时只和已访问方向比较即可不重复。
-
-## 复杂度
-
-- 时间 O(mn)，空间 O(1)
-
-## 文件
-
-- `solution.asm` / `solution.s`：NASM / GAS 实现
-- `test.c`：C 测试驱动（固定用例）
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+- 官方 4×4 样例 → 16；单格 → 4；对角两个岛 → 8。

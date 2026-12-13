@@ -1,51 +1,43 @@
 ; LeetCode 551. Student Attendance Record I
 ; bool checkRecord(char *s)
-; 最多一个 'A'，且不能出现连续三个 'L'。
 ;
-; System V AMD64 ABI: rdi = s, 返回值 al
+; 规则：'A' 不超过 1 次，且不出现连续三个 'L'。
 
 default rel
 
 section .text
+
 global checkRecord
 checkRecord:
-    xor     eax, eax                ; 'A' count
-    xor     ecx, ecx                ; index
-    xor     edx, edx                ; consecutive 'L'
-
+    xor     eax, eax                 ; A 个数
+    xor     ecx, ecx                 ; 连续 L
+    xor     edx, edx                 ; 下标
 .loop:
-    mov     r8b, byte [rdi + rcx]
-    test    r8b, r8b
-    jz      .true
+    movsx   r8d, byte [rdi + rdx]
+    test    r8d, r8d
+    jz      .ok
     cmp     r8b, 'A'
-    jne     .not_absent
+    jne     .chkL
     inc     eax
     cmp     eax, 1
-    jg      .false
-    xor     edx, edx
+    jg      .no
+    xor     ecx, ecx
     jmp     .next
-
-.not_absent:
+.chkL:
     cmp     r8b, 'L'
-    jne     .reset_late
-    inc     edx
-    cmp     edx, 3
-    jge     .false
-    jmp     .next
-
-.reset_late:
-    xor     edx, edx
-
-.next:
+    jne     .reset
     inc     ecx
+    cmp     ecx, 3
+    jge     .no
+    jmp     .next
+.reset:
+    xor     ecx, ecx
+.next:
+    inc     edx
     jmp     .loop
-
-.true:
+.ok:
     mov     eax, 1
     ret
-
-.false:
+.no:
     xor     eax, eax
     ret
-
-section .note.GNU-stack noalloc noexec nowrite progbits

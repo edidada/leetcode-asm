@@ -1,18 +1,9 @@
 # 504. Base 7
 
-[LeetCode](https://leetcode.com/problems/base-7/)
+- 语言：NASM / GAS（AT&T），System V AMD64 ABI
+- 思路：取绝对值后反复除 7 取余，字符从静态缓冲区末尾倒着写入，最后补负号；`0` 特判。
+- 复杂度：时间 O(log₇|num|)，空间 O(1)。
 
-## 思路
+## 测试
 
-不断取模 7 得到低位数字，从缓冲区尾部往前填，最后按需在前面补负号。
-
-## 复杂度
-
-- 时间 O(log n)，空间 O(1)
-
-## 文件
-
-- `solution.asm` / `solution.s`：NASM / GAS 实现
-- `test.c`：C 测试驱动（固定用例）
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+- 100 → "202"；-7 → "-10"；0 → "0"；7 → "10"；-1 → "-1"。

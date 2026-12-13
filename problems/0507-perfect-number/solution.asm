@@ -1,7 +1,5 @@
 ; LeetCode 507. Perfect Number
 ; bool checkPerfectNumber(int num)
-;
-; 枚举到 sqrt(num) 成对累加真因子，最后与 num 比较。
 
 default rel
 
@@ -11,32 +9,30 @@ global checkPerfectNumber
 checkPerfectNumber:
     cmp     edi, 1
     jle     .no
-    mov     r8d, edi
-    mov     r10d, 1
+    mov     esi, 1                   ; sum
     mov     ecx, 2
 .loop:
     mov     eax, ecx
     imul    eax, ecx
-    cmp     eax, r8d
-    jg      .done
-    mov     eax, r8d
+    cmp     eax, edi
+    jg      .end
+    mov     eax, edi
     xor     edx, edx
     div     ecx
     test    edx, edx
     jnz     .next
-    add     r10d, ecx
+    add     esi, ecx
     cmp     eax, ecx
     je      .next
-    add     r10d, eax
+    add     esi, eax
 .next:
     inc     ecx
     jmp     .loop
-.done:
+.end:
     xor     eax, eax
-    cmp     r10d, r8d
-    jne     .ret
-    mov     eax, 1
-.ret:
+    cmp     esi, edi
+    sete    al
+    movzx   eax, al
     ret
 .no:
     xor     eax, eax

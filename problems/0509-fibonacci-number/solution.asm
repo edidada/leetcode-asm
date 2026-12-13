@@ -1,28 +1,27 @@
 ; LeetCode 509. Fibonacci Number
 ; int fib(int n)
-; 迭代计算斐波那契数列。
-;
-; System V AMD64 ABI: edi = n, 返回值 eax
 
 default rel
 
 section .text
+
 global fib
 fib:
-    xor     eax, eax                ; a = F(0)
-    mov     edx, 1                  ; b = F(1)
-    mov     ecx, edi
-
+    cmp     edi, 2
+    jl      .small
+    xor     eax, eax                 ; a = F(0)
+    mov     ecx, 1                   ; b = F(1)
+    mov     edx, 2                   ; i
 .loop:
-    test    ecx, ecx
-    jz      .done
-    lea     r8d, [rax + rdx]
-    mov     eax, edx
-    mov     edx, r8d
-    dec     ecx
-    jmp     .loop
-
-.done:
+    mov     r8d, eax
+    add     r8d, ecx
+    mov     eax, ecx
+    mov     ecx, r8d
+    inc     edx
+    cmp     edx, edi
+    jle     .loop
+    mov     eax, ecx
     ret
-
-section .note.GNU-stack noalloc noexec nowrite progbits
+.small:
+    mov     eax, edi
+    ret

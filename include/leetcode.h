@@ -566,5 +566,23 @@ int characterReplacement(char *s, int k);
 int compress(char *chars, int charsSize);
 int numberOfBoomerangs(int **points, int pointsSize, int *pointsColSize);
 int minMoves(int *nums, int numsSize);
+/* 第十三批：0462 - 0563 */
+int minMoves2(int *nums, int numsSize);
+int findSubstringInWraproundString(char *p);
+char *validIPAddress(char *queryIP);
+int findMaxForm(char **strs, int strsSize, int m, int n);
+int findRadius(int *houses, int housesSize, int *heaters, int heatersSize);
+int totalHammingDistance(int *nums, int numsSize);
+bool predictTheWinner(int *nums, int numsSize);
+int *findDiagonalOrder(int **mat, int matSize, int *matColSize, int *returnSize);
+int *nextGreaterElements(int *nums, int numsSize, int *returnSize);
+int findBottomLeftValue(struct TreeNode *root);
+int *largestValues(struct TreeNode *root, int *returnSize);
+int getMinimumDifference(struct TreeNode *root);
+struct TreeNode *convertBST(struct TreeNode *root);
+char *reverseStr(char *s, int k);
+int diameterOfBinaryTree(struct TreeNode *root);
+int findTilt(struct TreeNode *root);
+char *reverseWords557(char *s);
 #endif
 

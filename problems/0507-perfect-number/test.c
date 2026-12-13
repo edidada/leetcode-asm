@@ -1,17 +1,17 @@
-#include "leetcode.h"
+#include <stdbool.h>
 #include "test_util.h"
 
 bool checkPerfectNumber(int num);
 
 int main(void)
 {
-    CHECK(checkPerfectNumber(6));
-    CHECK(checkPerfectNumber(28));
-    CHECK(checkPerfectNumber(496));
-    CHECK(checkPerfectNumber(8128));
-    CHECK(!checkPerfectNumber(2));
-    CHECK(!checkPerfectNumber(1));
-    CHECK(!checkPerfectNumber(100000000));
+    CHECK(checkPerfectNumber(28) == true);
+    CHECK(checkPerfectNumber(6) == true);
+    CHECK(checkPerfectNumber(496) == true);
+    CHECK(checkPerfectNumber(8128) == true);
+    CHECK(checkPerfectNumber(2) == false);
+    CHECK(checkPerfectNumber(1) == false);
+    CHECK(checkPerfectNumber(27) == false);
 
     puts("507. Perfect Number: OK");
     return 0;

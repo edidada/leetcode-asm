@@ -1,13 +1,9 @@
 ; LeetCode 496. Next Greater Element I
-; int *nextGreaterElement(int *nums1, int nums1Size, int *nums2, int nums2Size,
-;                         int *returnSize)
-;
-; 对 nums1 每个元素在 nums2 中定位后向右找第一个更大的数，找不到记 -1。
+; int *nextGreaterElement(int *nums1, int nums1Size, int *nums2, int nums2Size, int *returnSize)
 
 default rel
 
-section .bss
-res496: resd 4096
+extern malloc
 
 section .text
 
@@ -19,45 +15,59 @@ nextGreaterElement:
     push    r13
     push    r14
     push    r15
+    sub     rsp, 8
+
     mov     r12, rdi
     mov     r13d, esi
     mov     r14, rdx
     mov     r15d, ecx
-    mov     r9, r8
-    xor     ebx, ebx
-.out:
-    cmp     ebx, r13d
-    jge     .done
-    mov     eax, [r12 + rbx*4]
+    mov     rbp, r8
+
+    movsxd  rdi, r13d
+    shl     rdi, 2
+    call    malloc wrt ..plt
+    mov     rbx, rax
+    mov     [rbp], r13d
+
     xor     ecx, ecx
-    mov     edx, -1
+.outer:
+    cmp     ecx, r13d
+    jge     .done
+    movsxd  r8, ecx
+    mov     r9d, [r12 + r8*4]        ; value
+    xor     r10d, r10d
 .find:
-    cmp     ecx, r15d
-    jge     .store
-    cmp     dword [r14 + rcx*4], eax
-    je      .found
-    inc     ecx
+    cmp     r10d, r15d
+    jge     .none
+    movsxd  rax, r10d
+    cmp     [r14 + rax*4], r9d
+    je      .scan
+    inc     r10d
     jmp     .find
-.found:
+.scan:
+    inc     r10d
+.sloop:
+    cmp     r10d, r15d
+    jge     .none
+    movsxd  rax, r10d
+    mov     r11d, [r14 + rax*4]
+    cmp     r11d, r9d
+    jg      .hit
+    inc     r10d
+    jmp     .sloop
+.hit:
+    movsxd  rax, ecx
+    mov     [rbx + rax*4], r11d
+    jmp     .next
+.none:
+    movsxd  rax, ecx
+    mov     dword [rbx + rax*4], -1
+.next:
     inc     ecx
-.nx:
-    cmp     ecx, r15d
-    jge     .store
-    mov     edi, [r14 + rcx*4]
-    cmp     edi, eax
-    jg      .set
-    inc     ecx
-    jmp     .nx
-.set:
-    mov     edx, edi
-.store:
-    lea     rdi, [res496]
-    mov     [rdi + rbx*4], edx
-    inc     ebx
-    jmp     .out
+    jmp     .outer
 .done:
-    mov     [r9], r13d
-    lea     rax, [res496]
+    mov     rax, rbx
+    add     rsp, 8
     pop     r15
     pop     r14
     pop     r13

@@ -1,7 +1,7 @@
 ; LeetCode 521. Longest Uncommon Subsequence I
 ; int findLUSlength(char *a, char *b)
 ;
-; 两串不同则答案是较长串的长度，相同则不存在非常见子序列，返回 -1。
+; 两串相同则无非常见子序列（-1），否则较长者本身即是答案。
 
 default rel
 
@@ -9,10 +9,12 @@ section .text
 
 global findLUSlength
 findLUSlength:
+    push    rbx
+    mov     rbx, rsi
     xor     ecx, ecx
 .cmp:
-    movzx   eax, byte [rdi + rcx]
-    movzx   edx, byte [rsi + rcx]
+    movsx   eax, byte [rdi + rcx]
+    movsx   edx, byte [rbx + rcx]
     cmp     eax, edx
     jne     .diff
     test    eax, eax
@@ -20,26 +22,29 @@ findLUSlength:
     inc     ecx
     jmp     .cmp
 .diff:
+    ; 长度
     xor     ecx, ecx
-.l1:
+.la:
     cmp     byte [rdi + rcx], 0
-    je      .l1d
+    je      .lad
     inc     ecx
-    jmp     .l1
-.l1d:
+    jmp     .la
+.lad:
+    xor     edx, edx
+.lb:
+    cmp     byte [rbx + rdx], 0
+    je      .lbd
+    inc     edx
+    jmp     .lb
+.lbd:
     mov     eax, ecx
-    xor     ecx, ecx
-.l2:
-    cmp     byte [rsi + rcx], 0
-    je      .l2d
-    inc     ecx
-    jmp     .l2
-.l2d:
-    cmp     eax, ecx
+    cmp     eax, edx
     jge     .ret
-    mov     eax, ecx
+    mov     eax, edx
 .ret:
+    pop     rbx
     ret
 .same:
     mov     eax, -1
+    pop     rbx
     ret

@@ -1,18 +1,9 @@
 # 557. Reverse Words in a String III
 
-[LeetCode](https://leetcode.com/problems/reverse-words-in-a-string-iii/)
+- 语言：NASM / GAS（AT&T），System V AMD64 ABI
+- 思路：整体反转后，单词顺序被打乱但单词内部也被反转；再按空格切分逐词反转一次，即得「单词顺序不变、单词内反转」。全程原地。
+- 复杂度：时间 O(n)，空间 O(1)。
 
-## 思路
+## 测试
 
-原地处理：定位每个单词的起止下标，用双指针就地翻转字符，空格位置保持不变。
-
-## 复杂度
-
-- 时间 O(n)，空间 O(1)
-
-## 文件
-
-- `solution.asm` / `solution.s`：NASM / GAS 实现
-- `test.c`：C 测试驱动（固定用例）
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+- 官方样例 "Let's take LeetCode contest" → "s'teL ekat edoCteeL tsetnoc"；"God Ding" → "doG gniD"；"a" → "a"。

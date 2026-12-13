@@ -1,50 +1,53 @@
 ; LeetCode 492. Construct the Rectangle
 ; int *constructRectangle(int area, int *returnSize)
-;
-; 从 floor(sqrt(area)) 向下找第一个能整除 area 的宽度 w，长度即 area/w。
 
 default rel
 
-section .bss
-res492: resd 2
+extern malloc
 
 section .text
 
 global constructRectangle
 constructRectangle:
     push    rbx
-    push    rbp
     push    r12
     push    r13
+    push    r14
+    sub     rsp, 8
+
     mov     r12d, edi
     mov     r13, rsi
-    mov     ecx, 1
-    mov     r8d, 1
-.loop:
-    mov     eax, ecx
-    imul    eax, ecx
-    cmp     eax, r12d
-    jg      .sq
-    mov     r8d, ecx
-    inc     ecx
-    jmp     .loop
-.sq:
-.dv:
+    mov     ebx, 1
+.sqrt:
+    lea     rax, [rbx + 1]
+    imul    rax, rax
+    movsxd  rdx, r12d
+    cmp     rax, rdx
+    jg      .chk
+    inc     rbx
+    jmp     .sqrt
+.chk:
     mov     eax, r12d
     xor     edx, edx
-    div     r8d
+    div     ebx
     test    edx, edx
-    jz      .found
-    dec     r8d
-    jmp     .dv
-.found:
-    lea     rcx, [res492]
-    mov     [rcx], eax
-    mov     [rcx + 4], r8d
+    jz      .ok
+    dec     rbx
+    jmp     .chk
+.ok:
+    mov     edi, 8
+    call    malloc wrt ..plt
+    mov     r14, rax
+    mov     eax, r12d
+    xor     edx, edx
+    div     ebx
+    mov     [r14], eax
+    mov     [r14 + 4], ebx
     mov     dword [r13], 2
-    lea     rax, [res492]
+    mov     rax, r14
+    add     rsp, 8
+    pop     r14
     pop     r13
     pop     r12
-    pop     rbp
     pop     rbx
     ret

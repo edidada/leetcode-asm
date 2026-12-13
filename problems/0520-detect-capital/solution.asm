@@ -1,7 +1,7 @@
 ; LeetCode 520. Detect Capital
 ; bool detectCapitalUse(char *word)
 ;
-; 统计大写字母个数，合法情况只有三种：全大写、全小写、仅首字母大写。
+; 合法情形：全小写、全大写、仅首字母大写。
 
 default rel
 
@@ -9,32 +9,33 @@ section .text
 
 global detectCapitalUse
 detectCapitalUse:
-    xor     ecx, ecx
-    xor     edx, edx
+    xor     eax, eax                 ; 大写字母数
+    xor     ecx, ecx                 ; 长度
+    xor     r8d, r8d                 ; 首字母是否大写
 .loop:
-    movzx   eax, byte [rdi + rdx]
-    test    al, al
+    movsx   edx, byte [rdi + rcx]
+    test    edx, edx
     jz      .done
-    inc     edx
-    cmp     al, 65
+    cmp     dl, 'A'
     jb      .next
-    cmp     al, 90
+    cmp     dl, 'Z'
     ja      .next
-    inc     ecx
+    inc     eax
+    test    ecx, ecx
+    jnz     .next
+    mov     r8d, 1
 .next:
+    inc     ecx
     jmp     .loop
 .done:
-    test    ecx, ecx
+    test    eax, eax
     jz      .yes
-    cmp     ecx, edx
+    cmp     eax, ecx
     je      .yes
-    cmp     ecx, 1
+    cmp     eax, 1
     jne     .no
-    movzx   eax, byte [rdi]
-    cmp     al, 65
-    jb      .no
-    cmp     al, 90
-    ja      .no
+    test    r8d, r8d
+    jz      .no
 .yes:
     mov     eax, 1
     ret

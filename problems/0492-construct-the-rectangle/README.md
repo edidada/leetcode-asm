@@ -1,18 +1,9 @@
 # 492. Construct the Rectangle
 
-[LeetCode](https://leetcode.com/problems/construct-the-rectangle/)
+- 语言：NASM / GAS（AT&T），System V AMD64 ABI
+- 思路：从 `floor(sqrt(area))` 向下找第一个能整除 `area` 的宽 `w`，则长为 `area/w`；宽用 64 位乘法比较大小，避免 32 位平方溢出。
+- 复杂度：时间 O(√area)，空间 O(1)。
 
-## 思路
+## 测试
 
-从 floor(sqrt(area)) 开始向下找第一个整除 area 的 w 作为宽度，长度 area/w，保证长不小于宽。
-
-## 复杂度
-
-- 时间 O(sqrt(area))，空间 O(1)
-
-## 文件
-
-- `solution.asm` / `solution.s`：NASM / GAS 实现
-- `test.c`：C 测试驱动（固定用例）
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+- 4 → [2,2]；37 → [37,1]；122122 → [427,286]；1 → [1,1]。

@@ -1,18 +1,9 @@
 # 561. Array Partition
 
-[LeetCode](https://leetcode.com/problems/array-partition/)
+- 语言：NASM / GAS（AT&T），System V AMD64 ABI
+- 思路：升序排序后两两相邻配对，和即为所有偶数下标元素之和（`qsort` 通过 PLT 调用）。
+- 复杂度：时间 O(n log n)，空间 O(1)。
 
-## 思路
+## 测试
 
-排序后相邻两数配对，每对取较小值即偶数下标元素，求和得到最大总和。
-
-## 复杂度
-
-- 时间 O(n log n)，空间 O(1)
-
-## 文件
-
-- `solution.asm` / `solution.s`：NASM / GAS 实现
-- `test.c`：C 测试驱动（固定用例）
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+- `[1,4,3,2]` → 4；`[6,2,6,5,1,2]` → 9；`[-1,-2]` → -2。
