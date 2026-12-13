@@ -684,4 +684,11 @@ int *kthSmallestPrimeFraction(int *arr, int arrSize, int k, int *returnSize);
 int bestRotation(int *nums, int numsSize);
 int numSimilarGroups(char **strs, int strsSize);
 int numSubarrayBoundedMax(int *nums, int numsSize, int left, int right);
+/* 第十九批：0433 - 0464 */
+int minMutation(char *startGene, char *endGene, char **bank, int bankSize);
+int *findAnagrams(char *s, char *p, int *returnSize);
+struct ListNode *addTwoNumbers(struct ListNode *l1, struct ListNode *l2);
+int pathSum437(struct TreeNode *root, int targetSum);
+struct TreeNode *deleteNode450(struct TreeNode *root, int key);
+int canIWin(int maxChoosableInteger, int desiredTotal);
 #endif
