@@ -33,6 +33,14 @@ minDistance583:
 .len2d:
     lea     r8, [rel prev583]
     lea     r9, [rel cur583]
+    xor     ecx, ecx
+.zero:
+    cmp     ecx, r15d
+    jg      .zerod
+    mov     dword [r8 + rcx*4], 0
+    inc     ecx
+    jmp     .zero
+.zerod:
     xor     ebx, ebx
 .row:
     cmp     ebx, r14d
