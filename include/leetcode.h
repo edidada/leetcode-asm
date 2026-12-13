@@ -584,5 +584,22 @@ char *reverseStr(char *s, int k);
 int diameterOfBinaryTree(struct TreeNode *root);
 int findTilt(struct TreeNode *root);
 char *reverseWords557(char *s);
+/* 第十四批：0487 - 0547 */
+int findMaxConsecutiveOnesII(int *nums, int numsSize);
+int findTargetSumWays(int *nums, int numsSize, int target);
+int *findMode(struct TreeNode *root, int *returnSize);
+int longestPalindromeSubseq(char *s);
+int change(int amount, int *coins, int coinsSize);
+int findLUSlengthII(char **strs, int strsSize);
+char *findLongestWord(char *s, char **dictionary, int dictionarySize);
+int countArrangement(int n);
+int findPairs(int *nums, int numsSize, int k);
+int findMinDifference(char **timePoints, int timePointsSize);
+int singleNonDuplicate(int *nums, int numsSize);
+int **updateMatrix(int **mat, int matSize, int *matColSize, int *returnSize,
+                   int **returnColumnSizes);
+int findCircleNum(int **isConnected, int n, int *isConnectedColSize);
+int **reshapeMatrix(int **nums, int numsSize, int *numsColSize, int r, int c,
+                    int *returnSize, int **returnColumnSizes);
 #endif
 
