@@ -9,6 +9,7 @@ section .bss
 align 8
 comb216:  resd 20*9
 sizes216: resd 20
+rowp216:  resq 20
 
 section .text
 
@@ -69,6 +70,8 @@ combinationSum3:
 .outd:
     lea     rax, [sizes216]
     mov     [rax + rbp*4], r11d
+    lea     rax, [rowp216]
+    mov     [rax + rbp*8], rdi
     inc     ebp
 .maskn:
     inc     ebx
@@ -77,7 +80,7 @@ combinationSum3:
     mov     [r14], ebp
     lea     rax, [sizes216]
     mov     [r15], rax
-    lea     rax, [comb216]
+    lea     rax, [rowp216]
     add     rsp, 8
     pop     r15
     pop     r14

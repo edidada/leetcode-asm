@@ -92,16 +92,6 @@ fractionToDecimal:
     cmp     ecx, 4096
     jl      .hc
 .frac:
-    imul    rbp, rbp, 10
-    mov     rax, rbp
-    xor     edx, edx
-    div     r13
-    mov     rbp, rdx
-    add     al, 48
-    mov     [r14 + rbx], al
-    inc     ebx
-    test    rbp, rbp
-    jz      .end
     mov     rax, rbp
     and     eax, 4095
 .lk:
@@ -117,7 +107,17 @@ fractionToDecimal:
     mov     [r8 + rax*8], rbp
     lea     r9, [vals166]
     mov     [r9 + rax*4], ebx
-    jmp     .frac
+    imul    rbp, rbp, 10
+    mov     rax, rbp
+    xor     edx, edx
+    div     r13
+    mov     rbp, rdx
+    add     al, 48
+    mov     [r14 + rbx], al
+    inc     ebx
+    test    rbp, rbp
+    jnz     .frac
+    jmp     .end
 .found:
     lea     r9, [vals166]
     mov     ecx, [r9 + rax*4]
