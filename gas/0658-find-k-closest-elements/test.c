@@ -7,13 +7,13 @@ int main(void) {
     int n1 = 0;
     int *r1 = findClosestElements(a1, 5, 4, 3, &n1);
     CHECK_EQ_INT(n1, 4);
-    CHECK_INT_ARRAY(r1, n1, ((int[]){1, 2, 3, 4}), 4);
+    CHECK_INT_ARRAY(r1, ((int[]){1, 2, 3, 4}), n1);
 
     int a2[] = {1, 2, 3, 4, 5};
     int n2 = 0;
     int *r2 = findClosestElements(a2, 5, 4, -1, &n2);
     CHECK_EQ_INT(n2, 4);
-    CHECK_INT_ARRAY(r2, n2, ((int[]){1, 2, 3, 4}), 4);
+    CHECK_INT_ARRAY(r2, ((int[]){1, 2, 3, 4}), n2);
 
     int a3[] = {1, 1, 1, 10, 10, 10};
     int n3 = 0;
