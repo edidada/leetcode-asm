@@ -623,5 +623,9 @@ int triangleNumber(int *nums, int numsSize);
 /* 第十七批：0148 - 0695 */
 struct ListNode *sortList(struct ListNode *head);
 int superPow(int a, int *b, int bSize);
-char *decodeString(char *s);
+char *decodeString(char *s);int *findRightInterval(int **intervals, int intervalsSize, int *intervalsColSize, int *returnSize);
+bool circularArrayLoop(int *nums, int numsSize);
+int poorPigs(int buckets, int minutesToDie, int minutesToTest);
+int findUnsortedSubarray(int *nums, int numsSize);
+int minDistance583(char *word1, char *word2);
 #endif
