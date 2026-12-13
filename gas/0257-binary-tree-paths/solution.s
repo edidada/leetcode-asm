@@ -49,7 +49,8 @@ binaryTreePaths:
     movq    %rdi, %rbx
     movl    dep257(%rip), %eax
     movl    (%rbx), %edx
-    movl    %edx, stk257(,%rax,4)
+    leaq    stk257(%rip), %r8
+    movl    %edx, (%r8,%rax,4)
     incl    %eax
     movl    %eax, dep257(%rip)
     movq    8(%rbx), %rcx

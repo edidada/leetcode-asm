@@ -2,7 +2,8 @@
 # int countBinarySubstrings(char *s)
 # GAS (AT&T syntax) / System V AMD64 ABI
 #
-# 按连续相同字符分组，累加相邻两组长度的较小值。
+# 扫描连续相同字符的分组长度；只要当前组长度不超过上一组长度，
+# 就说明多了一个以该位置结尾的合法子串，答案加一。
 
     .text
     .globl  countBinarySubstrings
@@ -20,17 +21,15 @@ countBinarySubstrings:
     cmpl    %r10d, %r9d
     jne     .Lcb_change
     incl    %edx
-    jmp     .Lcb_after
+    jmp     .Lcb_cmp
 .Lcb_change:
     movl    %edx, %ecx
     movl    $1, %edx
-.Lcb_after:
-    movl    %ecx, %r10d
-    cmpl    %edx, %r10d
-    jle     .Lcb_min
-    movl    %edx, %r10d
-.Lcb_min:
-    addl    %r10d, %eax
+.Lcb_cmp:
+    cmpl    %ecx, %edx
+    jg      .Lcb_next
+    incl    %eax
+.Lcb_next:
     incl    %r8d
     jmp     .Lcb_loop
 .Lcb_done:

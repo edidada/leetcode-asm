@@ -25,7 +25,7 @@ findWords:
     pushq   %r15
     movq    %rdi, %r12
     movl    %esi, %r13d
-    movq    %r8, %r14
+    movq    %rdx, %r14
     xorl    %r15d, %r15d
     xorl    %ebx, %ebx
 .Lkw_w:
