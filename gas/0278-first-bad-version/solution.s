@@ -16,7 +16,7 @@ firstBadVersion:
 	addl	%r12d, %r14d
 	movl	%r14d, %edi
 	call	isBadVersion@PLT
-	testl	%eax, %eax
+	testb	%al, %al
 	je	.L278good
 	movl	%r14d, %r13d
 	jmp	.L278loop
