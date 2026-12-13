@@ -730,4 +730,34 @@ char *fractionAddition(char *expression);
 int maxDistance(int **arrays, int arraysSize, int *arraysColSize);
 char *solveEquation(char *equation);
 char *replaceWords(char **dictionary, int dictionarySize, char *sentence);
-struct TreeNode *constructMaximumBinaryTree(int *nums, int numsSize);#endif
+struct TreeNode *constructMaximumBinaryTree(int *nums, int numsSize);
+/* 第二十八批：0609 - 0972 */
+char **findDuplicate(char **paths, int pathsSize, int *returnSize);
+int *exclusiveTime(int n, char **logs, int logsSize, int *returnSize);
+char *predictPartyVictory(char *senate);
+int *findClosestElements(int *arr, int arrSize, int k, int x, int *returnSize);
+int *constructArray(int n, int k, int *returnSize);
+int maximumSwap(int num);
+int flipLights(int n, int presses);
+bool checkValidString(char *s);
+int *findRedundantConnection(int **edges, int edgesSize, int *edgesColSize);
+int repeatedStringMatch(char *a, char *b);
+double knightProbability(int n, int k, int row, int column);
+double soupServings(int n);
+char **subdomainVisits(char **cpdomains, int cpdomainsSize, int *returnSize);
+double largestSumOfAverages(int *nums, int numsSize, int k);
+char **ambiguousCoordinates(char *s, int *returnSize);
+char *findReplaceString(char *s, int *indices, int indicesSize, char **sources, int sourcesSize, char **targets, int targetsSize);
+double new21Game(int n, int k, int maxPts);
+char *decodeAtIndex(char *s, int k);
+struct TreeNode *constructFromPrePost(int *preorder, int preorderSize, int *postorder, int postorderSize);
+int subarrayBitwiseORs(int *arr, int arrSize);
+int largestComponentSize(int *nums, int numsSize);
+bool canReorderDoubled(int *arr, int arrSize);
+int minDeletionSize(char **strs, int strsSize);
+int regionsBySlashes(char **grid, int gridSize);
+double minAreaFreeRect(int **points, int pointsSize, int *pointsColSize);
+char **spellchecker(char **wordlist, int wordlistSize, char **queries, int queriesSize, int *returnSize);
+int minCameraCover(struct TreeNode *root);
+int *flipMatchVoyage(struct TreeNode *root, int *voyage, int voyageSize, int *returnSize);
+bool isRationalEqual(char *s, char *t);#endif
