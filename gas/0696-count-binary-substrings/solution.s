@@ -1,39 +1,44 @@
-# LeetCode 696. Count Binary Substrings
-# int countBinarySubstrings(char *s)
-# GAS (AT&T syntax) / System V AMD64 ABI
-#
-# 扫描连续相同字符的分组长度；只要当前组长度不超过上一组长度，
-# 就说明多了一个以该位置结尾的合法子串，答案加一。
-
-    .text
-    .globl  countBinarySubstrings
-    .type   countBinarySubstrings, @function
+	.text
+	.globl	countBinarySubstrings
+	.type	countBinarySubstrings, @function
 countBinarySubstrings:
-    xorl    %eax, %eax
-    xorl    %ecx, %ecx
-    movl    $1, %edx
-    movl    $1, %r8d
-.Lcb_loop:
-    movzbl  (%rdi,%r8), %r9d
-    testl   %r9d, %r9d
-    jz      .Lcb_done
-    movzbl  -1(%rdi,%r8), %r10d
-    cmpl    %r10d, %r9d
-    jne     .Lcb_change
-    incl    %edx
-    jmp     .Lcb_cmp
-.Lcb_change:
-    movl    %edx, %ecx
-    movl    $1, %edx
-.Lcb_cmp:
-    cmpl    %ecx, %edx
-    jg      .Lcb_next
-    incl    %eax
-.Lcb_next:
-    incl    %r8d
-    jmp     .Lcb_loop
-.Lcb_done:
-    ret
-    .size   countBinarySubstrings, .-countBinarySubstrings
-
-    .section .note.GNU-stack,"",@progbits
+	xorl	%eax, %eax
+	xorl	%r8d, %r8d
+	xorl	%r9d, %r9d
+	movsbl	(%rdi), %r10d
+	testl	%r10d, %r10d
+	jz	.L696done
+	movl	$1, %r9d
+	movl	$1, %ecx
+.L696loop:
+	movsbl	(%rdi,%rcx), %edx
+	testl	%edx, %edx
+	jz	.L696end
+	cmpl	%r10d, %edx
+	jne	.L696new
+	incl	%r9d
+	jmp	.L696next
+.L696new:
+	movl	%r8d, %r11d
+	cmpl	%r9d, %r11d
+	jle	.L696a1
+	movl	%r9d, %r11d
+.L696a1:
+	addl	%r11d, %eax
+	movl	%r9d, %r8d
+	movl	$1, %r9d
+	movl	%edx, %r10d
+.L696next:
+	incl	%ecx
+	jmp	.L696loop
+.L696end:
+	movl	%r8d, %r11d
+	cmpl	%r9d, %r11d
+	jle	.L696a2
+	movl	%r9d, %r11d
+.L696a2:
+	addl	%r11d, %eax
+.L696done:
+	ret
+	.size	countBinarySubstrings, .-countBinarySubstrings
+	.section	.note.GNU-stack,"",@progbits

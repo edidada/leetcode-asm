@@ -642,4 +642,12 @@ int countSubstrings(char *s);
 int minSteps(int n);
 int findNumberOfLIS(int *nums, int numsSize);
 int maxAreaOfIsland(int **grid, int gridSize, int *gridColSize);
+
+/* 第十七批续二：0662 - 0700 */
+int widthOfBinaryTree(struct TreeNode *root);
+struct TreeNode *trimBST(struct TreeNode *root, int low, int high);
+int longestUnivaluePath(struct TreeNode *root);
+int countBinarySubstrings(char *s);
+int findShortestSubArray(int *nums, int numsSize);
+struct TreeNode *searchBST(struct TreeNode *root, int val);
 #endif
