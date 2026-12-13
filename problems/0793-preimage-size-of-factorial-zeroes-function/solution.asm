@@ -17,7 +17,7 @@ preimageSizeFZF:
     push    r15
     mov     r14d, edi
     xor     r12, r12
-    lea     r13, [rdi + rdi*4]
+    lea     r13, [r14 + r14*4]
     add     r13, 5
 .search:
     cmp     r12, r13

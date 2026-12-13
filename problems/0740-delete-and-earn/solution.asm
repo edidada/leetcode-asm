@@ -59,7 +59,7 @@ deleteAndEarn:
     mov     edx, [r8 + rcx*4]
     imul    rdx, rcx
     lea     r11, [r10 + rdx]
-    cmp     r9, r10
+    cmp     r10, r9
     jge     .s1
     mov     r10, r9
 .s1:
@@ -77,3 +77,4 @@ deleteAndEarn:
     pop     rbp
     pop     rbx
     ret
+
