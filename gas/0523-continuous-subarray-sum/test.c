@@ -15,8 +15,8 @@ int main(void)
     int a4[] = {5, 0, 0, 0};
     CHECK(checkSubarraySum(a4, 4, 3));
 
-    int a5[] = {0, 1, 0};
-    CHECK(!checkSubarraySum(a5, 3, 1));
+    int a5[] = {1, 2, 3};
+    CHECK(!checkSubarraySum(a5, 3, 7));
 
     puts("523. Continuous Subarray Sum: OK");
     return 0;
