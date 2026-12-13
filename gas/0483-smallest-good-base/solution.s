@@ -86,7 +86,7 @@ smallestGoodBase:
 	pushq	%r13
 	pushq	%r14
 	pushq	%r15
-	subq	$8, %rsp
+	subq	$16, %rsp
 	movq	%rdi, %r12
 	xorq	%r15, %r15
 .L483_p:
@@ -135,7 +135,7 @@ smallestGoodBase:
 	decq	%rdi
 	call	.L483_itoa
 .L483_out:
-	addq	$8, %rsp
+	addq	$16, %rsp
 	popq	%r15
 	popq	%r14
 	popq	%r13

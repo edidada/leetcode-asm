@@ -17,7 +17,7 @@ leastBricks:
 	pushq	%r13
 	pushq	%r14
 	pushq	%r15
-	subq	$8, %rsp
+	subq	$16, %rsp
 	movl	%esi, %r12d
 	movq	%rdi, %r13
 	movq	%rdx, %r14
@@ -84,7 +84,7 @@ leastBricks:
 .L554_all:
 	movl	%r12d, %eax
 .L554_out:
-	addq	$8, %rsp
+	addq	$16, %rsp
 	popq	%r15
 	popq	%r14
 	popq	%r13
