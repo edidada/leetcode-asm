@@ -631,5 +631,8 @@ int minDistance583(char *word1, char *word2);int *findRestaurant(char **list1, i
 char *tree2str(struct TreeNode *root);
 int findMinArrowShots(int **points, int pointsSize, int *pointsColSize);
 int fourSumCount(int *nums1, int *nums2, int *nums3, int *nums4, int n);
-int **findSubsequences(int *nums, int numsSize, int *returnSize, int **returnColumnSizes);
+int **findSubsequences(int *nums, int numsSize, int *returnSize, int **returnColumnSizes);int *findFrequentTreeSum(struct TreeNode *root, int *returnSize);
+int nextGreaterElement3(int n);
+int findPaths(int m, int n, int maxMove, int startRow, int startColumn);int findIntegers(int n);
+int leastInterval(char *tasks, int tasksSize, int n);
 #endif
