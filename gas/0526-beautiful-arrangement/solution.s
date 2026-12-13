@@ -29,10 +29,12 @@ dfs526:
 	orl	%eax, %edx
 	pushq	%rcx
 	pushq	%rsi
+	pushq	%rdi
 	movl	%edx, %esi
 	leal	1(%rdi), %eax
 	movl	%eax, %edi
 	call	dfs526
+	popq	%rdi
 	popq	%rsi
 	popq	%rcx
 .L526nxt:

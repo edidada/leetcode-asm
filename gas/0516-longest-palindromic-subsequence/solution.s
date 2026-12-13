@@ -86,7 +86,10 @@ longestPalindromeSubseq:
 	decl	%ebx
 	jmp	.L516outer
 .L516done:
-	movl	(%r14), %eax
+	movl	%r13d, %ecx
+	decl	%ecx
+	movslq	%ecx, %rcx
+	movl	(%r14,%rcx,4), %eax
 	popq	%r15
 	popq	%r14
 	popq	%r13
