@@ -41,7 +41,7 @@ int main(void)
 {
     {
         char *rows[] = {"EEME", "EEEM", "EEEE", "EEEE"};
-        ck(rows, 4, 0, 0, "B1E1" "B1E1" "B2E2" "B2E2");
+        ck(rows, 4, 0, 0, "B1ME" "B12M" "BB11" "BBBB");
     }
     {
         char *rows[] = {"MM"};

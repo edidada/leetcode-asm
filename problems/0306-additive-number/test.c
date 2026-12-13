@@ -17,7 +17,7 @@ int main(void)
     ck("112358", true);
     ck("199100199", true);
     ck("000", true);
-    ck("101", false);
+    ck("101", true);
     ck("1023", false);
     ck("12", false);
     ck("1203", false);
