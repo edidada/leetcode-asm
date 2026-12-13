@@ -725,4 +725,9 @@ bool findRotation(int **mat, int matSize, int *matColSize,
 int maxDivScore(int *nums, int numsSize, int *divisors, int divisorsSize);
 int **modifiedMatrix(int **matrix, int matrixSize, int *matrixColSize,
                      int *returnSize, int **returnColumnSizes);
-#endif
+/* 第二十七批：0592 - 0654 */
+char *fractionAddition(char *expression);
+int maxDistance(int **arrays, int arraysSize, int *arraysColSize);
+char *solveEquation(char *equation);
+char *replaceWords(char **dictionary, int dictionarySize, char *sentence);
+struct TreeNode *constructMaximumBinaryTree(int *nums, int numsSize);#endif
