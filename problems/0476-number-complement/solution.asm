@@ -1,21 +1,24 @@
 ; LeetCode 476. Number Complement
 ; int findComplement(int num)
-; 构造与 num 位数相同的全 1 掩码，再异或。
 ;
-; System V AMD64 ABI: edi = num, 返回值 eax
+; 按位宽构造全 1 掩码，取反后与掩码相与，去掉高位符号位的影响。
 
 default rel
 
 section .text
+
 global findComplement
 findComplement:
+    mov     ecx, edi
+    xor     edx, edx
+.loop:
+    test    ecx, ecx
+    jz      .done
+    lea     edx, [rdx*2 + 1]
+    shr     ecx, 1
+    jmp     .loop
+.done:
     mov     eax, edi
-    bsr     ecx, eax                ; 最高有效位下标（num >= 1）
-    mov     edx, 1
-    shl     edx, cl
-    add     edx, edx
-    dec     edx                     ; mask = 2^(k+1) - 1
-    xor     eax, edx
+    not     eax
+    and     eax, edx
     ret
-
-section .note.GNU-stack noalloc noexec nowrite progbits

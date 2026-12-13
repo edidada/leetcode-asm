@@ -1,50 +1,45 @@
 ; LeetCode 521. Longest Uncommon Subsequence I
 ; int findLUSlength(char *a, char *b)
-; 两字符串不同时，较长者本身就是最长特殊子序列；相同时无解返回 -1。
 ;
-; System V AMD64 ABI: rdi = a, rsi = b, 返回值 eax
+; 两串不同则答案是较长串的长度，相同则不存在非常见子序列，返回 -1。
 
 default rel
 
 section .text
+
 global findLUSlength
 findLUSlength:
-    mov     rax, rdi
-    mov     rdx, rsi
-
-.compare:
-    mov     cl, byte [rax]
-    cmp     cl, byte [rdx]
-    jne     .different
-    test    cl, cl
+    xor     ecx, ecx
+.cmp:
+    movzx   eax, byte [rdi + rcx]
+    movzx   edx, byte [rsi + rcx]
+    cmp     eax, edx
+    jne     .diff
+    test    eax, eax
     jz      .same
-    inc     rax
-    inc     rdx
-    jmp     .compare
-
+    inc     ecx
+    jmp     .cmp
+.diff:
+    xor     ecx, ecx
+.l1:
+    cmp     byte [rdi + rcx], 0
+    je      .l1d
+    inc     ecx
+    jmp     .l1
+.l1d:
+    mov     eax, ecx
+    xor     ecx, ecx
+.l2:
+    cmp     byte [rsi + rcx], 0
+    je      .l2d
+    inc     ecx
+    jmp     .l2
+.l2d:
+    cmp     eax, ecx
+    jge     .ret
+    mov     eax, ecx
+.ret:
+    ret
 .same:
     mov     eax, -1
     ret
-
-.different:
-    xor     eax, eax
-.len1:
-    cmp     byte [rdi + rax], 0
-    je      .len2
-    inc     eax
-    jmp     .len1
-
-.len2:
-    xor     edx, edx
-.len2_loop:
-    cmp     byte [rsi + rdx], 0
-    je      .compare_len
-    inc     edx
-    jmp     .len2_loop
-
-.compare_len:
-    cmp     eax, edx
-    cmovl   eax, edx
-    ret
-
-section .note.GNU-stack noalloc noexec nowrite progbits

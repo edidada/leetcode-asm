@@ -1,55 +1,43 @@
 ; LeetCode 520. Detect Capital
 ; bool detectCapitalUse(char *word)
-; 合法情况：全大写、全小写、或只有首字母大写。
 ;
-; System V AMD64 ABI: rdi = word, 返回值 al
+; 统计大写字母个数，合法情况只有三种：全大写、全小写、仅首字母大写。
 
 default rel
 
 section .text
+
 global detectCapitalUse
 detectCapitalUse:
-    xor     ecx, ecx                ; length
-    xor     edx, edx                ; uppercase count
-    xor     r9d, r9d                ; first char uppercase?
-
-    mov     al, byte [rdi]
-    cmp     al, 'A'
-    jb      .scan
-    cmp     al, 'Z'
-    ja      .scan
-    mov     r9d, 1
-
-.scan:
-    mov     al, byte [rdi + rcx]
+    xor     ecx, ecx
+    xor     edx, edx
+.loop:
+    movzx   eax, byte [rdi + rdx]
     test    al, al
-    jz      .check
-    cmp     al, 'A'
-    jb      .next
-    cmp     al, 'Z'
-    ja      .next
+    jz      .done
     inc     edx
-
-.next:
+    cmp     al, 65
+    jb      .next
+    cmp     al, 90
+    ja      .next
     inc     ecx
-    jmp     .scan
-
-.check:
-    test    edx, edx
-    jz      .true
-    cmp     edx, ecx
-    je      .true
-    cmp     edx, 1
-    jne     .false
-    test    r9d, r9d
-    jz      .false
-
-.true:
+.next:
+    jmp     .loop
+.done:
+    test    ecx, ecx
+    jz      .yes
+    cmp     ecx, edx
+    je      .yes
+    cmp     ecx, 1
+    jne     .no
+    movzx   eax, byte [rdi]
+    cmp     al, 65
+    jb      .no
+    cmp     al, 90
+    ja      .no
+.yes:
     mov     eax, 1
     ret
-
-.false:
+.no:
     xor     eax, eax
     ret
-
-section .note.GNU-stack noalloc noexec nowrite progbits

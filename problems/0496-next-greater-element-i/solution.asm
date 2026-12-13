@@ -1,62 +1,67 @@
 ; LeetCode 496. Next Greater Element I
-; int *nextGreaterElement(int *nums1, int nums1Size,
-;                         int *nums2, int nums2Size, int *returnSize)
-; 对 nums1 的每个元素，在 nums2 中找到它并向右找第一个更大的值。
+; int *nextGreaterElement(int *nums1, int nums1Size, int *nums2, int nums2Size,
+;                         int *returnSize)
 ;
-; System V AMD64 ABI: rdi = nums1, esi = n1, rdx = nums2, ecx = n2, r8 = returnSize
+; 对 nums1 每个元素在 nums2 中定位后向右找第一个更大的数，找不到记 -1。
 
 default rel
 
 section .bss
-align 4
-next_greater_result:
-    resd 1000
+res496: resd 4096
 
 section .text
+
 global nextGreaterElement
 nextGreaterElement:
     push    rbx
-    lea     r9, [rel next_greater_result]
-    mov     dword [r8], esi
-    xor     r10d, r10d              ; output index
-    xor     eax, eax                ; nums1 index
-
-.outer:
-    cmp     eax, esi
+    push    rbp
+    push    r12
+    push    r13
+    push    r14
+    push    r15
+    mov     r12, rdi
+    mov     r13d, esi
+    mov     r14, rdx
+    mov     r15d, ecx
+    mov     r9, r8
+    xor     ebx, ebx
+.out:
+    cmp     ebx, r13d
     jge     .done
-    mov     r11d, dword [rdi + rax*4] ; target
-    xor     r8d, r8d                ; nums2 index
-
+    mov     eax, [r12 + rbx*4]
+    xor     ecx, ecx
+    mov     edx, -1
 .find:
-    cmp     r8d, ecx
-    jge     .not_found
-    cmp     dword [rdx + r8*4], r11d
-    je      .scan_right
-    inc     r8d
+    cmp     ecx, r15d
+    jge     .store
+    cmp     dword [r14 + rcx*4], eax
+    je      .found
+    inc     ecx
     jmp     .find
-
-.scan_right:
-    inc     r8d
-    cmp     r8d, ecx
-    jge     .not_found
-    mov     ebx, dword [rdx + r8*4]
-    cmp     ebx, r11d
-    jle     .scan_right
-    mov     dword [r9 + r10*4], ebx
-    inc     r10d
-    jmp     .next
-
-.not_found:
-    mov     dword [r9 + r10*4], -1
-    inc     r10d
-
-.next:
-    inc     eax
-    jmp     .outer
-
+.found:
+    inc     ecx
+.nx:
+    cmp     ecx, r15d
+    jge     .store
+    mov     edi, [r14 + rcx*4]
+    cmp     edi, eax
+    jg      .set
+    inc     ecx
+    jmp     .nx
+.set:
+    mov     edx, edi
+.store:
+    lea     rdi, [res496]
+    mov     [rdi + rbx*4], edx
+    inc     ebx
+    jmp     .out
 .done:
-    mov     rax, r9
+    mov     [r9], r13d
+    lea     rax, [res496]
+    pop     r15
+    pop     r14
+    pop     r13
+    pop     r12
+    pop     rbp
     pop     rbx
     ret
-
-section .note.GNU-stack noalloc noexec nowrite progbits
