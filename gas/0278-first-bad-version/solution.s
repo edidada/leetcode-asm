@@ -6,7 +6,7 @@ firstBadVersion:
 	movl	%edi, %edx
 .L278loop:
 	cmpl	%edx, %ecx
-	jg	.L278done
+	jge	.L278done
 	movl	%edx, %r8d
 	subl	%ecx, %r8d
 	shrl	$1, %r8d
