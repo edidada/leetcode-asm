@@ -1,17 +1,18 @@
-# 434. Number of Segments in a String（GAS 版）
+# 434. Number of Segments in a String
 
 [LeetCode](https://leetcode.com/problems/number-of-segments-in-a-string/)
 
 ## 思路
 
-统计从空格进入非空格区域的次数，首字符单独处理。
-
-## GAS 要点
-
-- cmpb \, -1(%rdi,%rcx) 检查前一个字符是否为空格。
-- 入口遵循 System V AMD64 ABI，.globl / .type / .size 导出符号，末尾用 .section .note.GNU-stack,"",@progbits 标记栈不可执行。
+扫描字符串，用 in-word 标记判断每次从空白进入单词时计数。
 
 ## 复杂度
 
-- 时间：O(n)
-- 空间：O(1)
+- 时间 O(n)，空间 O(1)
+
+## 文件
+
+- `solution.asm` / `solution.s`：NASM / GAS 实现
+- `test.c`：C 测试驱动（固定用例）
+
+> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。

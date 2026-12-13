@@ -1,82 +1,90 @@
 # LeetCode 482. License Key Formatting
 # char *licenseKeyFormatting(char *s, int k)
 # GAS (AT&T syntax) / System V AMD64 ABI
-# rdi = s, esi = k, 返回值 rax
-# 先统计字母数字个数得到首组长度，再逐字符大写写入并按组插入连字符
+#
+# 先数出有效字符数，算出首组长度，再顺序写入大写字母并在组间补 '-'。
+
+    .bss
+    .align  8
+buf482:
+    .zero   20000
 
     .text
     .globl  licenseKeyFormatting
     .type   licenseKeyFormatting, @function
 licenseKeyFormatting:
-    leaq    lkf_buf(%rip), %r9
-    xorl    %r8d, %r8d              # 字母数字个数
-    xorl    %eax, %eax
-.Llkf_cnt:
-    movb    (%rdi,%rax), %cl
-    testb   %cl, %cl
-    jz      .Llkf_cnt_done
-    cmpb    $45, %cl                # '-'
-    je      .Llkf_cnt_next
+    pushq   %rbx
+    pushq   %rbp
+    pushq   %r12
+    pushq   %r13
+    pushq   %r14
+    pushq   %r15
+    movq    %rdi, %r12
+    movl    %esi, %r13d
+    xorl    %ecx, %ecx
+    xorl    %r8d, %r8d
+.Llk_cnt:
+    movzbl  (%r12,%rcx), %eax
+    testb   %al, %al
+    jz      .Llk_cntd
+    cmpb    $45, %al
+    je      .Llk_cntn
     incl    %r8d
-.Llkf_cnt_next:
-    incl    %eax
-    jmp     .Llkf_cnt
-.Llkf_cnt_done:
+.Llk_cntn:
+    incl    %ecx
+    jmp     .Llk_cnt
+.Llk_cntd:
+    leaq    buf482(%rip), %r14
     testl   %r8d, %r8d
-    jz      .Llkf_empty
+    jz      .Llk_empty
     movl    %r8d, %eax
     xorl    %edx, %edx
-    movl    %esi, %ecx
-    divl    %ecx                    # 首组长度 = cnt % k
-    movl    %edx, %r10d
-    testl   %r10d, %r10d
-    jnz     .Llkf_group_ok
-    movl    %esi, %r10d             # 整除时首组为 k
-.Llkf_group_ok:
-    xorl    %ecx, %ecx              # 输入下标
-    xorl    %r11d, %r11d            # 输出下标
-    movl    $1, %r8d                # 首组标记
-.Llkf_loop:
-    movzbl  (%rdi,%rcx), %eax
-    testb   %al, %al
-    jz      .Llkf_done
-    cmpb    $45, %al
-    je      .Llkf_next
-    testl   %r8d, %r8d
-    jz      .Llkf_no_first
-    xorl    %r8d, %r8d
-    jmp     .Llkf_write
-.Llkf_no_first:
-    testl   %r10d, %r10d
-    jnz     .Llkf_write
-    movb    $45, (%r9,%r11)         # 组间插入 '-'
-    incl    %r11d
-    movl    %esi, %r10d
-.Llkf_write:
-    cmpb    $97, %al                # 'a'
-    jb      .Llkf_upper_done
-    cmpb    $122, %al               # 'z'
-    ja      .Llkf_upper_done
-    subl    $32, %eax               # 转大写
-.Llkf_upper_done:
-    movb    %al, (%r9,%r11)
-    incl    %r11d
-    decl    %r10d
-.Llkf_next:
+    divl    %r13d
+    movl    %edx, %r15d
+    testl   %r15d, %r15d
+    jnz     .Llk_fl
+    movl    %r13d, %r15d
+.Llk_fl:
+    xorl    %ecx, %ecx
+    xorl    %ebx, %ebx
+.Llk_w:
+    cmpl    %r8d, %ebx
+    jge     .Llk_wd
+    movzbl  (%r12,%rcx), %eax
     incl    %ecx
-    jmp     .Llkf_loop
-.Llkf_done:
-    movb    $0, (%r9,%r11)
-    movq    %r9, %rax
-    ret
-.Llkf_empty:
-    movb    $0, (%r9)
-    movq    %r9, %rax
+    cmpb    $45, %al
+    je      .Llk_w
+    cmpb    $97, %al
+    jb      .Llk_up
+    cmpb    $122, %al
+    ja      .Llk_up
+    subb    $32, %al
+.Llk_up:
+    testl   %r15d, %r15d
+    jnz     .Llk_put
+    movb    $45, (%r14)
+    incq    %r14
+    movl    %r13d, %r15d
+.Llk_put:
+    movb    %al, (%r14)
+    incq    %r14
+    decl    %r15d
+    incl    %ebx
+    jmp     .Llk_w
+.Llk_wd:
+    movb    $0, (%r14)
+    jmp     .Llk_ret
+.Llk_empty:
+    movb    $0, (%r14)
+.Llk_ret:
+    leaq    buf482(%rip), %rax
+    popq    %r15
+    popq    %r14
+    popq    %r13
+    popq    %r12
+    popq    %rbp
+    popq    %rbx
     ret
     .size   licenseKeyFormatting, .-licenseKeyFormatting
-
-    .bss
-lkf_buf:
-    .zero   20002
 
     .section .note.GNU-stack,"",@progbits

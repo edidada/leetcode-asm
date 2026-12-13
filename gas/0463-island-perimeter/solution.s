@@ -1,46 +1,78 @@
 # LeetCode 463. Island Perimeter
 # int islandPerimeter(int **grid, int gridSize, int *gridColSize)
 # GAS (AT&T syntax) / System V AMD64 ABI
-# rdi = grid, esi = rows, rdx = gridColSize
-# 每个陆地格子先算 4 条边，再减去与上方、左方相邻陆地的 2 条重复边
+#
+# 每个陆地格先记 4 条边，相邻两块陆地各减去 2 条共享边。
 
     .text
     .globl  islandPerimeter
     .type   islandPerimeter, @function
 islandPerimeter:
-    xorl    %eax, %eax              # 周长
-    xorl    %ecx, %ecx              # 行
-.Lip_outer:
-    cmpl    %esi, %ecx
+    pushq   %rbx
+    pushq   %rbp
+    pushq   %r12
+    pushq   %r13
+    pushq   %r14
+    pushq   %r15
+    movq    %rdi, %r12
+    movl    %esi, %r13d
+    movl    (%rdx), %r14d
+    xorl    %r15d, %r15d
+    xorl    %ebx, %ebx
+.Lip_row:
+    cmpl    %r13d, %ebx
     jge     .Lip_done
-    movq    (%rdi,%rcx,8), %r8      # 当前行
-    movl    (%rdx,%rcx,4), %r9d     # 列数
-    xorl    %r10d, %r10d            # 列
-.Lip_inner:
-    cmpl    %r9d, %r10d
-    jge     .Lip_next_row
-    cmpl    $0, (%r8,%r10,4)
-    je      .Lip_next_cell
-    addl    $4, %eax
-    testl   %ecx, %ecx
-    jz      .Lip_check_left
-    movq    -8(%rdi,%rcx,8), %r11   # 上一行
-    cmpl    $0, (%r11,%r10,4)
-    je      .Lip_check_left
-    subl    $2, %eax
-.Lip_check_left:
-    testl   %r10d, %r10d
-    jz      .Lip_next_cell
-    cmpl    $0, -4(%r8,%r10,4)
-    je      .Lip_next_cell
-    subl    $2, %eax
-.Lip_next_cell:
-    incl    %r10d
-    jmp     .Lip_inner
-.Lip_next_row:
-    incl    %ecx
-    jmp     .Lip_outer
+    xorl    %ebp, %ebp
+.Lip_col:
+    cmpl    %r14d, %ebp
+    jge     .Lip_cold
+    movq    (%r12,%rbx,8), %rax
+    cmpl    $0, (%rax,%rbp,4)
+    je      .Lip_next
+    addl    $4, %r15d
+    testl   %ebx, %ebx
+    jz      .Lip_nu
+    movq    -8(%r12,%rbx,8), %rax
+    cmpl    $0, (%rax,%rbp,4)
+    je      .Lip_nu
+    subl    $2, %r15d
+.Lip_nu:
+    leal    1(%rbx), %eax
+    cmpl    %r13d, %eax
+    jge     .Lip_nd
+    movq    8(%r12,%rbx,8), %rax
+    cmpl    $0, (%rax,%rbp,4)
+    je      .Lip_nd
+    subl    $2, %r15d
+.Lip_nd:
+    testl   %ebp, %ebp
+    jz      .Lip_nl
+    movq    (%r12,%rbx,8), %rax
+    cmpl    $0, -4(%rax,%rbp,4)
+    je      .Lip_nl
+    subl    $2, %r15d
+.Lip_nl:
+    leal    1(%rbp), %eax
+    cmpl    %r14d, %eax
+    jge     .Lip_next
+    movq    (%r12,%rbx,8), %rax
+    cmpl    $0, 4(%rax,%rbp,4)
+    je      .Lip_next
+    subl    $2, %r15d
+.Lip_next:
+    incl    %ebp
+    jmp     .Lip_col
+.Lip_cold:
+    incl    %ebx
+    jmp     .Lip_row
 .Lip_done:
+    movl    %r15d, %eax
+    popq    %r15
+    popq    %r14
+    popq    %r13
+    popq    %r12
+    popq    %rbp
+    popq    %rbx
     ret
     .size   islandPerimeter, .-islandPerimeter
 

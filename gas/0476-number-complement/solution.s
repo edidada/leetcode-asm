@@ -1,20 +1,25 @@
 # LeetCode 476. Number Complement
 # int findComplement(int num)
 # GAS (AT&T syntax) / System V AMD64 ABI
-# edi = num, 返回值 eax
-# 构造与 num 位数相同的全 1 掩码后异或
+#
+# 按位宽构造全 1 掩码，取反后与掩码相与。
 
     .text
     .globl  findComplement
     .type   findComplement, @function
 findComplement:
+    movl    %edi, %ecx
+    xorl    %edx, %edx
+.Lnc_loop:
+    testl   %ecx, %ecx
+    jz      .Lnc_done
+    leal    1(%rdx,%rdx), %edx
+    shrl    $1, %ecx
+    jmp     .Lnc_loop
+.Lnc_done:
     movl    %edi, %eax
-    bsrl    %eax, %ecx              # 最高有效位下标（num >= 1）
-    movl    $1, %edx
-    shll    %cl, %edx
-    addl    %edx, %edx
-    decl    %edx                    # mask = 2^(k+1) - 1
-    xorl    %edx, %eax
+    notl    %eax
+    andl    %edx, %eax
     ret
     .size   findComplement, .-findComplement
 

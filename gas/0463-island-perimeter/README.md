@@ -1,17 +1,18 @@
-# 463. Island Perimeter（GAS 版）
+# 463. Island Perimeter
 
 [LeetCode](https://leetcode.com/problems/island-perimeter/)
 
 ## 思路
 
-每个陆地格子先算 4 条边，再减去与上方、左方相邻陆地的重复边。
-
-## GAS 要点
-
-- 相邻行用 -8(%rdi,%rcx,8) 取，相邻列用 -4(%r8,%r10,4) 取。
-- 入口遵循 System V AMD64 ABI，.globl / .type / .size 导出符号，末尾用 .section .note.GNU-stack,"",@progbits 标记栈不可执行。
+每块陆地贡献 4 条边，与上下左右相邻的陆地各共享一条边（各减 2），遍历时只和已访问方向比较即可不重复。
 
 ## 复杂度
 
-- 时间：O(m*n)
-- 空间：O(1)
+- 时间 O(mn)，空间 O(1)
+
+## 文件
+
+- `solution.asm` / `solution.s`：NASM / GAS 实现
+- `test.c`：C 测试驱动（固定用例）
+
+> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。

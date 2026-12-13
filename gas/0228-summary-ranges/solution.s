@@ -49,9 +49,9 @@ summaryRanges:
     call    .Lsr_wnum
     cmpl    %ebp, %r10d
     je      .Lsr_single
-    movb    $62, (%r15)
-    incq    %r15
     movb    $45, (%r15)
+    incq    %r15
+    movb    $62, (%r15)
     incq    %r15
     movl    (%r12,%r10,4), %eax
     call    .Lsr_wnum

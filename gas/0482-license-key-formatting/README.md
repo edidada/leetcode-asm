@@ -1,17 +1,18 @@
-# 482. License Key Formatting（GAS 版）
+# 482. License Key Formatting
 
 [LeetCode](https://leetcode.com/problems/license-key-formatting/)
 
 ## 思路
 
-先统计字母数字个数得到首组长度，再逐字符大写写入并按组插入连字符。
-
-## GAS 要点
-
-- 首组长度用 divl 求 cnt % k，整除时取 k。
-- 入口遵循 System V AMD64 ABI，.globl / .type / .size 导出符号，末尾用 .section .note.GNU-stack,"",@progbits 标记栈不可执行。
+先统计去掉 '-' 后剩余字符数 `cnt`，首组长度取 `cnt % k`（为 0 则取 k），然后顺序输出大写字符并在组间插入 '-'。
 
 ## 复杂度
 
-- 时间：O(n)
-- 空间：O(n)
+- 时间 O(n)，空间 O(n) 输出
+
+## 文件
+
+- `solution.asm` / `solution.s`：NASM / GAS 实现
+- `test.c`：C 测试驱动（固定用例）
+
+> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
