@@ -61,10 +61,10 @@ nextGreaterElement3:
 	jmp	.L556findj
 .L556swap:
 	movslq	%ebp, %r8
-	movb	(%r13,%r8), %al
+	movb	(%r13,%r8), %r9b
 	movb	%dl, (%r13,%r8)
 	movslq	%ecx, %rax
-	movb	%al, (%r13,%rax)
+	movb	%r9b, (%r13,%rax)
 	leal	1(%rbp), %ebx
 	leal	-1(%r14), %ecx
 .L556rev2:
