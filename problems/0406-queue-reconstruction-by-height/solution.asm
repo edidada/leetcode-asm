@@ -101,11 +101,11 @@ reconstructQueue:
 .ins_done:
     mov     edi, r13d
     shl     edi, 3
-    call    malloc
+    call    malloc wrt ..plt
     mov     rbx, rax
     mov     edi, r13d
     shl     edi, 2
-    call    malloc
+    call    malloc wrt ..plt
     mov     [r15], rax
     mov     [r14], r13d
     xor     ebp, ebp
@@ -113,7 +113,7 @@ reconstructQueue:
     cmp     ebp, r13d
     jge     .out_done
     mov     edi, 8
-    call    malloc
+    call    malloc wrt ..plt
     movsxd  rcx, ebp
     mov     [rbx + rcx*8], rax
     mov     edx, [r8 + rcx*4]
