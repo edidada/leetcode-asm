@@ -46,7 +46,6 @@ lengthLongestPath:
     test    ecx, ecx
     jz      .noprefix
     mov     edx, [r13 + rcx*4 - 4]
-    inc     edx
 .noprefix:
     mov     [r13 + rcx*4], edx
     mov     esi, r15d

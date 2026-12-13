@@ -15,7 +15,7 @@ firstBadVersion:
     mov     edx, edi
 .loop:
     cmp     ecx, edx
-    jg      .done
+    jge     .done
     mov     r8d, edx
     sub     r8d, ecx
     shr     r8d, 1
