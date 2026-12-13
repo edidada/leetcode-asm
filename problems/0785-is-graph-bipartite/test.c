@@ -1,8 +1,6 @@
 #include "leetcode.h"
 #include "test_util.h"
 
-int isBipartite(int **graph, int graphSize, int *graphColSize);
-
 int main(void)
 {
     int e0[] = {1, 3}, e1[] = {0, 2}, e2[] = {1, 3}, e3[] = {0, 2};

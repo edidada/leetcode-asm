@@ -29,7 +29,7 @@ int main(void)
 
     struct TreeNode d2 = {2, NULL, NULL};
     struct TreeNode d1 = {1, NULL, &d2};
-    CHECK(isCompleteTree(&d1) != 0);
+    CHECK(isCompleteTree(&d1) == 0);
 
     struct TreeNode e1 = {1, NULL, NULL};
     CHECK(isCompleteTree(&e1) != 0);
