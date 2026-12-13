@@ -503,5 +503,37 @@ int findPoisonedDuration(int *timeSeries, int timeSeriesSize, int duration);
 char **findWords(char **words, int wordsSize, int *returnSize);
 char **findRelativeRanks(int *score, int scoreSize, int *returnSize);
 
+/* 第十一批：0701 - 0998 */
+struct TreeNode *insertIntoBST(struct TreeNode *root, int val);
+int minimumDeleteSum(char *s1, char *s2);
+int numSubarrayProductLessThanK(int *nums, int numsSize, int k);
+int maxProfit714(int *prices, int pricesSize, int fee);
+int findLength(int *nums1, int nums1Size, int *nums2, int nums2Size);
+struct ListNode **splitListToParts(struct ListNode *head, int k, int *returnSize);
+int **floodFill(int **image, int imageSize, int *imageColSize, int sr, int sc, int color,
+                int *returnSize, int **returnColumnSizes);
+int *asteroidCollision(int *asteroids, int asteroidsSize, int *returnSize);
+int monotoneIncreasingDigits(int n);
+int deleteAndEarn(int *nums, int numsSize);
+int orderOfLargestPlusSign(int n, int **mines, int minesSize, int *minesColSize);
+int minSwapsCouples(int *row, int rowSize);
+int minDiffInBST(struct TreeNode *root);
+bool isBipartite(int **graph, int graphSize, int *graphColSize);
+int preimageSizeFZF(int k);
+char *similarRGB(char *color);
+int minSwap(int *nums1, int nums1Size, int *nums2, int nums2Size);
+int *eventualSafeNodes(int **graph, int graphSize, int *graphColSize, int *returnSize);
+struct TreeNode *pruneTree(struct TreeNode *root);
+int numComponents(struct ListNode *head, int *nums, int numsSize);
+int maxProfitAssignment(int *difficulty, int difficultySize, int *profit, int profitSize,
+                        int *worker, int workerSize);
+int uniqueLetterString(char *s);
+int leafSimilar(struct TreeNode *root1, struct TreeNode *root2);
+struct TreeNode *increasingBST(struct TreeNode *root);
+int flipEquiv(struct TreeNode *root1, struct TreeNode *root2);
+int isCompleteTree(struct TreeNode *root);
+int distributeCoins(struct TreeNode *root);
+int isCousins(struct TreeNode *root, int x, int y);
+struct TreeNode *insertIntoMaxTree(struct TreeNode *root, int val);
 #endif
 
