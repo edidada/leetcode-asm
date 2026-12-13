@@ -27,7 +27,7 @@ findOrder:
     movl    %edi, %r12d
     movq    %rsi, %rbp
     movl    %edx, m210(%rip)
-    movq    %rcx, %r15
+    movq    %r8, %r15
     movl    $0, (%r15)
     leaq    head210(%rip), %r13
     leaq    indeg210(%rip), %r14

@@ -16,6 +16,18 @@ findMaximumXOR:
 	movl	%esi, %r13d
 	leaq	ch0421(%rip), %r14
 	leaq	ch1421(%rip), %r15
+	movl	%r13d, %eax
+	imull	$31, %eax, %eax
+	addl	$2, %eax
+	xorl	%ecx, %ecx
+.L421z:
+	cmpl	%eax, %ecx
+	jge	.L421zd
+	movl	$0, (%r14,%rcx,4)
+	movl	$0, (%r15,%rcx,4)
+	incl	%ecx
+	jmp	.L421z
+.L421zd:
 	movl	$1, cnt421(%rip)
 
 	xorl	%r9d, %r9d

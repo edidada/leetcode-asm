@@ -29,7 +29,7 @@ findMinHeightTrees:
     movl    %edi, %r12d
     movq    %rsi, %rbp
     movl    %edx, %r11d
-    movq    %rcx, %r15
+    movq    %r8, %r15
 
     leaq    head310(%rip), %r13
     leaq    deg310(%rip), %r14

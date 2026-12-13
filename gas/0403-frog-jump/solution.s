@@ -57,32 +57,22 @@ canCross:
 	movl	%ebp, %eax
 	imull	%r13d, %eax
 	addl	%r8d, %eax
-	movslq	%eax, %rax
-	cmpb	$0, (%r14,%rax)
-	je	.L403inx
+	movslq	%eax, %r9
+	cmpb	$0, (%r14,%r9)
+	jne	.L403hit
+	cmpb	$0, -1(%r14,%r9)
+	jne	.L403hit
+	cmpl	%r13d, %r8d
+	jge	.L403inx
+	cmpb	$0, 1(%r14,%r9)
+	jne	.L403hit
+	jmp	.L403inx
+.L403hit:
 	movl	%ebx, %eax
 	imull	%r13d, %eax
-	movl	%eax, %r9d
-	movl	%r8d, %r10d
-	decl	%r10d
-	js	.L403k1
-	movl	%r9d, %eax
-	addl	%r10d, %eax
-	movslq	%eax, %rax
-	movb	$1, (%r14,%rax)
-.L403k1:
-	movl	%r9d, %eax
 	addl	%r8d, %eax
-	movslq	%eax, %rax
-	movb	$1, (%r14,%rax)
-	movl	%r8d, %r10d
-	incl	%r10d
-	cmpl	%r13d, %r10d
-	jg	.L403inx
-	movl	%r9d, %eax
-	addl	%r10d, %eax
-	movslq	%eax, %rax
-	movb	$1, (%r14,%rax)
+	movslq	%eax, %r9
+	movb	$1, (%r14,%r9)
 .L403inx:
 	incl	%ebp
 	jmp	.L403in
