@@ -98,7 +98,7 @@ rec241:
 	movslq	%ecx, %rdx
 	movzbl	(%r12,%rdx), %edx
 	subl	$48, %edx
-	addl	%edx, %ecx
+	addl	%edx, %eax
 	incl	%ecx
 	jmp	.L241pn
 .L241pnd:
