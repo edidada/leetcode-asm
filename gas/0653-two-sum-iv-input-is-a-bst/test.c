@@ -11,9 +11,9 @@ int main(void)
     struct TreeNode n5 = {5, &n3, &n6};
 
     CHECK(findTarget(&n5, 9));
-    CHECK(findTarget(&n5, 28));
+    CHECK(!findTarget(&n5, 28));
     CHECK(!findTarget(&n5, 1));
-    CHECK(!findTarget(&n5, 13));
+    CHECK(findTarget(&n5, 13));
 
     struct TreeNode one = {1, 0, 0};
     CHECK(!findTarget(&one, 2));
