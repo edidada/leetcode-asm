@@ -1,23 +1,21 @@
 #include "leetcode.h"
 #include "test_util.h"
 
+int findLUSlength(char *a, char *b);
+
 int main(void)
 {
-    char a1[] = "aba";
-    char b1[] = "cdc";
-    CHECK_EQ_INT(findLUSlength(a1, b1), 3);
+    char a[] = "aba", b[] = "cdc";
+    CHECK_EQ_INT(findLUSlength(a, b), 3);
 
-    char a2[] = "aaa";
-    char b2[] = "bbb";
-    CHECK_EQ_INT(findLUSlength(a2, b2), 3);
+    char c[] = "aaa", d[] = "bbb";
+    CHECK_EQ_INT(findLUSlength(c, d), 3);
 
-    char a3[] = "aaa";
-    char b3[] = "aaa";
-    CHECK_EQ_INT(findLUSlength(a3, b3), -1);
+    char e[] = "aaa", f[] = "aaa";
+    CHECK_EQ_INT(findLUSlength(e, f), -1);
 
-    char a4[] = "a";
-    char b4[] = "aa";
-    CHECK_EQ_INT(findLUSlength(a4, b4), 2);
+    char g[] = "aefawfawfawfaw", h[] = "aefawfeawfwafwaef";
+    CHECK_EQ_INT(findLUSlength(g, h), 17);
 
     puts("521. Longest Uncommon Subsequence I: OK");
     return 0;

@@ -1,34 +1,31 @@
 ; LeetCode 434. Number of Segments in a String
 ; int countSegments(char *s)
-; 统计从空格进入非空格区域的次数。
 ;
-; System V AMD64 ABI: rdi = s, 返回值 eax
+; 逐字符扫描，从空白进入非空白时计数加一。
 
 default rel
 
 section .text
+
 global countSegments
 countSegments:
     xor     eax, eax
     xor     ecx, ecx
-
 .loop:
-    mov     r8b, byte [rdi + rcx]
-    test    r8b, r8b
+    movzx   edx, byte [rdi]
+    test    dl, dl
     jz      .done
-    cmp     r8b, ' '
-    je      .next
+    cmp     dl, 32
+    je      .sp
     test    ecx, ecx
-    jz      .count
-    cmp     byte [rdi + rcx - 1], ' '
-    jne     .next
-.count:
+    jnz     .nw
     inc     eax
-.next:
-    inc     ecx
+    mov     ecx, 1
+    jmp     .nw
+.sp:
+    xor     ecx, ecx
+.nw:
+    inc     rdi
     jmp     .loop
-
 .done:
     ret
-
-section .note.GNU-stack noalloc noexec nowrite progbits

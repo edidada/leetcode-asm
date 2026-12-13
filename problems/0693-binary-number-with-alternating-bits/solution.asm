@@ -1,23 +1,25 @@
 ; LeetCode 693. Binary Number with Alternating Bits
 ; bool hasAlternatingBits(int n)
-; x = n ^ (n >> 1)，若 x 的二进制位全为 1，则 n 的位是交替的。
 ;
-; System V AMD64 ABI: edi = n, 返回值 al
+; n 与 n>>1 异或后应全为 1，等价于 x & (x+1) == 0。
 
 default rel
 
 section .text
+
 global hasAlternatingBits
 hasAlternatingBits:
     mov     eax, edi
-    mov     edx, edi
-    shr     edx, 1
-    xor     eax, edx
+    mov     ecx, edi
+    shr     ecx, 1
+    xor     eax, ecx
     mov     edx, eax
-    add     edx, 1
+    inc     edx
     and     eax, edx
-    sete    al
-    movzx   eax, al
+    test    eax, eax
+    jz      .yes
+    xor     eax, eax
     ret
-
-section .note.GNU-stack noalloc noexec nowrite progbits
+.yes:
+    mov     eax, 1
+    ret

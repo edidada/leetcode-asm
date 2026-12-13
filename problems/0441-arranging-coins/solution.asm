@@ -1,38 +1,37 @@
 ; LeetCode 441. Arranging Coins
 ; int arrangeCoins(int n)
-; 二分查找最大的 k，使得 k * (k + 1) / 2 <= n。
 ;
-; System V AMD64 ABI: edi = n, 返回值 eax
+; 二分查找最大的 k 使 k*(k+1)/2 <= n，乘积用 64 位避免溢出。
 
 default rel
 
 section .text
+
 global arrangeCoins
 arrangeCoins:
-    xor     r8d, r8d                ; lo = 0
-    mov     r9d, edi                ; hi = n
-    mov     edx, edi                ; n (zero-extended)
-    xor     eax, eax
-
+    movsxd  rax, edi
+    test    rax, rax
+    jle     .zero
+    mov     rcx, 1
+    mov     rdx, rax
 .loop:
-    cmp     r8, r9
+    cmp     rcx, rdx
     jg      .done
-    lea     r10, [r8 + r9]
-    shr     r10, 1                  ; mid
-    lea     r11, [r10 + 1]
-    imul    r11, r10
-    shr     r11, 1                  ; mid * (mid + 1) / 2
-    cmp     r11, rdx
-    jg      .too_big
-    mov     rax, r10
-    lea     r8, [r10 + 1]
+    lea     r8, [rcx + rdx]
+    shr     r8, 1
+    lea     r9, [r8 + 1]
+    imul    r9, r8
+    shr     r9, 1
+    cmp     r9, rax
+    jle     .lo
+    lea     rdx, [r8 - 1]
     jmp     .loop
-
-.too_big:
-    lea     r9, [r10 - 1]
+.lo:
+    lea     rcx, [r8 + 1]
     jmp     .loop
-
 .done:
+    mov     eax, edx
     ret
-
-section .note.GNU-stack noalloc noexec nowrite progbits
+.zero:
+    xor     eax, eax
+    ret

@@ -1,52 +1,54 @@
 ; LeetCode 459. Repeated Substring Pattern
 ; bool repeatedSubstringPattern(char *s)
-; 枚举长度 l 并检查 n 能被 l 整除且对所有 i 满足 s[i] == s[i-l]。
 ;
-; System V AMD64 ABI
+; 枚举能整除长度的子串长度 d，检查 s[i] == s[i-d]。
 
 default rel
 
 section .text
+
 global repeatedSubstringPattern
 repeatedSubstringPattern:
-    xor     eax, eax
-.slen:
-    cmp     byte [rdi + rax], 0
-    je      .got
-    inc     eax
-    jmp     .slen
-.got:
-    mov     r8d, eax
-    mov     ecx, 1
-.outer:
-    mov     edx, ecx
-    shl     edx, 1
-    cmp     edx, r8d
+    xor     ecx, ecx
+.len:
+    cmp     byte [rdi + rcx], 0
+    je      .lend
+    inc     ecx
+    jmp     .len
+.lend:
+    mov     r8d, ecx
+    cmp     r8d, 2
+    jl      .no
+    mov     r9d, 1
+.dloop:
+    lea     eax, [r9 + r9]
+    cmp     eax, r8d
     jg      .no
     mov     eax, r8d
     xor     edx, edx
-    div     ecx
+    div     r9d
     test    edx, edx
-    jnz     .next_l
-    mov     r9d, ecx
-.chk:
-    cmp     r9d, r8d
+    jnz     .dnext
+    xor     ecx, ecx
+.cl:
+    cmp     ecx, r8d
     jge     .yes
-    mov     r10d, r9d
-    sub     r10d, ecx
-    mov     al, byte [rdi + r9]
-    cmp     al, byte [rdi + r10]
-    jne     .next_l
-    inc     r9d
-    jmp     .chk
-.next_l:
+    mov     r10d, ecx
+    sub     r10d, r9d
+    js      .cn
+    movzx   eax, byte [rdi + rcx]
+    movzx   edx, byte [rdi + r10]
+    cmp     eax, edx
+    jne     .dnext
+.cn:
     inc     ecx
-    jmp     .outer
+    jmp     .cl
+.dnext:
+    inc     r9d
+    jmp     .dloop
 .yes:
     mov     eax, 1
     ret
 .no:
     xor     eax, eax
     ret
-
-section .note.GNU-stack noalloc noexec nowrite progbits

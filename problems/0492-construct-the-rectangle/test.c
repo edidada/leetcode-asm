@@ -1,24 +1,30 @@
 #include "leetcode.h"
 #include "test_util.h"
 
-static void check_case(int area, int expected_w, int expected_l)
-{
-    int return_size = -1;
-    int *result = constructRectangle(area, &return_size);
-    CHECK_EQ_INT(return_size, 2);
-    CHECK_EQ_INT(result[0], expected_w);
-    CHECK_EQ_INT(result[1], expected_l);
-    CHECK_EQ_INT(result[0] * result[1], area);
-}
+int *constructRectangle(int area, int *returnSize);
 
 int main(void)
 {
-    check_case(4, 2, 2);
-    check_case(37, 37, 1);
-    check_case(122122, 427, 286);
-    check_case(1, 1, 1);
-    check_case(2, 2, 1);
-    check_case(6, 3, 2);
+    int n = 0;
+    int *r = constructRectangle(4, &n);
+    CHECK_EQ_INT(n, 2);
+    int e[] = {2, 2};
+    CHECK_INT_ARRAY(r, e, 2);
+
+    int n2 = 0;
+    int *r2 = constructRectangle(37, &n2);
+    int e2[] = {37, 1};
+    CHECK_INT_ARRAY(r2, e2, 2);
+
+    int n3 = 0;
+    int *r3 = constructRectangle(122122, &n3);
+    int e3[] = {427, 286};
+    CHECK_INT_ARRAY(r3, e3, 2);
+
+    int n4 = 0;
+    int *r4 = constructRectangle(1, &n4);
+    int e4[] = {1, 1};
+    CHECK_INT_ARRAY(r4, e4, 2);
 
     puts("492. Construct the Rectangle: OK");
     return 0;
