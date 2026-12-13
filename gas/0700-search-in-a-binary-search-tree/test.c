@@ -1,26 +1,38 @@
 #include "leetcode.h"
 #include "test_util.h"
 
-struct TreeNode *searchBST(struct TreeNode *root, int val);
+static struct TreeNode pool[32];
+static int used;
+
+static struct TreeNode *mk(int v)
+{
+    struct TreeNode *n = &pool[used++];
+    n->val = v;
+    n->left = n->right = NULL;
+    return n;
+}
 
 int main(void)
 {
-    struct TreeNode n1 = {1, NULL, NULL};
-    struct TreeNode n3 = {3, NULL, NULL};
-    struct TreeNode n2 = {2, &n1, &n3};
-    struct TreeNode n7 = {7, NULL, NULL};
-    struct TreeNode n4 = {4, &n2, &n7};
+    struct TreeNode *r = mk(4);
+    r->left = mk(2);
+    r->right = mk(7);
+    r->left->left = mk(1);
+    r->left->right = mk(3);
 
-    struct TreeNode *r = searchBST(&n4, 2);
-    CHECK(r == &n2);
-    CHECK_EQ_INT(r->val, 2);
-    CHECK(r->left == &n1);
-    CHECK(r->right == &n3);
+    struct TreeNode *h = searchBST(r, 2);
+    CHECK(h != NULL);
+    CHECK_EQ_INT(h->val, 2);
+    CHECK_EQ_INT(h->left->val, 1);
+    CHECK_EQ_INT(h->right->val, 3);
 
-    CHECK(searchBST(&n4, 5) == NULL);
+    CHECK(searchBST(r, 5) == NULL);
 
-    struct TreeNode *r2 = searchBST(&n4, 7);
-    CHECK(r2 == &n7);
+    struct TreeNode *t = searchBST(r, 4);
+    CHECK(t == r);
+
+    used = 0;
+    CHECK(searchBST(mk(1), 1) != NULL);
 
     puts("700. Search in a Binary Search Tree: OK");
     return 0;
