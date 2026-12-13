@@ -26,6 +26,14 @@ minDistance583:
 .L583len2d:
 	leaq	prev583(%rip), %r8
 	leaq	cur583(%rip), %r9
+	xorl	%ecx, %ecx
+.L583zero:
+	cmpl	%r15d, %ecx
+	jg	.L583zerod
+	movl	$0, (%r8,%rcx,4)
+	incl	%ecx
+	jmp	.L583zero
+.L583zerod:
 	xorl	%ebx, %ebx
 .L583row:
 	cmpl	%r14d, %ebx
