@@ -54,29 +54,29 @@ rec241:
 	movq	24(%rsp), %r10
 	movslq	%r8d, %rax
 	movl	(%r10,%rax,4), %eax
-	movl	%eax, %ecx
 	xorl	%r9d, %r9d
 .L241lb:
 	cmpl	16(%rsp), %r9d
 	jge	.L241lbn
 	movq	32(%rsp), %r11
 	movslq	%r9d, %rdx
-	movl	(%r11,%rdx,4), %edx
+	movl	(%r11,%rdx,4), %edi
+	movl	%eax, %edx
 	movq	40(%rsp), %rsi
 	cmpb	$43, %sil
 	je	.L241add
 	cmpb	$45, %sil
 	je	.L241sub
-	imull	%edx, %ecx
+	imull	%edi, %edx
 	jmp	.L241st
 .L241add:
-	addl	%edx, %ecx
+	addl	%edi, %edx
 	jmp	.L241st
 .L241sub:
-	subl	%edx, %ecx
+	subl	%edi, %edx
 .L241st:
-	movslq	%ebp, %rdi
-	movl	%ecx, (%rbx,%rdi,4)
+	movslq	%ebp, %rsi
+	movl	%edx, (%rbx,%rsi,4)
 	incl	%ebp
 	incl	%r9d
 	jmp	.L241lb
