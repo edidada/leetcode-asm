@@ -11,7 +11,7 @@ largestValues:
 	pushq	%r13
 	pushq	%r14
 	pushq	%r15
-	subq	$16, %rsp
+	subq	$24, %rsp
 
 	movq	%rdi, (%rsp)
 	movq	%rsi, %r15
@@ -68,7 +68,7 @@ largestValues:
 .L515done:
 	movl	%ebp, (%r15)
 	movq	%rbx, %rax
-	addq	$16, %rsp
+	addq	$24, %rsp
 	popq	%r15
 	popq	%r14
 	popq	%r13

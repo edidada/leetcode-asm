@@ -22,7 +22,7 @@ int main(void)
     {
         int h[] = {282475249, 6225303, 197035490};
         int r[] = {141010297};
-        CHECK_EQ_INT(findRadius(h, 3, r, 1), 141010297);
+        CHECK_EQ_INT(findRadius(h, 3, r, 1), 141464952);
     }
 
     puts("475. Heaters: OK");
