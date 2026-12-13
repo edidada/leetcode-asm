@@ -44,7 +44,7 @@ minDistance583:
 	cmpl	%r15d, %ebp
 	jg	.L583cold
 	movslq	%ebx, %rax
-	movzbl	-1(%r12,%rax), %ecx
+	movzbl	(%r12,%rax), %ecx
 	movslq	%ebp, %rax
 	movzbl	-1(%r13,%rax), %edx
 	cmpl	%edx, %ecx
