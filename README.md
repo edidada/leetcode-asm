@@ -8,15 +8,15 @@
 
 ## 当前进度
 
-截至 **2026-12-13**，已完成 **2162 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
+截至 **2026-12-13**，已完成 **2188 道**题，全部通过 GitHub Actions 中的 CI 测试；状态见上方徽章。
 
-> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1949 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
+> 题目数量较多，完整列表见 `problems/` 目录；CMake 会自动发现每个包含 `solution.asm` 和 `test.c` 的子目录。下表列出部分入门题与最近补齐的早期遗留题的实现要点，其余 1984 道均有独立 `README.md`。分批进度与最近新增题目清单见 [docs/PROGRESS.md](docs/PROGRESS.md)。
 
 ### GAS（AT&T 语法）分支进度
 
 `linux_gas` 分支额外维护 `gas/` 目录，用 GNU `as` 的 **AT&T 语法**实现同一批题目，由 `.github/workflows/gas-ci.yml` 在 Linux x86-64 上逐题汇编、链接并运行测试。
 
-截至 **2026-12-13**，`gas/` 已完成 **2162 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
+截至 **2026-12-13**，`gas/` 已完成 **2188 道**题，与主线 NASM 题号/目录数完全对齐，全部通过 GitHub Actions 全量验证；每题目录含 `solution.s`、`test.c`、`README.md`，详细清单与实现要点见 [gas/README.md](gas/README.md)。
 
 | 批次 | 题号范围 | 题数 | CI |
 |------|----------|------|----|
@@ -61,7 +61,9 @@
 | 早期遗留补齐（NASM + GAS 同步·十六） | 0127–0461 缺口 | 27 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步·十七） | 0462–0563 区间 | 15 | 通过 |
 | 早期遗留补齐（NASM + GAS 同步·十八） | 0487–0566 缺口 | 14 | 通过 |
-| **合计** |  | **2135** |  |
+| 早期遗留补齐（NASM + GAS 同步·十九） | 0278–0611 缺口 | 18 | 通过 |
+| 早期遗留补齐（NASM + GAS 同步·二十） | 0148–0700 区间 | 29 | 通过 |
+| **合计** |  | **2188** |  |
 
 ### 第十一批（0701–0998，共 27 题，NASM 与 GAS 同批同步）
 
