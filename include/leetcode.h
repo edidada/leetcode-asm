@@ -601,5 +601,23 @@ int **updateMatrix(int **mat, int matSize, int *matColSize, int *returnSize,
 int findCircleNum(int **isConnected, int n, int *isConnectedColSize);
 int **reshapeMatrix(int **nums, int numsSize, int *numsColSize, int r, int c,
                     int *returnSize, int **returnColumnSizes);
+/* 第十六批：0278 - 0611 */
+int firstBadVersion(int n);
+int guessNumber(int n);
+int getMoneyAmount(int n);
+int lengthLongestPath(char *input);
+char **readBinaryWatch(int turnedOn, int *returnSize);
+int numberOfArithmeticSlices(int *nums, int numsSize);
+char *originalDigits(char *s);
+int eraseOverlapIntervals(int **intervals, int intervalsSize, int *intervalsColSize);
+char *frequencySort(char *s);
+bool find132pattern(int *nums, int numsSize);
+int magicalString(int n);
+bool checkSubarraySum(int *nums, int numsSize, int k);
+int findMaxLength(int *nums, int numsSize);
+char *complexNumberMultiply(char *num1, char *num2);
+char *optimalDivision(int *nums, int numsSize);
+int arrayNesting(int *nums, int numsSize);
+bool checkInclusion(char *s1, char *s2);
+int triangleNumber(int *nums, int numsSize);
 #endif
-
