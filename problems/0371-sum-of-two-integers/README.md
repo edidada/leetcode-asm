@@ -1,19 +1,8 @@
 # 371. Sum of Two Integers
 
-[LeetCode](https://leetcode.com/problems/sum-of-two-integers/)
+- 思路：`a ^ b` 为无进位和，`(a & b) << 1` 为进位，循环到进位为 0。
+- 复杂度：O(1)（最多 32 轮）。
 
-## 思路
+## 测试
 
-在汇编层面直接用 add 完成 32 位（模 2^32）加法。
-
-## 复杂度
-
-- 时间：O(1)
-- 空间：O(1)
-
-## 文件
-
-- `solution.asm`：NASM x86-64（System V ABI）实现
-- `test.c`：C 测试驱动
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+`1+2=3`、`2+3=5`、`-1+1=0`、`-5+-7=-12`、`1000+-1=999`。

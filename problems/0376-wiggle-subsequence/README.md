@@ -1,19 +1,8 @@
 # 376. Wiggle Subsequence
 
-[LeetCode](https://leetcode.com/problems/wiggle-subsequence/)
+- 思路：双状态贪心，`up` 表示以「上升」结尾的最长摆动序列长度，`down` 表示以「下降」结尾；遇到上升更新 `up = down + 1`，下降更新 `down = up + 1`。
+- 复杂度：时间 O(n)，空间 O(1)。
 
-## 思路
+## 测试
 
-贪心：维护以「上摆结尾」的最长长度 `up` 和以「下摆结尾」的 `down`，遇到上升就 `up=down+1`，遇到下降就 `down=up+1`，相等则跳过。
-
-## 复杂度
-
-- 时间：O(n)
-- 空间：O(1)
-
-## 文件
-
-- `solution.asm`：NASM x86-64（System V ABI）实现
-- `test.c`：C 测试驱动
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+`[1,7,4,9,2,5] → 6`、`[1,17,5,10,13,15,10,5,16,8] → 7`、单调递增 → 2、`[3,3,3,2,5] → 3`。

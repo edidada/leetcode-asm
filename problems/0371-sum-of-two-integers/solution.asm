@@ -1,16 +1,14 @@
-; LeetCode 371. Sum of Two Integers
-; int getSum(int a, int b)
-; 32 位模 2^32 加法。
-;
-; System V AMD64 ABI: edi = a, esi = b
-
+; 371. Sum of Two Integers -- 位运算加，不使用 +/-
 default rel
-
 section .text
 global getSum
 getSum:
+.loop:
     mov     eax, edi
-    add     eax, esi
+    and     eax, esi
+    shl     eax, 1
+    xor     edi, esi
+    mov     esi, eax
+    jnz     .loop
+    mov     eax, edi
     ret
-
-section .note.GNU-stack noalloc noexec nowrite progbits
