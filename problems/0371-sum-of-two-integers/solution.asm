@@ -9,6 +9,7 @@ getSum:
     shl     eax, 1
     xor     edi, esi
     mov     esi, eax
+    test    esi, esi
     jnz     .loop
     mov     eax, edi
     ret

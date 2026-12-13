@@ -67,15 +67,14 @@ shortestPalindrome:
     jmp     .pre
 .pred:
     mov     r10d, eax
-    mov     ecx, ebx
+    xor     ecx, ecx
 .suf:
     cmp     ecx, r13d
     jge     .sufd
-    mov     edx, ecx
-    sub     edx, ebx
-    add     edx, r10d
     movsxd  rax, ecx
     mov     r8b, [r12 + rax]
+    mov     edx, r10d
+    add     edx, ecx
     movsxd  rdx, edx
     mov     [r14 + rdx], r8b
     inc     ecx

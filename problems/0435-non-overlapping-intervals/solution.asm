@@ -40,7 +40,9 @@ eraseOverlapIntervals:
     dec     r15d
     jmp     .inner
 .place:
-    lea     rcx, [r15 + 1]
+    mov     ecx, r15d
+    inc     ecx
+    movsxd  rcx, ecx
     mov     [r12 + rcx*8], r14
     inc     ebx
     jmp     .outer
