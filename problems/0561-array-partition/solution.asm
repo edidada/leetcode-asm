@@ -19,7 +19,7 @@ arrayPairSum:
     push    rbx
     push    r12
     push    r13
-    sub     rsp, 8
+    sub     rsp, 16
 
     mov     r12, rdi
     mov     r13d, esi
@@ -40,7 +40,7 @@ arrayPairSum:
     add     ecx, 2
     jmp     .sum
 .done:
-    add     rsp, 8
+    add     rsp, 16
     pop     r13
     pop     r12
     pop     rbx

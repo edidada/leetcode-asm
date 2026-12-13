@@ -23,7 +23,7 @@ int main(void)
         struct TreeNode c = {48, NULL, NULL};
         struct TreeNode d = {12, NULL, NULL};
         struct TreeNode e = {49, NULL, NULL};
-        b.right = &c;
+        a.right = &c;
         c.left = &d;
         c.right = &e;
         a.left = &b;

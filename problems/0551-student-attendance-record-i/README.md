@@ -6,4 +6,4 @@
 
 ## 测试
 
-- "PPALLP" → true；"PPALLL" → false；"AA" → false；"LLL" → false；"ALLAPPL" → true。
+- "PPALLP" → true；"PPALLL" → false；"AA" → false；"LLL" → false；"LALLP" → true。

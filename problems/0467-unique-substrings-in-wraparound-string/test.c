@@ -18,7 +18,7 @@ int main(void)
     }
     {
         char s[] = "abcdefghijklmnopqrstuvwxyz";
-        CHECK_EQ_INT(findSubstringInWraproundString(s), 26);
+        CHECK_EQ_INT(findSubstringInWraproundString(s), 351);
     }
 
     puts("467. Unique Substrings in Wraparound String: OK");

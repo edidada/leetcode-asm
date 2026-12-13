@@ -32,6 +32,7 @@ post563:
     add     [rel tilt563], eax
     mov     eax, r12d
     add     eax, r13d
+    add     eax, [rbx]
     pop     r13
     pop     r12
     pop     rbx

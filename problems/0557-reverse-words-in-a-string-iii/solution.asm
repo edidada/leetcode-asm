@@ -41,11 +41,6 @@ reverseWords557:
     inc     r13d
     jmp     .slen
 .slend:
-    mov     rdi, r12
-    xor     esi, esi
-    mov     edx, r13d
-    dec     edx
-    call    rev557
 
     xor     ebp, ebp
 .outer:

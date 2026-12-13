@@ -19,7 +19,7 @@ largestValues:
     push    r13
     push    r14
     push    r15
-    sub     rsp, 16
+    sub     rsp, 24
 
     mov     [rsp], rdi               ; root
     mov     r15, rsi
@@ -76,7 +76,7 @@ largestValues:
 .done:
     mov     [r15], ebp
     mov     rax, rbx
-    add     rsp, 16
+    add     rsp, 24
     pop     r15
     pop     r14
     pop     r13
