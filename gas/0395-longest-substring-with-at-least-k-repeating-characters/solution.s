@@ -52,8 +52,8 @@
 	incl	%ecx
 	jmp	.L395_chk
 .L395_allgood:
-	movl	%r14d, %eax
-	subl	%r13d, %eax
+	movl	%r14d, %ebx
+	subl	%r13d, %ebx
 	jmp	.L395_ret
 .L395_split:
 	movl	%r13d, %eax
