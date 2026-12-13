@@ -535,5 +535,36 @@ int isCompleteTree(struct TreeNode *root);
 int distributeCoins(struct TreeNode *root);
 int isCousins(struct TreeNode *root, int x, int y);
 struct TreeNode *insertIntoMaxTree(struct TreeNode *root, int val);
+/* 第十二批：0127 - 0461 */
+int ladderLength(char *beginWord, char *endWord, char **wordList, int wordListSize);
+int calculateMinimumHP(int **dungeon, int dungeonSize, int *dungeonColSize);
+char **findRepeatedDnaSequences(char *s, int *returnSize);
+int maxProfit188(int k, int *prices, int pricesSize);
+bool canFinish(int numCourses, int **prerequisites, int prerequisitesSize, int *prerequisitesColSize);
+int *findOrder(int numCourses, int **prerequisites, int prerequisitesSize,
+               int *prerequisitesColSize, int *returnSize);
+int countDigitOne(int n);
+int *findMinHeightTrees(int n, int **edges, int edgesSize, int *edgesColSize, int *returnSize);
+char *removeDuplicateLetters(char *s);
+int bulbSwitch(int n);
+void wiggleSort(int *nums, int numsSize);
+struct ListNode *oddEvenList(struct ListNode *head);
+int longestIncreasingPath(int **matrix, int matrixSize, int *matrixColSize);
+int minPatches(int *nums, int numsSize, int n);
+bool isValidSerialization(char *preorder);
+bool canMeasureWater(int x, int y, int target);
+bool validUtf8(int *data, int dataSize);
+char *removeKdigits(char *num, int k);
+bool canCross(int *stones, int stonesSize);
+int **reconstructQueue(int **people, int peopleSize, int *peopleColSize,
+                       int *returnSize, int **returnColumnSizes);
+int splitArray(int *nums, int numsSize, int k);
+bool canPartition(int *nums, int numsSize);
+int countBattleships(char **board, int boardSize, int *boardColSize);
+int findMaximumXOR(int *nums, int numsSize);
+int characterReplacement(char *s, int k);
+int compress(char *chars, int charsSize);
+int numberOfBoomerangs(int **points, int pointsSize, int *pointsColSize);
+int minMoves(int *nums, int numsSize);
 #endif
 

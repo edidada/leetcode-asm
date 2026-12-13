@@ -1,32 +1,41 @@
 ; LeetCode 453. Minimum Moves to Equal Array Elements
 ; int minMoves(int *nums, int numsSize)
-; 每次只能把一个元素加一，总步数等于所有元素相对最小值之差的和。
 ;
-; System V AMD64 ABI
+; 每次把 n-1 个元素加一，等价于把一个元素减一；最终都等于最小值，答案为 sum - n*min。
 
 default rel
 
 section .text
+
 global minMoves
 minMoves:
-    mov     r8d, dword [rdi]
-    movsxd  rdx, dword [rdi]
-    mov     ecx, 1
+    push    rbx
+    push    r12
+    push    r13
+
+    mov     r12, rdi
+    mov     r13d, esi
+    movsxd  rbx, dword [r12]
+    xor     rcx, rcx
+    xor     r8, r8
 .loop:
-    cmp     ecx, esi
-    jge     .done
-    movsxd  rax, dword [rdi + rcx * 4]
-    add     rdx, rax
-    cmp     eax, r8d
-    cmovl   r8d, eax
+    cmp     ecx, r13d
+    jge     .loop_done
+    movsxd  rax, ecx
+    movsxd  rdx, dword [r12 + rax*4]
+    add     r8, rdx
+    cmp     rdx, rbx
+    jge     .next
+    mov     rbx, rdx
+.next:
     inc     ecx
     jmp     .loop
-.done:
-    movsxd  rax, r8d
-    movsxd  rcx, esi
-    imul    rax, rcx
-    sub     rdx, rax
-    mov     rax, rdx
+.loop_done:
+    movsxd  rax, r13d
+    imul    rax, rbx
+    sub     r8, rax
+    mov     rax, r8
+    pop     r13
+    pop     r12
+    pop     rbx
     ret
-
-section .note.GNU-stack noalloc noexec nowrite progbits

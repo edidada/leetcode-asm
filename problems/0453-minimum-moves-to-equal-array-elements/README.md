@@ -1,19 +1,9 @@
 # 453. Minimum Moves to Equal Array Elements
 
-[LeetCode](https://leetcode.com/problems/minimum-moves-to-equal-array-elements/)
+- 语言：NASM / GAS（AT&T），System V AMD64 ABI
+- 思路：整体加 n−1 个数等价于把剩下的那一个数减 1，因此所有数最终都会降到最小值，答案为 sum − n·min。
+- 复杂度：时间 O(n)，空间 O(1)。用 64 位累加以防中间结果溢出。
 
-## 思路
+## 测试
 
-每次只能把一个元素加一，总步数等于所有元素相对最小值之差的和。
-
-## 复杂度
-
-- 时间：O(n)
-- 空间：O(1)
-
-## 文件
-
-- `solution.asm`：NASM x86-64（System V ABI）实现
-- `test.c`：C 测试驱动
-
-> LeetCode 不直接支持汇编提交，本题通过本地/CI 的 C 测试程序验证。
+- `[1,2,3]` → 3；`[1,1,1]` → 0；`[-1e9, 1e9]` → 2e9。

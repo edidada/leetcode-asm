@@ -1,7 +1,7 @@
 ; LeetCode 461. Hamming Distance
 ; int hammingDistance(int x, int y)
 ;
-; 异或后逐位统计 1 的个数。
+; 异或后统计 1 的个数。
 
 default rel
 
@@ -9,13 +9,17 @@ section .text
 
 global hammingDistance
 hammingDistance:
-    mov     ecx, edi
-    xor     ecx, esi
-    xor     eax, eax
+    mov     eax, edi
+    xor     eax, esi
+    xor     ecx, ecx
 .loop:
-    mov     edx, ecx
+    test    eax, eax
+    jz      .done
+    mov     edx, eax
     and     edx, 1
-    add     eax, edx
-    shr     ecx, 1
-    jnz     .loop
+    add     ecx, edx
+    shr     eax, 1
+    jmp     .loop
+.done:
+    mov     eax, ecx
     ret
