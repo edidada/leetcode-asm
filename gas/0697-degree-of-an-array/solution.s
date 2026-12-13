@@ -11,6 +11,7 @@ findShortestSubArray:
 	movl	$49999, %ecx
 .L697init:
 	movl	$-1, (%rbx,%rcx,4)
+	movl	$0, (%r12,%rcx,4)
 	decl	%ecx
 	jns	.L697init
 	xorl	%ecx, %ecx
