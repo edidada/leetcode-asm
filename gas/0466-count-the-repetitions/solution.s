@@ -24,6 +24,7 @@ mov r12, rdi
 mov r13d, esi
 mov r14, rdx
 mov r15d, ecx
+mov [rsp+48], ecx
 xor ecx, ecx
 L_getMaxRepetitions__len1:
 cmp byte ptr [r12+rcx], 0
@@ -138,7 +139,7 @@ jmp L_getMaxRepetitions__loop
 L_getMaxRepetitions__loopd:
 mov rax, rbp
 xor edx, edx
-mov ecx, [rsp+8]
+mov ecx, [rsp+48]
 test ecx, ecx
 jz L_getMaxRepetitions__zero
 div rcx

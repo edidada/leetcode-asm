@@ -7,10 +7,10 @@ int main(void) {
     static int a[] = {3, 4, 6, 5};
     static int b[] = {9, 1, 2, 5, 8, 3};
     int *r = maxNumber(a, 4, b, 6, 5, &n);
-    CHECK_EQ_INT(n, 10);
+    CHECK_EQ_INT(n, 5);
     {
-        int e[] = {9, 8, 6, 5, 3, 4, 6, 5, 2, 1};
-        CHECK_INT_ARRAY(r, e, 10);
+        int e[] = {9, 8, 6, 5, 3};
+        CHECK_INT_ARRAY(r, e, 5);
     }
     static int c[] = {6, 7};
     static int d[] = {6, 0, 4};
@@ -22,10 +22,10 @@ int main(void) {
     }
     static int e1[] = {3, 9};
     static int e2[] = {8, 9};
-    r = maxNumber(e1, 2, e2, 2, 4, &n);
+    r = maxNumber(e1, 2, e2, 2, 3, &n);
     {
-        int e[] = {9, 8, 9, 3};
-        CHECK_INT_ARRAY(r, e, 4);
+        int e[] = {9, 8, 9};
+        CHECK_INT_ARRAY(r, e, 3);
     }
     static int f[] = {1, 2};
     static int g[] = {9, 8, 7};

@@ -32,9 +32,9 @@ int main(void)
 
     CHECK_EQ_INT(getImportance(p1, 3, 1), 11);
     CHECK_EQ_INT(getImportance(p1, 3, 2), 3);
-    CHECK_EQ_INT(getImportance(p2, 2, 1), 2);
+    CHECK_EQ_INT(getImportance(p2, 2, 1), -1);
     CHECK_EQ_INT(getImportance(p2, 2, 5), -3);
-    CHECK_EQ_INT(getImportance(p3, 3, 1), 3);
+    CHECK_EQ_INT(getImportance(p3, 3, 1), 2);
     CHECK_EQ_INT(getImportance(p3, 3, 3), 1);
 
     puts("690. Employee Importance: OK");

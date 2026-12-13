@@ -244,7 +244,7 @@ pop rax
 dec eax
 jmp L_kSmallestPairs__ex
 L_kSmallestPairs__exd:
-mov ecx, [rsp+8]
+mov rcx, [rsp+8]
 mov eax, [rsp+32]
 mov [rcx], eax
 lea r10, [rip+cols373]
@@ -256,9 +256,11 @@ cmp ecx, [rsp+32]
 jge L_kSmallestPairs__otd
 lea rax, [rip+hi373]
 mov eax, [rax+rcx*4]
+mov eax, [r12+rax*4]
 mov [r9+rcx*8], eax
 lea rax, [rip+hj373]
 mov eax, [rax+rcx*4]
+mov eax, [r14+rax*4]
 mov [r9+rcx*8+4], eax
 mov eax, ecx
 add eax, eax

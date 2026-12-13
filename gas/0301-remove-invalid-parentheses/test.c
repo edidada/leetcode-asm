@@ -20,10 +20,11 @@ int main(void) {
     const char *w1[] = {"(())()", "()()()"};
     const char *w2[] = {"(a())()", "(a)()()"};
     const char *w3[] = {""};
+    const char *w4[] = {"()"};
     check_case("()())()", w1, 2);
     check_case("(a)())()", w2, 2);
     check_case(")(", w3, 1);
-    check_case("()", w3 + 0, 0);
+    check_case("()", w4, 1);
     puts("301. Remove Invalid Parentheses: OK");
     return 0;
 }

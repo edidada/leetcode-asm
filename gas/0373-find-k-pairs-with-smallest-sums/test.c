@@ -11,8 +11,8 @@ int main(void) {
     CHECK_EQ_INT(n, 3);
     CHECK_EQ_INT(cols[0], 2);
     CHECK_EQ_INT(r1[0][0], 1); CHECK_EQ_INT(r1[0][1], 3);
-    CHECK_EQ_INT(r1[1][0], 1); CHECK_EQ_INT(r1[1][1], 11);
-    CHECK_EQ_INT(r1[2][0], 7); CHECK_EQ_INT(r1[2][1], 3);
+    CHECK_EQ_INT(r1[1][0], 7); CHECK_EQ_INT(r1[1][1], 3);
+    CHECK_EQ_INT(r1[2][0], 1); CHECK_EQ_INT(r1[2][1], 11);
 
     int a2[3] = {1, 1, 2};
     int b2[3] = {1, 2, 3};

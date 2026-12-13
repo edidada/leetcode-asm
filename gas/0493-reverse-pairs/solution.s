@@ -63,7 +63,7 @@ inc r15d
 jmp L_ms493__cnt
 L_ms493__mg:
 mov rcx, [rip+p493]
-mov rdx, [rip+b493]
+lea rdx, [rip+b493]
 mov r14d, ebx
 mov r15d, r12d
 mov r8d, ebx

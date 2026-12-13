@@ -142,7 +142,7 @@ push r15
 sub rsp, 40
 mov r12, rdi
 mov r13d, esi
-mov [rsp+8], rdx
+mov [rsp+8], rcx
 mov dword ptr [rip+ne332], 0
 mov dword ptr [rip+spt332], 0
 xor r14d, r14d
@@ -193,11 +193,14 @@ jge L_findItinerary__ebd
 mov rax, [r12+r14*8]
 mov rdi, [rax]
 call idx332
+lea r9, [rip+ef332]
 mov [r9+r14*4], eax
 mov rax, [r12+r14*8]
 mov rdi, [rax+8]
 call idx332
+lea r10, [rip+et332]
 mov [r10+r14*4], eax
+lea r11, [rip+eu332]
 mov byte ptr [r11+r14], 0
 inc r14d
 jmp L_findItinerary__eb
@@ -264,6 +267,7 @@ mov [r9+rcx*4], edx
 inc ecx
 jmp L_findItinerary__o1
 L_findItinerary__o1d:
+mov edx, r13d
 mov [r9+rcx*4], edx
 # ptr = so
 xor ecx, ecx

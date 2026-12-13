@@ -16,7 +16,7 @@ int main(void) {
     CHECK(near(r[0], 1.0) && near(r[1], -1.0) && near(r[2], -1.0) && near(r[3], 3.0) && near(r[4], 5.0) && near(r[5], 6.0));
     r = medianSlidingWindow(n2, 9, 4, &rs);
     CHECK_EQ_INT(rs, 6);
-    CHECK(near(r[0], 2.0) && near(r[1], 2.5) && near(r[2], 2.5) && near(r[3], 2.5) && near(r[4], 2.5) && near(r[5], 2.5));
+    CHECK(near(r[0], 2.5) && near(r[1], 2.5) && near(r[2], 3.0) && near(r[3], 2.5) && near(r[4], 2.5) && near(r[5], 2.5));
     r = medianSlidingWindow(n3, 2, 2, &rs);
     CHECK_EQ_INT(rs, 1);
     CHECK(near(r[0], 1.5));
