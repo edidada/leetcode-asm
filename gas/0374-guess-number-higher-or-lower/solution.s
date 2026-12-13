@@ -2,32 +2,39 @@
 	.globl	guessNumber
 	.type	guessNumber, @function
 guessNumber:
-	movl	$1, %ecx
-	movl	%edi, %edx
+	pushq	%r12
+	pushq	%r13
+	pushq	%r14
+	subq	$8, %rsp
+	movl	$1, %r12d
+	movl	%edi, %r13d
 .L374loop:
-	cmpl	%edx, %ecx
+	cmpl	%r13d, %r12d
 	jg	.L374none
-	movl	%edx, %r8d
-	subl	%ecx, %r8d
-	shrl	$1, %r8d
-	addl	%ecx, %r8d
-	pushq	%r8
-	movl	%r8d, %edi
+	movl	%r13d, %r14d
+	subl	%r12d, %r14d
+	shrl	$1, %r14d
+	addl	%r12d, %r14d
+	movl	%r14d, %edi
 	call	guess@PLT
-	popq	%r8
 	testl	%eax, %eax
 	je	.L374found
 	js	.L374lower
-	leal	1(%r8), %ecx
+	leal	1(%r14), %r12d
 	jmp	.L374loop
 .L374lower:
-	leal	-1(%r8), %edx
+	leal	-1(%r14), %r13d
 	jmp	.L374loop
 .L374found:
-	movl	%r8d, %eax
-	ret
+	movl	%r14d, %eax
+	jmp	.L374ret
 .L374none:
 	xorl	%eax, %eax
+.L374ret:
+	addq	$8, %rsp
+	popq	%r14
+	popq	%r13
+	popq	%r12
 	ret
 	.size	guessNumber, .-guessNumber
 	.section	.note.GNU-stack,"",@progbits
