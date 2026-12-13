@@ -15,10 +15,10 @@ findShortestSubArray:
     lea     rbx, [rel first697]
     lea     r12, [rel cnt697]
     lea     r13, [rel last697]
-    mov     ecx, 50000
+    mov     ecx, 49999
 .init:
-    dec     ecx
     mov     dword [rbx + rcx*4], -1
+    dec     ecx
     jns     .init
     xor     ecx, ecx
 .scan:
