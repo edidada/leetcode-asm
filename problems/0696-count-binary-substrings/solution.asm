@@ -1,7 +1,8 @@
 ; LeetCode 696. Count Binary Substrings
 ; int countBinarySubstrings(char *s)
 ;
-; 按连续相同字符分组，累加相邻两组长度的较小值。
+; 扫描连续相同字符的分组长度；只要当前组长度不超过上一组长度，
+; 就说明多了一个以该位置结尾的合法子串，答案加一。
 
 default rel
 
@@ -21,17 +22,15 @@ countBinarySubstrings:
     cmp     r9d, r10d
     jne     .change
     inc     edx
-    jmp     .after
+    jmp     .cmp
 .change:
     mov     ecx, edx
     mov     edx, 1
-.after:
-    mov     r10d, ecx
-    cmp     r10d, edx
-    jle     .min
-    mov     r10d, edx
-.min:
-    add     eax, r10d
+.cmp:
+    cmp     edx, ecx
+    jg      .next
+    inc     eax
+.next:
     inc     r8d
     jmp     .loop
 .done:

@@ -23,7 +23,7 @@ findWords:
     push    r15
     mov     r12, rdi
     mov     r13d, esi
-    mov     r14, r8
+    mov     r14, rdx
     xor     r15d, r15d
     xor     ebx, ebx
 .w:
