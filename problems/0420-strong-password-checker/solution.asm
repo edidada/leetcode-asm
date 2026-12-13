@@ -103,7 +103,7 @@ strongPasswordChecker:
     jne .rnext
     inc dword [rsp+24]
 .rnext:
-    mov ecx, r8d
+    add ecx, r8d
     jmp .run
 
 .rund:

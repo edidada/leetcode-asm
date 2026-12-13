@@ -95,6 +95,7 @@ dfs301:
     mov edi, ebx
     inc edi
     mov esi, ebp
+    inc esi
     mov edx, r12d
     mov ecx, r13d
     mov r8d, r14d

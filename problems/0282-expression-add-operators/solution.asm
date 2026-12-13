@@ -163,9 +163,9 @@ addOperators:
     push rbx
     push r12
     sub rsp, 8
-    mov rbx, rsi
+    mov rbx, rdx
     mov [rel gNum282], rdi
-    mov [rel gTgt282], edx
+    mov [rel gTgt282], esi
     mov dword [rel rc282], 0
     call strlen wrt ..plt
     mov [rel gN282], eax

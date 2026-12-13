@@ -59,7 +59,7 @@ ms493:
     jmp .cnt
 .mg:
     mov rcx, [rel p493]
-    mov rdx, [rel b493]
+    lea rdx, [rel b493]
     mov r14d, ebx
     mov r15d, r12d
     mov r8d, ebx

@@ -236,7 +236,7 @@ kSmallestPairs:
     dec eax
     jmp .ex
 .exd:
-    mov ecx, [rsp+8]
+    mov rcx, [rsp+8]
     mov eax, [rsp+32]
     mov [rcx], eax
     lea r10, [rel cols373]
@@ -248,9 +248,11 @@ kSmallestPairs:
     jge .otd
     lea rax, [rel hi373]
     mov eax, [rax+rcx*4]
+    mov eax, [r12+rax*4]
     mov [r9+rcx*8], eax
     lea rax, [rel hj373]
     mov eax, [rax+rcx*4]
+    mov eax, [r14+rax*4]
     mov [r9+rcx*8+4], eax
     mov eax, ecx
     add eax, eax

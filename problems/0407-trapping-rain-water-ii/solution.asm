@@ -43,7 +43,8 @@ trapRainWater:
     mov ecx, 1000000000
     jmp .st
 .bnd:
-    mov ecx, [r12+rbx*4]
+    mov rdx, [r12+r9*8]
+    mov ecx, [rdx+r8*4]
 .st:
     lea rax, [rel lv407]
     mov [rax+rbx*4], ecx
@@ -98,7 +99,8 @@ trapRainWater:
     jle .m3
     mov eax, ecx
 .m3:
-    mov ecx, [r12+rbx*4]
+    mov rdx, [r12+r9*8]
+    mov ecx, [rdx+r8*4]
     cmp eax, ecx
     jge .nw
     mov eax, ecx
@@ -119,11 +121,16 @@ trapRainWater:
 .sum:
     cmp ebx, [rsp+8]
     jge .sumd
+    mov eax, ebx
+    xor edx, edx
+    div r15d
+    mov r11d, edx
     lea r10, [rel lv407]
-    mov eax, [r10+rbx*4]
-    mov ecx, [r12+rbx*4]
-    sub eax, ecx
-    add r14d, eax
+    mov ecx, [r10+rbx*4]
+    mov rdx, [r12+rax*8]
+    mov eax, [rdx+r11*4]
+    sub ecx, eax
+    add r14d, ecx
     inc ebx
     jmp .sum
 .sumd:

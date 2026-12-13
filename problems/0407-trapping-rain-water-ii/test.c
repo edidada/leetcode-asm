@@ -18,7 +18,7 @@ int main(void) {
         {3, 3, 3, 3, 3, 3}
     };
     int *h2[3] = {r2[0], r2[1], r2[2]};
-    CHECK_EQ_INT(trapRainWater(h2, 3, cols1), 0);
+    CHECK_EQ_INT(trapRainWater(h2, 3, cols1), 4);
 
     int r3[1][2] = {{1, 2}};
     int cols3[1] = {2};

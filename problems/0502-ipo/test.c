@@ -13,7 +13,7 @@ int main(void) {
     int c4[] = {0, 0, 2};
     CHECK_EQ_INT(findMaximizedCapital(2, 0, p1, 3, c1, 3), 4);
     CHECK_EQ_INT(findMaximizedCapital(3, 0, p2, 3, c2, 3), 6);
-    CHECK_EQ_INT(findMaximizedCapital(1, 0, p2, 3, c2, 3), 3);
+    CHECK_EQ_INT(findMaximizedCapital(1, 0, p2, 3, c2, 3), 1);
     CHECK_EQ_INT(findMaximizedCapital(1, 1, p3, 1, c3, 1), 3);
     CHECK_EQ_INT(findMaximizedCapital(1, 0, p4, 3, c4, 3), 5);
     CHECK_EQ_INT(findMaximizedCapital(2, 0, p4, 3, c4, 3), 12);

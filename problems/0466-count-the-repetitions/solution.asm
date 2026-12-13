@@ -19,6 +19,7 @@ getMaxRepetitions:
     mov r13d, esi
     mov r14, rdx
     mov r15d, ecx
+    mov [rsp+48], ecx
     xor ecx, ecx
 .len1:
     cmp byte [r12+rcx], 0
@@ -133,7 +134,7 @@ getMaxRepetitions:
 .loopd:
     mov rax, rbp
     xor edx, edx
-    mov ecx, [rsp+8]
+    mov ecx, [rsp+48]
     test ecx, ecx
     jz .zero
     div rcx

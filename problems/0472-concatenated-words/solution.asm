@@ -115,13 +115,12 @@ findAllConcatenatedWordsInADict:
     cmp ebx, r13d
     jge .insd
     mov rdi, [r12+rbx*8]
-    mov [rsp+16], rbx
     call h472
+    mov [rsp], rax
     mov rdi, [r12+rbx*8]
-    call strlen
+    call strlen wrt ..plt
     mov esi, eax
-    mov rdi, [r12+rbx*8]
-    mov [rsp+16], rbx
+    mov rdi, [rsp]
     mov edx, ebx
     call ins472
     inc ebx
@@ -133,7 +132,7 @@ findAllConcatenatedWordsInADict:
     cmp ebx, r13d
     jge .outerd
     mov rdi, [r12+rbx*8]
-    call strlen
+    call strlen wrt ..plt
     mov [rsp+8], eax
     cmp eax, 2
     jl .onext

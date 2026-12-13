@@ -3,16 +3,21 @@ default rel
 section .bss
 k502: resq 100005
 h502: resd 100005
+gcap502: resq 1
 section .text
 global findMaximizedCapital
 extern qsort
 
 ; qsort 比较：按所需资本升序比较两个 project 下标
 cmp502:
-    mov eax, [rsi]
-    mov eax, [rdi + rax*8]
-    mov ecx, [rsi + 4]
-    mov ecx, [rdi + rcx*8]
+    mov r8, [rel gcap502]
+    mov eax, [rdi]
+    mov ecx, [rsi]
+    mov edx, [r8 + rax*4]
+    mov r9d, [r8 + rcx*4]
+    cmp edx, r9d
+    jl .lt
+    jg .gt
     cmp eax, ecx
     jl .lt
     jg .gt
@@ -95,6 +100,8 @@ findMaximizedCapital:
     inc ecx
     jmp .mk
 .mkd:
+    mov rax, [rsp+32]
+    mov [rel gcap502], rax
     lea rdi, [rel k502]
     movsxd rsi, dword [rsp+16]
     mov edx, 8
@@ -113,14 +120,14 @@ findMaximizedCapital:
     jge .pulld
     mov eax, [r15 + rbp*8]
     movsxd rdx, eax
-    mov ecx, [r14 + rdx*8]
+    mov ecx, [r14 + rdx*4]
     mov edx, [rsp+40]
     cmp rcx, rdx
     ja .pulld
     mov rax, [r15 + rbp*8]
     movsxd rax, eax
     mov rcx, [rsp+8]
-    mov edx, [rcx + rax*8]
+    mov edx, [rcx + rax*4]
     mov ecx, [rsp+48]
     mov [r13 + rcx*4], edx
     mov edi, ecx

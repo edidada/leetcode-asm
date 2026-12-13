@@ -189,36 +189,37 @@ maxNumber:
     push r13
     push r14
     push r15
-    sub rsp, 56
-    mov [rsp], rdi
-    mov [rsp+8], rsi
-    mov [rsp+16], rdx
-    mov [rsp+24], rcx
-    mov [rsp+32], r8
-    mov qword [rsp+40], 0
-    mov eax, [rsp+8]
-    add eax, [rsp+24]
-    mov [rsp+48], rax
+    sub rsp, 72
+    mov [rsp], rdi            ; nums1
+    mov [rsp+8], rsi          ; m
+    mov [rsp+16], rdx         ; nums2
+    mov [rsp+24], rcx         ; n
+    mov [rsp+32], r8          ; k
+    mov [rsp+40], r9          ; returnSize
+    mov qword [rsp+48], 0     ; best valid flag
+    mov dword [rsp+68], -1    ; best length
+    mov eax, r8d
+    mov [rsp+56], eax         ; total length = k
     xor r14d, r14d
 .kl:
     mov eax, r14d
-    cmp eax, [rsp+48]
+    cmp eax, [rsp+56]
     jg .kd
     mov eax, r14d
     sub eax, [rsp+24]
     jge .lo
     xor eax, eax
 .lo:
-    mov [rsp+52], eax
+    mov [rsp+60], eax         ; lo bound
     mov eax, r14d
     cmp eax, [rsp+8]
     jle .hi
     mov eax, [rsp+8]
 .hi:
-    mov [rsp+36], eax
-    mov r13d, [rsp+52]
+    mov [rsp+64], eax         ; hi bound
+    mov r13d, [rsp+60]
 .k1l:
-    cmp r13d, [rsp+36]
+    cmp r13d, [rsp+64]
     jg .k1d
     mov rdi, [rsp]
     mov esi, [rsp+8]
@@ -238,18 +239,19 @@ maxNumber:
     sub ecx, r13d
     lea r8, [rel cur321]
     call merge321
-    cmp qword [rsp+40], 0
-    je .copy
+    mov eax, [rsp+68]
+    cmp eax, r14d
+    jne .copy
     lea rdi, [rel cur321]
     lea rsi, [rel best321]
-    mov edx, [rsp+48]
+    mov edx, r14d
     call cmpbest321
     test eax, eax
     jle .nextk
 .copy:
     lea rsi, [rel cur321]
     lea rdi, [rel best321]
-    mov ecx, [rsp+48]
+    mov ecx, r14d
 .cp:
     test ecx, ecx
     jz .cpd
@@ -260,7 +262,8 @@ maxNumber:
     dec ecx
     jmp .cp
 .cpd:
-    mov qword [rsp+40], 1
+    mov [rsp+68], r14d
+    mov qword [rsp+48], 1
 .nextk:
     inc r13d
     jmp .k1l
@@ -268,11 +271,11 @@ maxNumber:
     inc r14d
     jmp .kl
 .kd:
-    mov rax, [rsp+32]
-    mov ecx, [rsp+48]
+    mov rax, [rsp+40]
+    mov ecx, [rsp+56]
     mov [rax], ecx
     lea rax, [rel best321]
-    add rsp, 56
+    add rsp, 72
     pop r15
     pop r14
     pop r13

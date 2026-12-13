@@ -68,8 +68,11 @@ dec564:
     mov byte [rdx+rcx], '9'
     jmp .dec1
 .ok:
+    cmp esi, 1
+    je .rok
     cmp byte [rdx], '0'
     je .bad
+.rok:
     mov eax, esi
     ret
 .bad:

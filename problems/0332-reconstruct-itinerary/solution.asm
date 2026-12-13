@@ -128,7 +128,7 @@ findItinerary:
     sub rsp, 40
     mov r12, rdi
     mov r13d, esi
-    mov [rsp+8], rdx
+    mov [rsp+8], rcx
     mov dword [rel ne332], 0
     mov dword [rel spt332], 0
     xor r14d, r14d
@@ -179,11 +179,14 @@ findItinerary:
     mov rax, [r12+r14*8]
     mov rdi, [rax]
     call idx332
+    lea r9, [rel ef332]
     mov [r9+r14*4], eax
     mov rax, [r12+r14*8]
     mov rdi, [rax+8]
     call idx332
+    lea r10, [rel et332]
     mov [r10+r14*4], eax
+    lea r11, [rel eu332]
     mov byte [r11+r14], 0
     inc r14d
     jmp .eb
@@ -250,6 +253,7 @@ findItinerary:
     inc ecx
     jmp .o1
 .o1d:
+    mov edx, r13d
     mov [r9+rcx*4], edx
     ; ptr = so
     xor ecx, ecx
