@@ -714,4 +714,16 @@ int **pacificAtlantic(int **heights, int heightsSize, int *heightsColSize,
                       int *returnSize, int **returnColumnSizes);
 int **levelOrderNary(struct NaryNode *root, int *returnSize, int **returnColumnSizes);
 int findKthNumber(int n, int k);
+/* 第二十六批：0589 - 3033 */
+int *preorderNary(struct NaryNode *root, int *returnSize);
+int *postorderNary(struct NaryNode *root, int *returnSize);
+bool findTarget(struct TreeNode *root, int k);
+int **imageSmoother(int **img, int imgSize, int *imgColSize,
+                    int *returnSize, int **returnColumnSizes);
+int minOperations(char *s);
+bool findRotation(int **mat, int matSize, int *matColSize,
+                  int **target, int targetSize, int *targetColSize);
+int maxDivScore(int *nums, int numsSize, int *divisors, int divisorsSize);
+int **modifiedMatrix(int **matrix, int matrixSize, int *matrixColSize,
+                     int *returnSize, int **returnColumnSizes);
 #endif
