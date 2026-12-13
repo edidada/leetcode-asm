@@ -23,6 +23,7 @@ post563:
 	addl	%eax, tilt563(%rip)
 	movl	%r12d, %eax
 	addl	%r13d, %eax
+	addl	(%rbx), %eax
 	popq	%r13
 	popq	%r12
 	popq	%rbx

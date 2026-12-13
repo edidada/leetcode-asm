@@ -13,7 +13,7 @@ arrayPairSum:
 	pushq	%rbx
 	pushq	%r12
 	pushq	%r13
-	subq	$8, %rsp
+	subq	$16, %rsp
 
 	movq	%rdi, %r12
 	movl	%esi, %r13d
@@ -34,7 +34,7 @@ arrayPairSum:
 	addl	$2, %ecx
 	jmp	.L561sum
 .L561done:
-	addq	$8, %rsp
+	addq	$16, %rsp
 	popq	%r13
 	popq	%r12
 	popq	%rbx
