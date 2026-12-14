@@ -930,4 +930,7 @@ int *splitIntoFibonacci(char *S, int *returnSize);
 /* 906. Super Palindromes */
 int superpalindromesInRange(char *left, char *right);
 
+/* 630. Course Schedule III */
+int scheduleCourse(int **courses, int coursesSize, int *coursesColSize);
+
 #endif
