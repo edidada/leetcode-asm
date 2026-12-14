@@ -915,4 +915,19 @@ int minDeletionSize(char **strs, int strsSize);
 /* 730. Count Different Palindromic Subsequences */
 int countPalindromicSubsequences(char *s);
 
+/* 956. Tallest Billboard */
+int tallestBillboard(int *rods, int rodsSize);
+
+/* 741. Cherry Pickup */
+int cherryPickup(int **grid, int gridSize, int *gridColSize);
+
+/* 827. Making A Large Island */
+int largestIsland(int **grid, int gridSize, int *gridColSize);
+
+/* 842. Split Array Into Fibonacci Sequence */
+int *splitIntoFibonacci(char *S, int *returnSize);
+
+/* 906. Super Palindromes */
+int superpalindromesInRange(char *left, char *right);
+
 #endif
