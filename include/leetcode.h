@@ -959,4 +959,46 @@ double mincostToHireWorkers(int *quality, int qualitySize, int *wage, int wageSi
 /* 721. Accounts Merge */
 char ***accountsMerge(char ***accounts, int accountsSize, int *accountsColSize, int *returnSize, int **returnColumnSizes);
 
+/* 1008. Construct Binary Search Tree from Preorder Traversal */
+struct TreeNode *bstFromPreorder(int *preorder, int preorderSize);
+
+/* 1019. Next Greater Node In Linked List */
+int *nextLargerNodes(struct ListNode *head, int *returnSize);
+
+/* 1038. Binary Search Tree to Greater Sum Tree */
+struct TreeNode *bstToGst(struct TreeNode *root);
+
+/* 138. Copy List with Random Pointer */
+struct RandomNode {
+    int val;
+    struct RandomNode *next;
+    struct RandomNode *random;
+};
+struct RandomNode *copyRandomList(struct RandomNode *head);
+
+/* 155. Min Stack */
+typedef struct {
+    int *vals;
+    int *mins;
+    int n;
+} MinStack;
+MinStack *minStackCreate(void);
+void minStackPush(MinStack *obj, int val);
+void minStackPop(MinStack *obj);
+int minStackTop(MinStack *obj);
+int minStackGetMin(MinStack *obj);
+
+/* 232. Implement Queue using Stacks */
+typedef struct {
+    int *in;
+    int *out;
+    int ni;
+    int no;
+} MyQueue;
+MyQueue *myQueueCreate(void);
+void myQueuePush(MyQueue *obj, int x);
+int myQueuePop(MyQueue *obj);
+int myQueuePeek(MyQueue *obj);
+bool myQueueEmpty(MyQueue *obj);
+
 #endif
