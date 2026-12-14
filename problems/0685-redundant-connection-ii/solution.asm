@@ -4,9 +4,9 @@ section .bss
 par685: resd 1005
 r685: resd 1
 c685: resd 1005
+ans685: resd 2
 section .text
 global findRedundantDirectedConnection
-extern malloc
 
 ; find685(edi = x) -> eax 根
 find685:
@@ -136,8 +136,7 @@ findRedundantDirectedConnection:
     inc ebx
     jmp .pc
 .answer:
-    mov edi, 8
-    call malloc wrt ..plt
+    lea rdi, [rel ans685]
     mov rax, [r12+rbx*8]
     mov ecx, [rax]
     mov [rdi], ecx
@@ -145,7 +144,7 @@ findRedundantDirectedConnection:
     mov [rdi+4], ecx
     mov rax, [rsp+8]
     mov dword [rax], 2
-    mov rax, rdi
+    lea rax, [rel ans685]
     add rsp, 40
     pop r15
     pop r14
