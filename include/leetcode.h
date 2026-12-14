@@ -903,4 +903,16 @@ int *maxSumOfThreeSubarrays(int *nums, int numsSize, int k, int *returnSize);
 /* 719. Find K-th Smallest Pair Distance */
 int smallestDistancePair(int *nums, int numsSize, int k);
 
+/* 722. Remove Comments */
+char **removeComments(char **source, int sourceSize, int *returnSize);
+
+/* 782. Transform to Chessboard */
+int movesToChessboard(int **board, int boardSize, int *boardColSize);
+
+/* 960. Delete Columns to Make Sorted III */
+int minDeletionSize(char **strs, int strsSize);
+
+/* 730. Count Different Palindromic Subsequences */
+int countPalindromicSubsequences(char *s);
+
 #endif
