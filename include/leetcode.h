@@ -933,4 +933,21 @@ int superpalindromesInRange(char *left, char *right);
 /* 630. Course Schedule III */
 int scheduleCourse(int **courses, int coursesSize, int *coursesColSize);
 
+/* 133. Clone Graph */
+struct GraphNode {
+    int val;
+    int numNeighbors;
+    struct GraphNode **neighbors;
+};
+struct GraphNode *cloneGraph(struct GraphNode *s);
+
+/* 815. Bus Routes */
+int numBusesToDestination(int **routes, int routesSize, int *routesColSize, int source, int target);
+
+/* 632. Smallest Range Covering Elements from K Lists */
+int *smallestRange(int **nums, int numsSize, int *numsColSize, int *returnSize);
+
+/* 975. Odd Even Jump */
+int oddEvenJumps(int *arr, int n);
+
 #endif
