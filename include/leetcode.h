@@ -950,4 +950,13 @@ int *smallestRange(int **nums, int numsSize, int *numsColSize, int *returnSize);
 /* 975. Odd Even Jump */
 int oddEvenJumps(int *arr, int n);
 
+/* 894. All Possible Full Binary Trees */
+struct TreeNode **allPossibleFBT(int n, int *returnSize);
+
+/* 857. Minimum Cost to Hire K Workers */
+double mincostToHireWorkers(int *quality, int qualitySize, int *wage, int wageSize, int k);
+
+/* 721. Accounts Merge */
+char ***accountsMerge(char ***accounts, int accountsSize, int *accountsColSize, int *returnSize, int **returnColumnSizes);
+
 #endif
