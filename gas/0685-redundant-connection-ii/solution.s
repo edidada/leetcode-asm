@@ -7,10 +7,12 @@ par685: .zero 4020
 .balign 8
 r685: .zero 4
 .balign 8
+ans685: .zero 8
+.balign 8
 c685: .zero 4020
 .text
 .globl findRedundantDirectedConnection
-.extern malloc
+# 使用静态答案缓冲区
 
 # find685(edi = x) -> eax 根
 find685:
@@ -140,8 +142,7 @@ jnz L_findRedundantDirectedConnection__answer
 inc ebx
 jmp L_findRedundantDirectedConnection__pc
 L_findRedundantDirectedConnection__answer:
-mov edi, 8
-call malloc@PLT
+lea rdi, [rip+ans685]
 mov rax, [r12+rbx*8]
 mov ecx, [rax]
 mov [rdi], ecx
@@ -149,7 +150,7 @@ mov ecx, [rax+4]
 mov [rdi+4], ecx
 mov rax, [rsp+8]
 mov dword ptr [rax], 2
-mov rax, rdi
+lea rax, [rip+ans685]
 add rsp, 40
 pop r15
 pop r14
