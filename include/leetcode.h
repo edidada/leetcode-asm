@@ -35,6 +35,15 @@ struct Employee {
     int numSubordinates;
 };
 
+struct QNode {
+    int val;
+    int isLeaf;
+    struct QNode *topLeft;
+    struct QNode *topRight;
+    struct QNode *bottomLeft;
+    struct QNode *bottomRight;
+};
+
 /* 1. Two Sum */
 int *twoSum(int *nums, int numsSize, int target, int *returnSize);
 
@@ -855,5 +864,43 @@ char **topKFrequent(char **words, int wordsSize, int k, int *returnSize);
 
 /* 698. Partition to K Equal Sum Subsets */
 bool canPartitionKSubsets(int *nums, int numsSize, int k);
+
+/* 427. Construct Quad Tree */
+struct QNode *construct(int **grid, int gridSize, int *gridColSize);
+
+/* 470. Implement Rand10() Using Rand7() */
+int rand10(void);
+int rand7(void);
+
+/* 535. Encode and Decode TinyURL */
+char *encode(char *longUrl);
+char *decode(char *shortUrl);
+
+/* 558. Logical OR of Two Binary Grids Represented as Quad-Trees */
+struct QNode *quadTreeOr(struct QNode *quadTree1, struct QNode *quadTree2);
+
+/* 629. K Inverse Pairs Array */
+int kInversePairs(int n, int k);
+
+/* 639. Decode Ways II */
+int numDecodings(char *s);
+
+/* 664. Strange Printer */
+int strangePrinter(char *s);
+
+/* 668. Kth Smallest Number in Multiplication Table */
+int findKthNumberII(int m, int n, int k);
+
+/* 679. 24 Game */
+bool judgePoint24(int *cards, int cardsSize);
+
+/* 685. Redundant Connection II */
+int *findRedundantDirectedConnection(int **edges, int edgesSize, int *edgesColSize, int *returnSize);
+
+/* 689. Maximum Sum of 3 Non-Overlapping Subarrays */
+int *maxSumOfThreeSubarrays(int *nums, int numsSize, int k, int *returnSize);
+
+/* 719. Find K-th Smallest Pair Distance */
+int smallestDistancePair(int *nums, int numsSize, int k);
 
 #endif
