@@ -1001,4 +1001,176 @@ int myQueuePop(MyQueue *obj);
 int myQueuePeek(MyQueue *obj);
 bool myQueueEmpty(MyQueue *obj);
 
+/* 173. Binary Search Tree Iterator */
+typedef struct {
+    struct TreeNode **stk;
+    int top;
+} BSTIterator;
+BSTIterator *bstIteratorCreate(struct TreeNode *root);
+int bstIteratorNext(BSTIterator *obj);
+bool bstIteratorHasNext(BSTIterator *obj);
+
+/* 208. Implement Trie (Prefix Tree) */
+typedef struct Trie {
+    void *next[26];
+    int isEnd;
+} Trie;
+Trie *trieCreate(void);
+void trieInsert(Trie *obj, char *word);
+bool trieSearch(Trie *obj, char *word);
+bool trieStartsWith(Trie *obj, char *prefix);
+
+/* 225. Implement Stack using Queues */
+typedef struct {
+    int *q;
+    int head;
+    int size;
+    int cap;
+} MyStack;
+MyStack *myStackCreate(void);
+void myStackPush(MyStack *obj, int x);
+int myStackPop(MyStack *obj);
+int myStackTop(MyStack *obj);
+bool myStackEmpty(MyStack *obj);
+
+/* 297. Serialize and Deserialize Binary Tree */
+char *serialize(struct TreeNode *root);
+struct TreeNode *deserialize(char *data);
+
+/* 304. Range Sum Query 2D - Immutable */
+typedef struct {
+    int *pre;
+    int w;
+} NumMatrix;
+NumMatrix *numMatrixCreate(int **matrix, int matrixSize, int *matrixColSize);
+int numMatrixSumRegion(NumMatrix *obj, int row1, int col1, int row2, int col2);
+
+/* 384. Shuffle an Array */
+typedef struct {
+    int *orig;
+    int *cur;
+    int n;
+    unsigned state;
+} ShuffleSolution;
+ShuffleSolution *shuffleCreate(int *nums, int numsSize);
+int *shuffleReset(ShuffleSolution *obj, int *returnSize);
+int *shuffleShuffle(ShuffleSolution *obj, int *returnSize);
+
+/* 382. Linked List Random Node */
+typedef struct {
+    int *vals;
+    int n;
+    unsigned state;
+} ListRandom;
+ListRandom *listRandomCreate(struct ListNode *head);
+int listRandomGetRandom(ListRandom *obj);
+
+/* 398. Random Pick Index */
+typedef struct {
+    int *nums;
+    int n;
+    unsigned state;
+} PickIndex;
+PickIndex *pickIndexCreate(int *nums, int numsSize);
+int pickIndexPick(PickIndex *obj, int target);
+
+/* 528. Random Pick with Weight */
+typedef struct {
+    int *pre;
+    int n;
+    unsigned state;
+} PickWeight;
+PickWeight *pickWeightCreate(int *w, int wSize);
+int pickWeightPickIndex(PickWeight *obj);
+
+/* 622. Design Circular Queue */
+typedef struct {
+    int *a;
+    int k;
+    int head;
+    int size;
+} MyCircularQueue;
+MyCircularQueue *myCircularQueueCreate(int k);
+bool myCircularQueueEnQueue(MyCircularQueue *obj, int value);
+bool myCircularQueueDeQueue(MyCircularQueue *obj);
+int myCircularQueueFront(MyCircularQueue *obj);
+int myCircularQueueRear(MyCircularQueue *obj);
+bool myCircularQueueIsEmpty(MyCircularQueue *obj);
+bool myCircularQueueIsFull(MyCircularQueue *obj);
+
+/* 641. Design Circular Deque */
+typedef struct {
+    int *a;
+    int k;
+    int head;
+    int size;
+} MyCircularDeque;
+MyCircularDeque *myCircularDequeCreate(int k);
+bool myCircularDequeInsertFront(MyCircularDeque *obj, int value);
+bool myCircularDequeInsertLast(MyCircularDeque *obj, int value);
+bool myCircularDequeDeleteFront(MyCircularDeque *obj);
+bool myCircularDequeDeleteLast(MyCircularDeque *obj);
+int myCircularDequeGetFront(MyCircularDeque *obj);
+int myCircularDequeGetRear(MyCircularDeque *obj);
+bool myCircularDequeIsEmpty(MyCircularDeque *obj);
+bool myCircularDequeIsFull(MyCircularDeque *obj);
+
+/* 705. Design HashSet */
+typedef struct {
+    unsigned char *bits;
+} MyHashSet;
+MyHashSet *myHashSetCreate(void);
+void myHashSetAdd(MyHashSet *obj, int key);
+void myHashSetRemove(MyHashSet *obj, int key);
+bool myHashSetContains(MyHashSet *obj, int key);
+
+/* 706. Design HashMap */
+typedef struct {
+    int *vals;
+} MyHashMap;
+MyHashMap *myHashMapCreate(void);
+void myHashMapPut(MyHashMap *obj, int key, int value);
+int myHashMapGet(MyHashMap *obj, int key);
+void myHashMapRemove(MyHashMap *obj, int key);
+
+/* 707. Design Linked List */
+typedef struct {
+    int *buf;
+    int cap;
+    int size;
+} MyLinkedList;
+MyLinkedList *myLinkedListCreate(void);
+int myLinkedListGet(MyLinkedList *obj, int index);
+void myLinkedListAddAtHead(MyLinkedList *obj, int val);
+void myLinkedListAddAtTail(MyLinkedList *obj, int val);
+void myLinkedListAddAtIndex(MyLinkedList *obj, int index, int val);
+void myLinkedListDeleteAtIndex(MyLinkedList *obj, int index);
+
+/* 900. RLE Iterator */
+typedef struct {
+    int *enc;
+    int len;
+    int idx;
+    int rem;
+} RLEIterator;
+RLEIterator *rleIteratorCreate(int *encoding, int encodingSize);
+int rleIteratorNext(RLEIterator *obj, int n);
+
+/* 901. Online Stock Span */
+typedef struct {
+    int *p;
+    int *s;
+    int top;
+} StockSpanner;
+StockSpanner *stockSpannerCreate(void);
+int stockSpannerNext(StockSpanner *obj, int price);
+
+/* 703. Kth Largest Element in a Stream */
+typedef struct {
+    int *heap;
+    int size;
+    int k;
+} KthLargest;
+KthLargest *kthLargestCreate(int k, int *nums, int numsSize);
+int kthLargestAdd(KthLargest *obj, int val);
 #endif
