@@ -1173,4 +1173,72 @@ typedef struct {
 } KthLargest;
 KthLargest *kthLargestCreate(int k, int *nums, int numsSize);
 int kthLargestAdd(KthLargest *obj, int val);
+
+/* 146. LRU Cache */
+typedef struct {
+    int *key;
+    int *val;
+    int *prev;
+    int *next;
+    int *map;
+    int cap;
+    int used;
+} LRUCache;
+LRUCache *lruCacheCreate(int capacity);
+int lruCacheGet(LRUCache *obj, int key);
+void lruCachePut(LRUCache *obj, int key, int value);
+
+/* 295. Find Median from Data Stream */
+typedef struct {
+    int *lo;
+    int *hi;
+    int nlo;
+    int nhi;
+} MedianFinder;
+MedianFinder *medianFinderCreate(void);
+void medianFinderAddNum(MedianFinder *obj, int num);
+double medianFinderFindMedian(MedianFinder *obj);
+
+/* 341. Flatten Nested List Iterator */
+typedef struct NestedInteger {
+    int isInteger;
+    int value;
+    struct NestedInteger **list;
+    int size;
+} NestedInteger;
+typedef struct {
+    int *vals;
+    int n;
+    int idx;
+} NestedIterator;
+NestedIterator *nestedIteratorCreate(NestedInteger **nestedList, int nestedListSize);
+int nestedIteratorNext(NestedIterator *obj);
+bool nestedIteratorHasNext(NestedIterator *obj);
+
+/* 380. Insert Delete GetRandom O(1) */
+typedef struct {
+    int *arr;
+    int *pos;
+    int n;
+    unsigned state;
+} RandomizedSet;
+RandomizedSet *randomizedSetCreate(void);
+bool randomizedSetInsert(RandomizedSet *obj, int val);
+bool randomizedSetRemove(RandomizedSet *obj, int val);
+int randomizedSetGetRandom(RandomizedSet *obj);
+
+/* 1016. Numbers With Repeated Digits */
+int numDupDigitsAtMostN(int n);
+
+/* 1286. Iterator for Combination */
+typedef struct {
+    char *chars;
+    int *idx;
+    int n;
+    int k;
+    int alive;
+} CombinationIterator;
+CombinationIterator *combinationIteratorCreate(char *characters, int combinationLength);
+char *combinationIteratorNext(CombinationIterator *obj);
+bool combinationIteratorHasNext(CombinationIterator *obj);
 #endif
